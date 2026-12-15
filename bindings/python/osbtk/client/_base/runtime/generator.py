@@ -66,7 +66,7 @@ from ....models.world_create_request import WorldCreateRequest
 from ....models.world_input import WorldInput
 from ....models.world_space_input import WorldSpaceInput
 from ....client_support import Disposable
-from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorObjectOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
+from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 from typing import TYPE_CHECKING
@@ -1476,41 +1476,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_camera(self, options: GeneratorObjectOptions) -> SceneCameraValue:
-        """Find a generator or scene camera by index or name.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching camera value
-        """
-        ...
-
     def get_camera(self, *args: object, **kwargs: object) -> SceneCameraValue:
         """Find a generator or scene camera by index or name.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching camera value
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        return self._api.get_camera(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_camera(request)
 
     @overload
     def get_fft(self, time: float, magnitudes: int) -> FftResult:
@@ -1855,41 +1840,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_line(self, options: GeneratorObjectOptions) -> Node3dInput:
-        """Find a created or scene-contained line node by index or name.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching line node
-        """
-        ...
-
     def get_line(self, *args: object, **kwargs: object) -> Node3dInput:
         """Find a created or scene-contained line node by index or name.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching line node
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        return self._api.get_line(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_line(request)
 
     @overload
     def get_mapset_bitmap(self, path: str) -> BitmapInfo:
@@ -1948,41 +1918,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_mesh(self, options: GeneratorObjectOptions) -> Node3dInput:
-        """Find a created or scene-contained mesh node by index or name.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching mesh node
-        """
-        ...
-
     def get_mesh(self, *args: object, **kwargs: object) -> Node3dInput:
         """Find a created or scene-contained mesh node by index or name.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching mesh node
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        return self._api.get_mesh(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_mesh(request)
 
     @overload
     def get_project_bitmap(self, path: str) -> BitmapInfo:
@@ -2041,41 +1996,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_scene(self, options: GeneratorObjectOptions) -> SceneInput:
-        """Find a generator scene by index or name.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching scene value
-        """
-        ...
-
     def get_scene(self, *args: object, **kwargs: object) -> SceneInput:
         """Find a generator scene by index or name.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching scene value
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        return self._api.get_scene(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_scene(request)
 
     @overload
     def get_sprite(self, index: int) -> SpriteClient:
@@ -2101,41 +2041,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_sprite(self, options: GeneratorObjectOptions) -> SpriteClient:
-        """Find a storyboard sprite by global index or name across all layers.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching sprite handle
-        """
-        ...
-
     def get_sprite(self, *args: object, **kwargs: object) -> SpriteClient:
         """Find a storyboard sprite by global index or name across all layers.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching sprite handle
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        handle = self._api.get_sprite(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        handle = self._api.get_sprite(request)
         return self._create_sprite_client(handle.layer, handle.sprite)
 
     @overload
@@ -2162,41 +2087,26 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    @overload
-    def get_triangle(self, options: GeneratorObjectOptions) -> Node3dInput:
-        """Find a created or scene-contained triangle node by index or name.
-
-        Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
-
-        Returns:
-            The matching triangle node
-        """
-        ...
-
     def get_triangle(self, *args: object, **kwargs: object) -> Node3dInput:
         """Find a created or scene-contained triangle node by index or name.
 
         Args:
-            options: Locate a generator layer, sprite, node, scene or camera by index or name.
+            indexOrName: The object index or name to look up.
 
         Returns:
             The matching triangle node
         """
-        if args and isinstance(args[0], GeneratorObjectOptions):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = GeneratorObjectOptions(**values)
-        return self._api.get_triangle(GeneratorObjectRequest(**to_kwargs(options)))
+        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        return self._api.get_triangle(request)
 
     def hit_objects(self) -> HitObjectsResult:
         """Return the hit objects from the loaded beatmap.

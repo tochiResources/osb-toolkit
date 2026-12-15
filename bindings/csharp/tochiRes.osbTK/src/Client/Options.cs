@@ -2333,22 +2333,6 @@ public sealed class GeneratorNodeCreateOptions
 }
 
 /// <summary>
-/// Locate a generator layer, sprite, node, scene or camera by index or name.
-/// </summary>
-public sealed class GeneratorObjectOptions
-{
-    /// <summary>
-    /// The object index to look up.
-    /// </summary>
-    public int? Index { get; set; }
-
-    /// <summary>
-    /// The object name to look up. Objects without a name never match.
-    /// </summary>
-    public string Name { get; set; }
-}
-
-/// <summary>
 /// A generator runtime difficulty selection request.
 /// </summary>
 public sealed class GeneratorSelectDifficultyOptions

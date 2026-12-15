@@ -534,17 +534,7 @@ Find a generator or scene camera by index or name.
 ```ts
 getCamera(index: number): SceneCameraValue
 getCamera(name: string): SceneCameraValue
-getCamera(options: GeneratorObjectOptions): SceneCameraValue
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getFft`
 
@@ -634,17 +624,7 @@ Find a created or scene-contained line node by index or name.
 ```ts
 getLine(index: number): Node3dInput
 getLine(name: string): Node3dInput
-getLine(options: GeneratorObjectOptions): Node3dInput
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getMapsetBitmap`
 
@@ -670,17 +650,7 @@ Find a created or scene-contained mesh node by index or name.
 ```ts
 getMesh(index: number): Node3dInput
 getMesh(name: string): Node3dInput
-getMesh(options: GeneratorObjectOptions): Node3dInput
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getProjectBitmap`
 
@@ -706,17 +676,7 @@ Find a generator scene by index or name.
 ```ts
 getScene(index: number): SceneInput
 getScene(name: string): SceneInput
-getScene(options: GeneratorObjectOptions): SceneInput
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getSprite`
 
@@ -725,17 +685,7 @@ Find a storyboard sprite by global index or name across all layers.
 ```ts
 getSprite(index: number): Sprite
 getSprite(name: string): Sprite
-getSprite(options: GeneratorObjectOptions): Sprite
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getTriangle`
 
@@ -744,17 +694,7 @@ Find a created or scene-contained triangle node by index or name.
 ```ts
 getTriangle(index: number): Node3dInput
 getTriangle(name: string): Node3dInput
-getTriangle(options: GeneratorObjectOptions): Node3dInput
 ```
-
-**Options — `GeneratorObjectOptions`**
-
-Locate a generator layer, sprite, node, scene or camera by index or name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `index` | `number | null` | no | The object index to look up. |
-| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `hitObjects`
 

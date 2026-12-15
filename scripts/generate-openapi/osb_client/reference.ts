@@ -113,7 +113,9 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       '',
       '## osbClient options',
       '',
-      'Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.',
+      'Request models are exposed to the osbClient SDKs as the matching `*Options` type,',
+      'except lookup requests whose clients take positional index/name values',
+      '(`GeneratorObjectRequest`) and handle-bound requests.',
       'Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the',
       '`Layer`/`Group`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only',
       'handle fields have no options type; the osbClient takes the bound handle',
@@ -314,8 +316,7 @@ export function emitOsbClientDocs(): void {
       } else if (tag === 'Generator' && generatorObjectGetter.has(op.name)) {
         signatures.push(
           `${op.name}(index: number): ${result}`,
-          `${op.name}(name: string): ${result}`,
-          `${op.name}(options: GeneratorObjectOptions): ${result}`
+          `${op.name}(name: string): ${result}`
         );
       } else if (tag === 'Layer' && op.body === 'HandleRequest') {
         signatures.push(`${op.name}(sprite: number): ${result}`);
@@ -387,7 +388,8 @@ export function emitOsbClientDocs(): void {
       'Every options-based method takes the individual values positionally',
       '(ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,',
       'Java and Python emit real overloads; Go has no overloading and uses the',
-      'options form only. Single-field results are unwrapped: `OkResult` is',
+      'options form (or a single lookup argument for generator object getters).',
+      'Single-field results are unwrapped: `OkResult` is',
       '`void`, `BoolResult` a boolean, scalar wrappers a number, and so on.',
       '',
       '## Runtime',
@@ -404,8 +406,9 @@ export function emitOsbClientDocs(): void {
       '',
       '## osbClient mapping',
       '',
-      'Every `*Request` model maps to a `<X>Options` type in the osbClient SDKs,',
-      'and wrapper results are unwrapped into ordinary values. The',
+      'Request models map to a `<X>Options` type in the osbClient SDKs, except for',
+      'generator lookup requests (which take index/name directly) and handle-bound requests;',
+      'wrapper results are unwrapped into ordinary values. The',
       '[models index](./models/index.md#osbclient-options) lists both mappings.',
       '',
       '## Other osbClient surfaces',

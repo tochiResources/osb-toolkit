@@ -381,6 +381,15 @@ func (c *Helpers) Text(ctx context.Context, text string, atlas map[string]any, o
 }`;
 }
 
+const goGeneratorLookupNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
 function emitGo(contract: Contract): void {
   const dir = join(targets.go, 'client');
   clear(dir);
@@ -404,6 +413,45 @@ function emitGo(contract: Contract): void {
     const methods = operations
       .map(op => {
         const name = pascal(op.name);
+        if (tag === 'Generator' && goGeneratorLookupNames.has(op.name)) {
+          const option = optionFor(contract, op);
+          const result = goResult(tag, op.name, op);
+          const info = osbClientResultInfo(tag, op);
+          const apiExpr = isRuntime ? 'c.api' : 'c.api()';
+          const call = `${apiExpr}.${name}(ctx).GeneratorObjectRequest(*body).Execute()`;
+          const statements = [
+            'body := osbtk.NewGeneratorObjectRequest()',
+            'switch value := lookup.(type) {',
+            'case int:',
+            '\tbody.SetIndex(int32(value))',
+            'case int32:',
+            '\tbody.SetIndex(value)',
+            'case string:',
+            '\tbody.SetName(value)',
+            'default:',
+            '\treturn nil, nil, fmt.Errorf("osbtk: object index or name is required")',
+            '}',
+          ];
+          if (info.kind === 'spriteClient') {
+            statements.push(
+              `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil`
+            );
+          } else {
+            statements.push(`return ${call}`);
+          }
+          const signature = result
+            ? `(${result}, *http.Response, error)`
+            : '(*http.Response, error)';
+          const doc = goMethodDoc(tag, op, option, [
+            { name: 'ctx', description: 'The request context.' },
+            {
+              name: 'lookup',
+              description: 'The object index (int or int32) or object name (string).',
+            },
+          ]);
+          const receiver = isRuntime ? `(c *${baseName})` : `(c ${baseName})`;
+          return `${doc}func ${receiver} ${name}(ctx context.Context, lookup any) ${signature} {\n\t${statements.join('\n\t')}\n}`;
+        }
         const option = optionFor(contract, op);
         const hasOptions = (option?.properties.length ?? 0) > 0;
         let args = 'ctx context.Context';
@@ -518,7 +566,7 @@ function emitGo(contract: Contract): void {
     if (!isRuntime) {
       baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct{}\n\n// api returns the generated ${tag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${tag}Service {\n\treturn osbtk.StatelessAPI().${tag}API\n}\n\n${methods}\n`;
     } else {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n// CreateAudio creates an audio client sharing this generator's runtime bridge.\nfunc (c *${baseName}) CreateAudio() *Audio {\n\treturn newAudioFromSession(c.session, false)\n}\n\n` : ''}${accessors}${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n// CreateAudio creates an audio client sharing this generator's runtime bridge.\nfunc (c *${baseName}) CreateAudio() *Audio {\n\treturn newAudioFromSession(c.session, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
     writeFileSync(join(outDir, `base_${snake(className)}.go`), baseText, 'utf8');
 

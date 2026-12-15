@@ -846,23 +846,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching camera value</returns>
-    public Model.SceneCameraValue GetCamera(int Index) =>
-        this.GetCamera(new GeneratorObjectOptions { Index = Index });
+    public Model.SceneCameraValue GetCamera(int Index) => api.GetCamera(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a generator or scene camera by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching camera value</returns>
-    public Model.SceneCameraValue GetCamera(string Name) =>
-        this.GetCamera(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a generator or scene camera by index or name.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching camera value</returns>
-    public Model.SceneCameraValue GetCamera(GeneratorObjectOptions options) => api.GetCamera(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+    public Model.SceneCameraValue GetCamera(string Name) => api.GetCamera(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -1069,23 +1060,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching line node</returns>
-    public Model.Node3dInput GetLine(int Index) =>
-        this.GetLine(new GeneratorObjectOptions { Index = Index });
+    public Model.Node3dInput GetLine(int Index) => api.GetLine(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained line node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching line node</returns>
-    public Model.Node3dInput GetLine(string Name) =>
-        this.GetLine(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a created or scene-contained line node by index or name.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching line node</returns>
-    public Model.Node3dInput GetLine(GeneratorObjectOptions options) => api.GetLine(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+    public Model.Node3dInput GetLine(string Name) => api.GetLine(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Read image dimensions from a path relative to the mapset root.
@@ -1107,23 +1089,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching mesh node</returns>
-    public Model.Node3dInput GetMesh(int Index) =>
-        this.GetMesh(new GeneratorObjectOptions { Index = Index });
+    public Model.Node3dInput GetMesh(int Index) => api.GetMesh(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained mesh node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching mesh node</returns>
-    public Model.Node3dInput GetMesh(string Name) =>
-        this.GetMesh(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a created or scene-contained mesh node by index or name.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching mesh node</returns>
-    public Model.Node3dInput GetMesh(GeneratorObjectOptions options) => api.GetMesh(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+    public Model.Node3dInput GetMesh(string Name) => api.GetMesh(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Read image dimensions from a path relative to the project root.
@@ -1145,48 +1118,34 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.SceneInput GetScene(int Index) =>
-        this.GetScene(new GeneratorObjectOptions { Index = Index });
+    public Model.SceneInput GetScene(int Index) => api.GetScene(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a generator scene by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.SceneInput GetScene(string Name) =>
-        this.GetScene(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a generator scene by index or name.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching scene value</returns>
-    public Model.SceneInput GetScene(GeneratorObjectOptions options) => api.GetScene(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+    public Model.SceneInput GetScene(string Name) => api.GetScene(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Find a storyboard sprite by global index or name across all layers.
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching sprite handle</returns>
-    public SpriteClient GetSprite(int Index) =>
-        this.GetSprite(new GeneratorObjectOptions { Index = Index });
+    public SpriteClient GetSprite(int Index)
+    {
+        var handle = api.GetSprite(new Model.GeneratorObjectRequest { Index = Index });
+        return CreateSpriteClient(handle.Layer, handle.Sprite);
+    }
 
     /// <summary>
     /// Find a storyboard sprite by global index or name across all layers.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching sprite handle</returns>
-    public SpriteClient GetSprite(string Name) =>
-        this.GetSprite(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a storyboard sprite by global index or name across all layers.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching sprite handle</returns>
-    public SpriteClient GetSprite(GeneratorObjectOptions options)
+    public SpriteClient GetSprite(string Name)
     {
-        var handle = api.GetSprite(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+        var handle = api.GetSprite(new Model.GeneratorObjectRequest { Name = Name });
         return CreateSpriteClient(handle.Layer, handle.Sprite);
     }
 
@@ -1195,23 +1154,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching triangle node</returns>
-    public Model.Node3dInput GetTriangle(int Index) =>
-        this.GetTriangle(new GeneratorObjectOptions { Index = Index });
+    public Model.Node3dInput GetTriangle(int Index) => api.GetTriangle(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained triangle node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching triangle node</returns>
-    public Model.Node3dInput GetTriangle(string Name) =>
-        this.GetTriangle(new GeneratorObjectOptions { Name = Name });
-
-    /// <summary>
-    /// Find a created or scene-contained triangle node by index or name.
-    /// </summary>
-    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
-    /// <returns>The matching triangle node</returns>
-    public Model.Node3dInput GetTriangle(GeneratorObjectOptions options) => api.GetTriangle(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+    public Model.Node3dInput GetTriangle(string Name) => api.GetTriangle(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Return the hit objects from the loaded beatmap.

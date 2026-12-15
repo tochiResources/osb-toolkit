@@ -31,23 +31,41 @@ public interface IGenerator : IDisposable
     /// <summary>Returns a standard layer.</summary>
     Client.Runtime.Layer GetLayer(OsbLayer layer);
 
-    /// <summary>Finds a storyboard sprite by global index or name.</summary>
-    Client.Runtime.Sprite GetSprite(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a storyboard sprite by global index.</summary>
+    Client.Runtime.Sprite GetSprite(int index);
 
-    /// <summary>Finds a generated line node by options.</summary>
-    Node3dInput GetLine(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a storyboard sprite by name.</summary>
+    Client.Runtime.Sprite GetSprite(string name);
 
-    /// <summary>Finds a generated triangle node by options.</summary>
-    Node3dInput GetTriangle(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a generated line node by index.</summary>
+    Node3dInput GetLine(int index);
 
-    /// <summary>Finds a generated mesh node by options.</summary>
-    Node3dInput GetMesh(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a generated line node by name.</summary>
+    Node3dInput GetLine(string name);
 
-    /// <summary>Finds a generator scene by options.</summary>
-    SceneInput GetScene(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a generated triangle node by index.</summary>
+    Node3dInput GetTriangle(int index);
 
-    /// <summary>Finds a generator or scene camera by options.</summary>
-    SceneCameraValue GetCamera(Client.GeneratorObjectOptions options);
+    /// <summary>Finds a generated triangle node by name.</summary>
+    Node3dInput GetTriangle(string name);
+
+    /// <summary>Finds a generated mesh node by index.</summary>
+    Node3dInput GetMesh(int index);
+
+    /// <summary>Finds a generated mesh node by name.</summary>
+    Node3dInput GetMesh(string name);
+
+    /// <summary>Finds a generator scene by index.</summary>
+    SceneInput GetScene(int index);
+
+    /// <summary>Finds a generator scene by name.</summary>
+    SceneInput GetScene(string name);
+
+    /// <summary>Finds a generator or scene camera by index.</summary>
+    SceneCameraValue GetCamera(int index);
+
+    /// <summary>Finds a generator or scene camera by name.</summary>
+    SceneCameraValue GetCamera(string name);
 
     /// <summary>The loaded audio duration in milliseconds.</summary>
     double AudioDuration { get; }

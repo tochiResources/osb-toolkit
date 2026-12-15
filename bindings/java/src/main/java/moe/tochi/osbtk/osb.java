@@ -65,7 +65,6 @@ import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneInput;
-import moe.tochi.osbtk.client.GeneratorObjectOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.Color4;
@@ -1561,12 +1560,6 @@ public final class osb {
             return client.getSprite(name);
         }
 
-        /** Finds a storyboard sprite by options. */
-        public moe.tochi.osbtk.client.runtime.Sprite getSprite(GeneratorObjectOptions options)
-                throws ApiException {
-            return client.getSprite(options);
-        }
-
         /** Finds a generated line node by index. */
         public Node3dInput getLine(int index) throws ApiException {
             return client.getLine(index);
@@ -1575,11 +1568,6 @@ public final class osb {
         /** Finds a generated line node by name. */
         public Node3dInput getLine(String name) throws ApiException {
             return client.getLine(name);
-        }
-
-        /** Finds a generated line node by options. */
-        public Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
-            return client.getLine(options);
         }
 
         /** Finds a generated triangle node by index. */
@@ -1592,11 +1580,6 @@ public final class osb {
             return client.getTriangle(name);
         }
 
-        /** Finds a generated triangle node by options. */
-        public Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
-            return client.getTriangle(options);
-        }
-
         /** Finds a generated mesh node by index. */
         public Node3dInput getMesh(int index) throws ApiException {
             return client.getMesh(index);
@@ -1605,11 +1588,6 @@ public final class osb {
         /** Finds a generated mesh node by name. */
         public Node3dInput getMesh(String name) throws ApiException {
             return client.getMesh(name);
-        }
-
-        /** Finds a generated mesh node by options. */
-        public Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
-            return client.getMesh(options);
         }
 
         /** Finds a generator scene by index. */
@@ -1622,11 +1600,6 @@ public final class osb {
             return client.getScene(name);
         }
 
-        /** Finds a generator scene by options. */
-        public SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
-            return client.getScene(options);
-        }
-
         /** Finds a generator or scene camera by index. */
         public SceneCameraValue getCamera(int index) throws ApiException {
             return client.getCamera(index);
@@ -1635,11 +1608,6 @@ public final class osb {
         /** Finds a generator or scene camera by name. */
         public SceneCameraValue getCamera(String name) throws ApiException {
             return client.getCamera(name);
-        }
-
-        /** Finds a generator or scene camera by options. */
-        public SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
-            return client.getCamera(options);
         }
 
         /** {@code Generate}: build the storyboard. */

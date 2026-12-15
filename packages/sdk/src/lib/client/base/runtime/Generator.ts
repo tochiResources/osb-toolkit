@@ -36,7 +36,7 @@ import type { WorldSpaceInput } from '../../../models/WorldSpaceInput';
 import type { Group as GroupClient } from '../../runtime/Group';
 import type { Layer as LayerClient } from '../../runtime/Layer';
 import type { Sprite as SpriteClient } from '../../runtime/Sprite';
-import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorObjectOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
 import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
 
 /**
@@ -1204,26 +1204,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator or scene camera by index or name.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching camera value
      */
-    async getCamera(options: GeneratorObjectOptions): Promise<SceneCameraValue>;
-    /**
-     * Find a generator or scene camera by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching camera value
-     */
-    async getCamera(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<SceneCameraValue> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        return this.api.getCamera(options);
+    async getCamera(indexOrName: number | string): Promise<SceneCameraValue> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getCamera(request);
     }
 
     /**
@@ -1489,26 +1476,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a created or scene-contained line node by index or name.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching line node
      */
-    async getLine(options: GeneratorObjectOptions): Promise<Node3dInput>;
-    /**
-     * Find a created or scene-contained line node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching line node
-     */
-    async getLine(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<Node3dInput> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        return this.api.getLine(options);
+    async getLine(indexOrName: number | string): Promise<Node3dInput> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getLine(request);
     }
 
     /**
@@ -1560,26 +1534,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a created or scene-contained mesh node by index or name.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching mesh node
      */
-    async getMesh(options: GeneratorObjectOptions): Promise<Node3dInput>;
-    /**
-     * Find a created or scene-contained mesh node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching mesh node
-     */
-    async getMesh(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<Node3dInput> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        return this.api.getMesh(options);
+    async getMesh(indexOrName: number | string): Promise<Node3dInput> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getMesh(request);
     }
 
     /**
@@ -1631,26 +1592,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a generator scene by index or name.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching scene value
      */
-    async getScene(options: GeneratorObjectOptions): Promise<SceneInput>;
-    /**
-     * Find a generator scene by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching scene value
-     */
-    async getScene(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<SceneInput> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        return this.api.getScene(options);
+    async getScene(indexOrName: number | string): Promise<SceneInput> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getScene(request);
     }
 
     /**
@@ -1672,26 +1620,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a storyboard sprite by global index or name across all layers.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching sprite handle
      */
-    async getSprite(options: GeneratorObjectOptions): Promise<SpriteClient>;
-    /**
-     * Find a storyboard sprite by global index or name across all layers.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching sprite handle
-     */
-    async getSprite(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<SpriteClient> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        const handle = await this.api.getSprite(options);
+    async getSprite(indexOrName: number | string): Promise<SpriteClient> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        const handle = await this.api.getSprite(request);
         return this.createSpriteClient(handle.layer, handle.sprite);
     }
 
@@ -1714,26 +1649,13 @@ export abstract class Generator implements Disposable {
     /**
      * Find a created or scene-contained triangle node by index or name.
      *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     * @param indexOrName The object index or name to look up.
      *
      * @returns The matching triangle node
      */
-    async getTriangle(options: GeneratorObjectOptions): Promise<Node3dInput>;
-    /**
-     * Find a created or scene-contained triangle node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @returns The matching triangle node
-     */
-    async getTriangle(optionsOrIndex?: GeneratorObjectOptions | number | string): Promise<Node3dInput> {
-        const options: GeneratorObjectOptions =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        return this.api.getTriangle(options);
+    async getTriangle(indexOrName: number | string): Promise<Node3dInput> {
+        const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
+        return this.api.getTriangle(request);
     }
 
     /**

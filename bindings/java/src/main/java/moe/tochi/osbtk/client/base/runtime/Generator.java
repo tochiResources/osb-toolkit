@@ -76,7 +76,6 @@ import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GeneratorGroupOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
-import moe.tochi.osbtk.client.GeneratorObjectOptions;
 import moe.tochi.osbtk.client.GeneratorSelectDifficultyOptions;
 import moe.tochi.osbtk.client.GeneratorSelectMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
@@ -1297,7 +1296,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching camera value
      */
     public moe.tochi.osbtk.model.SceneCameraValue getCamera(int index) throws ApiException {
-        return getCamera(GeneratorObjectOptions.builder().index(index).build());
+        return api.getCamera(new GeneratorObjectRequest().index(index));
     }
 
     /**
@@ -1308,20 +1307,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching camera value
      */
     public moe.tochi.osbtk.model.SceneCameraValue getCamera(String name) throws ApiException {
-        return getCamera(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a generator or scene camera by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching camera value
-     */
-    public moe.tochi.osbtk.model.SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
-        return api.getCamera(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        return api.getCamera(new GeneratorObjectRequest().name(name));
     }
 
     /**
@@ -1602,7 +1588,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching line node
      */
     public moe.tochi.osbtk.model.Node3dInput getLine(int index) throws ApiException {
-        return getLine(GeneratorObjectOptions.builder().index(index).build());
+        return api.getLine(new GeneratorObjectRequest().index(index));
     }
 
     /**
@@ -1613,20 +1599,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching line node
      */
     public moe.tochi.osbtk.model.Node3dInput getLine(String name) throws ApiException {
-        return getLine(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a created or scene-contained line node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching line node
-     */
-    public moe.tochi.osbtk.model.Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
-        return api.getLine(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        return api.getLine(new GeneratorObjectRequest().name(name));
     }
 
     /**
@@ -1660,7 +1633,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching mesh node
      */
     public moe.tochi.osbtk.model.Node3dInput getMesh(int index) throws ApiException {
-        return getMesh(GeneratorObjectOptions.builder().index(index).build());
+        return api.getMesh(new GeneratorObjectRequest().index(index));
     }
 
     /**
@@ -1671,20 +1644,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching mesh node
      */
     public moe.tochi.osbtk.model.Node3dInput getMesh(String name) throws ApiException {
-        return getMesh(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a created or scene-contained mesh node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching mesh node
-     */
-    public moe.tochi.osbtk.model.Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
-        return api.getMesh(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        return api.getMesh(new GeneratorObjectRequest().name(name));
     }
 
     /**
@@ -1718,7 +1678,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching scene value
      */
     public moe.tochi.osbtk.model.SceneInput getScene(int index) throws ApiException {
-        return getScene(GeneratorObjectOptions.builder().index(index).build());
+        return api.getScene(new GeneratorObjectRequest().index(index));
     }
 
     /**
@@ -1729,20 +1689,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching scene value
      */
     public moe.tochi.osbtk.model.SceneInput getScene(String name) throws ApiException {
-        return getScene(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a generator scene by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching scene value
-     */
-    public moe.tochi.osbtk.model.SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
-        return api.getScene(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        return api.getScene(new GeneratorObjectRequest().name(name));
     }
 
     /**
@@ -1753,7 +1700,8 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching sprite handle
      */
     public moe.tochi.osbtk.client.runtime.Sprite getSprite(int index) throws ApiException {
-        return getSprite(GeneratorObjectOptions.builder().index(index).build());
+        moe.tochi.osbtk.model.Handle handle = api.getSprite(new GeneratorObjectRequest().index(index));
+        return createSpriteClient(handle.getLayer(), handle.getSprite());
     }
 
     /**
@@ -1764,20 +1712,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching sprite handle
      */
     public moe.tochi.osbtk.client.runtime.Sprite getSprite(String name) throws ApiException {
-        return getSprite(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a storyboard sprite by global index or name across all layers.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching sprite handle
-     */
-    public moe.tochi.osbtk.client.runtime.Sprite getSprite(GeneratorObjectOptions options) throws ApiException {
-        moe.tochi.osbtk.model.Handle handle = api.getSprite(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        moe.tochi.osbtk.model.Handle handle = api.getSprite(new GeneratorObjectRequest().name(name));
         return createSpriteClient(handle.getLayer(), handle.getSprite());
     }
 
@@ -1789,7 +1724,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching triangle node
      */
     public moe.tochi.osbtk.model.Node3dInput getTriangle(int index) throws ApiException {
-        return getTriangle(GeneratorObjectOptions.builder().index(index).build());
+        return api.getTriangle(new GeneratorObjectRequest().index(index));
     }
 
     /**
@@ -1800,20 +1735,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The matching triangle node
      */
     public moe.tochi.osbtk.model.Node3dInput getTriangle(String name) throws ApiException {
-        return getTriangle(GeneratorObjectOptions.builder().name(name).build());
-    }
-
-    /**
-     * Find a created or scene-contained triangle node by index or name.
-     *
-     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
-     *
-     * @return The matching triangle node
-     */
-    public moe.tochi.osbtk.model.Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
-        return api.getTriangle(new GeneratorObjectRequest()
-            .index(options.index)
-            .name(options.name));
+        return api.getTriangle(new GeneratorObjectRequest().name(name));
     }
 
     /**

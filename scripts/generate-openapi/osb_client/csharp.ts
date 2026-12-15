@@ -338,7 +338,7 @@ function csharpGeneratorGetterMethod(
   option: OptionModel | undefined,
   clientType: (name: string) => string = name => name
 ): string | undefined {
-  if (tag !== 'Generator' || !option) return undefined;
+  if (tag !== 'Generator') return undefined;
   if (op.name !== 'getLayer' && !csharpGeneratorGetterNames.has(op.name)) return undefined;
   const method = pascal(op.name);
   const result = csharpResult(tag, op.name, op, clientType);
@@ -352,6 +352,7 @@ function csharpGeneratorGetterMethod(
       'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
   };
   if (op.name === 'getLayer') {
+    if (!option) return undefined;
     return [
       `${docs([nameParam])}    public ${result} ${method}(string Name) =>
         this.${method}(new LayerHandleOptions { Name = Name });`,
@@ -368,26 +369,27 @@ function csharpGeneratorGetterMethod(
     }`,
     ].join('\n\n');
   }
-  const returnExpression =
-    op.name === 'getSprite'
-      ? `    {
-        var handle = api.${method}(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+  const lookup = (
+    paramName: string,
+    paramType: string,
+    field: 'Index' | 'Name',
+    docText: string
+  ) => {
+    const call = `api.${method}(new Model.GeneratorObjectRequest { ${field} = ${paramName} })`;
+    if (op.name === 'getSprite') {
+      return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName})
+    {
+        var handle = ${call};
         return CreateSpriteClient(handle.Layer, handle.Sprite);
-    }`
-      : `api.${method}(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });`;
-  const optionsLine =
-    op.name === 'getSprite'
-      ? `    public ${result} ${method}(GeneratorObjectOptions options)\n${returnExpression}`
-      : `    public ${result} ${method}(GeneratorObjectOptions options) => ${returnExpression}`;
+    }`;
+    }
+    return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) => ${call};`;
+  };
   return [
-    `${docs([{ name: 'Index', description: 'The object index to look up.' }])}    public ${result} ${method}(int Index) =>
-        this.${method}(new GeneratorObjectOptions { Index = Index });`,
-    `${docs([{ name: 'Name', description: 'The object name to look up.' }])}    public ${result} ${method}(string Name) =>
-        this.${method}(new GeneratorObjectOptions { Name = Name });`,
-    `${docs([{ name: 'options', description: optionsDescription(option) }])}${optionsLine}`,
+    lookup('Index', 'int', 'Index', 'The object index to look up.'),
+    lookup('Name', 'string', 'Name', 'The object name to look up.'),
   ].join('\n\n');
 }
-
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);

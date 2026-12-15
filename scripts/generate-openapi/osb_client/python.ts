@@ -388,13 +388,14 @@ function pythonGeneratorGetterMethod(
   option: OptionModel | undefined,
   clientType: (name: string) => string = name => name
 ): string | undefined {
-  if (tag !== 'Generator' || !option) return undefined;
+  if (tag !== 'Generator') return undefined;
   if (op.name !== 'getLayer' && !pythonGeneratorGetterNames.has(op.name)) return undefined;
   const method = snake(op.name);
   const result = pythonResult(tag, op.name, op, clientType);
   const doc = (params: { name: string; description: string }[]) =>
     pythonMethodDoc(tag, op, option, params);
   if (op.name === 'getLayer') {
+    if (!option) return undefined;
     const signatures = [
       `${doc([{ name: 'name', description: 'The layer name.' }])}        ...`,
       `${doc([
@@ -446,11 +447,10 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
             options = ${option.name}(**values)
         return self._create_layer_client(self._api.${method}(LayerHandleRequest(**to_kwargs(options))).layer)`;
   }
-  const params = ['index: int', 'name: str', `options: ${option.name}`];
+  const params = ['index: int', 'name: str'];
   const docs = [
     [{ name: 'index', description: 'The object index to look up.' }],
     [{ name: 'name', description: 'The object name to look up.' }],
-    [{ name: 'options', description: optionsDescription(option) }],
   ];
   const overloads = params
     .map(
@@ -458,30 +458,26 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
         `    @overload\n    def ${method}(self, ${param}) -> ${result}:\n${doc(docs[index]!)}        ...`
     )
     .join('\n\n');
+  const body =
+    op.name === 'getSprite'
+      ? `handle = self._api.get_sprite(request)
+        return self._create_sprite_client(handle.layer, handle.sprite)`
+      : `return self._api.${method}(request)`;
   return `${overloads}
 
     def ${method}(self, *args: object, **kwargs: object) -> ${result}:
-${doc([{ name: 'options', description: optionsDescription(option) }])}        if args and isinstance(args[0], ${option.name}):
-            options = args[0]
-        else:
-            values = dict(kwargs)
-            if args:
-                first = args[0]
-                if isinstance(first, bool):
-                    raise TypeError("An index or name is required")
-                if isinstance(first, int):
-                    values.setdefault("index", first)
-                elif first is not None:
-                    values.setdefault("name", first)
-            options = ${option.name}(**values)
-        ${
-          op.name === 'getSprite'
-            ? `handle = self._api.get_sprite(GeneratorObjectRequest(**to_kwargs(options)))
-        return self._create_sprite_client(handle.layer, handle.sprite)`
-            : `return self._api.${method}(GeneratorObjectRequest(**to_kwargs(options)))`
-        }`;
+${doc([{ name: 'indexOrName', description: 'The object index or name to look up.' }])}        values = dict(kwargs)
+        if args:
+            first = args[0]
+            if isinstance(first, bool):
+                raise TypeError("An index or name is required")
+            if isinstance(first, int):
+                values.setdefault("index", first)
+            elif first is not None:
+                values.setdefault("name", first)
+        request = GeneratorObjectRequest(index=values.get("index"), name=values.get("name"))
+        ${body}`;
 }
-
 function emitPython(contract: Contract): void {
   const dir = join(targets.python, 'client');
   clear(dir);
@@ -535,6 +531,12 @@ function emitPython(contract: Contract): void {
         models.add(info.raw);
       }
       if (info.kind === 'point') models.add('Vector2');
+      if (
+        tag === 'Generator' &&
+        (op.name === 'getLayer' || pythonGeneratorGetterNames.has(op.name))
+      ) {
+        hasOverload = true;
+      }
       const option = optionFor(contract, op);
       if (option) {
         if (option.properties.length > 0) optionNames.add(option.name);

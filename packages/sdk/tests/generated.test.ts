@@ -749,6 +749,42 @@ describe('stateless and runtime contract classification', () => {
     expect(operations.filter(op => op['x-osbtk-runtime'] === true).length).toBeGreaterThan(100);
   });
 
+  it('uses positional generator getters without GeneratorObjectOptions', () => {
+    const files = [
+      'packages/sdk/src/lib/client/base/runtime/Generator.ts',
+      'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Generator.cs',
+      'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Generator.java',
+      'bindings/python/osbtk/client/_base/runtime/generator.py',
+      'bindings/go/osbtk/client/runtime/base_generator.go',
+      'bindings/cpp/osbtk_osb_client.hpp',
+      'crates/osb-sdk/src/osb_client.rs',
+    ];
+    for (const file of files) {
+      const source = readFileSync(join(root, file), 'utf8');
+      expect(source, file).not.toContain('GeneratorObjectOptions');
+    }
+    for (const file of files) {
+      if (file.endsWith('base_generator.go')) continue;
+      const source = readFileSync(join(root, file), 'utf8');
+      expect(source, file).not.toMatch(
+        /\bget(?:Sprite|Line|Triangle|Mesh|Scene|Camera)\([^)]*Options/
+      );
+    }
+    const ts = readFileSync(join(root, files[0]), 'utf8');
+    for (const name of [
+      'getSprite',
+      'getLine',
+      'getTriangle',
+      'getMesh',
+      'getScene',
+      'getCamera',
+    ]) {
+      expect(ts).toContain(`async ${name}(index: number):`);
+      expect(ts).toContain(`async ${name}(name: string):`);
+      expect(ts).not.toContain(`${name}(options:`);
+    }
+  });
+
   it('preserves transaction operations in generated Generator clients', () => {
     const expectMethods = (file: string, patterns: RegExp[]) => {
       const source = readFileSync(join(root, file), 'utf8');

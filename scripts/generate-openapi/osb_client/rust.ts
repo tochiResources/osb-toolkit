@@ -289,6 +289,15 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   return rustResultType(tag, op);
 }
 
+const rustGeneratorLookupNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
 function rustRuntimeBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
@@ -325,45 +334,45 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return 'let result: models::BoolResult = self.sb.exec(json!({ "op": "Generator.rollbackTransaction" }))?;\n        Ok(result.value)';
     case 'Generator.getCamera':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getCamera" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.getLine':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getLine" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.getMesh':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getMesh" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.getScene':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getScene" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.getSprite':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getSprite" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'let handle: models::Handle = self.sb.exec(request)?;',
         'Ok(Sprite { sb: &mut self.sb, handle })',
       ].join('\n');
     case 'Generator.getTriangle':
       return [
+        'let lookup = key.into_object_lookup();',
         'let mut request = json!({ "op": "Generator.getTriangle" });',
-        'if let Some(index) = options.index { request["index"] = json!(index); }',
-        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'match lookup { crate::ObjectLookup::Index(index) => request["index"] = json!(index), crate::ObjectLookup::Name(name) => request["name"] = json!(name) }',
         'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.loadBeatmap':
@@ -661,11 +670,13 @@ function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | und
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const args =
-    (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest'
-      ? ', sprite: i32'
-      : hasOptions
-        ? `, options: ${option!.name}`
-        : '';
+    tag === 'Generator' && rustGeneratorLookupNames.has(op.name)
+      ? ', key: impl crate::IntoObjectLookup'
+      : (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest'
+        ? ', sprite: i32'
+        : hasOptions
+          ? `, options: ${option!.name}`
+          : '';
   return `${doc}    pub fn ${snake(op.name)}(&mut self${args}) -> Result<${rustRuntimeResultType(
     tag,
     op

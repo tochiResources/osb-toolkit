@@ -481,7 +481,9 @@
 
 ## osbClient options
 
-Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.
+Request models are exposed to the osbClient SDKs as the matching `*Options` type,
+except lookup requests whose clients take positional index/name values
+(`GeneratorObjectRequest`) and handle-bound requests.
 Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the
 `Layer`/`Group`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only
 handle fields have no options type; the osbClient takes the bound handle
@@ -594,7 +596,6 @@ directly (shown as `—`).
 | [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorGroupRequest`](./GeneratorGroupRequest.md) | `GeneratorGroupOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorObjectRequest`](./GeneratorObjectRequest.md) | `GeneratorObjectOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSelectDifficultyRequest`](./GeneratorSelectDifficultyRequest.md) | `GeneratorSelectDifficultyOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSelectMapsetRequest`](./GeneratorSelectMapsetRequest.md) | `GeneratorSelectMapsetOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`Generator`](../runtime/Generator.md) |

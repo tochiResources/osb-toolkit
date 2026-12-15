@@ -263,10 +263,11 @@ function tsGeneratorGetterMethod(
   option: OptionModel | undefined,
   clientType: (name: string) => string = name => name
 ): string | undefined {
-  if (tag !== 'Generator' || !option) return undefined;
+  if (tag !== 'Generator') return undefined;
   if (op.name !== 'getLayer' && !generatorGetterNames.has(op.name)) return undefined;
   const result = tsResultType(tag, op, clientType);
   if (op.name === 'getLayer') {
+    if (!option) return undefined;
     const options = 'LayerHandleOptions';
     const signatures = [
       tsDoc(tag, op, option, [{ name: 'name', description: 'The layer name.' }]) +
@@ -303,32 +304,24 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
         return this.createLayerClient(handle.layer);
     }`;
   }
-  const options = option.name;
   const signatures = [
     tsDoc(tag, op, option, [{ name: 'index', description: 'The object index to look up.' }]) +
       `    async ${op.name}(index: number): Promise<${result}>;`,
     tsDoc(tag, op, option, [{ name: 'name', description: 'The object name to look up.' }]) +
       `    async ${op.name}(name: string): Promise<${result}>;`,
-    tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }]) +
-      `    async ${op.name}(options: ${options}): Promise<${result}>;`,
   ];
-  const getterBody =
+  const request = `const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`;
+  const body =
     op.name === 'getSprite'
-      ? `const handle = await this.api.getSprite(options);
+      ? `const handle = await this.api.getSprite(request);
         return this.createSpriteClient(handle.layer, handle.sprite);`
-      : `return this.api.${op.name}(options);`;
+      : `return this.api.${op.name}(request);`;
   return `${signatures.join('\n')}
-${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(optionsOrIndex?: ${options} | number | string): Promise<${result}> {
-        const options: ${options} =
-            typeof optionsOrIndex === 'number'
-                ? { index: optionsOrIndex }
-                : typeof optionsOrIndex === 'string'
-                  ? { name: optionsOrIndex }
-                  : (optionsOrIndex ?? {});
-        ${getterBody}
+${tsDoc(tag, op, option, [{ name: 'indexOrName', description: 'The object index or name to look up.' }])}    async ${op.name}(indexOrName: number | string): Promise<${result}> {
+        ${request}
+        ${body}
     }`;
 }
-
 function tsMethod(
   tag: string,
   op: Operation,

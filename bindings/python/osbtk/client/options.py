@@ -1159,14 +1159,6 @@ class GeneratorNodeCreateOptions:
     name: Optional[str] = None
 
 @dataclass
-class GeneratorObjectOptions:
-    """Locate a generator layer, sprite, node, scene or camera by index or name."""
-    # The object index to look up.
-    index: Optional[int] = None
-    # The object name to look up. Objects without a name never match.
-    name: Optional[str] = None
-
-@dataclass
 class GeneratorSelectDifficultyOptions:
     """A generator runtime difficulty selection request."""
     # The difficulty name (`.osu` `version`) to activate.

@@ -421,13 +421,14 @@ function javaGeneratorGetterMethod(
   contract: Contract,
   clientType: (name: string) => string = name => name
 ): string | undefined {
-  if (tag !== 'Generator' || !option) return undefined;
+  if (tag !== 'Generator') return undefined;
   if (op.name !== 'getLayer' && !javaGeneratorGetterNames.has(op.name)) return undefined;
   const method = javaMethodName(op.name);
   const result = javaResult(tag, op.name, op, clientType);
   const docs = (params: { name: string; description: string }[]) =>
     javaMethodDoc(tag, op, option, params, result !== 'void');
   if (op.name === 'getLayer') {
+    if (!option) return undefined;
     const call = javaRequest('Generator', 'LayerHandleRequest', contract);
     return [
       `${docs([{ name: 'name', description: 'The layer name.' }])}    public ${result} getLayer(String name) throws ApiException {
@@ -460,27 +461,23 @@ function javaGeneratorGetterMethod(
     }`,
     ].join('\n\n');
   }
-  const call = javaRequest('Generator', option.source, contract);
-  const optionsBody =
-    op.name === 'getSprite'
-      ? `    public ${result} ${method}(GeneratorObjectOptions options) throws ApiException {
-        moe.tochi.osbtk.model.Handle handle = api.${method}(${call});
+  const lookup = (paramName: string, paramType: string, mutator: string, docText: string) => {
+    const call = `api.${method}(new GeneratorObjectRequest().${mutator}(${paramName}))`;
+    if (op.name === 'getSprite') {
+      return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) throws ApiException {
+        moe.tochi.osbtk.model.Handle handle = ${call};
         return createSpriteClient(handle.getLayer(), handle.getSprite());
-    }`
-      : `    public ${result} ${method}(GeneratorObjectOptions options) throws ApiException {
-        return api.${method}(${call});
     }`;
+    }
+    return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) throws ApiException {
+        return ${call};
+    }`;
+  };
   return [
-    `${docs([{ name: 'index', description: 'The object index to look up.' }])}    public ${result} ${method}(int index) throws ApiException {
-        return ${method}(GeneratorObjectOptions.builder().index(index).build());
-    }`,
-    `${docs([{ name: 'name', description: 'The object name to look up.' }])}    public ${result} ${method}(String name) throws ApiException {
-        return ${method}(GeneratorObjectOptions.builder().name(name).build());
-    }`,
-    `${docs([{ name: 'options', description: optionsDescription(option) }])}${optionsBody}`,
+    lookup('index', 'int', 'index', 'The object index to look up.'),
+    lookup('name', 'String', 'name', 'The object name to look up.'),
   ].join('\n\n');
 }
-
 function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);

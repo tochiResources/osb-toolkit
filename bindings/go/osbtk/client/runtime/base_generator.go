@@ -2,6 +2,7 @@ package runtime
 
 import (
 	"context"
+	"fmt"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	"net/http"
@@ -517,16 +518,20 @@ func (c *generatorBase) GetBitmap(ctx context.Context, options osbClient.PathOpt
 // GetCamera: Find a generator or scene camera by index or name.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching camera value
-func (c *generatorBase) GetCamera(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.SceneCameraValue, *http.Response, error) {
+func (c *generatorBase) GetCamera(ctx context.Context, lookup any) (*osbtk.SceneCameraValue, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetCamera(ctx).GeneratorObjectRequest(*body).Execute()
 }
@@ -614,16 +619,20 @@ func (c *generatorBase) GetLayer(ctx context.Context, options osbClient.LayerHan
 // GetLine: Find a created or scene-contained line node by index or name.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching line node
-func (c *generatorBase) GetLine(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetLine(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetLine(ctx).GeneratorObjectRequest(*body).Execute()
 }
@@ -642,16 +651,20 @@ func (c *generatorBase) GetMapsetBitmap(ctx context.Context, options osbClient.P
 // GetMesh: Find a created or scene-contained mesh node by index or name.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching mesh node
-func (c *generatorBase) GetMesh(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetMesh(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetMesh(ctx).GeneratorObjectRequest(*body).Execute()
 }
@@ -670,16 +683,20 @@ func (c *generatorBase) GetProjectBitmap(ctx context.Context, options osbClient.
 // GetScene: Find a generator scene by index or name.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching scene value
-func (c *generatorBase) GetScene(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.SceneInput, *http.Response, error) {
+func (c *generatorBase) GetScene(ctx context.Context, lookup any) (*osbtk.SceneInput, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetScene(ctx).GeneratorObjectRequest(*body).Execute()
 }
@@ -687,16 +704,20 @@ func (c *generatorBase) GetScene(ctx context.Context, options osbClient.Generato
 // GetSprite: Find a storyboard sprite by global index or name across all layers.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching sprite handle
-func (c *generatorBase) GetSprite(ctx context.Context, options osbClient.GeneratorObjectOptions) (*Sprite, *http.Response, error) {
+func (c *generatorBase) GetSprite(ctx context.Context, lookup any) (*Sprite, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	handle, resp, err := c.api.GetSprite(ctx).GeneratorObjectRequest(*body).Execute()
 	if err != nil {
@@ -708,16 +729,20 @@ func (c *generatorBase) GetSprite(ctx context.Context, options osbClient.Generat
 // GetTriangle: Find a created or scene-contained triangle node by index or name.
 //
 // ctx: The request context.
-// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+// lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching triangle node
-func (c *generatorBase) GetTriangle(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetTriangle(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Name != nil {
-		body.SetName(*options.Name)
+	switch value := lookup.(type) {
+	case int:
+		body.SetIndex(int32(value))
+	case int32:
+		body.SetIndex(value)
+	case string:
+		body.SetName(value)
+	default:
+		return nil, nil, fmt.Errorf("osbtk: object index or name is required")
 	}
 	return c.api.GetTriangle(ctx).GeneratorObjectRequest(*body).Execute()
 }

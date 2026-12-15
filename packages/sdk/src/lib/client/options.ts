@@ -2567,25 +2567,6 @@ export function isGeneratorNodeCreateOptions(value: unknown): value is Generator
 }
 
 /**
- * Locate a generator layer, sprite, node, scene or camera by index or name.
- */
-export interface GeneratorObjectOptions {
-    /**
-     * The object index to look up.
-     */
-    index?: number | null;
-    /**
-     * The object name to look up. Objects without a name never match.
-     */
-    name?: string | null;
-}
-
-/** Type guard for {@link GeneratorObjectOptions}. */
-export function isGeneratorObjectOptions(value: unknown): value is GeneratorObjectOptions {
-    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
-}
-
-/**
  * A generator runtime difficulty selection request.
  */
 export interface GeneratorSelectDifficultyOptions {

@@ -9,7 +9,8 @@ clients are abstract and returned by factory methods.
 Every options-based method takes the individual values positionally
 (ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,
 Java and Python emit real overloads; Go has no overloading and uses the
-options form only. Single-field results are unwrapped: `OkResult` is
+options form (or a single lookup argument for generator object getters).
+Single-field results are unwrapped: `OkResult` is
 `void`, `BoolResult` a boolean, scalar wrappers a number, and so on.
 
 ## Runtime
@@ -68,8 +69,9 @@ options form only. Single-field results are unwrapped: `OkResult` is
 
 ## osbClient mapping
 
-Every `*Request` model maps to a `<X>Options` type in the osbClient SDKs,
-and wrapper results are unwrapped into ordinary values. The
+Request models map to a `<X>Options` type in the osbClient SDKs, except for
+generator lookup requests (which take index/name directly) and handle-bound requests;
+wrapper results are unwrapped into ordinary values. The
 [models index](./models/index.md#osbclient-options) lists both mappings.
 
 ## Other osbClient surfaces

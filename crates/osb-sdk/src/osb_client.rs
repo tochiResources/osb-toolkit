@@ -305,15 +305,6 @@ pub struct GeneratorGroupOptions {
     pub parent: models::LayerHandle,
 }
 
-/// Locate a generator layer, sprite, node, scene or camera by index or name.
-#[derive(Clone, Debug)]
-pub struct GeneratorObjectOptions {
-    /// The object index to look up.
-    pub index: Option<i32>,
-    /// The object name to look up. Objects without a name never match.
-    pub name: Option<String>,
-}
-
 /// An FFT request against the runtime's loaded audio.
 #[derive(Clone, Debug)]
 pub struct GetFftOptions {
@@ -1412,14 +1403,13 @@ impl Generator {
     /// Find a generator or scene camera by index or name.
     pub fn get_camera(
         &mut self,
-        options: GeneratorObjectOptions,
+        key: impl crate::IntoObjectLookup,
     ) -> Result<models::SceneCameraValue, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getCamera" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
     }
@@ -1446,14 +1436,13 @@ impl Generator {
     /// Find a created or scene-contained line node by index or name.
     pub fn get_line(
         &mut self,
-        options: GeneratorObjectOptions,
+        key: impl crate::IntoObjectLookup,
     ) -> Result<models::Node3dInput, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getLine" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
     }
@@ -1461,14 +1450,13 @@ impl Generator {
     /// Find a created or scene-contained mesh node by index or name.
     pub fn get_mesh(
         &mut self,
-        options: GeneratorObjectOptions,
+        key: impl crate::IntoObjectLookup,
     ) -> Result<models::Node3dInput, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getMesh" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
     }
@@ -1476,26 +1464,24 @@ impl Generator {
     /// Find a generator scene by index or name.
     pub fn get_scene(
         &mut self,
-        options: GeneratorObjectOptions,
+        key: impl crate::IntoObjectLookup,
     ) -> Result<models::SceneInput, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getScene" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
     }
 
     /// Find a storyboard sprite by global index or name across all layers.
-    pub fn get_sprite(&mut self, options: GeneratorObjectOptions) -> Result<Sprite<'_>, Error> {
+    pub fn get_sprite(&mut self, key: impl crate::IntoObjectLookup) -> Result<Sprite<'_>, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getSprite" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         let handle: models::Handle = self.sb.exec(request)?;
         Ok(Sprite {
@@ -1507,14 +1493,13 @@ impl Generator {
     /// Find a created or scene-contained triangle node by index or name.
     pub fn get_triangle(
         &mut self,
-        options: GeneratorObjectOptions,
+        key: impl crate::IntoObjectLookup,
     ) -> Result<models::Node3dInput, Error> {
+        let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getTriangle" });
-        if let Some(index) = options.index {
-            request["index"] = json!(index);
-        }
-        if let Some(name) = options.name {
-            request["name"] = json!(name);
+        match lookup {
+            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
+            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
         }
         self.sb.exec(request)
     }

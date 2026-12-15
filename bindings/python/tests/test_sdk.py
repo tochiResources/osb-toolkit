@@ -231,7 +231,7 @@ class SdkTests(unittest.TestCase):
             sb.close()
 
     def test_resolves_layers_by_name_or_index_through_get_layer(self) -> None:
-        from osbtk.client.options import GeneratorObjectOptions, LayerHandleOptions
+        from osbtk.client.options import LayerHandleOptions
         from osbtk.models import OsbLayer
 
         sb = Generator()
@@ -277,10 +277,10 @@ class SdkTests(unittest.TestCase):
             self.assertEqual(indexed.sprite, 0)
             self.assertEqual(named.sprite, 1)
             named.set_name("named-dot")
-            found = sb.get_sprite(GeneratorObjectOptions(name="named-dot"))
+            found = sb.get_sprite("named-dot")
             self.assertEqual((found.layer, found.sprite), (named.layer, named.sprite))
             self.assertEqual(
-                sb.get_sprite(GeneratorObjectOptions(index=0)).sprite,
+                sb.get_sprite(0).sprite,
                 0,
             )
         finally:

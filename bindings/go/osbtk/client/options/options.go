@@ -1105,14 +1105,6 @@ type GeneratorNodeCreateOptions struct {
 	Name *string
 }
 
-// Locate a generator layer, sprite, node, scene or camera by index or name.
-type GeneratorObjectOptions struct {
-	// The object index to look up.
-	Index *int32
-	// The object name to look up. Objects without a name never match.
-	Name *string
-}
-
 // A generator runtime difficulty selection request.
 type GeneratorSelectDifficultyOptions struct {
 	// The difficulty name (`.osu` `version`) to activate.

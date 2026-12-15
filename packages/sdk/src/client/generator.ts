@@ -14,7 +14,6 @@ import {
 import type { Disposable } from '../lib/bridge';
 import type {
   CreateAnimationOptions,
-  GeneratorObjectOptions,
   GeneratorSpriteCreateOptions,
   LayerHandleOptions,
 } from '../lib/client';
@@ -119,33 +118,45 @@ export abstract class EffectGenerator implements Disposable {
   }
 
   /** Finds a storyboard sprite by global index or name. */
-  getSprite(indexOrName: number | string | GeneratorObjectOptions): Promise<Sprite> {
-    return this.client.getSprite(objectLookup(indexOrName));
+  getSprite(indexOrName: number | string): Promise<Sprite> {
+    return typeof indexOrName === 'number'
+      ? this.client.getSprite(indexOrName)
+      : this.client.getSprite(indexOrName);
   }
 
   /** Finds a generated line node by index or name. */
-  getLine(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
-    return this.client.getLine(objectLookup(indexOrName));
+  getLine(indexOrName: number | string): Promise<Node3dInput> {
+    return typeof indexOrName === 'number'
+      ? this.client.getLine(indexOrName)
+      : this.client.getLine(indexOrName);
   }
 
   /** Finds a generated triangle node by index or name. */
-  getTriangle(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
-    return this.client.getTriangle(objectLookup(indexOrName));
+  getTriangle(indexOrName: number | string): Promise<Node3dInput> {
+    return typeof indexOrName === 'number'
+      ? this.client.getTriangle(indexOrName)
+      : this.client.getTriangle(indexOrName);
   }
 
   /** Finds a generated mesh node by index or name. */
-  getMesh(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
-    return this.client.getMesh(objectLookup(indexOrName));
+  getMesh(indexOrName: number | string): Promise<Node3dInput> {
+    return typeof indexOrName === 'number'
+      ? this.client.getMesh(indexOrName)
+      : this.client.getMesh(indexOrName);
   }
 
   /** Finds a generator scene by index or name. */
-  getScene(indexOrName: number | string | GeneratorObjectOptions): Promise<SceneInput> {
-    return this.client.getScene(objectLookup(indexOrName));
+  getScene(indexOrName: number | string): Promise<SceneInput> {
+    return typeof indexOrName === 'number'
+      ? this.client.getScene(indexOrName)
+      : this.client.getScene(indexOrName);
   }
 
   /** Finds a generator or scene camera by index or name. */
-  getCamera(indexOrName: number | string | GeneratorObjectOptions): Promise<SceneCameraValue> {
-    return this.client.getCamera(objectLookup(indexOrName));
+  getCamera(indexOrName: number | string): Promise<SceneCameraValue> {
+    return typeof indexOrName === 'number'
+      ? this.client.getCamera(indexOrName)
+      : this.client.getCamera(indexOrName);
   }
 
   /** Creates an animation sprite on a layer. */
@@ -215,12 +226,6 @@ export abstract class EffectGenerator implements Disposable {
 
   /** Builds the storyboard (the effect entry point). */
   abstract generate(): Promise<void>;
-}
-
-function objectLookup(value: number | string | GeneratorObjectOptions): GeneratorObjectOptions {
-  if (typeof value === 'number') return { index: value };
-  if (typeof value === 'string') return { name: value };
-  return value;
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */

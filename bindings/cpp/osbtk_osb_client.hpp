@@ -2510,14 +2510,6 @@ struct GeneratorNodeCreateOptions {
     std::optional<std::string> name;
 };
 
-/// Locate a generator layer, sprite, node, scene or camera by index or name.
-struct GeneratorObjectOptions {
-    /// The object index to look up.
-    std::optional<int> index;
-    /// The object name to look up. Objects without a name never match.
-    std::optional<std::string> name;
-};
-
 /// A generator runtime difficulty selection request.
 struct GeneratorSelectDifficultyOptions {
     /// The difficulty name (`.osu` `version`) to activate.
@@ -7035,20 +7027,6 @@ inline std::string request_json(const GeneratorNodeCreateOptions& value) {
     return body;
 }
 
-inline std::string request_json(const GeneratorObjectOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.index) add("index", std::to_string(*value.index));
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const GeneratorSelectDifficultyOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -10549,9 +10527,6 @@ public:
     /// Read image dimensions and metadata from an arbitrary file path.
     Json get_bitmap(const PathOptions& options);
 
-    /// Find a generator or scene camera by index or name.
-    Json get_camera(const GeneratorObjectOptions& options);
-
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     Json get_fft(const GetFftOptions& options);
 
@@ -10561,26 +10536,11 @@ public:
     /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     Layer get_layer(const LayerHandleOptions& options);
 
-    /// Find a created or scene-contained line node by index or name.
-    Json get_line(const GeneratorObjectOptions& options);
-
     /// Read image dimensions from a path relative to the mapset root.
     Json get_mapset_bitmap(const PathOptions& options);
 
-    /// Find a created or scene-contained mesh node by index or name.
-    Json get_mesh(const GeneratorObjectOptions& options);
-
     /// Read image dimensions from a path relative to the project root.
     Json get_project_bitmap(const PathOptions& options);
-
-    /// Find a generator scene by index or name.
-    Json get_scene(const GeneratorObjectOptions& options);
-
-    /// Find a storyboard sprite by global index or name across all layers.
-    Sprite get_sprite(const GeneratorObjectOptions& options);
-
-    /// Find a created or scene-contained triangle node by index or name.
-    Json get_triangle(const GeneratorObjectOptions& options);
 
     /// Return the hit objects from the loaded beatmap.
     Json hit_objects();
@@ -12788,10 +12748,6 @@ inline Json GeneratorBase::get_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
 }
 
-inline Json GeneratorBase::get_camera(const GeneratorObjectOptions& options) {
-    return sb_->exec("Generator.getCamera", detail::merge_json("{}", request_json(options)));
-}
-
 inline Json GeneratorBase::get_fft(const GetFftOptions& options) {
     return sb_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
 }
@@ -12805,34 +12761,12 @@ inline Layer GeneratorBase::get_layer(const LayerHandleOptions& options) {
     return create_layer_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::get_line(const GeneratorObjectOptions& options) {
-    return sb_->exec("Generator.getLine", detail::merge_json("{}", request_json(options)));
-}
-
 inline Json GeneratorBase::get_mapset_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
 }
 
-inline Json GeneratorBase::get_mesh(const GeneratorObjectOptions& options) {
-    return sb_->exec("Generator.getMesh", detail::merge_json("{}", request_json(options)));
-}
-
 inline Json GeneratorBase::get_project_bitmap(const PathOptions& options) {
     return sb_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
-}
-
-inline Json GeneratorBase::get_scene(const GeneratorObjectOptions& options) {
-    return sb_->exec("Generator.getScene", detail::merge_json("{}", request_json(options)));
-}
-
-inline Sprite GeneratorBase::get_sprite(const GeneratorObjectOptions& options) {
-    sdk::Json handle = sb_->exec("Generator.getSprite", detail::merge_json("{}", request_json(options)));
-    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
-                                static_cast<int>(handle.at("sprite").number()));
-}
-
-inline Json GeneratorBase::get_triangle(const GeneratorObjectOptions& options) {
-    return sb_->exec("Generator.getTriangle", detail::merge_json("{}", request_json(options)));
 }
 
 inline Json GeneratorBase::hit_objects() {
@@ -12970,75 +12904,57 @@ inline Layer GeneratorBase::get_layer(int index, std::optional<sdk::OsbLayer> os
 }
 
 inline Sprite GeneratorBase::get_sprite(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_sprite(options);
+    std::string body = "{\"index\":" + std::to_string(index) + "}";
+    sdk::Json handle = sb_->exec("Generator.getSprite", body);
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
 }
 
 inline Sprite GeneratorBase::get_sprite(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_sprite(options);
+    std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
+    sdk::Json handle = sb_->exec("Generator.getSprite", body);
+    return create_sprite_client(static_cast<int>(handle.at("layer").number()),
+                                static_cast<int>(handle.at("sprite").number()));
 }
 
 inline Json GeneratorBase::get_line(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_line(options);
+    return sb_->exec("Generator.getLine", "{\"index\":" + std::to_string(index) + "}");
 }
 
 inline Json GeneratorBase::get_line(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_line(options);
+    return sb_->exec("Generator.getLine", "{\"name\":" + sdk::detail::quote(name) + "}");
 }
 
 inline Json GeneratorBase::get_triangle(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_triangle(options);
+    return sb_->exec("Generator.getTriangle", "{\"index\":" + std::to_string(index) + "}");
 }
 
 inline Json GeneratorBase::get_triangle(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_triangle(options);
+    return sb_->exec("Generator.getTriangle", "{\"name\":" + sdk::detail::quote(name) + "}");
 }
 
 inline Json GeneratorBase::get_mesh(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_mesh(options);
+    return sb_->exec("Generator.getMesh", "{\"index\":" + std::to_string(index) + "}");
 }
 
 inline Json GeneratorBase::get_mesh(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_mesh(options);
+    return sb_->exec("Generator.getMesh", "{\"name\":" + sdk::detail::quote(name) + "}");
 }
 
 inline Json GeneratorBase::get_scene(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_scene(options);
+    return sb_->exec("Generator.getScene", "{\"index\":" + std::to_string(index) + "}");
 }
 
 inline Json GeneratorBase::get_scene(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_scene(options);
+    return sb_->exec("Generator.getScene", "{\"name\":" + sdk::detail::quote(name) + "}");
 }
 
 inline Json GeneratorBase::get_camera(int index) {
-    GeneratorObjectOptions options;
-    options.index = index;
-    return get_camera(options);
+    return sb_->exec("Generator.getCamera", "{\"index\":" + std::to_string(index) + "}");
 }
 
 inline Json GeneratorBase::get_camera(const std::string& name) {
-    GeneratorObjectOptions options;
-    options.name = name;
-    return get_camera(options);
+    return sb_->exec("Generator.getCamera", "{\"name\":" + sdk::detail::quote(name) + "}");
 }
 
 /// Owns a generator runtime for one callback scope.

@@ -133,7 +133,7 @@ public class SdkTests
         named.SetName("named-dot");
         Client.Runtime.Sprite foundSprite = sb.GetSprite("named-dot");
         Assert.Equal(1, foundSprite.SpriteIndex);
-        Assert.Equal(0, sb.GetSprite(new GeneratorObjectOptions { Index = 0 }).SpriteIndex);
+        Assert.Equal(0, sb.GetSprite(0).SpriteIndex);
     }
 
     [Fact]

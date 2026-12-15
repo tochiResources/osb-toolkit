@@ -194,6 +194,9 @@ export function readContract(): Contract {
   const options = new Map<string, OptionModel>();
   for (const [source, schema] of Object.entries<any>(spec.components.schemas)) {
     if (!source.endsWith('Request')) continue;
+    // Generator lookup operations expose positional index/name helpers rather than
+    // a generated Options type; the request model remains available for the API layer.
+    if (source === 'GeneratorObjectRequest') continue;
     const required = new Set<string>(schema.required ?? []);
     const properties = Object.entries<any>(schema.properties ?? {})
       .filter(([name, property]) => !isBindingProperty(name, property))

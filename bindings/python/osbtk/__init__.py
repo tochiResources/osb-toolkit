@@ -37,7 +37,7 @@ from osbtk.client import (
     TimelineContext,
     Triangle2d,
 )
-from osbtk.client.options import GeneratorGroupOptions, GeneratorObjectOptions
+from osbtk.client.options import GeneratorGroupOptions
 from osbtk.client_support import Disposable
 from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
 from osbtk.libraries._client import STATELESS
@@ -170,36 +170,29 @@ class EffectGenerator(Disposable):
             return self._client.get_layer(index=index, osb_layer=osb_layer)
         return self._client.get_layer(name_or_index, osb_layer)
 
-    def _object_options(self, index_or_name: Any) -> Any:
-        if isinstance(index_or_name, GeneratorObjectOptions):
-            return index_or_name
-        if isinstance(index_or_name, int) and not isinstance(index_or_name, bool):
-            return GeneratorObjectOptions(index=index_or_name)
-        return GeneratorObjectOptions(name=index_or_name)
-
     def get_sprite(self, index_or_name: Any) -> Any:
         """Finds a storyboard sprite by global index or name."""
-        return self._client.get_sprite(self._object_options(index_or_name))
+        return self._client.get_sprite(index_or_name)
 
     def get_line(self, index_or_name: Any) -> Any:
         """Finds a generated line node by index or name."""
-        return self._client.get_line(self._object_options(index_or_name))
+        return self._client.get_line(index_or_name)
 
     def get_triangle(self, index_or_name: Any) -> Any:
         """Finds a generated triangle node by index or name."""
-        return self._client.get_triangle(self._object_options(index_or_name))
+        return self._client.get_triangle(index_or_name)
 
     def get_mesh(self, index_or_name: Any) -> Any:
         """Finds a generated mesh node by index or name."""
-        return self._client.get_mesh(self._object_options(index_or_name))
+        return self._client.get_mesh(index_or_name)
 
     def get_scene(self, index_or_name: Any) -> Any:
         """Finds a generator scene by index or name."""
-        return self._client.get_scene(self._object_options(index_or_name))
+        return self._client.get_scene(index_or_name)
 
     def get_camera(self, index_or_name: Any) -> Any:
         """Finds a generator or scene camera by index or name."""
-        return self._client.get_camera(self._object_options(index_or_name))
+        return self._client.get_camera(index_or_name)
 
     def create_group(self, parent: int) -> Group:
         """Creates an anonymous group nested in the given parent handle."""
