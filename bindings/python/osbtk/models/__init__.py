@@ -334,13 +334,11 @@ from osbtk.models.samples_result import SamplesResult
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
-from osbtk.models.scene2d_create_sprite_request import Scene2dCreateSpriteRequest
 from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
 from osbtk.models.scene2d_input import Scene2dInput
 from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
 from osbtk.models.scene3d_add_child_request import Scene3dAddChildRequest
-from osbtk.models.scene3d_create_sprite_request import Scene3dCreateSpriteRequest
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
 from osbtk.models.scene3d_input import Scene3dInput
 from osbtk.models.scene3d_time_range_request import Scene3dTimeRangeRequest
@@ -359,7 +357,6 @@ from osbtk.models.simplify_request import SimplifyRequest
 from osbtk.models.slider_data import SliderData
 from osbtk.models.sorter_type import SorterType
 from osbtk.models.sprite2d_input import Sprite2dInput
-from osbtk.models.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.sprite_bounds_request import SpriteBoundsRequest
 from osbtk.models.sprite_clear_commands_request import SpriteClearCommandsRequest
 from osbtk.models.sprite_clear_request import SpriteClearRequest

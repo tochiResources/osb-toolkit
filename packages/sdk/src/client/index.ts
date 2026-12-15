@@ -85,8 +85,6 @@ export {
   Object2d,
   Object3d,
   Sample,
-  Sprite2d,
-  Sprite3d,
   Triangle3d,
 } from '../lib/client/runtime';
 export { Generator as GeneratorClient, Helpers as HelpersClient } from '../lib/client';

@@ -5,12 +5,12 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
 
 use osb_sdk::models::{
-    BakeOptionsInput, Camera3dInput, Keyframe3, OsbLayer, OsbOrigin, Scene3dInput,
+    BakeOptionsInput, Camera3dInput, Keyframe3, Node2dInput, Node3dInput, Node3dKind, OsbLayer,
+    OsbOrigin, Scene3dInput, Sprite2dInput,
 };
 use osb_sdk::osb_client::{
     Client, Node3dCreateOptions, Scene2dAddChildOptions, Scene2dCreateNodeOptions,
-    Scene2dCreateSpriteOptions, Scene2dGenerateOptions, Scene3dAddChildOptions,
-    Scene3dCreateSpriteOptions, Scene3dGenerateOptions,
+    Scene2dGenerateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions,
 };
 use serde_json::json;
 
@@ -21,11 +21,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
-    let sprite = client.scene2d.create_sprite(Scene2dCreateSpriteOptions {
-        texture_path: "sb/dot.png".to_string(),
-        origin: OsbOrigin::Centre,
-        additive: None,
-    })?;
+    let sprite = Node2dInput {
+        sprite: Some(Some(Box::new(Sprite2dInput {
+            texture_path: "sb/dot.png".to_string(),
+            origin: OsbOrigin::Centre,
+            ..Default::default()
+        }))),
+        ..Default::default()
+    };
     let scene2d = client.scene2d.add_child(Scene2dAddChildOptions {
         child: sprite,
         scene: osb_sdk::models::Scene2dInput {
@@ -41,11 +44,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
-    let world_sprite = client.scene3d.create_sprite(Scene3dCreateSpriteOptions {
-        texture_path: "sb/dot3d.png".to_string(),
-        origin: Some(4),
-        additive: Some(false),
-    })?;
+    let world_sprite = Node3dInput {
+        kind: Some(Some(Node3dKind::Sprite)),
+        sprite: Some("sb/dot3d.png".to_string()),
+        origin: Some(Some(4)),
+        additive: Some(Some(false)),
+        ..Default::default()
+    };
     let world = client.scene3d.add_child(Scene3dAddChildOptions {
         child: node,
         scene: Scene3dInput::default(),

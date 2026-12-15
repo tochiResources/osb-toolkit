@@ -426,21 +426,6 @@ pub struct Scene3dInput {
     pub options: BakeOptionsInput,
 }
 
-/// A `Scene3d.createSprite` request: a sprite node.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dCreateSpriteRequest {
-    /// The sprite texture path.
-    #[serde(rename = "texturePath")]
-    pub texture_path: String,
-    /// The sprite anchor origin id (`0..8`).
-    #[serde(default)]
-    pub origin: Option<u8>,
-    /// Whether the sprite composites additively.
-    #[serde(default)]
-    pub additive: Option<bool>,
-}
-
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

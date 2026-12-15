@@ -9,12 +9,9 @@ use osb_api::scene_ops::{
     Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState,
     Object2dStateRequest, Object3dRotationFlipRequest, Object3dState, Object3dStateRequest,
     SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind,
-    SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
-    Triangle3dCreateRequest,
+    SceneNodeValue, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
-use osb_api::storyboarding2d::{
-    Camera2dInput, Line2dInput, Mesh2dInput, Scene2dCreateSpriteRequest, Triangle2dInput,
-};
+use osb_api::storyboarding2d::{Camera2dInput, Line2dInput, Mesh2dInput, Triangle2dInput};
 use osb_api::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
 use osb_api::{OsbLayer, OsbOrigin};
 use osb_runtime::storyboarding::{Camera2d, Scene2dOptions};
@@ -109,21 +106,6 @@ pub fn node3d_time_range(value: &Value) -> String {
         &mut times,
     );
     to_json(&time_range(&times))
-}
-
-pub fn sprite3d_create(value: &Value) -> String {
-    let request: Sprite3dCreateRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&node_json(
-        "sprite",
-        json!({
-            "sprite": request.texture_path,
-            "origin": request.origin.unwrap_or(4),
-            "additive": request.additive.unwrap_or(false),
-        }),
-    ))
 }
 
 pub fn line2d_create(value: &Value) -> String {
@@ -489,20 +471,6 @@ pub fn object2d_state_at(value: &Value) -> String {
         color: node.color_at(time),
         anchor: node.anchor_at(time),
     })
-}
-
-pub fn sprite2d_create(value: &Value) -> String {
-    let request: Scene2dCreateSpriteRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    to_json(&json!({
-        "sprite": {
-            "texturePath": request.texture_path,
-            "origin": request.origin,
-            "additive": request.additive.unwrap_or(false),
-        }
-    }))
 }
 
 pub fn camera2d_create(_value: &Value) -> String {

@@ -321,13 +321,11 @@
 - [ScalarResult](./ScalarResult.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
 - [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
-- [Scene2dCreateSpriteRequest](./Scene2dCreateSpriteRequest.md)
 - [Scene2dGenerateRequest](./Scene2dGenerateRequest.md)
 - [Scene2dInput](./Scene2dInput.md)
 - [Scene2dTimeRangeRequest](./Scene2dTimeRangeRequest.md)
 - [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
 - [Scene3dAddChildRequest](./Scene3dAddChildRequest.md)
-- [Scene3dCreateSpriteRequest](./Scene3dCreateSpriteRequest.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
 - [Scene3dInput](./Scene3dInput.md)
 - [Scene3dTimeRangeRequest](./Scene3dTimeRangeRequest.md)
@@ -346,7 +344,6 @@
 - [SliderData](./SliderData.md)
 - [SorterType](./SorterType.md)
 - [Sprite2dInput](./Sprite2dInput.md)
-- [Sprite3dCreateRequest](./Sprite3dCreateRequest.md)
 - [SpriteBoundsRequest](./SpriteBoundsRequest.md)
 - [SpriteClearCommandsRequest](./SpriteClearCommandsRequest.md)
 - [SpriteClearRequest](./SpriteClearRequest.md)
@@ -626,17 +623,14 @@ directly (shown as `—`).
 | [`SampleWriteOsbRequest`](./SampleWriteOsbRequest.md) | `SampleWriteOsbOptions` | [`Sample`](../runtime/Sample.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
-| [`Scene2dCreateSpriteRequest`](./Scene2dCreateSpriteRequest.md) | `Scene2dCreateSpriteOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Sprite2d`](../runtime/Sprite2d.md) |
 | [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene3dAddChildRequest`](./Scene3dAddChildRequest.md) | `Scene3dAddChildOptions` | [`Scene3d`](../runtime/Scene3d.md) |
-| [`Scene3dCreateSpriteRequest`](./Scene3dCreateSpriteRequest.md) | `Scene3dCreateSpriteOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dTimeRangeRequest`](./Scene3dTimeRangeRequest.md) | `Scene3dTimeRangeOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`SceneCreateRequest`](./SceneCreateRequest.md) | `SceneCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`SceneGenerateRequest`](./SceneGenerateRequest.md) | `SceneGenerateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
-| [`Sprite3dCreateRequest`](./Sprite3dCreateRequest.md) | `Sprite3dCreateOptions` | [`Sprite3d`](../runtime/Sprite3d.md) |
 | [`SpriteBoundsRequest`](./SpriteBoundsRequest.md) | `SpriteBoundsOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteClearCommandsRequest`](./SpriteClearCommandsRequest.md) | `SpriteClearCommandsOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteClearRequest`](./SpriteClearRequest.md) | `SpriteClearOptions` | [`Sprite`](../runtime/Sprite.md) |

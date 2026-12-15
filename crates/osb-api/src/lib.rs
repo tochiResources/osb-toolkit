@@ -113,8 +113,7 @@ pub use scene_ops::{
     Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
     Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
     Node3dTimeRangeRequest, Object3dRotationFlipRequest, SceneCreateRequest, SceneGenerateRequest,
-    SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
-    Triangle3dCreateRequest,
+    SceneInput, SceneKind, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,
@@ -123,14 +122,13 @@ pub use storyboard::{
 };
 pub use storyboarding2d::{
     Camera2dInput, Channel2d, Keyframe2d, Line2dInput, Mesh2dInput, Node2dInput,
-    Scene2dAddChildRequest, Scene2dCreateNodeRequest, Scene2dCreateSpriteRequest,
-    Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
-    Sprite2dInput, TimelineClipInput, TimelineInput, TimelineKeyInput, Transform2dInput,
-    TransformTimeline2dInput, Triangle2dInput,
+    Scene2dAddChildRequest, Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dInput,
+    Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2dInput, TimelineClipInput,
+    TimelineInput, TimelineKeyInput, Transform2dInput, TransformTimeline2dInput, Triangle2dInput,
 };
 pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,
     Camera3dKind, CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFaceInput,
-    Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dCreateSpriteRequest, Scene3dInput,
-    Scene3dTimeRangeRequest, Scene3dTimeRangeResult, SorterType, TransformTimeline3dInput,
+    Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dInput, Scene3dTimeRangeRequest,
+    Scene3dTimeRangeResult, SorterType, TransformTimeline3dInput,
 };

@@ -17,13 +17,16 @@ public static class Scene2d
         Node2dInput root = osb.Scene2d.CreateNode(
             new Scene2dCreateNodeOptions { Layer = OsbLayer.Foreground, Name = "root" }
         );
-        Node2dInput sprite = osb.Scene2d.CreateSprite(
-            new Scene2dCreateSpriteOptions
-            {
-                TexturePath = "sb/dot.png",
-                Origin = OsbOrigin.Centre,
-            }
-        );
+        Node2dInput sprite = osb.GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene2d,
+                    TexturePath = "sb/dot.png",
+                    Origin = OsbOrigin.Centre,
+                }
+            )
+            .Node2d!;
         Camera2dInput camera = osb.Scene2d.CreateCamera();
         Node2dInput line = osb.Line2d.Create(
             new Line2dCreateOptions

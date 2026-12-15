@@ -20,9 +20,7 @@ from .sample import Sample
 from .scene2d import Scene2d
 from .scene3d import Scene3d
 from .sprite import Sprite
-from .sprite2d import Sprite2d
-from .sprite3d import Sprite3d
 from .triangle2d import Triangle2d
 from .triangle3d import Triangle3d
 
-__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Group", "Helpers", "Layer", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Sprite2d", "Sprite3d", "Triangle2d", "Triangle3d"]
+__all__ = ["Animation", "Audio", "Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Generator", "Group", "Helpers", "Layer", "Line2d", "Line3d", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Sample", "Scene2d", "Scene3d", "Sprite", "Triangle2d", "Triangle3d"]

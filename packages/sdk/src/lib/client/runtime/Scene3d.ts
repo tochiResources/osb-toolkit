@@ -6,8 +6,8 @@ import type { Node3dInput } from '../../models/Node3dInput';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { Scene3dInput } from '../../models/Scene3dInput';
 import type { Scene3dTimeRangeResult } from '../../models/Scene3dTimeRangeResult';
-import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dCreateSpriteOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../options';
-import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dCreateSpriteOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
+import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../options';
+import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The osbClient `Scene3d` client.
@@ -220,55 +220,6 @@ export class Scene3d {
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
         return this.api.createNode(options);
-    }
-
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @returns A new 3D sprite node
-     */
-    async createSprite(texturePath: string): Promise<Node3dInput>;
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns A new 3D sprite node
-     */
-    async createSprite(texturePath: string, additive: boolean | null): Promise<Node3dInput>;
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param origin The sprite anchor origin id (`0..8`).
-     *
-     * @returns A new 3D sprite node
-     */
-    async createSprite(texturePath: string, additive: boolean | null, origin: number | null): Promise<Node3dInput>;
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param options A `Scene3d.createSprite` request: a sprite node.
-     *
-     * @returns A new 3D sprite node
-     */
-    async createSprite(options: Scene3dCreateSpriteOptions): Promise<Node3dInput>;
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param options A `Scene3d.createSprite` request: a sprite node.
-     *
-     * @returns A new 3D sprite node
-     */
-    async createSprite(optionsOrTexturePath?: Scene3dCreateSpriteOptions | string, additive?: boolean | null, origin?: number | null): Promise<Node3dInput> {
-        const options: Scene3dCreateSpriteOptions = isScene3dCreateSpriteOptions(optionsOrTexturePath)
-            ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, additive: additive, origin: origin } as Scene3dCreateSpriteOptions);
-        return this.api.createSprite(options);
     }
 
     /**

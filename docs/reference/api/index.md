@@ -35,8 +35,6 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [Scene2d](./runtime/Scene2d.md)
 - [Scene3d](./runtime/Scene3d.md)
 - [Sprite](./runtime/Sprite.md)
-- [Sprite2d](./runtime/Sprite2d.md)
-- [Sprite3d](./runtime/Sprite3d.md)
 - [Triangle2d](./runtime/Triangle2d.md)
 - [Triangle3d](./runtime/Triangle3d.md)
 

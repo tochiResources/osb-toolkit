@@ -3109,16 +3109,6 @@ struct Scene2dCreateNodeOptions {
     std::string name = "";
 };
 
-/// A `Scene2d.createSprite` request: a sprite leaf.
-struct Scene2dCreateSpriteOptions {
-    /// Whether the sprite composites additively.
-    bool additive = false;
-    /// The sprite anchor origin.
-    sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
-    /// The texture path (relative to the mapset).
-    std::string texture_path = "";
-};
-
 /// A `Scene2d.generate` request: a plain 2D scene.
 struct Scene2dGenerateOptions {
     /// The 2D scene as JSON.
@@ -3137,16 +3127,6 @@ struct Scene3dAddChildOptions {
     std::string scene_json = "{}";
     /// The child node as JSON.
     std::string child_json = "{}";
-};
-
-/// A `Scene3d.createSprite` request: a sprite node.
-struct Scene3dCreateSpriteOptions {
-    /// Whether the sprite composites additively.
-    bool additive = false;
-    /// The sprite anchor origin id (`0..8`).
-    int origin = 0;
-    /// The sprite texture path.
-    std::string texture_path = "";
 };
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -3179,16 +3159,6 @@ struct SimplifyOptions {
     std::vector<sdk::Vector2> points = {};
     /// The maximum deviation to allow.
     double tolerance = 0.0;
-};
-
-/// Create a 3D sprite node with a texture path, origin and optional additive flag.
-struct Sprite3dCreateOptions {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The sprite anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The sprite texture path.
-    std::string texture_path = "";
 };
 
 /// An instance screen-bounds query.
@@ -7256,21 +7226,6 @@ inline std::string request_json(const SceneGenerateOptions& value) {
     return body;
 }
 
-inline std::string request_json(const Sprite3dCreateOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
-    if (value.origin) add("origin", std::to_string(*value.origin));
-    add("texturePath", sdk::detail::quote(value.texture_path));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const SpriteBoundsOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7896,21 +7851,6 @@ inline std::string request_json(const PathOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("path", sdk::detail::quote(value.path));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const Scene2dCreateSpriteOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("additive", (value.additive ? "true" : "false"));
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    add("texturePath", sdk::detail::quote(value.texture_path));
     body += "}";
     return body;
 }
@@ -9153,11 +9093,6 @@ public:
         return detail::call(*library_, "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
     }
 
-    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-    Json create_sprite(const Scene2dCreateSpriteOptions& options) const {
-        return detail::call(*library_, "Scene2d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin)) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
-    }
-
     /// Bake a 2D scene of animated nodes into a storyboard model.
     Json generate(const Scene2dGenerateOptions& options) const {
         return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
@@ -9201,11 +9136,6 @@ public:
     /// Create an empty 3D group node for a scene with optional layer and name.
     Json create_node(const Node3dCreateOptions& options) const {
         return detail::call(*library_, "Scene3d.createNode", "{}");
-    }
-
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    Json create_sprite(const Scene3dCreateSpriteOptions& options) const {
-        return detail::call(*library_, "Scene3d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + std::to_string(options.origin) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
@@ -9396,36 +9326,6 @@ public:
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
     Json state_at(const Object3dStateOptions& options) const {
         return detail::call(*library_, "Object3d.stateAt", request_json(options));
-    }
-
-private:
-    const Library* library_;
-};
-
-/// The osb_client `Sprite2d` client.
-class Sprite2d {
-public:
-    /// Binds the client to a stateless library.
-    explicit Sprite2d(const Library& library) : library_(&library) {}
-
-    /// Create a 2D sprite node with a texture path, origin and optional position.
-    Json create(const Scene2dCreateSpriteOptions& options) const {
-        return detail::call(*library_, "Sprite2d.create", request_json(options));
-    }
-
-private:
-    const Library* library_;
-};
-
-/// The osb_client `Sprite3d` client.
-class Sprite3d {
-public:
-    /// Binds the client to a stateless library.
-    explicit Sprite3d(const Library& library) : library_(&library) {}
-
-    /// Create a 3D sprite node with a texture path, origin and optional additive flag.
-    Json create(const Sprite3dCreateOptions& options) const {
-        return detail::call(*library_, "Sprite3d.create", request_json(options));
     }
 
 private:
@@ -10333,8 +10233,6 @@ public:
           node3d(library),
           object2d(library),
           object3d(library),
-          sprite2d(library),
-          sprite3d(library),
           triangle2d(library),
           triangle3d(library),
           helpers(library) {}
@@ -10407,10 +10305,6 @@ public:
     Object2d object2d;
     /// The osb_client `Object3d` client.
     Object3d object3d;
-    /// The osb_client `Sprite2d` client.
-    Sprite2d sprite2d;
-    /// The osb_client `Sprite3d` client.
-    Sprite3d sprite3d;
     /// The osb_client `Triangle2d` client.
     Triangle2d triangle2d;
     /// The osb_client `Triangle3d` client.

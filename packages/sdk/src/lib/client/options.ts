@@ -4298,29 +4298,6 @@ export function isScene2dCreateNodeOptions(value: unknown): value is Scene2dCrea
 }
 
 /**
- * A `Scene2d.createSprite` request: a sprite leaf.
- */
-export interface Scene2dCreateSpriteOptions {
-    /**
-     * Whether the sprite composites additively.
-     */
-    additive?: boolean | null;
-    /**
-     * The sprite anchor origin.
-     */
-    origin: OsbOrigin;
-    /**
-     * The texture path (relative to the mapset).
-     */
-    texturePath: string;
-}
-
-/** Type guard for {@link Scene2dCreateSpriteOptions}. */
-export function isScene2dCreateSpriteOptions(value: unknown): value is Scene2dCreateSpriteOptions {
-    return typeof value === 'object' && value !== null && ('origin' in value && 'texturePath' in value);
-}
-
-/**
  * A `Scene2d.generate` request: a plain 2D scene.
  */
 export interface Scene2dGenerateOptions {
@@ -4367,29 +4344,6 @@ export interface Scene3dAddChildOptions {
 /** Type guard for {@link Scene3dAddChildOptions}. */
 export function isScene3dAddChildOptions(value: unknown): value is Scene3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
-}
-
-/**
- * A `Scene3d.createSprite` request: a sprite node.
- */
-export interface Scene3dCreateSpriteOptions {
-    /**
-     * Whether the sprite composites additively.
-     */
-    additive?: boolean | null;
-    /**
-     * The sprite anchor origin id (`0..8`).
-     */
-    origin?: number | null;
-    /**
-     * The sprite texture path.
-     */
-    texturePath: string;
-}
-
-/** Type guard for {@link Scene3dCreateSpriteOptions}. */
-export function isScene3dCreateSpriteOptions(value: unknown): value is Scene3dCreateSpriteOptions {
-    return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
 
 /**
@@ -4469,29 +4423,6 @@ export interface SimplifyOptions {
 /** Type guard for {@link SimplifyOptions}. */
 export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
-}
-
-/**
- * Create a 3D sprite node with a texture path, origin and optional additive flag.
- */
-export interface Sprite3dCreateOptions {
-    /**
-     * Whether the sprite composites additively.
-     */
-    additive?: boolean | null;
-    /**
-     * The sprite anchor origin id (`0..8`).
-     */
-    origin?: number | null;
-    /**
-     * The sprite texture path.
-     */
-    texturePath: string;
-}
-
-/** Type guard for {@link Sprite3dCreateOptions}. */
-export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreateOptions {
-    return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
 
 /**

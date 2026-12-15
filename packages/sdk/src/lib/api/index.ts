@@ -38,8 +38,6 @@ export * from './SampleAPI';
 export * from './Scene2dAPI';
 export * from './Scene3dAPI';
 export * from './SpriteAPI';
-export * from './Sprite2dAPI';
-export * from './Sprite3dAPI';
 export * from './SubdivisionAPI';
 export * from './TextAPI';
 export * from './TimelineAPI';

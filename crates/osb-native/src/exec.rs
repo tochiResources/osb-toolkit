@@ -40,13 +40,11 @@ pub fn exec(request: &str) -> String {
         }),
         "Scene2d.generate" => crate::scene2d::generate_scene2d(&value),
         "Scene2d.createNode" => crate::scene2d::create_node(&value),
-        "Scene2d.createSprite" => crate::scene2d::create_sprite(&value),
         "Scene2d.addChild" => crate::scene2d::add_child(&value),
         "Scene2d.timeRange" => crate::scene2d::time_range(&value),
         "Scene2d.createCamera" => crate::scene_ops::scene2d_create_camera(&value),
         "Scene3d.generate" => crate::scene3d::generate_scene3d(&value),
         "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
-        "Scene3d.createSprite" => crate::scene3d::create_sprite(&value),
         "Scene3d.createLine" => crate::scene_ops::scene3d_create_line(&value),
         "Scene3d.createTriangle" => crate::scene_ops::scene3d_create_triangle(&value),
         "Scene3d.createMesh" => crate::scene_ops::scene3d_create_mesh(&value),
@@ -67,8 +65,6 @@ pub fn exec(request: &str) -> String {
         "Node2d.create" => crate::scene_ops::node2d_create(&value),
         "Node2d.addChild" => crate::scene_ops::node2d_add_child(&value),
         "Node2d.timeRange" => crate::scene_ops::node2d_time_range(&value),
-        "Sprite3d.create" => crate::scene_ops::sprite3d_create(&value),
-        "Sprite2d.create" => crate::scene_ops::sprite2d_create(&value),
         "Line2d.create" => crate::scene_ops::line2d_create(&value),
         "Triangle2d.create" => crate::scene_ops::triangle2d_create(&value),
         "Mesh2d.create" => crate::scene_ops::mesh2d_create(&value),
@@ -1051,6 +1047,23 @@ mod tests {
     }
 
     #[test]
+    fn rejects_sprite_creation_outside_generators_layers_and_groups() {
+        for op in [
+            "Scene2d.createSprite",
+            "Scene3d.createSprite",
+            "Sprite2d.create",
+            "Sprite3d.create",
+        ] {
+            let request = serde_json::json!({ "op": op }).to_string();
+            let value: Value = serde_json::from_str(&exec(&request)).unwrap();
+            assert!(
+                value["error"].is_string(),
+                "{op} should be rejected: {value}"
+            );
+        }
+    }
+
+    #[test]
     fn measures_a_curve() {
         let request = serde_json::json!({
             "op": "Curve.length",
@@ -1170,13 +1183,15 @@ mod tests {
     #[test]
     fn builds_scene_objects_and_generates_a_scene() {
         let request = serde_json::json!({
-            "op": "Sprite3d.create",
+            "op": "Generator.createSprite",
+            "dimension": "scene3d",
             "texturePath": "sb/dot.png",
-            "origin": 4
+            "origin3d": 4
         })
         .to_string();
         let sprite: Value = serde_json::from_str(&exec(&request)).unwrap();
-        assert_eq!(sprite["kind"], "sprite", "{sprite}");
+        assert_eq!(sprite["node3d"]["kind"], "sprite", "{sprite}");
+        let sprite = sprite["node3d"].clone();
 
         let request = serde_json::json!({
             "op": "Node3d.addChild",

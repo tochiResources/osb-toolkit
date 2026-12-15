@@ -90,6 +90,7 @@ class _Osb:
     image_gen = ImageGen(ImageGenAPI(STATELESS))
     media = Media(MediaAPI(STATELESS))
     scene2d = Scene2d(Scene2dAPI(STATELESS))
+    generator = GeneratorClient(GeneratorAPI(STATELESS))
     line2d = Line2d(Line2dAPI(STATELESS))
     triangle2d = Triangle2d(Triangle2dAPI(STATELESS))
     mesh2d = Mesh2d(Mesh2dAPI(STATELESS))

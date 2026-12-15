@@ -88,26 +88,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <remarks>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <returns>Node2dInput</returns>
-        Node2dInput CreateSprite(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest);
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <remarks>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
-        /// <summary>
         /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <remarks>
@@ -218,28 +198,6 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <remarks>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        System.Threading.Tasks.Task<Node2dInput> CreateSpriteAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <remarks>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
@@ -828,123 +786,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateNode", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <returns>Node2dInput</returns>
-        public Node2dInput CreateSprite(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _CreateSpriteWithHttpInfo(scene2dCreateSpriteRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _CreateSpriteWithHttpInfo(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest)
-        {
-            // verify the required parameter 'scene2dCreateSpriteRequest' is set
-            if (scene2dCreateSpriteRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateSpriteRequest' when calling Scene2dAPI->CreateSprite");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene2dCreateSpriteRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        public async System.Threading.Tasks.Task<Node2dInput> CreateSpriteAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _CreateSpriteWithHttpInfoAsync(scene2dCreateSpriteRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene2dCreateSpriteRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _CreateSpriteWithHttpInfoAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'scene2dCreateSpriteRequest' is set
-            if (scene2dCreateSpriteRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene2dCreateSpriteRequest' when calling Scene2dAPI->CreateSprite");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene2dCreateSpriteRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Scene2d.createSprite", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

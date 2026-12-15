@@ -32,15 +32,17 @@ func TestScene2dValueOps(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Scene2dCreateSpriteOptions{
+	origin := osbtk.OSBORIGIN_CENTRE
+	sprite, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/dot.png",
-		Origin:      osbtk.OSBORIGIN_CENTRE,
+		Origin:      &origin,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	scene, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: *sprite,
+		Child: sprite.GetNode2d(),
 		Scene: osbtk.Scene2dInput{Root: root},
 	})
 	if err != nil {
@@ -261,30 +263,34 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()
 
-	leaf, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Scene2dCreateSpriteOptions{
+	origin := osbtk.OSBORIGIN_CENTRE
+	leaf, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/2d.png",
-		Origin:      osbtk.OSBORIGIN_CENTRE,
+		Origin:      &origin,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: *leaf,
+		Child: leaf.GetNode2d(),
 		Scene: osbtk.Scene2dInput{},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	node, _, err := client.Scene3d.CreateSprite(ctx, osbClient.Scene3dCreateSpriteOptions{
+	node, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+		Dimension:   osbtk.SCENEKIND_SCENE3D,
 		TexturePath: "sb/3d.png",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	node.Scene2d = *osbtk.NewNullableScene2dInput(subtree)
+	node3d := node.GetNode3d()
+	node3d.Scene2d = *osbtk.NewNullableScene2dInput(subtree)
 	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
-		Child: *node,
+		Child: node3d,
 		Scene: osbtk.Scene3dInput{Nodes: []osbtk.Node3dInput{}},
 	})
 	if err != nil {

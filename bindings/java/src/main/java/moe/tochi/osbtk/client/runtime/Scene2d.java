@@ -5,10 +5,8 @@ import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.Camera2dInput;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Scene2dAddChildRequest;
 import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
-import moe.tochi.osbtk.model.Scene2dCreateSpriteRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
 import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
@@ -16,7 +14,6 @@ import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.client.Scene2dAddChildOptions;
 import moe.tochi.osbtk.client.Scene2dCreateNodeOptions;
-import moe.tochi.osbtk.client.Scene2dCreateSpriteOptions;
 import moe.tochi.osbtk.client.Scene2dGenerateOptions;
 import moe.tochi.osbtk.client.Scene2dTimeRangeOptions;
 import java.util.List;
@@ -123,45 +120,6 @@ public final class Scene2d {
         return api.createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
             .name(options.name));
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param origin The sprite anchor origin.
-     * @param texturePath The texture path (relative to the mapset).
-     *
-     * @return A new sprite node
-     */
-    public moe.tochi.osbtk.model.Node2dInput createSprite(OsbOrigin origin, String texturePath) throws ApiException {
-        return createSprite(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param origin The sprite anchor origin.
-     * @param texturePath The texture path (relative to the mapset).
-     * @param additive Whether the sprite composites additively.
-     *
-     * @return A new sprite node
-     */
-    public moe.tochi.osbtk.model.Node2dInput createSprite(OsbOrigin origin, String texturePath, Boolean additive) throws ApiException {
-        return createSprite(Scene2dCreateSpriteOptions.builder().origin(origin).texturePath(texturePath).additive(additive).build());
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param options A `Scene2d.createSprite` request: a sprite leaf.
-     *
-     * @return A new sprite node
-     */
-    public moe.tochi.osbtk.model.Node2dInput createSprite(Scene2dCreateSpriteOptions options) throws ApiException {
-        return api.createSprite(new Scene2dCreateSpriteRequest()
-            .additive(options.additive)
-            .origin(options.origin)
-            .texturePath(options.texturePath));
     }
 
     /**

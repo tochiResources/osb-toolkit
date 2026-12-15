@@ -152,40 +152,6 @@ public sealed class Scene3d
     public Model.Node3dInput CreateNode(Node3dCreateOptions options) => api.CreateNode(new Model.Node3dCreateRequest(options.Layer, options.Name));
 
     /// <summary>
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    /// </summary>
-    /// <param name="TexturePath">The sprite texture path.</param>
-    /// <returns>A new 3D sprite node</returns>
-    public Model.Node3dInput CreateSprite(string TexturePath) =>
-        this.CreateSprite(new Scene3dCreateSpriteOptions { TexturePath = TexturePath });
-
-    /// <summary>
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    /// </summary>
-    /// <param name="TexturePath">The sprite texture path.</param>
-    /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <returns>A new 3D sprite node</returns>
-    public Model.Node3dInput CreateSprite(string TexturePath, bool? Additive) =>
-        this.CreateSprite(new Scene3dCreateSpriteOptions { TexturePath = TexturePath, Additive = Additive });
-
-    /// <summary>
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    /// </summary>
-    /// <param name="TexturePath">The sprite texture path.</param>
-    /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <param name="Origin">The sprite anchor origin id (`0..8`).</param>
-    /// <returns>A new 3D sprite node</returns>
-    public Model.Node3dInput CreateSprite(string TexturePath, bool? Additive, int? Origin) =>
-        this.CreateSprite(new Scene3dCreateSpriteOptions { TexturePath = TexturePath, Additive = Additive, Origin = Origin });
-
-    /// <summary>
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    /// </summary>
-    /// <param name="options">A `Scene3d.createSprite` request: a sprite node.</param>
-    /// <returns>A new 3D sprite node</returns>
-    public Model.Node3dInput CreateSprite(Scene3dCreateSpriteOptions options) => api.CreateSprite(new Model.Scene3dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
-
-    /// <summary>
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>

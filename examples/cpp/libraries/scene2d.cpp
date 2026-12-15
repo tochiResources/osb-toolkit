@@ -11,10 +11,13 @@ int main() {
         node_options.name = "root";
         const osbtk::sdk::Json root = client.scene2d.create_node(node_options);
 
-        osbtk::osb_client::Scene2dCreateSpriteOptions sprite_options;
+        osbtk::osb_client::Runtime runtime(lib);
+        auto generator = runtime.generator();
+        osbtk::osb_client::GeneratorSpriteCreateOptions sprite_options;
+        sprite_options.dimension = "scene2d";
         sprite_options.texture_path = "sb/dot.png";
         sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        const osbtk::sdk::Json sprite = client.scene2d.create_sprite(sprite_options);
+        const osbtk::sdk::Json sprite = generator.create_sprite(sprite_options).at("node2d");
         // `Scene2d.createCamera` has no options; the raw request avoids the
         // generated wrapper passing an empty object body.
         const osbtk::sdk::Json camera =

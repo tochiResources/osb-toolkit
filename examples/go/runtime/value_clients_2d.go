@@ -23,13 +23,15 @@ func main() {
 		panic(err)
 	}
 
-	sprite2d, _, err := client.Sprite2d.Create(ctx, options.Scene2dCreateSpriteOptions{
+	sprite2dResult, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
+		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/dot.png",
-		Origin:      osbtk.OSBORIGIN_CENTRE,
+		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
+	sprite2d := sprite2dResult.GetNode2d()
 	triangle2d, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{
 		TexturePath: "sb/tri.png",
 		Origin:      shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT),
@@ -63,7 +65,7 @@ func main() {
 		panic(err)
 	}
 	node2dWithChild, _, err := client.Node2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: *sprite2d,
+		Child: sprite2d,
 		Node:  *node2d,
 	})
 	if err != nil {
@@ -76,7 +78,7 @@ func main() {
 		panic(err)
 	}
 	object2dWithChild, _, err := client.Object2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: *sprite2d,
+		Child: sprite2d,
 		Node:  *node2d,
 	})
 	if err != nil {

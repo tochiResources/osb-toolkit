@@ -64,14 +64,14 @@ fn drives_the_osb_client_core_and_library_clients() {
 #[test]
 fn embeds_a_2d_scene_in_a_3d_scene() {
     let client = Client::new();
-    let sprite = client
-        .scene2d
-        .create_sprite(Scene2dCreateSpriteOptions {
+    let sprite = models::Node2dInput {
+        sprite: Some(Some(Box::new(models::Sprite2dInput {
             texture_path: "sb/2d.png".to_string(),
             origin: models::OsbOrigin::Centre,
-            additive: None,
-        })
-        .unwrap();
+            ..Default::default()
+        }))),
+        ..Default::default()
+    };
     let scene2d = client
         .scene2d
         .add_child(Scene2dAddChildOptions {
@@ -121,14 +121,12 @@ fn builds_a_3d_scene_with_value_ops() {
         })
         .unwrap();
     assert!(node.sprite.is_none());
-    let sprite = client
-        .scene3d
-        .create_sprite(Scene3dCreateSpriteOptions {
-            texture_path: "sb/dot.png".to_string(),
-            origin: Some(4),
-            additive: None,
-        })
-        .unwrap();
+    let sprite = models::Node3dInput {
+        kind: Some(Some(models::Node3dKind::Sprite)),
+        sprite: Some("sb/dot.png".to_string()),
+        origin: Some(Some(4)),
+        ..Default::default()
+    };
     let scene = client
         .scene3d
         .add_child(Scene3dAddChildOptions {
@@ -259,14 +257,14 @@ fn builds_a_2d_scene_with_value_ops() {
             layer: None,
         })
         .unwrap();
-    let sprite = client
-        .scene2d
-        .create_sprite(Scene2dCreateSpriteOptions {
+    let sprite = models::Node2dInput {
+        sprite: Some(Some(Box::new(models::Sprite2dInput {
             texture_path: "sb/dot.png".to_string(),
             origin: models::OsbOrigin::Centre,
-            additive: None,
-        })
-        .unwrap();
+            ..Default::default()
+        }))),
+        ..Default::default()
+    };
     let line = client
         .line2d
         .create(Line2dCreateOptions {

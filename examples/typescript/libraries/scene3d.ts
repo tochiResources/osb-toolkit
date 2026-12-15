@@ -3,14 +3,17 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/scene3d.ts
 
-import { osb } from '@tochii/osb-sdk-js';
+import { SceneKind, osb } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const node = await osb.scene3d.createNode({ layer: 'Foreground', name: 'root3d' });
-  const sprite = await osb.scene3d.createSprite({
-    texturePath: 'sb/dot3d.png',
-    origin: 4,
-  });
+  const sprite = (
+    await osb.generator.createSprite({
+      dimension: SceneKind.Scene3d,
+      texturePath: 'sb/dot3d.png',
+      origin3d: 4,
+    })
+  ).node3d!;
   const line = await osb.scene3d.createLine({ texturePath: 'sb/line3d.png' });
   const triangle = await osb.scene3d.createTriangle({ texturePath: 'sb/tri3d.png' });
   const mesh = await osb.scene3d.createMesh({ name: 'mesh3d' });

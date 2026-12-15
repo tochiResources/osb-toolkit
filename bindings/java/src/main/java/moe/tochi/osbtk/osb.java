@@ -872,12 +872,6 @@ public final class osb {
             return CLIENT.createNode(layer, name);
         }
 
-        /** Creates a sprite node. */
-        public static moe.tochi.osbtk.model.Node2dInput createSprite(
-                moe.tochi.osbtk.model.OsbOrigin origin, String texturePath) throws ApiException {
-            return CLIENT.createSprite(origin, texturePath);
-        }
-
         /** Appends a child node to a scene's root. */
         public static Scene2dInput addChild(
                 moe.tochi.osbtk.model.Node2dInput child, Scene2dInput scene) throws ApiException {
@@ -1000,12 +994,6 @@ public final class osb {
         /** Creates an empty 3D node. */
         public static moe.tochi.osbtk.model.Node3dInput createNode() throws ApiException {
             return CLIENT.createNode();
-        }
-
-        /** Creates a 3D sprite node. */
-        public static moe.tochi.osbtk.model.Node3dInput createSprite(
-                String texturePath, Integer origin) throws ApiException {
-            return CLIENT.createSprite(texturePath, null, origin);
         }
 
         /** Appends a child node to a scene's root list. */

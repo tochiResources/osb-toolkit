@@ -36,6 +36,7 @@ import {
   ResponseError,
   Runtime,
   Sample,
+  SceneKind,
   Sprite as OsbClientSprite,
   type StoryboardCommand,
   type Timeline,
@@ -1420,10 +1421,13 @@ describe('@tochii/osb-sdk-js', () => {
 
   it('bakes a typed 2D scene through Scene2d.generate', async () => {
     const root = await osb.scene2d.createNode({ name: 'root' });
-    const sprite = await osb.scene2d.createSprite({
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    });
+    const sprite = (
+      await osb.generator.createSprite({
+        dimension: SceneKind.Scene2d,
+        texturePath: 'sb/dot.png',
+        origin: OsbOrigin.Centre,
+      })
+    ).node2d!;
     const line = await osb.line2d.create({
       texturePath: 'sb/line.png',
       origin: OsbOrigin.CentreLeft,
@@ -1466,10 +1470,13 @@ describe('@tochii/osb-sdk-js', () => {
 
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {
     await osb.scene3d.createNode();
-    const sprite = await osb.scene3d.createSprite({
-      texturePath: 'sb/3d.png',
-      origin: 4,
-    });
+    const sprite = (
+      await osb.generator.createSprite({
+        dimension: SceneKind.Scene3d,
+        texturePath: 'sb/3d.png',
+        origin3d: 4,
+      })
+    ).node3d!;
     const scene = await osb.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
     const range = await osb.scene3d.timeRange(scene);
     expect(range).toBeDefined();
@@ -1482,10 +1489,13 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('embeds a 2D scene inside a 3D node', async () => {
-    const leaf = await osb.scene2d.createSprite({
-      texturePath: 'sb/2d.png',
-      origin: OsbOrigin.Centre,
-    });
+    const leaf = (
+      await osb.generator.createSprite({
+        dimension: SceneKind.Scene2d,
+        texturePath: 'sb/2d.png',
+        origin: OsbOrigin.Centre,
+      })
+    ).node2d!;
     const scene2d = await osb.scene2d.addChild(leaf, { root: { name: 'root' } });
     const baked = await osb.scene3d.generate({
       nodes: [{ sprite: 'sb/3d.png', scene2d }],

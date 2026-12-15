@@ -15,16 +15,16 @@ import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
 from osbtk import osb
 from osbtk.client.options import (
+    GeneratorSpriteCreateOptions,
     Line2dCreateOptions,
     Mesh2dCreateOptions,
     Scene2dAddChildOptions,
     Scene2dCreateNodeOptions,
-    Scene2dCreateSpriteOptions,
     Scene2dGenerateOptions,
     Scene2dTimeRangeOptions,
     Triangle2dCreateOptions,
 )
-from osbtk.models import Scene2dInput, OsbLayer, OsbOrigin
+from osbtk.models import Scene2dInput, OsbLayer, OsbOrigin, SceneKind
 
 
 def main() -> None:
@@ -34,12 +34,13 @@ def main() -> None:
             name="root",
         )
     )
-    sprite = osb.scene2d.create_sprite(
-        Scene2dCreateSpriteOptions(
+    sprite = osb.generator.create_sprite(
+        GeneratorSpriteCreateOptions(
+            dimension=SceneKind.SCENE2D,
             texturePath="sb/dot.png",
             origin=OsbOrigin.CENTRE,
         )
-    )
+    ).node2d
     camera = osb.scene2d.create_camera()
     line = osb.line2d.create(
         Line2dCreateOptions(

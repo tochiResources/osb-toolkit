@@ -3,23 +3,24 @@ package runtime;
 import java.util.List;
 
 import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.api.Line2dAPI;
 import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.api.Node2dAPI;
 import moe.tochi.osbtk.api.Object2dAPI;
-import moe.tochi.osbtk.api.Sprite2dAPI;
 import moe.tochi.osbtk.api.Triangle2dAPI;
+import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Node2dAddChildOptions;
 import moe.tochi.osbtk.client.Node2dCreateOptions;
 import moe.tochi.osbtk.client.Object2dStateOptions;
-import moe.tochi.osbtk.client.Scene2dCreateSpriteOptions;
 import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.TimeRangeResult;
 import shared.Examples;
 
@@ -30,13 +31,15 @@ public final class ValueClients2d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
+        var generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
         Node2dInput sprite2d =
-                new moe.tochi.osbtk.client.runtime.Sprite2d(new Sprite2dAPI(client))
-                        .create(
-                                Scene2dCreateSpriteOptions.builder()
+                generator.createSprite(
+                                GeneratorSpriteCreateOptions.builder()
+                                        .dimension(SceneKind.SCENE2D)
                                         .texturePath("sb/dot.png")
                                         .origin(OsbOrigin.CENTRE)
-                                        .build());
+                                        .build())
+                        .getNode2d();
         Node2dInput triangle2d =
                 new moe.tochi.osbtk.client.runtime.Triangle2d(new Triangle2dAPI(client))
                         .create(

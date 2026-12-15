@@ -5,23 +5,24 @@ import java.util.ArrayList;
 import java.util.List;
 
 import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.api.Line3dAPI;
 import moe.tochi.osbtk.api.Mesh3dAPI;
 import moe.tochi.osbtk.api.Node3dAPI;
 import moe.tochi.osbtk.api.Object3dAPI;
-import moe.tochi.osbtk.api.Sprite3dAPI;
 import moe.tochi.osbtk.api.Triangle3dAPI;
+import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dAddChildOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
-import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.SceneKind;
 import shared.Examples;
 
 /** 3D scene value clients: sprite, triangle, line, mesh, node and object. */
@@ -47,13 +48,15 @@ public final class ValueClients3d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
+        var generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
         Node3dInput sprite3d =
-                new moe.tochi.osbtk.client.runtime.Sprite3d(new Sprite3dAPI(client))
-                        .create(
-                                Sprite3dCreateOptions.builder()
+                generator.createSprite(
+                                GeneratorSpriteCreateOptions.builder()
+                                        .dimension(SceneKind.SCENE3D)
                                         .texturePath("sb/3d.png")
-                                        .origin(4)
-                                        .build());
+                                        .origin3d(4)
+                                        .build())
+                        .getNode3d();
         Node3dInput triangle3d =
                 new moe.tochi.osbtk.client.runtime.Triangle3d(new Triangle3dAPI(client))
                         .create("sb/tri3d.png");

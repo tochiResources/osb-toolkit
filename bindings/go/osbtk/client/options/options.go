@@ -1873,16 +1873,6 @@ type Scene2dCreateNodeOptions struct {
 	Name *string
 }
 
-// A `Scene2d.createSprite` request: a sprite leaf.
-type Scene2dCreateSpriteOptions struct {
-	// Whether the sprite composites additively.
-	Additive *bool
-	// The sprite anchor origin.
-	Origin osbtk.OsbOrigin
-	// The texture path (relative to the mapset).
-	TexturePath string
-}
-
 // A `Scene2d.generate` request: a plain 2D scene.
 type Scene2dGenerateOptions struct {
 	// The 2D scene.
@@ -1901,16 +1891,6 @@ type Scene3dAddChildOptions struct {
 	Child osbtk.Node3dInput
 	// The scene to update.
 	Scene osbtk.Scene3dInput
-}
-
-// A `Scene3d.createSprite` request: a sprite node.
-type Scene3dCreateSpriteOptions struct {
-	// Whether the sprite composites additively.
-	Additive *bool
-	// The sprite anchor origin id (`0..8`).
-	Origin *int32
-	// The sprite texture path.
-	TexturePath string
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -1943,16 +1923,6 @@ type SimplifyOptions struct {
 	Points []osbtk.Vector2
 	// The maximum deviation to allow.
 	Tolerance float64
-}
-
-// Create a 3D sprite node with a texture path, origin and optional additive flag.
-type Sprite3dCreateOptions struct {
-	// Whether the sprite composites additively.
-	Additive *bool
-	// The sprite anchor origin id (`0..8`).
-	Origin *int32
-	// The sprite texture path.
-	TexturePath string
 }
 
 // An instance screen-bounds query.

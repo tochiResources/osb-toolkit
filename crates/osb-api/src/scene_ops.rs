@@ -251,20 +251,6 @@ pub struct Camera2dStateRequest {
     pub time: f64,
 }
 
-/// Create a 3D sprite node with a texture path, origin and optional additive flag.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Sprite3dCreateRequest {
-    /// The sprite texture path.
-    pub texture_path: String,
-    /// The sprite anchor origin id (`0..8`).
-    #[serde(default)]
-    pub origin: Option<u8>,
-    /// Whether the sprite composites additively.
-    #[serde(default)]
-    pub additive: Option<bool>,
-}
-
 /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

@@ -12,7 +12,6 @@ import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
-import moe.tochi.osbtk.model.Scene3dCreateSpriteRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
@@ -23,7 +22,6 @@ import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.Scene3dAddChildOptions;
-import moe.tochi.osbtk.client.Scene3dCreateSpriteOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
 import moe.tochi.osbtk.client.Scene3dTimeRangeOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
@@ -236,56 +234,6 @@ public final class Scene3d {
         return api.createNode(new Node3dCreateRequest()
             .layer(options.layer)
             .name(options.name));
-    }
-
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     *
-     * @return A new 3D sprite node
-     */
-    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath) throws ApiException {
-        return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).build());
-    }
-
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     *
-     * @return A new 3D sprite node
-     */
-    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath, Boolean additive) throws ApiException {
-        return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).additive(additive).build());
-    }
-
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param texturePath The sprite texture path.
-     * @param additive Whether the sprite composites additively.
-     * @param origin The sprite anchor origin id (`0..8`).
-     *
-     * @return A new 3D sprite node
-     */
-    public moe.tochi.osbtk.model.Node3dInput createSprite(String texturePath, Boolean additive, Integer origin) throws ApiException {
-        return createSprite(Scene3dCreateSpriteOptions.builder().texturePath(texturePath).additive(additive).origin(origin).build());
-    }
-
-    /**
-     * Create a 3D sprite node for a scene with a texture path and optional origin.
-     *
-     * @param options A `Scene3d.createSprite` request: a sprite node.
-     *
-     * @return A new 3D sprite node
-     */
-    public moe.tochi.osbtk.model.Node3dInput createSprite(Scene3dCreateSpriteOptions options) throws ApiException {
-        return api.createSprite(new Scene3dCreateSpriteRequest()
-            .additive(options.additive)
-            .origin(options.origin)
-            .texturePath(options.texturePath));
     }
 
     /**

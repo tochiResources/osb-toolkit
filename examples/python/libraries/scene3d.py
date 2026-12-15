@@ -15,16 +15,16 @@ import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
 from osbtk import osb
 from osbtk.client.options import (
+    GeneratorSpriteCreateOptions,
     Line3dCreateOptions,
     Mesh3dCreateOptions,
     Node3dCreateOptions,
     Scene3dAddChildOptions,
-    Scene3dCreateSpriteOptions,
     Scene3dGenerateOptions,
     Scene3dTimeRangeOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import Keyframe3, OsbLayer, Scene3dInput
+from osbtk.models import Keyframe3, OsbLayer, Scene3dInput, SceneKind
 
 
 def main() -> None:
@@ -34,12 +34,13 @@ def main() -> None:
             name="root3d",
         )
     )
-    sprite = osb.scene3d.create_sprite(
-        Scene3dCreateSpriteOptions(
+    sprite = osb.generator.create_sprite(
+        GeneratorSpriteCreateOptions(
+            dimension=SceneKind.SCENE3D,
             texturePath="sb/dot3d.png",
-            origin=4,
+            origin3d=4,
         )
-    )
+    ).node3d
     line = osb.scene3d.create_line(
         Line3dCreateOptions(texturePath="sb/line3d.png")
     )

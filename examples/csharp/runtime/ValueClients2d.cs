@@ -14,13 +14,16 @@ public static class ValueClients2d
 {
     public static void Main()
     {
-        Node2dInput sprite2d = Sprite2d.Create(
-            new Scene2dCreateSpriteOptions
-            {
-                TexturePath = "sb/dot.png",
-                Origin = OsbOrigin.Centre,
-            }
-        );
+        Node2dInput sprite2d = GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene2d,
+                    TexturePath = "sb/dot.png",
+                    Origin = OsbOrigin.Centre,
+                }
+            )
+            .Node2d!;
         Node2dInput triangle2d = Triangle2d.Create(
             new Triangle2dCreateOptions
             {

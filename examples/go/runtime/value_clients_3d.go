@@ -23,13 +23,15 @@ func main() {
 		panic(err)
 	}
 
-	sprite3d, _, err := client.Sprite3d.Create(ctx, options.Sprite3dCreateOptions{
+	sprite3dResult, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
+		Dimension:   osbtk.SCENEKIND_SCENE3D,
 		TexturePath: "sb/3d.png",
-		Origin:      shared.Ptr(int32(4)),
+		Origin3d:    shared.Ptr(int32(4)),
 	})
 	if err != nil {
 		panic(err)
 	}
+	sprite3d := sprite3dResult.GetNode3d()
 	triangle3d, _, err := client.Triangle3d.Create(ctx, options.Triangle3dCreateOptions{
 		TexturePath: "sb/tri3d.png",
 	})
@@ -68,7 +70,7 @@ func main() {
 		panic(err)
 	}
 	node3dWithChild, _, err := client.Node3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: *sprite3d,
+		Child: sprite3d,
 		Node:  *node3d,
 	})
 	if err != nil {
@@ -81,7 +83,7 @@ func main() {
 		panic(err)
 	}
 	object3dWithChild, _, err := client.Object3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: *sprite3d,
+		Child: sprite3d,
 		Node:  *node3d,
 	})
 	if err != nil {

@@ -228,8 +228,6 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::generate_scene2d(options.input)';
     case 'Scene2d.createNode':
       return 'crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {\n            layer: Some(options.layer),\n            name: Some(options.name),\n        })';
-    case 'Scene2d.createSprite':
-      return 'crate::Client::scene2d_create_sprite(models::Scene2dCreateSpriteRequest {\n            additive: Some(options.additive),\n            origin: options.origin,\n            texture_path: options.texture_path,\n        })';
     case 'Scene2d.addChild':
       return 'crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
     case 'Line2d.create':
@@ -244,8 +242,6 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::generate_scene3d(options.input)';
     case 'Scene3d.createNode':
       return 'crate::Client::scene3d_create_node(models::Node3dCreateRequest { layer: options.layer.map(Some), name: options.name.map(Some) })';
-    case 'Scene3d.createSprite':
-      return 'crate::Client::scene3d_create_sprite(models::Scene3dCreateSpriteRequest {\n            additive: Some(options.additive),\n            origin: Some(options.origin),\n            texture_path: options.texture_path,\n        })';
     case 'Scene3d.addChild':
       return 'crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
     case 'Scene3d.timeRange':

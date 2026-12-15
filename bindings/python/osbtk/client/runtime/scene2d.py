@@ -4,16 +4,14 @@ from ...api.scene2d_api import Scene2dAPI
 from ...models.camera2d_input import Camera2dInput
 from ...models.node2d_input import Node2dInput
 from ...models.osb_layer import OsbLayer
-from ...models.osb_origin import OsbOrigin
 from ...models.scene2d_add_child_request import Scene2dAddChildRequest
 from ...models.scene2d_create_node_request import Scene2dCreateNodeRequest
-from ...models.scene2d_create_sprite_request import Scene2dCreateSpriteRequest
 from ...models.scene2d_generate_request import Scene2dGenerateRequest
 from ...models.scene2d_input import Scene2dInput
 from ...models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from ...models.scene2d_time_range_result import Scene2dTimeRangeResult
 from ...models.storyboard import Storyboard
-from ..options import Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dCreateSpriteOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
+from ..options import Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -126,54 +124,6 @@ class Scene2d:
         """
         options = args[0] if args and isinstance(args[0], Scene2dCreateNodeOptions) else Scene2dCreateNodeOptions(*args, **kwargs)
         return self._api.create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
-
-    @overload
-    def create_sprite(self, origin: OsbOrigin, texturePath: str) -> Node2dInput:
-        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
-
-        Args:
-            origin: The sprite anchor origin.
-            texturePath: The texture path (relative to the mapset).
-
-        Returns:
-            A new sprite node
-        """
-        ...
-
-    @overload
-    def create_sprite(self, origin: OsbOrigin, texturePath: str, additive: Optional[bool]) -> Node2dInput:
-        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
-
-        Args:
-            origin: The sprite anchor origin.
-            texturePath: The texture path (relative to the mapset).
-            additive: Whether the sprite composites additively.
-
-        Returns:
-            A new sprite node
-        """
-        ...
-
-    @overload
-    def create_sprite(self, options: Scene2dCreateSpriteOptions) -> Node2dInput:
-        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
-
-        Args:
-            options: A `Scene2d.createSprite` request: a sprite leaf.
-
-        Returns:
-            A new sprite node
-        """
-        ...
-
-    def create_sprite(self, *args: object, **kwargs: object) -> Node2dInput:
-        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
-
-        Returns:
-            A new sprite node
-        """
-        options = args[0] if args and isinstance(args[0], Scene2dCreateSpriteOptions) else Scene2dCreateSpriteOptions(*args, **kwargs)
-        return self._api.create_sprite(Scene2dCreateSpriteRequest(**to_kwargs(options)))
 
     @overload
     def generate(self, input: Scene2dInput) -> Storyboard:

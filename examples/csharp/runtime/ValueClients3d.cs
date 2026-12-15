@@ -15,9 +15,16 @@ public static class ValueClients3d
 {
     public static void Main()
     {
-        Node3dInput sprite3d = Sprite3d.Create(
-            new Sprite3dCreateOptions { TexturePath = "sb/3d.png", Origin = 4 }
-        );
+        Node3dInput sprite3d = GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene3d,
+                    TexturePath = "sb/3d.png",
+                    Origin3d = 4,
+                }
+            )
+            .Node3d!;
         Node3dInput triangle3d = Triangle3d.Create(
             new Triangle3dCreateOptions { TexturePath = "sb/tri3d.png" }
         );

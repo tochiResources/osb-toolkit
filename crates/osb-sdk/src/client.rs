@@ -109,18 +109,6 @@ impl Client {
         }))
     }
 
-    /// Creates a 3D sprite node.
-    pub fn scene3d_create_sprite(
-        request: crate::models::Scene3dCreateSpriteRequest,
-    ) -> Result<crate::models::Node3dInput, Error> {
-        call(json!({
-            "op": "Scene3d.createSprite",
-            "texturePath": request.texture_path,
-            "origin": request.origin,
-            "additive": request.additive,
-        }))
-    }
-
     /// Appends a child node to a 3D scene's root list.
     pub fn scene3d_add_child(
         request: crate::models::Scene3dAddChildRequest,
@@ -147,18 +135,6 @@ impl Client {
             "op": "Scene2d.createNode",
             "name": request.name,
             "layer": request.layer,
-        }))
-    }
-
-    /// Creates a 2D sprite node.
-    pub fn scene2d_create_sprite(
-        request: crate::models::Scene2dCreateSpriteRequest,
-    ) -> Result<crate::models::Node2dInput, Error> {
-        call(json!({
-            "op": "Scene2d.createSprite",
-            "texturePath": request.texture_path,
-            "origin": request.origin,
-            "additive": request.additive,
         }))
     }
 

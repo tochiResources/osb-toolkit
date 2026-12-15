@@ -2,12 +2,11 @@ import { Scene2dAPI } from '../../api/Scene2dAPI';
 import type { Camera2dInput } from '../../models/Camera2dInput';
 import type { Node2dInput } from '../../models/Node2dInput';
 import type { OsbLayer } from '../../models/OsbLayer';
-import type { OsbOrigin } from '../../models/OsbOrigin';
 import type { Scene2dInput } from '../../models/Scene2dInput';
 import type { Scene2dTimeRangeResult } from '../../models/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../models/Storyboard';
-import type { Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dCreateSpriteOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions } from '../options';
-import { isScene2dAddChildOptions, isScene2dCreateNodeOptions, isScene2dCreateSpriteOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../options';
+import type { Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions } from '../options';
+import { isScene2dAddChildOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../options';
 
 /**
  * The osbClient `Scene2d` client.
@@ -108,47 +107,6 @@ export class Scene2d {
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Scene2dCreateNodeOptions);
         return this.api.createNode(options);
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param origin The sprite anchor origin.
-     * @param texturePath The texture path (relative to the mapset).
-     *
-     * @returns A new sprite node
-     */
-    async createSprite(origin: OsbOrigin, texturePath: string): Promise<Node2dInput>;
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param origin The sprite anchor origin.
-     * @param texturePath The texture path (relative to the mapset).
-     * @param additive Whether the sprite composites additively.
-     *
-     * @returns A new sprite node
-     */
-    async createSprite(origin: OsbOrigin, texturePath: string, additive: boolean | null): Promise<Node2dInput>;
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param options A `Scene2d.createSprite` request: a sprite leaf.
-     *
-     * @returns A new sprite node
-     */
-    async createSprite(options: Scene2dCreateSpriteOptions): Promise<Node2dInput>;
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     *
-     * @param options A `Scene2d.createSprite` request: a sprite leaf.
-     *
-     * @returns A new sprite node
-     */
-    async createSprite(optionsOrOrigin?: Scene2dCreateSpriteOptions | OsbOrigin, texturePath?: string, additive?: boolean | null): Promise<Node2dInput> {
-        const options: Scene2dCreateSpriteOptions = isScene2dCreateSpriteOptions(optionsOrOrigin)
-            ? optionsOrOrigin
-            : ({ origin: optionsOrOrigin, texturePath: texturePath, additive: additive } as Scene2dCreateSpriteOptions);
-        return this.api.createSprite(options);
     }
 
     /**

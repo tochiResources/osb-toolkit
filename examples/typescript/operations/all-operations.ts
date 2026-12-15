@@ -2049,13 +2049,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await osb.scene2d.createNode(options)',
   },
   {
-    operation: 'Scene2d.createSprite',
-    tag: 'Scene2d',
-    client: 'osb.scene2d',
-    method: 'createSprite',
-    call: 'await osb.scene2d.createSprite(options)',
-  },
-  {
     operation: 'Scene2d.generate',
     tag: 'Scene2d',
     client: 'osb.scene2d',
@@ -2103,13 +2096,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'osb.scene3d',
     method: 'createNode',
     call: 'await osb.scene3d.createNode(options)',
-  },
-  {
-    operation: 'Scene3d.createSprite',
-    tag: 'Scene3d',
-    client: 'osb.scene3d',
-    method: 'createSprite',
-    call: 'await osb.scene3d.createSprite(options)',
   },
   {
     operation: 'Scene3d.createTriangle',
@@ -2250,20 +2236,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'sprite',
     method: 'writeOsb',
     call: 'await sprite.writeOsb(options)',
-  },
-  {
-    operation: 'Sprite2d.create',
-    tag: 'Sprite2d',
-    client: 'sprite2dClient',
-    method: 'create',
-    call: 'await sprite2dClient.create(options)',
-  },
-  {
-    operation: 'Sprite3d.create',
-    tag: 'Sprite3d',
-    client: 'sprite3dClient',
-    method: 'create',
-    call: 'await sprite3dClient.create(options)',
   },
   {
     operation: 'Subdivision.sprite',

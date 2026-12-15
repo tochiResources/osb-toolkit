@@ -34,11 +34,6 @@ import {
     Scene2dCreateNodeRequestToJSON,
 } from '../models/Scene2dCreateNodeRequest';
 import {
-    type Scene2dCreateSpriteRequest,
-    Scene2dCreateSpriteRequestFromJSON,
-    Scene2dCreateSpriteRequestToJSON,
-} from '../models/Scene2dCreateSpriteRequest';
-import {
     type Scene2dGenerateRequest,
     Scene2dGenerateRequestFromJSON,
     Scene2dGenerateRequestToJSON,
@@ -76,13 +71,6 @@ export interface ApiScene2dAPICreateNodeRequest {
      * 
      */
     scene2dCreateNodeRequest: Scene2dCreateNodeRequest;
-}
-
-export interface ApiScene2dAPICreateSpriteRequest {
-    /**
-     * 
-     */
-    scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest;
 }
 
 export interface ApiScene2dAPIGenerateRequest {
@@ -238,55 +226,6 @@ export class Scene2dAPI extends runtime.BaseAPI {
      */
     async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createNodeRaw({ scene2dCreateNodeRequest: scene2dCreateNodeRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSprite without sending the request
-     */
-    protected async _createSpriteRequestOpts(requestParameters: ApiScene2dAPICreateSpriteRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene2dCreateSpriteRequest'] == null) {
-            throw new runtime.RequiredError(
-                'scene2dCreateSpriteRequest',
-                'Required parameter "scene2dCreateSpriteRequest" was null or undefined when calling createSprite().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene2d.createSprite`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Scene2dCreateSpriteRequestToJSON(requestParameters['scene2dCreateSpriteRequest']),
-        };
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     */
-    protected async _createSpriteRaw(requestParameters: ApiScene2dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
-        const requestOptions = await this._createSpriteRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
-     */
-    async createSprite(scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
-        const response = await this._createSpriteRaw({ scene2dCreateSpriteRequest: scene2dCreateSpriteRequest }, initOverrides);
         return await response.value();
     }
 

@@ -124,10 +124,6 @@ type ClientAPI struct {
 
 	SpriteAPI *SpriteService
 
-	Sprite2dAPI *Sprite2dService
-
-	Sprite3dAPI *Sprite3dService
-
 	SubdivisionAPI *SubdivisionService
 
 	TextAPI *TextService
@@ -193,8 +189,6 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Scene2dAPI = (*Scene2dService)(&c.common)
 	c.Scene3dAPI = (*Scene3dService)(&c.common)
 	c.SpriteAPI = (*SpriteService)(&c.common)
-	c.Sprite2dAPI = (*Sprite2dService)(&c.common)
-	c.Sprite3dAPI = (*Sprite3dService)(&c.common)
 	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
 	c.TextAPI = (*TextService)(&c.common)
 	c.TimelineAPI = (*TimelineService)(&c.common)

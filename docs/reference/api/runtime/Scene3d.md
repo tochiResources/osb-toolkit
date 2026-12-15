@@ -101,27 +101,6 @@ A `Node3d.create` request: an empty group node.
 | `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
 | `name` | `string | null` | no | A label for debugging. |
 
-### `createSprite`
-
-Create a 3D sprite node for a scene with a texture path and optional origin.
-
-```ts
-createSprite(texturePath: string): Node3dInput
-createSprite(texturePath: string, additive: boolean | null): Node3dInput
-createSprite(texturePath: string, additive: boolean | null, origin: number | null): Node3dInput
-createSprite(options: Scene3dCreateSpriteOptions): Node3dInput
-```
-
-**Options — `Scene3dCreateSpriteOptions`**
-
-A `Scene3d.createSprite` request: a sprite node.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `texturePath` | `string` | yes | The sprite texture path. |
-| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
-| `origin` | `number | null` | no | The sprite anchor origin id (`0..8`). |
-
 ### `createTriangle`
 
 Create a 3D triangle node for a scene with a texture path and optional origin.

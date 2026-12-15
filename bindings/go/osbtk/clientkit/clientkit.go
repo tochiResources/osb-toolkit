@@ -82,10 +82,6 @@ type Client struct {
 	Scene2d *osbClientRuntime.Scene2d
 	// Scene3d is the Scene3d OsbClient.
 	Scene3d *osbClientRuntime.Scene3d
-	// Sprite2d is the Sprite2d OsbClient.
-	Sprite2d *osbClientRuntime.Sprite2d
-	// Sprite3d is the Sprite3d OsbClient.
-	Sprite3d *osbClientRuntime.Sprite3d
 	// Triangle2d is the Triangle2d OsbClient.
 	Triangle2d *osbClientRuntime.Triangle2d
 	// Triangle3d is the Triangle3d OsbClient.
@@ -150,8 +146,6 @@ func New() (*Client, error) {
 		Sample:       osbClientRuntime.NewSample(api.SampleAPI),
 		Scene2d:      osbClientRuntime.NewScene2d(api.Scene2dAPI),
 		Scene3d:      osbClientRuntime.NewScene3d(api.Scene3dAPI),
-		Sprite2d:     osbClientRuntime.NewSprite2d(api.Sprite2dAPI),
-		Sprite3d:     osbClientRuntime.NewSprite3d(api.Sprite3dAPI),
 		Triangle2d:   osbClientRuntime.NewTriangle2d(api.Triangle2dAPI),
 		Triangle3d:   osbClientRuntime.NewTriangle3d(api.Triangle3dAPI),
 		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),

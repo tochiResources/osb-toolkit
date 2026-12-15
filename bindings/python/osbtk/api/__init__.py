@@ -39,8 +39,6 @@ from osbtk.api.sample_api import SampleAPI
 from osbtk.api.scene2d_api import Scene2dAPI
 from osbtk.api.scene3d_api import Scene3dAPI
 from osbtk.api.sprite_api import SpriteAPI
-from osbtk.api.sprite2d_api import Sprite2dAPI
-from osbtk.api.sprite3d_api import Sprite3dAPI
 from osbtk.api.subdivision_api import SubdivisionAPI
 from osbtk.api.text_api import TextAPI
 from osbtk.api.timeline_api import TimelineAPI

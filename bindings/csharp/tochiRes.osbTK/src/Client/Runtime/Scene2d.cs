@@ -80,32 +80,6 @@ public sealed class Scene2d
     public Model.Node2dInput CreateNode(Scene2dCreateNodeOptions options) => api.CreateNode(new Model.Scene2dCreateNodeRequest(options.Layer, options.Name));
 
     /// <summary>
-    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-    /// </summary>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="TexturePath">The texture path (relative to the mapset).</param>
-    /// <returns>A new sprite node</returns>
-    public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath) =>
-        this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
-
-    /// <summary>
-    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-    /// </summary>
-    /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="TexturePath">The texture path (relative to the mapset).</param>
-    /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <returns>A new sprite node</returns>
-    public Model.Node2dInput CreateSprite(Model.OsbOrigin Origin, string TexturePath, bool? Additive) =>
-        this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
-
-    /// <summary>
-    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-    /// </summary>
-    /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
-    /// <returns>A new sprite node</returns>
-    public Model.Node2dInput CreateSprite(Scene2dCreateSpriteOptions options) => api.CreateSprite(new Model.Scene2dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
-
-    /// <summary>
     /// Bake a 2D scene of animated nodes into a storyboard model.
     /// </summary>
     /// <param name="Input">The 2D scene.</param>

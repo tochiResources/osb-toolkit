@@ -4,21 +4,22 @@
 //   yarn tsx examples/typescript/runtime/value-clients-3d.ts
 
 import {
+  GeneratorClient,
   Line3d,
   Mesh3d,
   Node3d,
   Object3d,
   OsbLayer,
-  Sprite3d,
+  SceneKind,
   Triangle3d,
   nativeConfiguration,
 } from '@tochii/osb-sdk-js';
 import {
+  GeneratorAPI,
   Line3dAPI,
   Mesh3dAPI,
   Node3dAPI,
   Object3dAPI,
-  Sprite3dAPI,
   Triangle3dAPI,
 } from '@tochii/osb-sdk-js/lib';
 
@@ -27,10 +28,13 @@ import { attempt } from '../shared/helpers';
 async function main(): Promise<void> {
   const configuration = nativeConfiguration();
 
-  const sprite3d = await new Sprite3d(new Sprite3dAPI(configuration)).create({
-    texturePath: 'sb/3d.png',
-    origin: 4,
-  });
+  const sprite3d = (
+    await new GeneratorClient(new GeneratorAPI(configuration)).createSprite({
+      dimension: SceneKind.Scene3d,
+      texturePath: 'sb/3d.png',
+      origin3d: 4,
+    })
+  ).node3d!;
   const triangle3d = await new Triangle3d(new Triangle3dAPI(configuration)).create({
     texturePath: 'sb/tri3d.png',
   });

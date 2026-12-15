@@ -61,20 +61,6 @@ func (c *Scene2d) CreateNode(ctx context.Context, options osbClient.Scene2dCreat
 	return c.api.CreateNode(ctx).Scene2dCreateNodeRequest(*body).Execute()
 }
 
-// CreateSprite: Create a 2D sprite node for a scene with a texture path, origin and optional position.
-//
-// ctx: The request context.
-// options: A `Scene2d.createSprite` request: a sprite leaf.
-//
-// returns: A new sprite node
-func (c *Scene2d) CreateSprite(ctx context.Context, options osbClient.Scene2dCreateSpriteOptions) (*osbtk.Node2dInput, *http.Response, error) {
-	body := osbtk.NewScene2dCreateSpriteRequest(options.Origin, options.TexturePath)
-	if options.Additive != nil {
-		body.SetAdditive(*options.Additive)
-	}
-	return c.api.CreateSprite(ctx).Scene2dCreateSpriteRequest(*body).Execute()
-}
-
 // Generate: Bake a 2D scene of animated nodes into a storyboard model.
 //
 // ctx: The request context.

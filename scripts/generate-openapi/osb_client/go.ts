@@ -513,8 +513,6 @@ const clientkitRuntime = new Set([
   'Object2d',
   'Object3d',
   'Sample',
-  'Sprite2d',
-  'Sprite3d',
   'Triangle2d',
   'Triangle3d',
 ]);

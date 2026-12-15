@@ -112,14 +112,6 @@ public static partial class osb
     public static Client.Runtime.Node2d Node2d { get; } =
         new(new Node2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
-    /// <summary>The 3D sprite value client.</summary>
-    public static Client.Runtime.Sprite3d Sprite3d { get; } =
-        new(new Sprite3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
-
-    /// <summary>The 2D sprite value client.</summary>
-    public static Client.Runtime.Sprite2d Sprite2d { get; } =
-        new(new Sprite2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
-
     /// <summary>The 3D line value client.</summary>
     public static Client.Runtime.Line3d Line3d { get; } =
         new(new Line3dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));

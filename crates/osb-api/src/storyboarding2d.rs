@@ -298,19 +298,6 @@ pub struct Scene2dCreateNodeRequest {
     pub layer: Option<OsbLayer>,
 }
 
-/// A `Scene2d.createSprite` request: a sprite leaf.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dCreateSpriteRequest {
-    /// The texture path (relative to the mapset).
-    pub texture_path: String,
-    /// The sprite anchor origin.
-    pub origin: OsbOrigin,
-    /// Whether the sprite composites additively.
-    #[serde(default)]
-    pub additive: Option<bool>,
-}
-
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

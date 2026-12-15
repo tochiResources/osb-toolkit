@@ -52,26 +52,6 @@ A `Scene2d.createNode` request: an empty group node.
 | `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
 | `name` | `string | null` | no | A label for debugging. |
 
-### `createSprite`
-
-Create a 2D sprite node for a scene with a texture path, origin and optional position.
-
-```ts
-createSprite(origin: OsbOrigin, texturePath: string): Node2dInput
-createSprite(origin: OsbOrigin, texturePath: string, additive: boolean | null): Node2dInput
-createSprite(options: Scene2dCreateSpriteOptions): Node2dInput
-```
-
-**Options — `Scene2dCreateSpriteOptions`**
-
-A `Scene2d.createSprite` request: a sprite leaf.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
-| `texturePath` | `string` | yes | The texture path (relative to the mapset). |
-| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
-
 ### `generate`
 
 Bake a 2D scene of animated nodes into a storyboard model.

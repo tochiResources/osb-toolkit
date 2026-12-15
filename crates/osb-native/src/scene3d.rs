@@ -50,22 +50,6 @@ use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, NodeInp
 use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};
 
-/// `Scene3d.createSprite`: a sprite node.
-pub fn create_sprite(value: &Value) -> String {
-    let Some(sprite) = value.get("texturePath").and_then(Value::as_str) else {
-        return error_json("Scene3d.createSprite requires `texturePath`");
-    };
-    let mut node = serde_json::Map::new();
-    node.insert("sprite".to_string(), json!(sprite));
-    if let Some(origin) = value.get("origin").filter(|origin| !origin.is_null()) {
-        node.insert("origin".to_string(), origin.clone());
-    }
-    if let Some(additive) = value.get("additive").filter(|additive| !additive.is_null()) {
-        node.insert("additive".to_string(), additive.clone());
-    }
-    to_json(&Value::Object(node))
-}
-
 /// `Scene3d.addChild`: append a node to the scene's root list.
 pub fn add_child(value: &Value) -> String {
     let Some(scene) = value.get("scene") else {

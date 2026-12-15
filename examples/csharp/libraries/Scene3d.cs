@@ -15,9 +15,16 @@ public static class Scene3d
         Node3dInput node = osb.Scene3d.CreateNode(
             new Node3dCreateOptions { Layer = OsbLayer.Foreground, Name = "root3d" }
         );
-        Node3dInput sprite = osb.Scene3d.CreateSprite(
-            new Scene3dCreateSpriteOptions { TexturePath = "sb/dot3d.png", Origin = 4 }
-        );
+        Node3dInput sprite = osb.GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene3d,
+                    TexturePath = "sb/dot3d.png",
+                    Origin3d = 4,
+                }
+            )
+            .Node3d!;
         Node3dInput line = osb.Scene3d.CreateLine("sb/line3d.png");
         Node3dInput triangle = osb.Scene3d.CreateTriangle("sb/tri3d.png");
         Node3dInput mesh = osb.Scene3d.CreateMesh("mesh3d");

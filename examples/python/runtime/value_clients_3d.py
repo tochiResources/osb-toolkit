@@ -14,21 +14,22 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import STATELESS, attempt
 
+from osbtk.api.generator_api import GeneratorAPI
 from osbtk.api.line3d_api import Line3dAPI
 from osbtk.api.mesh3d_api import Mesh3dAPI
 from osbtk.api.node3d_api import Node3dAPI
 from osbtk.api.object3d_api import Object3dAPI
-from osbtk.api.sprite3d_api import Sprite3dAPI
 from osbtk.api.triangle3d_api import Triangle3dAPI
 from osbtk.client import (
+    Generator as GeneratorClient,
     Line3d,
     Mesh3d,
     Node3d,
     Object3d,
-    Sprite3d,
     Triangle3d,
 )
 from osbtk.client.options import (
+    GeneratorSpriteCreateOptions,
     Line3dCreateOptions,
     Line3dExCreateOptions,
     Mesh3dCreateOptions,
@@ -39,19 +40,20 @@ from osbtk.client.options import (
     Object3dStateOptions,
     ParseBytesOptions,
     ParseObjOptions,
-    Sprite3dCreateOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import OsbLayer
+from osbtk.models import OsbLayer, SceneKind
 
 
 def main() -> None:
-    sprite3d = Sprite3d(Sprite3dAPI(STATELESS)).create(
-        Sprite3dCreateOptions(
+    generator = GeneratorClient(GeneratorAPI(STATELESS))
+    sprite3d = generator.create_sprite(
+        GeneratorSpriteCreateOptions(
+            dimension=SceneKind.SCENE3D,
             texturePath="sb/3d.png",
-            origin=4,
+            origin3d=4,
         )
-    )
+    ).node3d
     triangle3d = Triangle3d(Triangle3dAPI(STATELESS)).create(
         Triangle3dCreateOptions(
             texturePath="sb/tri3d.png",

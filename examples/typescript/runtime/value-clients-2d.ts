@@ -4,32 +4,36 @@
 //   yarn tsx examples/typescript/runtime/value-clients-2d.ts
 
 import {
+  GeneratorClient,
   Line2d,
   Mesh2d,
   Node2d,
   Object2d,
   OsbLayer,
   OsbOrigin,
-  Sprite2d,
+  SceneKind,
   Triangle2d,
   nativeConfiguration,
 } from '@tochii/osb-sdk-js';
 import {
+  GeneratorAPI,
   Line2dAPI,
   Mesh2dAPI,
   Node2dAPI,
   Object2dAPI,
-  Sprite2dAPI,
   Triangle2dAPI,
 } from '@tochii/osb-sdk-js/lib';
 
 async function main(): Promise<void> {
   const configuration = nativeConfiguration();
 
-  const sprite2d = await new Sprite2d(new Sprite2dAPI(configuration)).create({
-    texturePath: 'sb/dot.png',
-    origin: OsbOrigin.Centre,
-  });
+  const sprite2d = (
+    await new GeneratorClient(new GeneratorAPI(configuration)).createSprite({
+      dimension: SceneKind.Scene2d,
+      texturePath: 'sb/dot.png',
+      origin: OsbOrigin.Centre,
+    })
+  ).node2d!;
   const triangle2d = await new Triangle2d(new Triangle2dAPI(configuration)).create({
     texturePath: 'sb/tri.png',
     origin: OsbOrigin.TopLeft,

@@ -64,8 +64,6 @@ const runtime = new Set([
   'Object3d',
   'Node2d',
   'Node3d',
-  'Sprite2d',
-  'Sprite3d',
   'Line2d',
   'Line3d',
   'Triangle2d',

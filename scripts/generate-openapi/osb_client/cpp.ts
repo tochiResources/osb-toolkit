@@ -49,8 +49,6 @@ const cppOsbClientTags = [
   'Node3d',
   'Object2d',
   'Object3d',
-  'Sprite2d',
-  'Sprite3d',
   'Triangle2d',
   'Triangle3d',
   'Helpers',
@@ -1232,8 +1230,6 @@ function cppBody(tag: string, op: Operation): string {
       return 'return detail::call(*library_, "Scene2d.generate", "{\\"input\\":" + options.input_json + "}");';
     case 'Scene2d.createNode':
       return 'return detail::call(*library_, "Scene2d.createNode", "{\\"layer\\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\\"name\\":" + sdk::detail::quote(options.name) + "}");';
-    case 'Scene2d.createSprite':
-      return 'return detail::call(*library_, "Scene2d.createSprite", "{\\"texturePath\\":" + sdk::detail::quote(options.texture_path) + ",\\"origin\\":" + sdk::detail::quote(sdk::to_string(options.origin)) + ",\\"additive\\":" + (options.additive ? "true" : "false") + "}");';
     case 'Scene2d.addChild':
       return 'return detail::call(*library_, "Scene2d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
     case 'Scene2d.timeRange':
@@ -1242,8 +1238,6 @@ function cppBody(tag: string, op: Operation): string {
       return 'return detail::call(*library_, "Scene3d.generate", "{\\"input\\":" + options.input_json + "}");';
     case 'Scene3d.createNode':
       return 'return detail::call(*library_, "Scene3d.createNode", "{}");';
-    case 'Scene3d.createSprite':
-      return 'return detail::call(*library_, "Scene3d.createSprite", "{\\"texturePath\\":" + sdk::detail::quote(options.texture_path) + ",\\"origin\\":" + std::to_string(options.origin) + ",\\"additive\\":" + (options.additive ? "true" : "false") + "}");';
     case 'Scene3d.addChild':
       return 'return detail::call(*library_, "Scene3d.addChild", "{\\"scene\\":" + options.scene_json + ",\\"child\\":" + options.child_json + "}");';
     case 'Scene3d.timeRange':

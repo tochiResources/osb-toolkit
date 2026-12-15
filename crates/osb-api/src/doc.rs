@@ -21,12 +21,10 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::paths::version,
         crate::paths::generate_scene2d,
         crate::paths::create_scene2d_node,
-        crate::paths::create_scene2d_sprite,
         crate::paths::add_scene2d_child,
         crate::paths::scene2d_time_range,
         crate::paths::generate_scene3d,
         crate::paths::create_scene3d_node,
-        crate::paths::create_scene3d_sprite,
         crate::paths::add_scene3d_child,
         crate::paths::scene3d_time_range,
         crate::paths::parse_osu,
@@ -185,7 +183,6 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::paths::camera3d_state_at,
         crate::paths::object2d_state_at,
         crate::paths::camera2d_state_at,
-        crate::paths::sprite3d_create,
         crate::paths::line2d_create,
         crate::paths::triangle2d_create,
         crate::paths::mesh2d_create,
@@ -206,7 +203,6 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::paths::node2d_create,
         crate::paths::node2d_add_child,
         crate::paths::node2d_time_range,
-        crate::paths::sprite2d_create,
         crate::paths::camera2d_create,
         crate::paths::scene2d_create_camera,
         crate::paths::core_math,
@@ -485,7 +481,6 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::storyboarding2d::Scene2dInput,
         crate::storyboarding2d::Scene2dGenerateRequest,
         crate::storyboarding2d::Scene2dCreateNodeRequest,
-        crate::storyboarding2d::Scene2dCreateSpriteRequest,
         crate::storyboarding2d::Scene2dAddChildRequest,
         crate::storyboarding2d::Scene2dTimeRangeRequest,
         crate::storyboarding2d::Scene2dTimeRangeResult,
@@ -502,7 +497,6 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::storyboarding3d::Camera3dInput,
         crate::storyboarding3d::BakeOptionsInput,
         crate::storyboarding3d::Scene3dInput,
-        crate::storyboarding3d::Scene3dCreateSpriteRequest,
         crate::storyboarding3d::Scene3dAddChildRequest,
         crate::storyboarding3d::Scene3dTimeRangeRequest,
         crate::storyboarding3d::Scene3dTimeRangeResult,
@@ -520,7 +514,6 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
         crate::scene_ops::Node3dAddChildRequest,
         crate::scene_ops::Node3dTimeRangeRequest,
         crate::scene_ops::TimeRangeResult,
-        crate::scene_ops::Sprite3dCreateRequest,
         crate::scene_ops::Line2dCreateRequest,
         crate::scene_ops::Triangle2dCreateRequest,
         crate::scene_ops::Mesh2dCreateRequest,
@@ -824,6 +817,19 @@ mod tests {
             value["paths"]["/runtime/Layer.createSprite"]["post"]["operationId"],
             "Layer.createSprite"
         );
+        assert!(value["paths"]["/runtime/Generator.createSprite"]["post"].is_object());
+        assert!(value["paths"]["/runtime/Group.createSprite"]["post"].is_object());
+        for removed in [
+            "/bridge/Scene2d.createSprite",
+            "/bridge/Scene3d.createSprite",
+            "/bridge/Sprite2d.create",
+            "/bridge/Sprite3d.create",
+        ] {
+            assert!(
+                value["paths"].get(removed).is_none(),
+                "unexpected sprite creation path: {removed}"
+            );
+        }
     }
 
     #[test]
@@ -840,8 +846,6 @@ mod tests {
             "Object3d",
             "Node2d",
             "Node3d",
-            "Sprite2d",
-            "Sprite3d",
             "Line2d",
             "Line3d",
             "Triangle2d",

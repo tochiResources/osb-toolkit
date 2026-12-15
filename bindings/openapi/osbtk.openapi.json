@@ -5925,38 +5925,6 @@
         "summary": "Create a 2D group node for a scene with an optional layer and name."
       }
     },
-    "/bridge/Scene2d.createSprite": {
-      "post": {
-        "tags": [
-          "Scene2d"
-        ],
-        "description": "Create a 2D sprite node for a scene with a texture path, origin and optional position.",
-        "operationId": "Scene2d.createSprite",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene2dCreateSpriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "A new sprite node",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create a 2D sprite node for a scene with a texture path, origin and optional position."
-      }
-    },
     "/bridge/Scene2d.generate": {
       "post": {
         "tags": [
@@ -6181,38 +6149,6 @@
         "summary": "Create an empty 3D group node for a scene with optional layer and name."
       }
     },
-    "/bridge/Scene3d.createSprite": {
-      "post": {
-        "tags": [
-          "Scene3d"
-        ],
-        "description": "Create a 3D sprite node for a scene with a texture path and optional origin.",
-        "operationId": "Scene3d.createSprite",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene3dCreateSpriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "A new 3D sprite node",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create a 3D sprite node for a scene with a texture path and optional origin."
-      }
-    },
     "/bridge/Scene3d.createTriangle": {
       "post": {
         "tags": [
@@ -6307,70 +6243,6 @@
           }
         },
         "summary": "Return the 3D scene's keyframed time span."
-      }
-    },
-    "/bridge/Sprite2d.create": {
-      "post": {
-        "tags": [
-          "Sprite2d"
-        ],
-        "description": "Create a 2D sprite node with a texture path, origin and optional position.",
-        "operationId": "Sprite2d.create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene2dCreateSpriteRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "A new 2D sprite node",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create a 2D sprite node with a texture path, origin and optional position."
-      }
-    },
-    "/bridge/Sprite3d.create": {
-      "post": {
-        "tags": [
-          "Sprite3d"
-        ],
-        "description": "Create a 3D sprite node with a texture path, origin and optional additive flag.",
-        "operationId": "Sprite3d.create",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Sprite3dCreateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "A new 3D sprite node",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create a 3D sprite node with a texture path, origin and optional additive flag."
       }
     },
     "/bridge/Subdivision.sprite": {
@@ -21256,31 +21128,6 @@
           }
         }
       },
-      "Scene2dCreateSpriteRequest": {
-        "type": "object",
-        "description": "A `Scene2d.createSprite` request: a sprite leaf.",
-        "required": [
-          "texturePath",
-          "origin"
-        ],
-        "properties": {
-          "additive": {
-            "type": [
-              "boolean",
-              "null"
-            ],
-            "description": "Whether the sprite composites additively."
-          },
-          "origin": {
-            "$ref": "#/components/schemas/OsbOrigin",
-            "description": "The sprite anchor origin."
-          },
-          "texturePath": {
-            "type": "string",
-            "description": "The texture path (relative to the mapset)."
-          }
-        }
-      },
       "Scene2dGenerateRequest": {
         "type": "object",
         "description": "A `Scene2d.generate` request: a plain 2D scene.",
@@ -21389,35 +21236,6 @@
           "scene": {
             "$ref": "#/components/schemas/Scene3dInput",
             "description": "The scene to update."
-          }
-        }
-      },
-      "Scene3dCreateSpriteRequest": {
-        "type": "object",
-        "description": "A `Scene3d.createSprite` request: a sprite node.",
-        "required": [
-          "texturePath"
-        ],
-        "properties": {
-          "additive": {
-            "type": [
-              "boolean",
-              "null"
-            ],
-            "description": "Whether the sprite composites additively."
-          },
-          "origin": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32",
-            "description": "The sprite anchor origin id (`0..8`).",
-            "minimum": 0
-          },
-          "texturePath": {
-            "type": "string",
-            "description": "The sprite texture path."
           }
         }
       },
@@ -21949,35 +21767,6 @@
           "texturePath": {
             "type": "string",
             "description": "The texture path (relative to the mapset)."
-          }
-        }
-      },
-      "Sprite3dCreateRequest": {
-        "type": "object",
-        "description": "Create a 3D sprite node with a texture path, origin and optional additive flag.",
-        "required": [
-          "texturePath"
-        ],
-        "properties": {
-          "additive": {
-            "type": [
-              "boolean",
-              "null"
-            ],
-            "description": "Whether the sprite composites additively."
-          },
-          "origin": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32",
-            "description": "The sprite anchor origin id (`0..8`).",
-            "minimum": 0
-          },
-          "texturePath": {
-            "type": "string",
-            "description": "The sprite texture path."
           }
         }
       },

@@ -633,17 +633,6 @@ pub struct Scene2dCreateNodeOptions {
     pub name: Option<String>,
 }
 
-/// A `Scene2d.createSprite` request: a sprite leaf.
-#[derive(Clone, Debug)]
-pub struct Scene2dCreateSpriteOptions {
-    /// The sprite anchor origin.
-    pub origin: models::OsbOrigin,
-    /// The texture path (relative to the mapset).
-    pub texture_path: String,
-    /// Whether the sprite composites additively.
-    pub additive: Option<bool>,
-}
-
 /// A `Scene2d.generate` request: a plain 2D scene.
 #[derive(Clone, Debug)]
 pub struct Scene2dGenerateOptions {
@@ -665,17 +654,6 @@ pub struct Scene3dAddChildOptions {
     pub child: models::Node3dInput,
     /// The scene to update.
     pub scene: models::Scene3dInput,
-}
-
-/// A `Scene3d.createSprite` request: a sprite node.
-#[derive(Clone, Debug)]
-pub struct Scene3dCreateSpriteOptions {
-    /// The sprite texture path.
-    pub texture_path: String,
-    /// Whether the sprite composites additively.
-    pub additive: Option<bool>,
-    /// The sprite anchor origin id (`0..8`).
-    pub origin: Option<i32>,
 }
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -1175,18 +1153,6 @@ impl Scene2d {
         })
     }
 
-    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
-    pub fn create_sprite(
-        &self,
-        options: Scene2dCreateSpriteOptions,
-    ) -> Result<models::Node2dInput, Error> {
-        crate::Client::scene2d_create_sprite(models::Scene2dCreateSpriteRequest {
-            additive: Some(options.additive),
-            origin: options.origin,
-            texture_path: options.texture_path,
-        })
-    }
-
     /// Bake a 2D scene of animated nodes into a storyboard model.
     pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
         crate::Client::generate_scene2d(options.input)
@@ -1223,18 +1189,6 @@ impl Scene3d {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
             name: options.name.map(Some),
-        })
-    }
-
-    /// Create a 3D sprite node for a scene with a texture path and optional origin.
-    pub fn create_sprite(
-        &self,
-        options: Scene3dCreateSpriteOptions,
-    ) -> Result<models::Node3dInput, Error> {
-        crate::Client::scene3d_create_sprite(models::Scene3dCreateSpriteRequest {
-            additive: Some(options.additive),
-            origin: Some(options.origin),
-            texture_path: options.texture_path,
         })
     }
 

@@ -3968,27 +3968,6 @@ public sealed class Scene2dCreateNodeOptions
 }
 
 /// <summary>
-/// A `Scene2d.createSprite` request: a sprite leaf.
-/// </summary>
-public sealed class Scene2dCreateSpriteOptions
-{
-    /// <summary>
-    /// Whether the sprite composites additively.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The sprite anchor origin.
-    /// </summary>
-    public OsbOrigin Origin { get; set; }
-
-    /// <summary>
-    /// The texture path (relative to the mapset).
-    /// </summary>
-    public string TexturePath { get; set; }
-}
-
-/// <summary>
 /// A `Scene2d.generate` request: a plain 2D scene.
 /// </summary>
 public sealed class Scene2dGenerateOptions
@@ -4024,27 +4003,6 @@ public sealed class Scene3dAddChildOptions
     /// The scene to update.
     /// </summary>
     public Scene3dInput Scene { get; set; }
-}
-
-/// <summary>
-/// A `Scene3d.createSprite` request: a sprite node.
-/// </summary>
-public sealed class Scene3dCreateSpriteOptions
-{
-    /// <summary>
-    /// Whether the sprite composites additively.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The sprite anchor origin id (`0..8`).
-    /// </summary>
-    public int? Origin { get; set; }
-
-    /// <summary>
-    /// The sprite texture path.
-    /// </summary>
-    public string TexturePath { get; set; }
 }
 
 /// <summary>
@@ -4105,27 +4063,6 @@ public sealed class SimplifyOptions
     /// The maximum deviation to allow.
     /// </summary>
     public double Tolerance { get; set; }
-}
-
-/// <summary>
-/// Create a 3D sprite node with a texture path, origin and optional additive flag.
-/// </summary>
-public sealed class Sprite3dCreateOptions
-{
-    /// <summary>
-    /// Whether the sprite composites additively.
-    /// </summary>
-    public bool? Additive { get; set; }
-
-    /// <summary>
-    /// The sprite anchor origin id (`0..8`).
-    /// </summary>
-    public int? Origin { get; set; }
-
-    /// <summary>
-    /// The sprite texture path.
-    /// </summary>
-    public string TexturePath { get; set; }
 }
 
 /// <summary>

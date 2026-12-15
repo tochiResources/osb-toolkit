@@ -3,14 +3,17 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/scene2d.ts
 
-import { OsbOrigin, osb } from '@tochii/osb-sdk-js';
+import { OsbOrigin, SceneKind, osb } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const root = await osb.scene2d.createNode({ layer: 'Foreground', name: 'root' });
-  const sprite = await osb.scene2d.createSprite({
-    texturePath: 'sb/dot.png',
-    origin: OsbOrigin.Centre,
-  });
+  const sprite = (
+    await osb.generator.createSprite({
+      dimension: SceneKind.Scene2d,
+      texturePath: 'sb/dot.png',
+      origin: OsbOrigin.Centre,
+    })
+  ).node2d!;
   const camera = await osb.scene2d.createCamera();
   const line = await osb.line2d.create({
     texturePath: 'sb/line.png',

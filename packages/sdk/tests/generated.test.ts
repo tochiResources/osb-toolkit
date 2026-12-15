@@ -50,7 +50,7 @@ describe('generated OpenAPI documentation', () => {
     .filter((operation): operation is OpenApiOperation => Boolean(operation));
 
   it('gives every operation a dedicated contextual description', () => {
-    expect(operations).toHaveLength(343);
+    expect(operations).toHaveLength(339);
     const missing = operations
       .filter(operation => !operation.description?.trim())
       .map(op => op.operationId);
@@ -69,6 +69,40 @@ describe('generated OpenAPI documentation', () => {
       operation.operationId.startsWith('Group.')
     );
     expect(groupOperations).toHaveLength(25);
+  });
+
+  it('only exposes sprite creation through generators, layers and sprite groups', () => {
+    const ids = new Set(operations.map(operation => operation.operationId));
+    for (const allowed of [
+      'Generator.createSprite',
+      'Layer.createSprite',
+      'Layer.createAnimation',
+      'Group.createSprite',
+      'Group.createAnimation',
+    ]) {
+      expect(ids.has(allowed), `${allowed} should be available`).toBe(true);
+    }
+    for (const removed of [
+      'Scene2d.createSprite',
+      'Scene3d.createSprite',
+      'Sprite2d.create',
+      'Sprite3d.create',
+    ]) {
+      expect(ids.has(removed), `${removed} should not be available`).toBe(false);
+    }
+    const creators = operations
+      .filter(operation => /\.create(?:Sprite|Animation)$/.test(operation.operationId))
+      .map(operation => operation.operationId)
+      .sort();
+    expect(creators).toEqual(
+      [
+        'Generator.createSprite',
+        'Group.createAnimation',
+        'Group.createSprite',
+        'Layer.createAnimation',
+        'Layer.createSprite',
+      ].sort()
+    );
   });
 
   it('gives every operation a contextual return description', () => {

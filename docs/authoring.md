@@ -101,14 +101,20 @@ with each SDK's `Parsing` and `Optimize` clients.
 
 ## Scene values
 
-Scenes are values and bake themselves:
+Scenes are values and bake themselves. Generators, layers and groups are the
+only places that create sprites: the generator creates scene sprite nodes, while
+layers and groups create storyboard sprites.
 
 ```ts
-const sprite = await osb.scene2d.createSprite({
-  texturePath: 'sb/dot.png',
-  origin: OsbOrigin.Centre,
-});
-const scene = await osb.scene2d.addChild(sprite, { root: { name: 'root' } });
+const root = await osb.scene2d.createNode({ name: 'root' });
+const sprite = (
+  await osb.generator.createSprite({
+    dimension: SceneKind.Scene2d,
+    texturePath: 'sb/dot.png',
+    origin: OsbOrigin.Centre,
+  })
+).node2d!;
+const scene = await osb.scene2d.addChild(sprite, { root });
 const storyboard = await osb.scene2d.generate(scene); // Storyboard model
 ```
 
@@ -118,15 +124,23 @@ to two filled sprites, and `Mesh2d` to one or two sprites per face (honouring
 material names). Their factories are `Line2d.create`, `Triangle2d.create` and
 `Mesh2d.create` on the same entry point as the scene clients.
 
-`Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
-`createTriangle`, `createMesh`, `createCamera`, `addChild`, `timeRange` and
-`generate`. The 3D value classes expose their factories directly:
+`Scene3d` mirrors this with `createNode`, `createLine`, `createTriangle`,
+`createMesh`, `createCamera`, `addChild`, `timeRange` and `generate`; scene
+sprite nodes come from `Generator.createSprite` with `dimension:
+SceneKind.Scene3d`:
 
 ```ts
-const sprite = await Sprite3d.create({ texturePath: 'sb/dot.png', origin: 4 });
-const node = await Node3d.create({ name: 'root' });
-const scene = await Generator.generateScene({
-  scene3d: { nodes: [await Node3d.addChild(sprite, node)], camera: {} },
+const sprite = (
+  await osb.generator.createSprite({
+    dimension: SceneKind.Scene3d,
+    texturePath: 'sb/dot.png',
+    origin3d: 4,
+  })
+).node3d!;
+const node = (await osb.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' }))
+  .node3d!;
+const scene = await osb.generator.generateScene({
+  scene3d: { nodes: [await osb.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
 });
 ```
 

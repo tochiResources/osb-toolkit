@@ -1921,16 +1921,6 @@ class Scene2dCreateNodeOptions:
     name: Optional[str] = None
 
 @dataclass
-class Scene2dCreateSpriteOptions:
-    """A `Scene2d.createSprite` request: a sprite leaf."""
-    # The sprite anchor origin.
-    origin: OsbOrigin
-    # The texture path (relative to the mapset).
-    texturePath: str
-    # Whether the sprite composites additively.
-    additive: Optional[bool] = None
-
-@dataclass
 class Scene2dGenerateOptions:
     """A `Scene2d.generate` request: a plain 2D scene."""
     # The 2D scene.
@@ -1949,16 +1939,6 @@ class Scene3dAddChildOptions:
     child: Node3dInput
     # The scene to update.
     scene: Scene3dInput
-
-@dataclass
-class Scene3dCreateSpriteOptions:
-    """A `Scene3d.createSprite` request: a sprite node."""
-    # The sprite texture path.
-    texturePath: str
-    # Whether the sprite composites additively.
-    additive: Optional[bool] = None
-    # The sprite anchor origin id (`0..8`).
-    origin: Optional[int] = None
 
 @dataclass
 class Scene3dGenerateOptions:
@@ -1991,16 +1971,6 @@ class SimplifyOptions:
     points: List[Vector2]
     # The maximum deviation to allow.
     tolerance: float
-
-@dataclass
-class Sprite3dCreateOptions:
-    """Create a 3D sprite node with a texture path, origin and optional additive flag."""
-    # The sprite texture path.
-    texturePath: str
-    # Whether the sprite composites additively.
-    additive: Optional[bool] = None
-    # The sprite anchor origin id (`0..8`).
-    origin: Optional[int] = None
 
 @dataclass
 class SpriteBoundsOptions:

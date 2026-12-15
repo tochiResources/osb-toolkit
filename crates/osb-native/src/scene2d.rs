@@ -33,23 +33,6 @@ pub fn create_node(value: &Value) -> String {
     to_json(&Value::Object(node))
 }
 
-/// `Scene2d.createSprite`: a sprite leaf wrapped in a node.
-pub fn create_sprite(value: &Value) -> String {
-    let Some(texture) = value.get("texturePath").and_then(Value::as_str) else {
-        return error_json("Scene2d.createSprite requires `texturePath`");
-    };
-    let Some(origin) = value.get("origin").filter(|origin| !origin.is_null()) else {
-        return error_json("Scene2d.createSprite requires `origin`");
-    };
-    let mut sprite = serde_json::Map::new();
-    sprite.insert("texturePath".to_string(), json!(texture));
-    sprite.insert("origin".to_string(), origin.clone());
-    if let Some(additive) = value.get("additive").filter(|additive| !additive.is_null()) {
-        sprite.insert("additive".to_string(), additive.clone());
-    }
-    to_json(&json!({ "sprite": Value::Object(sprite) }))
-}
-
 /// `Scene2d.addChild`: append a child to the scene's root node.
 pub fn add_child(value: &Value) -> String {
     let Some(scene) = value.get("scene") else {

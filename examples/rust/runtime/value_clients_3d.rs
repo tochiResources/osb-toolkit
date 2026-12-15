@@ -3,10 +3,12 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_3d
 
-use osb_sdk::models::{BakeOptionsInput, Camera3dInput, Keyframe3, OsbLayer, Scene3dInput};
+use osb_sdk::models::{
+    BakeOptionsInput, Camera3dInput, Keyframe3, Node3dInput, Node3dKind, OsbLayer, Scene3dInput,
+};
 use osb_sdk::osb_client::{
-    Client, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dCreateSpriteOptions,
-    Scene3dGenerateOptions, Scene3dTimeRangeOptions,
+    Client, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions,
+    Scene3dTimeRangeOptions,
 };
 use serde_json::json;
 
@@ -17,11 +19,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
-    let sprite = client.scene3d.create_sprite(Scene3dCreateSpriteOptions {
-        texture_path: "sb/dot.png".to_string(),
-        origin: Some(4),
-        additive: Some(false),
-    })?;
+    let sprite = Node3dInput {
+        kind: Some(Some(Node3dKind::Sprite)),
+        sprite: Some("sb/dot.png".to_string()),
+        origin: Some(Some(4)),
+        additive: Some(Some(false)),
+        ..Default::default()
+    };
 
     let scene = client.scene3d.add_child(Scene3dAddChildOptions {
         child: node,

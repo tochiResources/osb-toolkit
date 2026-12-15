@@ -13,40 +13,42 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import STATELESS
 
+from osbtk.api.generator_api import GeneratorAPI
 from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.node2d_api import Node2dAPI
 from osbtk.api.object2d_api import Object2dAPI
-from osbtk.api.sprite2d_api import Sprite2dAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
 from osbtk.client import (
+    Generator as GeneratorClient,
     Line2d,
     Mesh2d,
     Node2d,
     Object2d,
-    Sprite2d,
     Triangle2d,
 )
 from osbtk.client.options import (
+    GeneratorSpriteCreateOptions,
     Line2dCreateOptions,
     Mesh2dCreateOptions,
     Node2dAddChildOptions,
     Node2dCreateOptions,
     Node2dTimeRangeOptions,
     Object2dStateOptions,
-    Scene2dCreateSpriteOptions,
     Triangle2dCreateOptions,
 )
-from osbtk.models import OsbLayer, OsbOrigin
+from osbtk.models import OsbLayer, OsbOrigin, SceneKind
 
 
 def main() -> None:
-    sprite2d = Sprite2d(Sprite2dAPI(STATELESS)).create(
-        Scene2dCreateSpriteOptions(
+    generator = GeneratorClient(GeneratorAPI(STATELESS))
+    sprite2d = generator.create_sprite(
+        GeneratorSpriteCreateOptions(
+            dimension=SceneKind.SCENE2D,
             texturePath="sb/dot.png",
             origin=OsbOrigin.CENTRE,
         )
-    )
+    ).node2d
     triangle2d = Triangle2d(Triangle2dAPI(STATELESS)).create(
         Triangle2dCreateOptions(
             texturePath="sb/tri.png",

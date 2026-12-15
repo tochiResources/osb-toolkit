@@ -529,13 +529,16 @@ public class SdkTests
     public void BakesATyped2dScene()
     {
         Node2dInput root = Entry.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
-        Node2dInput sprite = Entry.Scene2d.CreateSprite(
-            new Scene2dCreateSpriteOptions
-            {
-                Origin = OsbOrigin.Centre,
-                TexturePath = "sb/dot.png",
-            }
-        );
+        Node2dInput sprite = Entry.GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene2d,
+                    Origin = OsbOrigin.Centre,
+                    TexturePath = "sb/dot.png",
+                }
+            )
+            .Node2d!;
         Scene2dInput withSprite = Entry.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
         Node2dInput line = Entry.Line2d.Create(
             new Line2dCreateOptions
@@ -609,9 +612,16 @@ public class SdkTests
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
         Node3dInput node = Entry.Scene3d.CreateNode();
-        Node3dInput sprite = Entry.Scene3d.CreateSprite(
-            new Scene3dCreateSpriteOptions { TexturePath = "sb/dot.png", Origin = 4 }
-        );
+        Node3dInput sprite = Entry.GeneratorClient
+            .CreateSprite(
+                new GeneratorSpriteCreateOptions
+                {
+                    Dimension = SceneKind.Scene3d,
+                    TexturePath = "sb/dot.png",
+                    Origin3d = 4,
+                }
+            )
+            .Node3d!;
         Scene3dInput scene = new(
             nodes: [sprite],
             camera: new Camera3dInput(position: [new Keyframe3(time: 0, value: [0, 0, 5])]),

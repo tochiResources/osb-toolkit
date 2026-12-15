@@ -23,6 +23,7 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     EasingStretchEasingOptions,
+    GeneratorSpriteCreateOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -43,6 +44,7 @@ from osbtk.models import (
     RgbaColor,
     Scene2dInput,
     Scene3dInput,
+    SceneKind,
     Sprite2dInput,
     Shape,
     ShapeKind,
@@ -320,7 +322,13 @@ class SdkTests(unittest.TestCase):
 
     def test_bakes_a_typed_2d_scene(self) -> None:
         root = osb.scene2d.create_node(None, "root")
-        sprite = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/dot.png")
+        sprite = osb.generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE2D,
+                texturePath="sb/dot.png",
+                origin=OsbOrigin.CENTRE,
+            )
+        ).node2d
         line = osb.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
         self.assertIsNotNone(line.line)
         triangle = osb.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)
@@ -338,9 +346,20 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(4, sum(len(layer.sprites) for layer in storyboard.layers))
 
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
-        leaf = osb.scene2d.create_sprite(OsbOrigin.CENTRE, "sb/2d.png")
+        leaf = osb.generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE2D,
+                texturePath="sb/2d.png",
+                origin=OsbOrigin.CENTRE,
+            )
+        ).node2d
         subtree = osb.scene2d.add_child(leaf, Scene2dInput(root=osb.scene2d.create_node(None, "root")))
-        node = osb.scene3d.create_sprite("sb/3d.png")
+        node = osb.generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE3D,
+                texturePath="sb/3d.png",
+            )
+        ).node3d
         node.scene2d = subtree
         scene = osb.scene3d.add_child(node, Scene3dInput(nodes=[]))
         self.assertIsNotNone(osb.scene3d.time_range(scene))

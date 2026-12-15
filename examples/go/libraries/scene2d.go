@@ -27,7 +27,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Scene2dCreateSpriteOptions{TexturePath: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE})
+	sprite, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{Dimension: osbtk.SCENEKIND_SCENE2D, TexturePath: "sb/dot.png", Origin: shared.Ptr(osbtk.OSBORIGIN_CENTRE)})
 	if err != nil {
 		panic(err)
 	}
@@ -47,7 +47,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: *sprite, Scene: osbtk.Scene2dInput{Root: root}})
+	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: sprite.GetNode2d(), Scene: osbtk.Scene2dInput{Root: root}})
 	if err != nil {
 		panic(err)
 	}
