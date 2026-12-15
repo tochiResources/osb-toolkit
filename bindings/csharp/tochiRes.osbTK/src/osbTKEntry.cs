@@ -6,7 +6,7 @@ using NativeFacade = global::tochiRes.osbTK.Native.osb;
 namespace tochiRes.osbTK;
 
 /// <summary>
-/// The osb SDK entry point. The clean generated clients are the primary surface;
+/// The osb SDK entry point. The OsbClient generated clients are the primary surface;
 /// the hand-written pieces are only the domain conveniences the contract cannot
 /// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.Runtime"/>,
 /// its parsing helpers and the 2D command helpers), <see cref="Storyboarding3d"/>
@@ -40,7 +40,7 @@ public static partial class osb
     public static Client.Runtime.Audio Audio { get; } =
         new(new AudioAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
-    /// <summary>The clean `Helpers` client; the <see cref="Helpers"/> facade stays available.</summary>
+    /// <summary>The OsbClient `Helpers` client; the <see cref="Helpers"/> facade stays available.</summary>
     public static Client.Runtime.Helpers HelpersClient { get; } =
         new(new HelpersAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
@@ -92,7 +92,7 @@ public static partial class osb
     public static Client.Runtime.Mesh2d Mesh2d { get; } =
         new(new Mesh2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
-    /// <summary>The generated clean Generator client.</summary>
+    /// <summary>The generated OsbClient Generator client.</summary>
     public static Client.Runtime.Generator GeneratorClient { get; } =
         new(new GeneratorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 

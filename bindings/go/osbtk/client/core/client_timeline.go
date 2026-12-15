@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Timeline is the clean high-level client.
+// Timeline is the OsbClient high-level client.
 type Timeline struct {
 	api *osbtk.TimelineService
 }
 
-// NewTimeline creates a Timeline clean client.
+// NewTimeline creates a Timeline OsbClient.
 func NewTimeline(api *osbtk.TimelineService) *Timeline {
 	return &Timeline{api: api}
 }
@@ -30,7 +30,7 @@ func IsTimeline(value any) bool {
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.add helper result
-func (c *Timeline) Add(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Add(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -81,7 +81,7 @@ func (c *Timeline) Add(ctx context.Context, options clean.TimelineOptions) (any,
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.allClips helper result
-func (c *Timeline) AllClips(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) AllClips(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -132,7 +132,7 @@ func (c *Timeline) AllClips(ctx context.Context, options clean.TimelineOptions) 
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The timeline helper result
-func (c *Timeline) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Timeline) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -150,7 +150,7 @@ func (c *Timeline) Call(ctx context.Context, options clean.HelperOptions) (any, 
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.childCount helper result
-func (c *Timeline) ChildCount(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) ChildCount(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -201,7 +201,7 @@ func (c *Timeline) ChildCount(ctx context.Context, options clean.TimelineOptions
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.clipCount helper result
-func (c *Timeline) ClipCount(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) ClipCount(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -252,7 +252,7 @@ func (c *Timeline) ClipCount(ctx context.Context, options clean.TimelineOptions)
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.duration helper result
-func (c *Timeline) Duration(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Duration(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -303,7 +303,7 @@ func (c *Timeline) Duration(ctx context.Context, options clean.TimelineOptions) 
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.flush helper result
-func (c *Timeline) Flush(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Flush(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -354,7 +354,7 @@ func (c *Timeline) Flush(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.group helper result
-func (c *Timeline) Group(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Group(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -405,7 +405,7 @@ func (c *Timeline) Group(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.merge helper result
-func (c *Timeline) Merge(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Merge(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -456,7 +456,7 @@ func (c *Timeline) Merge(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.new helper result
-func (c *Timeline) New(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) New(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -507,7 +507,7 @@ func (c *Timeline) New(ctx context.Context, options clean.TimelineOptions) (any,
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.repeat helper result
-func (c *Timeline) Repeat(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Repeat(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -558,7 +558,7 @@ func (c *Timeline) Repeat(ctx context.Context, options clean.TimelineOptions) (a
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.reverse helper result
-func (c *Timeline) Reverse(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Reverse(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -609,7 +609,7 @@ func (c *Timeline) Reverse(ctx context.Context, options clean.TimelineOptions) (
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.scale helper result
-func (c *Timeline) Scale(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Scale(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -660,7 +660,7 @@ func (c *Timeline) Scale(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.shift helper result
-func (c *Timeline) Shift(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Shift(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -711,7 +711,7 @@ func (c *Timeline) Shift(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.slice helper result
-func (c *Timeline) Slice(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Slice(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -762,7 +762,7 @@ func (c *Timeline) Slice(ctx context.Context, options clean.TimelineOptions) (an
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.stagger helper result
-func (c *Timeline) Stagger(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) Stagger(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -813,7 +813,7 @@ func (c *Timeline) Stagger(ctx context.Context, options clean.TimelineOptions) (
 // options: A timeline helper's typed input.
 //
 // returns: The Timeline.timeRange helper result
-func (c *Timeline) TimeRange(ctx context.Context, options clean.TimelineOptions) (any, *http.Response, error) {
+func (c *Timeline) TimeRange(ctx context.Context, options osbClient.TimelineOptions) (any, *http.Response, error) {
 	body := osbtk.NewTimelineRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)

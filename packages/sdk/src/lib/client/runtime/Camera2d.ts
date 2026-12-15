@@ -5,7 +5,7 @@ import type { Camera2dStateOptions } from '../options';
 import { isCamera2dStateOptions } from '../options';
 
 /**
- * The clean `Camera2d` client.
+ * The osbClient `Camera2d` client.
  */
 export class Camera2d {
     /**

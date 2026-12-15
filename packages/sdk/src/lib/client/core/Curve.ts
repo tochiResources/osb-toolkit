@@ -10,7 +10,7 @@ import type { ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptio
 import { isArcOptions, isBooleanOptions, isCurveDistanceOptions, isCurveOffsetOptions, isCurveOptions, isCurvePointOptions, isCurveSampleOptions, isEllipseOptions, isFitOptions, isLineIntersectOptions, isStrokeOptions } from '../options';
 
 /**
- * The clean `Curve` client.
+ * The osbClient `Curve` client.
  */
 export class Curve {
     /**

@@ -8,7 +8,7 @@ import type { ExportOsbOptions, ExportStoryboardOptions, OptimizeOptions, Optimi
 import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOptions, isOptimizeOsuOptions, isOptimizeStoryboardOptions } from '../options';
 
 /**
- * The clean `Optimize` client.
+ * The osbClient `Optimize` client.
  */
 export class Optimize {
     /**

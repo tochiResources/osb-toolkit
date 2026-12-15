@@ -12,13 +12,13 @@ import moe.tochi.osbtk.client.OriginHelperOptions;
 import java.util.List;
 
 /**
- * The clean `Origin` client.
+ * The OsbClient `Origin` client.
  */
 public final class Origin {
     private final OriginAPI api;
 
     /**
-     * Creates a Origin clean client.
+     * Creates a Origin OsbClient.
      *
      * @param api the Origin API
      */

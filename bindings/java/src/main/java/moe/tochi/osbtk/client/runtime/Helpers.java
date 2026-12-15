@@ -7,13 +7,13 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The clean `Helpers` client.
+ * The OsbClient `Helpers` client.
  */
 public final class Helpers {
     private final HelpersAPI api;
 
     /**
-     * Creates a Helpers clean client.
+     * Creates a Helpers OsbClient.
      *
      * @param api the Helpers API
      */

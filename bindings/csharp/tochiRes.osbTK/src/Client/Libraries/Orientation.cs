@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Orientation` client.
+/// The OsbClient `Orientation` client.
 /// </summary>
 public sealed class Orientation
 {

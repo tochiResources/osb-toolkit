@@ -9,7 +9,7 @@ import type { Camera3dCreateOptions, Camera3dLinearizeZOptions, Camera3dOpacityA
 import { isCamera3dCreateOptions, isCamera3dLinearizeZOptions, isCamera3dOpacityAtOptions, isCamera3dStateOptions, isCamera3dToScreenSpaceOptions } from '../options';
 
 /**
- * The clean `Camera3d` client.
+ * The osbClient `Camera3d` client.
  */
 export class Camera3d {
     /**

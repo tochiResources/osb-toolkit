@@ -1,4 +1,4 @@
-> Clean SDK type: `ColorOptions` ([`Color`](../core/Color.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `ColorOptions` ([`Color`](../core/Color.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # ColorRequest
 ## Properties

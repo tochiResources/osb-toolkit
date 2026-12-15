@@ -3,7 +3,7 @@ import type { HelperOptions, KeyframeOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Keyframe` client.
+ * The osbClient `Keyframe` client.
  */
 export class Keyframe {
     /**

@@ -1,4 +1,4 @@
-> Clean SDK type: `CommandHelperOptions` ([`Command`](../core/Command.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `CommandHelperOptions` ([`Command`](../core/Command.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # CommandHelperRequest
 ## Properties

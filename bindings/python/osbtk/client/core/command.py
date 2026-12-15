@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Command:
-    """The clean `Command` client."""
+    """The osb_client `Command` client."""
 
     def __init__(self, api: CommandAPI) -> None:
         """Binds this client to its generated API client."""

@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `Vector2 | null`.
+> osbClient SDKs unwrap this result to `Vector2 | null`.
 
 # OptionalPointResult
 ## Properties

@@ -14,13 +14,13 @@ import moe.tochi.osbtk.client.Node2dTimeRangeOptions;
 import java.util.List;
 
 /**
- * The clean `Node2d` client.
+ * The OsbClient `Node2d` client.
  */
 public final class Node2d {
     private final Node2dAPI api;
 
     /**
-     * Creates a Node2d clean client.
+     * Creates a Node2d OsbClient.
      *
      * @param api the Node2d API
      */

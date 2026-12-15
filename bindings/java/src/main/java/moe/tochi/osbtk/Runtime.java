@@ -47,7 +47,7 @@ public final class Runtime implements AutoCloseable {
         this.audio = new moe.tochi.osbtk.client.runtime.Audio(new AudioAPI(apiClient));
     }
 
-    /** The clean generator client bound to this runtime. */
+    /** The OsbClient generator client bound to this runtime. */
     public moe.tochi.osbtk.client.runtime.Generator generator() {
         return generator;
     }
@@ -62,7 +62,7 @@ public final class Runtime implements AutoCloseable {
         return sprite;
     }
 
-    /** The clean audio client bound to this runtime. */
+    /** The OsbClient audio client bound to this runtime. */
     public moe.tochi.osbtk.client.runtime.Audio audio() {
         return audio;
     }

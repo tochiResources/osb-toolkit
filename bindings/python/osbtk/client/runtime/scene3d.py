@@ -23,7 +23,7 @@ from typing import overload
 
 
 class Scene3d:
-    """The clean `Scene3d` client."""
+    """The osb_client `Scene3d` client."""
 
     def __init__(self, api: Scene3dAPI) -> None:
         """Binds this client to its generated API client."""

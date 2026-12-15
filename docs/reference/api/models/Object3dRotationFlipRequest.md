@@ -1,4 +1,4 @@
-> Clean SDK type: `Object3dRotationFlipOptions` ([`Object3d`](../runtime/Object3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Object3dRotationFlipOptions` ([`Object3d`](../runtime/Object3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Object3dRotationFlipRequest
 ## Properties

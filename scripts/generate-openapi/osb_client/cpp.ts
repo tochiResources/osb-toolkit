@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { root } from '../shared';
 import {
-  cleanResultInfo,
+  osbClientResultInfo,
   isBindingProperty,
   operationSummary,
   optionFor,
@@ -13,8 +13,8 @@ import {
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
 
-/** The stateless tags that get a clean C++ client. */
-const cppCleanTags = [
+/** The stateless tags that get an osb_client C++ client. */
+const cppOsbClientTags = [
   'Core',
   'Curve',
   'Parsing',
@@ -56,8 +56,8 @@ const cppCleanTags = [
   'Helpers',
 ] as const;
 
-/** The tags whose original hand-written C++ clean clients wrapped `osbtk_sdk.hpp`. */
-const cppLegacyCleanTags = new Set([
+/** The tags whose original hand-written C++ osb_client clients wrapped `osbtk_sdk.hpp`. */
+const cppLegacyOsbClientTags = new Set([
   'Core',
   'Curve',
   'Parsing',
@@ -523,7 +523,7 @@ function cppIdentifier(name: string): string {
   return CPC_RESERVED.has(name) ? `${name}_` : name;
 }
 
-/** Generated model names that collide with clean client class names. */
+/** Generated model names that collide with osb_client class names. */
 const cppModelAliases = new Map([
   ['Beatmap', 'BeatmapModel'],
   ['ControlPoint', 'ControlPointModel'],
@@ -741,7 +741,7 @@ function encodeLegacyValue(type: string, expression: string, raw: boolean): stri
       false
     )}; })`;
   }
-  throw new Error(`clean (cpp): cannot serialize legacy field type ${type}`);
+  throw new Error(`osb_client (cpp): cannot serialize legacy field type ${type}`);
 }
 
 function emitLegacySerializer(option: OptionModel, fields: CppField[]): string {
@@ -995,7 +995,7 @@ function emitOptions(
 
 function cppResultType(tag: string, op: Operation): string {
   if (tag === 'Core' && op.name === 'lineIntersect') return 'Json';
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
@@ -1198,7 +1198,7 @@ function cppBody(tag: string, op: Operation): string {
     case 'Scene3d.timeRange':
       return 'return detail::call(*library_, "Scene3d.timeRange", "{\\"scene\\":" + options.scene_json + "}");';
     default:
-      throw new Error(`clean (cpp): no body for ${key}`);
+      throw new Error(`osb_client (cpp): no body for ${key}`);
   }
 }
 
@@ -1312,7 +1312,7 @@ function cppRuntimeBody(tag: string, op: Operation): string {
     case 'Sprite.stateAt':
       return 'return sdk::parse_state(runtime_->exec("Sprite.stateAt", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"time\\":" + sdk::detail::number(options.time) + "}"));';
     default:
-      throw new Error(`clean (cpp): no runtime body for ${key}`);
+      throw new Error(`osb_client (cpp): no runtime body for ${key}`);
   }
 }
 
@@ -1334,7 +1334,7 @@ function cppConstructor(tag: string): string {
     case 'Scene3d':
       return '    /// Binds the client to a stateless library.\n    explicit Scene3d(const Library& library) : library_(&library) {}';
     default:
-      if (cppLegacyCleanTags.has(tag)) {
+      if (cppLegacyOsbClientTags.has(tag)) {
         return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library), impl_(library) {}`;
       }
       return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library) {}`;
@@ -1358,7 +1358,7 @@ function cppPrivateMembers(tag: string): string {
     case 'Scene3d':
       return '    const Library* library_;';
     default:
-      if (cppLegacyCleanTags.has(tag))
+      if (cppLegacyOsbClientTags.has(tag))
         return `    const Library* library_;\n    sdk::${tag} impl_;`;
       return '    const Library* library_;';
   }
@@ -1373,7 +1373,7 @@ function genericResult(tag: string, op: Operation, callExpression: string): stri
   if (result === 'sdk::Vector2') return `return sdk::parse_vec2(${callExpression});`;
   if (result === 'sdk::PointList') return `return detail::parse_points(${callExpression});`;
   if (result === 'std::string') return `return ${callExpression}.at("value").string();`;
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   const property = info.property ?? 'value';
   switch (info.kind) {
     case 'bool':
@@ -1397,7 +1397,7 @@ function genericOptionBody(option: OptionModel | undefined): string {
   return (option?.properties.length ?? 0) > 0 ? 'request_json(options)' : '"{}"';
 }
 
-function genericCleanBody(tag: string, op: Operation, option: OptionModel | undefined): string {
+function genericOsbClientBody(tag: string, op: Operation, option: OptionModel | undefined): string {
   const callExpression =
     tag === 'Audio' &&
     (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
@@ -1456,7 +1456,7 @@ function cppMethod(tag: string, op: Operation, option: OptionModel | undefined):
   try {
     body = cppBody(tag, op);
   } catch {
-    body = genericCleanBody(tag, op, option);
+    body = genericOsbClientBody(tag, op, option);
   }
   const doc = op.description
     ? `${op.description
@@ -1475,17 +1475,17 @@ function emitClass(tag: string, operations: Operation[], contract: Contract): st
   const methods = operations.map(op => cppMethod(tag, op, optionFor(contract, op))).join('\n\n');
   const doc =
     tag === 'Core'
-      ? '/// The clean non-runtime `Core` client: version, parsers, easing and math.\n'
-      : `/// The clean \`${tag}\` client.\n`;
+      ? '/// The osb_client non-runtime `Core` client: version, parsers, easing and math.\n'
+      : `/// The osb_client \`${tag}\` client.\n`;
   return `${doc}class ${className} {\npublic:\n${cppConstructor(tag)}\n\n${methods}\n\nprivate:\n${cppPrivateMembers(tag)}\n};`;
 }
 
 /**
- * Whether the C++ clean emitter has a typed body for an operation. The C++
- * clean layer is completed in R5; unsupported new operations remain available
+ * Whether the C++ osb_client emitter has a typed body for an operation. The C++
+ * osb_client layer is completed in R5; unsupported new operations remain available
  * through the raw generated SDK while the pipeline stays green.
  */
-function isCppCleanOp(tag: string, op: Operation): boolean {
+function isCppOsbClientOp(tag: string, op: Operation): boolean {
   try {
     cppBody(tag, op);
     return true;
@@ -1531,7 +1531,7 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
   const methods = operations
     .map(op => cppRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
-  const doc = `/// The clean \`${tag}\` client bound to a live runtime.\n`;
+  const doc = `/// The osb_client \`${tag}\` client bound to a live runtime.\n`;
   let constructor: string;
   let members: string;
   let inheritance = '';
@@ -1569,17 +1569,17 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
 }
 
 function emitRuntime(): string {
-  return `/// A live storyboard runtime: the clean entry point for the handle-bound clients.
+  return `/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
 class Runtime {
 public:
     /// Creates a live runtime with the given storyboard resolution.
     explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
-    /// The clean generator client bound to this runtime.
+    /// The osb_client generator client bound to this runtime.
     Generator generator() { return Generator(*library_, native_); }
 
-    /// The clean audio client bound to this runtime.
+    /// The osb_client audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }
 
     /// Resolves (creating on first use) a layer by name.
@@ -1607,11 +1607,11 @@ private:
 };`;
 }
 
-/** Writes the generated clean C++ clients and `<X>Options` types. */
-export function emitCppClean(): void {
+/** Writes the generated osb_client C++ clients and `<X>Options` types. */
+export function emitCppOsbClient(): void {
   const contract = readContract();
   const options = new Map<string, OptionModel>();
-  for (const tag of [...cppCleanTags, ...cppRuntimeTags]) {
+  for (const tag of [...cppOsbClientTags, ...cppRuntimeTags]) {
     for (const op of contract.operations.get(tag) ?? []) {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) options.set(option.name, option);
@@ -1687,27 +1687,28 @@ export function emitCppClean(): void {
   ].join('\n\n');
 
   const classText = [
-    ...cppCleanTags.map(tag => emitClass(tag, contract.operations.get(tag) ?? [], contract)),
+    ...cppOsbClientTags.map(tag => emitClass(tag, contract.operations.get(tag) ?? [], contract)),
     ...['Generator', 'Sprite', 'Animation', 'Sample', 'Layer'].map(tag =>
       emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract)
     ),
   ].join('\n\n');
 
-  const composition = cppCleanTags
+  const composition = cppOsbClientTags
     .map((tag, index) => `${index === 0 ? '' : '          '}${cppFieldName(tag)}(library)`)
     .join(',\n');
-  const members = cppCleanTags
+  const members = cppOsbClientTags
     .map(
-      tag => `    /// The clean \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
+      tag =>
+        `    /// The osb_client \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
     )
     .join('\n');
 
   const text = `// <auto-generated/>
-// Generated from the OpenAPI contract by scripts/generate-openapi/clean/cpp.ts; do not edit.
+// Generated from the OpenAPI contract by scripts/generate-openapi/osb_client/cpp.ts; do not edit.
 #pragma once
 
-// Clean high-level C++ clients: one class per contract tag with \`<X>Options\`
-// inputs, mirroring the generated clean clients in the other SDKs. The runtime
+// osb_client high-level C++ clients: one class per contract tag with \`<X>Options\`
+// inputs, mirroring the generated osb_client clients in the other SDKs. The runtime
 // classes are bound to a live \`Runtime\`; the stateless classes wrap
 // \`osbtk_sdk.hpp\`.
 
@@ -1718,7 +1719,7 @@ export function emitCppClean(): void {
 
 #include "osbtk_sdk.hpp"
 
-namespace osbtk::clean {
+namespace osbtk::osb_client {
 
 using Json = sdk::Json;
 using Library = osbtk::Library;
@@ -1818,18 +1819,18 @@ ${classText}
 
 ${emitRuntime()}
 
-/// The composed stateless clean client.
+/// The composed stateless osb_client.
 class Client {
 public:
-    /// Binds every stateless clean client to a shared library.
+    /// Binds every stateless osb_client to a shared library.
     explicit Client(const Library& library)
         : ${composition} {}
 
 ${members}
 };
 
-} // namespace osbtk::clean
+} // namespace osbtk::osb_client
 `;
-  writeFileSync(join(root, 'bindings', 'cpp', 'osbtk_clean.hpp'), text, 'utf8');
-  console.log('openapi: generated C++ clean clients');
+  writeFileSync(join(root, 'bindings', 'cpp', 'osbtk_osb_client.hpp'), text, 'utf8');
+  console.log('openapi: generated C++ osb_client clients');
 }

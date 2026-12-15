@@ -1,6 +1,6 @@
-// Operation coverage manifest for the TypeScript clean SDK clients.
+// Operation coverage manifest for the TypeScript osbClient SDK clients.
 // Generated from bindings/openapi/osbtk.openapi.json: every operationId is
-// listed with the clean client that exposes it and its call shape. The
+// listed with the osbClient that exposes it and its call shape. The
 // runnable examples in this directory demonstrate concrete inputs; this
 // file is a compile-checked index of all operations.
 
@@ -9,9 +9,9 @@ export interface OperationCoverage {
   operation: string;
   /** The client tag family. */
   tag: string;
-  /** A TypeScript expression that evaluates to the clean client instance. */
+  /** A TypeScript expression that evaluates to the osbClient instance. */
   client: string;
-  /** The clean client method name. */
+  /** The osbClient method name. */
   method: string;
   /** Example invocation shape (`options` is the generated options object). */
   call: string;

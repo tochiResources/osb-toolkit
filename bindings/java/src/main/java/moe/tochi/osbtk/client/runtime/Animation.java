@@ -10,7 +10,7 @@ import moe.tochi.osbtk.client.SpriteTimeOptions;
 import java.util.List;
 
 /**
- * The clean `Animation` client.
+ * The OsbClient `Animation` client.
  */
 public final class Animation {
     private final AnimationAPI api;

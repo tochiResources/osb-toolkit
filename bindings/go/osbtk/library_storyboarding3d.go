@@ -1,6 +1,6 @@
 // The 3D storyboard library facade: reuses the storyboarding surface and adds
 // the motion-graphics keyframe helpers. Scene generation is the generated
-// `Scene3d` clean client (`clientkit` or the `Scene3dAPI` service).
+// `Scene3d` OsbClient (`clientkit` or the `Scene3dAPI` service).
 
 package osbtk
 

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Keyframe` client.
+/// The OsbClient `Keyframe` client.
 /// </summary>
 public sealed class Keyframe
 {

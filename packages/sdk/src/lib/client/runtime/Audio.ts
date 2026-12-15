@@ -5,7 +5,7 @@ import type { FftFrequencyOptions, FftOptions, GetFftOptions } from '../options'
 import { isFftFrequencyOptions, isFftOptions, isGetFftOptions } from '../options';
 
 /**
- * The clean `Audio` client.
+ * The osbClient `Audio` client.
  */
 export class Audio {
     /**

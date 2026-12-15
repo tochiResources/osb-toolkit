@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
-  cleanResultInfo,
+  osbClientResultInfo,
   optionFor,
   orderedProperties,
   readContract,
@@ -12,8 +12,8 @@ import {
 } from './shared';
 import type { Operation, OptionModel, OptionProperty } from './shared';
 
-/** The stateless tags that get a clean Rust client. */
-const rustCleanTags = [
+/** The stateless tags that get an osb_client Rust client. */
+const rustOsbClientTags = [
   'Audio',
   'Core',
   'Curve',
@@ -78,7 +78,7 @@ function rustModelName(type: string): string {
 }
 
 function rustResultType(tag: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'void':
       return '()';
@@ -253,7 +253,7 @@ function rustBody(tag: string, op: Operation): string {
     case 'Helpers.keyframes':
       return 'helper("Helpers.keyframes", options)';
     default:
-      throw new Error(`clean (rust): no body for ${key}`);
+      throw new Error(`osb_client (rust): no body for ${key}`);
   }
 }
 
@@ -379,16 +379,16 @@ function rustRuntimeBody(tag: string, op: Operation): string {
     case 'Sprite.stateAt':
       return 'self.runtime.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))';
     default:
-      throw new Error(`clean (rust): no runtime body for ${key}`);
+      throw new Error(`osb_client (rust): no runtime body for ${key}`);
   }
 }
 
 /**
- * Whether the Rust clean emitter has a typed body for an operation. The Rust
- * clean layer is completed in R5; until then unsupported new operations stay in
+ * Whether the Rust osb_client emitter has a typed body for an operation. The Rust
+ * osb_client layer is completed in R5; until then unsupported new operations stay in
  * the raw generated client/models rather than breaking the whole SDK pipeline.
  */
-function isRustCleanOp(tag: string, op: Operation): boolean {
+function isRustOsbClientOp(tag: string, op: Operation): boolean {
   try {
     if ((rustRuntimeTags as readonly string[]).includes(tag)) {
       rustRuntimeBody(tag, op);
@@ -448,7 +448,7 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
       )}, Error> {\n        ${rustBody('Audio', op)}\n    }`;
     })
     .join('\n\n');
-  return `/// The clean \`Audio\` client. \`fft\` is stateless; \`get_fft\` and
+  return `/// The osb_client \`Audio\` client. \`fft\` is stateless; \`get_fft\` and
 /// \`audio_duration\` need a live runtime.
 pub struct Audio<'a> {
     runtime: Option<&'a mut crate::Runtime>,
@@ -461,11 +461,11 @@ ${methods}
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
-    .filter(op => isRustCleanOp(tag, op))
+    .filter(op => isRustOsbClientOp(tag, op))
     .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   if (tag === 'Generator') {
-    return `/// The clean \`Generator\` client bound to a live runtime.
+    return `/// The osb_client \`Generator\` client bound to a live runtime.
 pub struct Generator<'a> {
     runtime: &'a mut crate::Runtime,
 }
@@ -475,7 +475,7 @@ ${methods}
 }`;
   }
   if (tag === 'Sprite') {
-    return `/// The clean \`Sprite\` client bound to a live runtime.
+    return `/// The osb_client \`Sprite\` client bound to a live runtime.
 pub struct Sprite<'a> {
     runtime: &'a mut crate::Runtime,
     handle: models::Handle,
@@ -495,7 +495,7 @@ impl<'a> Sprite<'a> {
 ${methods}
 }`;
   }
-  return `/// The clean \`Layer\` client bound to a live runtime.
+  return `/// The osb_client \`Layer\` client bound to a live runtime.
 pub struct Layer<'a> {
     runtime: &'a mut crate::Runtime,
     handle: models::LayerHandle,
@@ -511,13 +511,13 @@ ${methods}
 }`;
 }
 
-/** Writes the generated clean Rust clients and `<X>Options` types. */
-export function emitRustClean(): void {
+/** Writes the generated osb_client Rust clients and `<X>Options` types. */
+export function emitRustOsbClient(): void {
   const contract = readContract();
   const options = new Map<string, OptionModel>();
-  for (const tag of [...rustCleanTags, ...rustRuntimeTags]) {
+  for (const tag of [...rustOsbClientTags, ...rustRuntimeTags]) {
     for (const op of contract.operations.get(tag) ?? []) {
-      if (!isRustCleanOp(tag, op)) continue;
+      if (!isRustOsbClientOp(tag, op)) continue;
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) options.set(option.name, option);
     }
@@ -541,14 +541,14 @@ export function emitRustClean(): void {
     })
     .join('\n\n');
 
-  const statelessClasses = rustCleanTags
+  const statelessClasses = rustOsbClientTags
     .filter(tag => tag !== 'Audio')
     .map(tag => {
       const methods = (contract.operations.get(tag) ?? [])
-        .filter(op => isRustCleanOp(tag, op))
+        .filter(op => isRustOsbClientOp(tag, op))
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
-      return `/// The clean \`${tag}\` client.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}`;
+      return `/// The osb_client \`${tag}\` client.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}`;
     })
     .join('\n\n');
 
@@ -557,21 +557,21 @@ export function emitRustClean(): void {
     .map(tag => emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
     .join('\n\n');
 
-  const composition = rustCleanTags
+  const composition = rustOsbClientTags
     .map(tag => {
       const type = tag === 'Audio' ? "Audio<'static>" : tag;
       return `    pub ${rustFieldName(tag)}: ${type},`;
     })
     .join('\n');
-  const initializers = rustCleanTags
+  const initializers = rustOsbClientTags
     .map(tag => {
       const value = tag === 'Audio' ? 'Audio { runtime: None }' : tag;
       return `            ${rustFieldName(tag)}: ${value},`;
     })
     .join('\n');
 
-  const text = `//! The clean high-level Rust clients: one class per contract tag with
-//! \`<X>Options\` inputs, mirroring the generated clean clients in the other SDKs.
+  const text = `//! The osb_client high-level Rust clients: one class per contract tag with
+//! \`<X>Options\` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap \`crate::Client\`; [\`Runtime\`] owns a live
 //! [\`crate::Runtime\`] and exposes the handle-bound \`Generator\`, \`Layer\` and
@@ -590,7 +590,7 @@ ${audioClass}
 
 ${runtimeClasses}
 
-/// A live storyboard runtime: the clean entry point for the handle-bound clients.
+/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
 pub struct Runtime {
     inner: crate::Runtime,
 }
@@ -609,14 +609,14 @@ impl Runtime {
         }
     }
 
-    /// The clean generator client bound to this runtime.
+    /// The osb_client generator client bound to this runtime.
     pub fn generator(&mut self) -> Generator<'_> {
         Generator {
             runtime: &mut self.inner,
         }
     }
 
-    /// The clean audio client bound to this runtime.
+    /// The osb_client audio client bound to this runtime.
     pub fn audio(&mut self) -> Audio<'_> {
         Audio {
             runtime: Some(&mut self.inner),
@@ -650,7 +650,7 @@ fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
     Ok(result.value.unwrap_or(Value::Null))
 }
 
-/// The composed stateless clean client, mirroring the other SDKs' entry points.
+/// The composed stateless osb_client, mirroring the other SDKs' entry points.
 pub struct Client {
 ${composition}
 }
@@ -669,6 +669,6 @@ ${initializers}
     }
 }
 `;
-  writeFileSync(join(targets.rust, '..', 'clean.rs'), text, 'utf8');
-  console.log('openapi: generated Rust clean clients');
+  writeFileSync(join(targets.rust, '..', 'osb_client.rs'), text, 'utf8');
+  console.log('openapi: generated Rust osb_client clients');
 }

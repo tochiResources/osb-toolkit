@@ -7,7 +7,7 @@ import type { SpriteGenerateOptions } from '../options';
 import { isSpriteGenerateOptions } from '../options';
 
 /**
- * The clean `Procedural` client.
+ * The osbClient `Procedural` client.
  */
 export class Procedural {
     /**

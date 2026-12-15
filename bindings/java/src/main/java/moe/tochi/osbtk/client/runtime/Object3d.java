@@ -18,13 +18,13 @@ import moe.tochi.osbtk.client.ParseObjOptions;
 import java.util.List;
 
 /**
- * The clean `Object3d` client.
+ * The OsbClient `Object3d` client.
  */
 public final class Object3d {
     private final Object3dAPI api;
 
     /**
-     * Creates a Object3d clean client.
+     * Creates a Object3d OsbClient.
      *
      * @param api the Object3d API
      */

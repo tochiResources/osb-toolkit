@@ -13,7 +13,7 @@ from typing import overload
 
 
 class Sample:
-    """The clean `Sample` client."""
+    """The osb_client `Sample` client."""
 
     def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:
         """Binds this client to a sample handle."""

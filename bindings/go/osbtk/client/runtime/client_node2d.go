@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Node2d is the clean high-level client.
+// Node2d is the OsbClient high-level client.
 type Node2d struct {
 	api *osbtk.Node2dService
 }
 
-// NewNode2d creates a Node2d clean client.
+// NewNode2d creates a Node2d OsbClient.
 func NewNode2d(api *osbtk.Node2dService) *Node2d {
 	return &Node2d{api: api}
 }
@@ -30,7 +30,7 @@ func IsNode2d(value any) bool {
 // options: A `Node2d.addChild` request.
 //
 // returns: The updated 2D node
-func (c *Node2d) AddChild(ctx context.Context, options clean.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c *Node2d) AddChild(ctx context.Context, options osbClient.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {
 	body := osbtk.NewNode2dAddChildRequest(options.Child, options.Node)
 	return c.api.AddChild(ctx).Node2dAddChildRequest(*body).Execute()
 }
@@ -41,7 +41,7 @@ func (c *Node2d) AddChild(ctx context.Context, options clean.Node2dAddChildOptio
 // options: A `Node2d.create` request.
 //
 // returns: An empty 2D group node
-func (c *Node2d) Create(ctx context.Context, options clean.Node2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c *Node2d) Create(ctx context.Context, options osbClient.Node2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
 	body := osbtk.NewNode2dCreateRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -58,7 +58,7 @@ func (c *Node2d) Create(ctx context.Context, options clean.Node2dCreateOptions) 
 // options: A `Node2d.timeRange` request.
 //
 // returns: The node's keyframed span
-func (c *Node2d) TimeRange(ctx context.Context, options clean.Node2dTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {
+func (c *Node2d) TimeRange(ctx context.Context, options osbClient.Node2dTimeRangeOptions) (*osbtk.TimeRangeResult, *http.Response, error) {
 	body := osbtk.NewNode2dTimeRangeRequest(options.Node)
 	return c.api.TimeRange(ctx).Node2dTimeRangeRequest(*body).Execute()
 }

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Parsing` client.
+/// The OsbClient `Parsing` client.
 /// </summary>
 public sealed class Parsing
 {

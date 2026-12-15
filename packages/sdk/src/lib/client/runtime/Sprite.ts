@@ -17,7 +17,7 @@ import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, S
 import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../options';
 
 /**
- * The clean `Sprite` client.
+ * The osbClient `Sprite` client.
  */
 export class Sprite {
     /**

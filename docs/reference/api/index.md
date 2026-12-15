@@ -64,16 +64,16 @@ options form only. Single-field results are unwrapped: `OkResult` is
 - [Subdivision](./libraries/Subdivision.md)
 - [Text](./libraries/Text.md)
 
-## Clean mapping
+## osbClient mapping
 
-Every `*Request` model maps to a `<X>Options` type in the clean SDKs,
+Every `*Request` model maps to a `<X>Options` type in the osbClient SDKs,
 and wrapper results are unwrapped into ordinary values. The
-[models index](./models/index.md#clean-options) lists both mappings.
+[models index](./models/index.md#osbclient-options) lists both mappings.
 
-## Other clean surfaces
+## Other osbClient surfaces
 
-- [Rust clean module](./rust.md)
-- [C++ clean header](./cpp.md)
+- [Rust osb_client module](./rust.md)
+- [C++ osb_client header](./cpp.md)
 
 ## Models
 

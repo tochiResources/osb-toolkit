@@ -9,7 +9,7 @@ from typing import overload
 
 
 class ControlPoint:
-    """The clean `ControlPoint` client."""
+    """The osb_client `ControlPoint` client."""
 
     def __init__(self, api: ControlPointAPI) -> None:
         """Binds this client to its generated API client."""

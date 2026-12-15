@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
-  cleanResultInfo,
+  osbClientResultInfo,
   clear,
   jsdoc,
   operationSummary,
@@ -77,7 +77,7 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
 }
 
 export function tsResultType(tag: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
@@ -242,7 +242,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
     call = `${call} as Parameters<SpriteAPI['command']>[0]`;
   }
 
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
     statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sprite(this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);`;
   } else if (info.kind === 'animation') {
@@ -319,7 +319,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   return `${signatures.join('\n')}\n${implementationDoc}    async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
-/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+/** The typed command helpers on the osbClient `Sprite` client (the three shapes). */
 function tsSpriteExtras(): string {
   const point = '{ x: number; y: number }';
   const color = '{ r: number; g: number; b: number; a: number }';
@@ -472,7 +472,7 @@ function emitTypeScript(contract: Contract): void {
     const bound = isLayer || tag === 'Sprite' || tag === 'Animation' || tag === 'Sample';
     const results = new Set<string>();
     for (const op of operations) {
-      const info = cleanResultInfo(tag, op);
+      const info = osbClientResultInfo(tag, op);
       if (info.kind === 'raw' && info.raw) results.add(info.raw);
       if (info.kind === 'point') results.add('Vector2');
       const option = optionFor(contract, op);
@@ -483,7 +483,7 @@ function emitTypeScript(contract: Contract): void {
       }
     }
     const returnsOwnModel = operations.some(op => {
-      const info = cleanResultInfo(tag, op);
+      const info = osbClientResultInfo(tag, op);
       return info.kind === 'raw' && info.raw === tag;
     });
     const imports = [
@@ -547,7 +547,7 @@ function emitTypeScript(contract: Contract): void {
     const inheritance = tag === 'Animation' ? ' extends Sprite' : '';
     const constructorDoc = jsdoc(`Creates a new \`${tag}\` client.`, '    ');
     const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${tag}\` instance.`, '    ');
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
+    const text = `${imports.join('\n')}\n\n${jsdoc(`The osbClient \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
     writeFileSync(join(outDir, `${tag}.ts`), text, 'utf8');
     sections[section].push(tag);
   }

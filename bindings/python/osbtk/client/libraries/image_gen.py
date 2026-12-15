@@ -13,7 +13,7 @@ from typing import overload
 
 
 class ImageGen:
-    """The clean `ImageGen` client."""
+    """The osb_client `ImageGen` client."""
 
     def __init__(self, api: ImageGenAPI) -> None:
         """Binds this client to its generated API client."""

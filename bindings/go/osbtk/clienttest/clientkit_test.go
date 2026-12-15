@@ -5,7 +5,7 @@ import (
 	"testing"
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 )
 
@@ -20,7 +20,7 @@ func TestComposedStatelessClient(t *testing.T) {
 	}
 	length, _, err := client.Curve.Length(
 		context.Background(),
-		clean.CurveOptions{Curve: curve},
+		osbClient.CurveOptions{Curve: curve},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -37,7 +37,7 @@ func TestComposedScene2dClient(t *testing.T) {
 	}
 	sprite, _, err := client.Scene2d.CreateSprite(
 		context.Background(),
-		clean.Scene2dCreateSpriteOptions{
+		osbClient.Scene2dCreateSpriteOptions{
 			Origin:      osbtk.OSBORIGIN_CENTRE,
 			TexturePath: "sb/dot.png",
 		},
@@ -48,14 +48,14 @@ func TestComposedScene2dClient(t *testing.T) {
 	name := "root"
 	root, _, err := client.Scene2d.CreateNode(
 		context.Background(),
-		clean.Scene2dCreateNodeOptions{Name: &name},
+		osbClient.Scene2dCreateNodeOptions{Name: &name},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
 	scene, _, err := client.Scene2d.AddChild(
 		context.Background(),
-		clean.Scene2dAddChildOptions{
+		osbClient.Scene2dAddChildOptions{
 			Child: *sprite,
 			Scene: osbtk.Scene2dInput{Root: root},
 		},
@@ -65,13 +65,13 @@ func TestComposedScene2dClient(t *testing.T) {
 	}
 	if _, _, err := client.Scene2d.TimeRange(
 		context.Background(),
-		clean.Scene2dTimeRangeOptions{Scene: *scene},
+		osbClient.Scene2dTimeRangeOptions{Scene: *scene},
 	); err != nil {
 		t.Fatal(err)
 	}
 	storyboard, _, err := client.Scene2d.Generate(
 		context.Background(),
-		clean.Scene2dGenerateOptions{Input: *scene},
+		osbClient.Scene2dGenerateOptions{Input: *scene},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -92,7 +92,7 @@ func TestComposedHelpersAcceptStructuredInput(t *testing.T) {
 	}
 	value, _, err := client.Helpers.Call(
 		context.Background(),
-		clean.HelperOptions{
+		osbClient.HelperOptions{
 			Name: "keyframe.scaleKeyframes",
 			Input: map[string]interface{}{
 				"channel": map[string]interface{}{
@@ -142,14 +142,14 @@ func TestComposedRuntimeBindsLayers(t *testing.T) {
 	}
 	sprite, _, err := layer.CreateSprite(
 		context.Background(),
-		clean.CreateSpriteOptions{Path: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE},
+		osbClient.CreateSpriteOptions{Path: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, err := sprite.Command(
 		context.Background(),
-		clean.CommandOptions{
+		osbClient.CommandOptions{
 			Kind:      "move",
 			StartTime: 0,
 			EndTime:   1000,
@@ -161,7 +161,7 @@ func TestComposedRuntimeBindsLayers(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	state, _, err := sprite.StateAt(context.Background(), clean.SpriteTimeOptions{Time: 500})
+	state, _, err := sprite.StateAt(context.Background(), osbClient.SpriteTimeOptions{Time: 500})
 	if err != nil {
 		t.Fatal(err)
 	}

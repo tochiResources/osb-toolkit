@@ -111,7 +111,7 @@ export function readOperations(spec: any): Map<string, Operation[]> {
 }
 
 /**
- * Whether a request property is owned by a handle-bound clean class rather than
+ * Whether a request property is owned by a handle-bound osbClient class rather than
  * passed by the consumer: the segment/sprite handles themselves. A `layer`
  * *name* is a value prop and stays.
  */
@@ -258,7 +258,7 @@ export interface ResultInfo {
   array?: boolean;
 }
 
-/** Result wrappers the clean surface unwraps into ordinary values. */
+/** Result wrappers the osbClient surface unwraps into ordinary values. */
 const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
   OkResult: { kind: 'void', property: 'ok' },
   BoolResult: { kind: 'bool', property: 'value' },
@@ -277,7 +277,7 @@ const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
   ImportOsbResult: { kind: 'int', property: 'spriteCount' },
 };
 
-export function cleanResultInfo(tag: string, op: Operation): ResultInfo {
+export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (tag === 'Layer' && op.name === 'createSprite') return { kind: 'sprite' };
   if (tag === 'Layer' && op.name === 'createAnimation') return { kind: 'animation' };
   if (tag === 'Layer' && op.name === 'createSample') return { kind: 'sample' };
@@ -297,7 +297,7 @@ export function jsdoc(text: string | undefined, indent = ''): string {
   return `${indent}/**\n${lines.join('\n')}\n${indent} */\n`;
 }
 
-/** The clean option type for a request schema. */
+/** The osbClient option type for a request schema. */
 export function allRequestProperties(
   source: string,
   contract: Contract
@@ -313,7 +313,7 @@ export function optionFor(contract: Contract, op: Operation): OptionModel | unde
   return op.body ? contract.options.get(op.body) : undefined;
 }
 
-/** The short summary shown above a clean accessor. */
+/** The short summary shown above an osbClient accessor. */
 export function operationSummary(tag: string, op: Operation, option?: OptionModel): string {
   return op.description || option?.description || `Calls the ${tag}.${op.name} bridge operation.`;
 }

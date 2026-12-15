@@ -13,13 +13,13 @@ import moe.tochi.osbtk.client.RenderShapesOptions;
 import java.util.List;
 
 /**
- * The clean `ImageGen` client.
+ * The OsbClient `ImageGen` client.
  */
 public final class ImageGen {
     private final ImageGenAPI api;
 
     /**
-     * Creates a ImageGen clean client.
+     * Creates a ImageGen OsbClient.
      *
      * @param api the ImageGen API
      */

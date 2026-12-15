@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.SubdivisionOptions;
 import java.util.List;
 
 /**
- * The clean `Subdivision` client.
+ * The OsbClient `Subdivision` client.
  */
 public final class Subdivision {
     private final SubdivisionAPI api;
 
     /**
-     * Creates a Subdivision clean client.
+     * Creates a Subdivision OsbClient.
      *
      * @param api the Subdivision API
      */

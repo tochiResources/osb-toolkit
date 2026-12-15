@@ -15,7 +15,7 @@ import moe.tochi.osbtk.client.SampleWriteOsbOptions;
 import java.util.List;
 
 /**
- * The clean `Sample` client.
+ * The OsbClient `Sample` client.
  */
 public final class Sample {
     private final SampleAPI api;

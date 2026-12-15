@@ -17,13 +17,13 @@ import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import java.util.List;
 
 /**
- * The clean `Media` client.
+ * The OsbClient `Media` client.
  */
 public final class Media {
     private final MediaAPI api;
 
     /**
-     * Creates a Media clean client.
+     * Creates a Media OsbClient.
      *
      * @param api the Media API
      */

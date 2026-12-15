@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `number`.
+> osbClient SDKs unwrap this result to `number`.
 
 # SpriteCountResult
 ## Properties

@@ -6,10 +6,10 @@ import (
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	cleanruntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 )
 
-func TestHandleBoundCleanClient(t *testing.T) {
+func TestHandleBoundOsbClient(t *testing.T) {
 	runtime, err := osbtk.NewRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
@@ -24,8 +24,8 @@ func TestHandleBoundCleanClient(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	layer := cleanruntime.NewLayer(runtime.Layer(), runtime.Sprite(), handle.Layer)
-	if !cleanruntime.IsLayer(layer) {
+	layer := osbClientRuntime.NewLayer(runtime.Layer(), runtime.Sprite(), handle.Layer)
+	if !osbClientRuntime.IsLayer(layer) {
 		t.Fatal("not a layer")
 	}
 
@@ -36,7 +36,7 @@ func TestHandleBoundCleanClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !cleanruntime.IsSprite(sprite) {
+	if !osbClientRuntime.IsSprite(sprite) {
 		t.Fatal("not a sprite")
 	}
 

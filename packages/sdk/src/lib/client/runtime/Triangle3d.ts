@@ -4,7 +4,7 @@ import type { Triangle3dCreateOptions } from '../options';
 import { isTriangle3dCreateOptions } from '../options';
 
 /**
- * The clean `Triangle3d` client.
+ * The osbClient `Triangle3d` client.
  */
 export class Triangle3d {
     /**

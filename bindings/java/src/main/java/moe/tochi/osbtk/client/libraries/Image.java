@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.PathOptions;
 import java.util.List;
 
 /**
- * The clean `Image` client.
+ * The OsbClient `Image` client.
  */
 public final class Image {
     private final ImageAPI api;
 
     /**
-     * Creates a Image clean client.
+     * Creates a Image OsbClient.
      *
      * @param api the Image API
      */

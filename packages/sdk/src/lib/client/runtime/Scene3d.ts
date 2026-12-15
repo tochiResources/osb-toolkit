@@ -10,7 +10,7 @@ import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, N
 import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dCreateSpriteOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
- * The clean `Scene3d` client.
+ * The osbClient `Scene3d` client.
  */
 export class Scene3d {
     /**

@@ -1,8 +1,8 @@
-use osb_sdk::clean::*;
 use osb_sdk::models;
+use osb_sdk::osb_client::*;
 
 #[test]
-fn drives_the_clean_core_and_library_clients() {
+fn drives_the_osb_client_core_and_library_clients() {
     let client = Client::new();
     assert!(!client.core.version().unwrap().is_empty());
     assert_eq!(
@@ -367,7 +367,7 @@ fn bakes_a_typed_2d_scene() {
 }
 
 #[test]
-fn drives_the_clean_runtime_clients() {
+fn drives_the_osb_client_runtime_clients() {
     let mut runtime = Runtime::new(640.0, 480.0);
     {
         let mut generator = runtime.generator();

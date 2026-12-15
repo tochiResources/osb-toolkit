@@ -1,4 +1,4 @@
-> Clean SDK type: `LoopDetectOptions` ([`Loop`](../libraries/Loop.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `LoopDetectOptions` ([`Loop`](../libraries/Loop.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # LoopDetectRequest
 ## Properties

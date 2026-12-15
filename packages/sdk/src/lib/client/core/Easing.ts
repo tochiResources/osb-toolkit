@@ -3,7 +3,7 @@ import type { EasingHelperOptions, HelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Easing` client.
+ * The osbClient `Easing` client.
  */
 export class Easing {
     /**

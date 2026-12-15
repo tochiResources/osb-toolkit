@@ -19,7 +19,7 @@ pub mod helpers;
 mod libraries;
 mod runtime;
 
-pub mod clean;
+pub mod osb_client;
 
 pub use client::Client;
 pub use error::Error;

@@ -12,13 +12,13 @@ import moe.tochi.osbtk.client.KeyframeOptions;
 import java.util.List;
 
 /**
- * The clean `Keyframe` client.
+ * The OsbClient `Keyframe` client.
  */
 public final class Keyframe {
     private final KeyframeAPI api;
 
     /**
-     * Creates a Keyframe clean client.
+     * Creates a Keyframe OsbClient.
      *
      * @param api the Keyframe API
      */

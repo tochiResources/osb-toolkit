@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Triangle2d` client.
+ * The OsbClient `Triangle2d` client.
  */
 public final class Triangle2d {
     private final Triangle2dAPI api;
 
     /**
-     * Creates a Triangle2d clean client.
+     * Creates a Triangle2d OsbClient.
      *
      * @param api the Triangle2d API
      */

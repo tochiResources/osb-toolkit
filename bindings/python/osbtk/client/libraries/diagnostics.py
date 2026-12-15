@@ -13,7 +13,7 @@ from typing import overload
 
 
 class Diagnostics:
-    """The clean `Diagnostics` client."""
+    """The osb_client `Diagnostics` client."""
 
     def __init__(self, api: DiagnosticsAPI) -> None:
         """Binds this client to its generated API client."""

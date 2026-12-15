@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Origin` client.
+/// The OsbClient `Origin` client.
 /// </summary>
 public sealed class Origin
 {

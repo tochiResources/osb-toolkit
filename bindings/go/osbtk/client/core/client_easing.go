@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Easing is the clean high-level client.
+// Easing is the OsbClient high-level client.
 type Easing struct {
 	api *osbtk.EasingService
 }
 
-// NewEasing creates a Easing clean client.
+// NewEasing creates a Easing OsbClient.
 func NewEasing(api *osbtk.EasingService) *Easing {
 	return &Easing{api: api}
 }
@@ -30,7 +30,7 @@ func IsEasing(value any) bool {
 // options: An easing helper's typed input.
 //
 // returns: The Easing.amplifyBezier helper result
-func (c *Easing) AmplifyBezier(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -96,7 +96,7 @@ func (c *Easing) AmplifyBezier(ctx context.Context, options clean.EasingHelperOp
 // options: An easing helper's typed input.
 //
 // returns: The Easing.amplifyEasing helper result
-func (c *Easing) AmplifyEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -162,7 +162,7 @@ func (c *Easing) AmplifyEasing(ctx context.Context, options clean.EasingHelperOp
 // options: An easing helper's typed input.
 //
 // returns: The Easing.bezierValue helper result
-func (c *Easing) BezierValue(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -228,7 +228,7 @@ func (c *Easing) BezierValue(ctx context.Context, options clean.EasingHelperOpti
 // options: An easing helper's typed input.
 //
 // returns: The Easing.blendEasing helper result
-func (c *Easing) BlendEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -294,7 +294,7 @@ func (c *Easing) BlendEasing(ctx context.Context, options clean.EasingHelperOpti
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The easing helper result
-func (c *Easing) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Easing) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -312,7 +312,7 @@ func (c *Easing) Call(ctx context.Context, options clean.HelperOptions) (any, *h
 // options: An easing helper's typed input.
 //
 // returns: The Easing.composeEasing helper result
-func (c *Easing) ComposeEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -378,7 +378,7 @@ func (c *Easing) ComposeEasing(ctx context.Context, options clean.EasingHelperOp
 // options: An easing helper's typed input.
 //
 // returns: The Easing.mirrorEasing helper result
-func (c *Easing) MirrorEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -444,7 +444,7 @@ func (c *Easing) MirrorEasing(ctx context.Context, options clean.EasingHelperOpt
 // options: An easing helper's typed input.
 //
 // returns: The Easing.pingPongEasing helper result
-func (c *Easing) PingPongEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -510,7 +510,7 @@ func (c *Easing) PingPongEasing(ctx context.Context, options clean.EasingHelperO
 // options: An easing helper's typed input.
 //
 // returns: The Easing.remapEasing helper result
-func (c *Easing) RemapEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -576,7 +576,7 @@ func (c *Easing) RemapEasing(ctx context.Context, options clean.EasingHelperOpti
 // options: An easing helper's typed input.
 //
 // returns: The Easing.repeatEasing helper result
-func (c *Easing) RepeatEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -642,7 +642,7 @@ func (c *Easing) RepeatEasing(ctx context.Context, options clean.EasingHelperOpt
 // options: An easing helper's typed input.
 //
 // returns: The Easing.reverseEasing helper result
-func (c *Easing) ReverseEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -708,7 +708,7 @@ func (c *Easing) ReverseEasing(ctx context.Context, options clean.EasingHelperOp
 // options: An easing helper's typed input.
 //
 // returns: The Easing.sampleBezier helper result
-func (c *Easing) SampleBezier(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -774,7 +774,7 @@ func (c *Easing) SampleBezier(ctx context.Context, options clean.EasingHelperOpt
 // options: An easing helper's typed input.
 //
 // returns: The Easing.sampleEasing helper result
-func (c *Easing) SampleEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -840,7 +840,7 @@ func (c *Easing) SampleEasing(ctx context.Context, options clean.EasingHelperOpt
 // options: An easing helper's typed input.
 //
 // returns: The Easing.staggerEasing helper result
-func (c *Easing) StaggerEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)
@@ -906,7 +906,7 @@ func (c *Easing) StaggerEasing(ctx context.Context, options clean.EasingHelperOp
 // options: An easing helper's typed input.
 //
 // returns: The Easing.stretchEasing helper result
-func (c *Easing) StretchEasing(ctx context.Context, options clean.EasingHelperOptions) (any, *http.Response, error) {
+func (c *Easing) StretchEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewEasingHelperRequest()
 	if options.A != nil {
 		body.SetA(*options.A)

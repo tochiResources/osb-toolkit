@@ -4,7 +4,7 @@ import { join } from 'node:path';
 /**
  * Makes the generated transport plumbing non-public: the per-class
  * `<op>Raw` / `<op>RequestOpts` helpers and the base `request` / `isJsonMime`
- * become protected and `_`-prefixed, leaving only the clean `<op>` method
+ * become protected and `_`-prefixed, leaving only the osbClient `<op>` method
  * public.
  */
 export function protectTransport(apiDir: string): void {

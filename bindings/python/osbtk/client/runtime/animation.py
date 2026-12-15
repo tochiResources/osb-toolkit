@@ -13,7 +13,7 @@ from typing import overload
 
 
 class Animation(Sprite):
-    """The clean `Animation` client."""
+    """The osb_client `Animation` client."""
 
     def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:
         """Binds this client to an animation handle."""

@@ -5,7 +5,7 @@ import type { ImageProcessOptions, PathOptions } from '../options';
 import { isImageProcessOptions, isPathOptions } from '../options';
 
 /**
- * The clean `Image` client.
+ * The osbClient `Image` client.
  */
 export class Image {
     /**

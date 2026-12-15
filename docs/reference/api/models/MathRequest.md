@@ -1,4 +1,4 @@
-> Clean SDK type: `MathOptions` ([`Core`](../core/Core.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `MathOptions` ([`Core`](../core/Core.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # MathRequest
 ## Properties

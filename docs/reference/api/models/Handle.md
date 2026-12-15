@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `Sprite`.
+> osbClient SDKs unwrap this result to `Sprite`.
 
 # Handle
 ## Properties

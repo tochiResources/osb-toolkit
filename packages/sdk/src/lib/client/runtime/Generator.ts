@@ -27,7 +27,7 @@ import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOpti
 import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
- * The clean `Generator` client.
+ * The osbClient `Generator` client.
  */
 export class Generator {
     /**

@@ -48,9 +48,9 @@ import {
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
-// The runtime SDK: the clean generated clients plus the conveniences OpenAPI
+// The runtime SDK: the osbClient generated clients plus the conveniences OpenAPI
 // cannot express (the effect `Generator`/`Runtime` lifetime scope, the typed
-// helper namespaces and the file-operations bridge). The clean clients are the
+// helper namespaces and the file-operations bridge). The osbClient clients are the
 // primary surface; the `interceptor` remains the only transport seam.
 export {
   Audio,
@@ -100,14 +100,14 @@ export * from './io';
 
 /**
  * The runtime SDK: the storyboarding runtime and the non-core libraries, each a
- * clean generated client (or a convenience over one).
+ * osbClient generated client (or a convenience over one).
  */
 export interface Client {
   /** The native runtime version string. */
   version(): string;
   /** The shared motion-graphics helper namespaces. */
   helpers: Helpers;
-  /** The generated clean Generator value/factory client. */
+  /** The generated osbClient Generator value/factory client. */
   generator: GeneratorClient;
   /** The audio library: FFT and the loaded audio. */
   audio: Audio;

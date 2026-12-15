@@ -12,13 +12,13 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The clean `Command` client.
+ * The OsbClient `Command` client.
  */
 public final class Command {
     private final CommandAPI api;
 
     /**
-     * Creates a Command clean client.
+     * Creates a Command OsbClient.
      *
      * @param api the Command API
      */

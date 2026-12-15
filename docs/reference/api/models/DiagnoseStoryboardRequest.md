@@ -1,4 +1,4 @@
-> Clean SDK type: `DiagnoseStoryboardOptions` ([`Diagnostics`](../libraries/Diagnostics.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `DiagnoseStoryboardOptions` ([`Diagnostics`](../libraries/Diagnostics.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # DiagnoseStoryboardRequest
 ## Properties

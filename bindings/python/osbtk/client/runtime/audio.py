@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Audio:
-    """The clean `Audio` client."""
+    """The osb_client `Audio` client."""
 
     def __init__(self, api: AudioAPI) -> None:
         """Binds this client to its generated API client."""

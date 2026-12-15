@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Color` client.
+/// The OsbClient `Color` client.
 /// </summary>
 public sealed class Color
 {

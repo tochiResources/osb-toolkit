@@ -166,7 +166,7 @@ class OsbTKSdkTest {
     }
 
     @Test
-    void drivesTheHandleBoundCleanClient() throws Exception {
+    void drivesTheHandleBoundOsbClient() throws Exception {
         try (Runtime runtime = new Runtime()) {
             int handle = runtime.generator().layerHandle("Foreground");
             Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
@@ -647,7 +647,7 @@ class OsbTKSdkTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void cleanHelpersAcceptStructuredInput() throws Exception {
+    void osbClientHelpersAcceptStructuredInput() throws Exception {
         var scaled =
                 (Map<String, Object>)
                         osb.HelpersClient.call(

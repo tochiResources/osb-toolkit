@@ -11,7 +11,7 @@ from typing import overload
 
 
 class Color:
-    """The clean `Color` client."""
+    """The osb_client `Color` client."""
 
     def __init__(self, api: ColorAPI) -> None:
         """Binds this client to its generated API client."""

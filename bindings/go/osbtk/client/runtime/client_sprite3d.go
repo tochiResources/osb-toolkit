@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Sprite3d is the clean high-level client.
+// Sprite3d is the OsbClient high-level client.
 type Sprite3d struct {
 	api *osbtk.Sprite3dService
 }
 
-// NewSprite3d creates a Sprite3d clean client.
+// NewSprite3d creates a Sprite3d OsbClient.
 func NewSprite3d(api *osbtk.Sprite3dService) *Sprite3d {
 	return &Sprite3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsSprite3d(value any) bool {
 // options: A `Sprite3d.create` request.
 //
 // returns: A new 3D sprite node
-func (c *Sprite3d) Create(ctx context.Context, options clean.Sprite3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Sprite3d) Create(ctx context.Context, options osbClient.Sprite3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewSprite3dCreateRequest(options.TexturePath)
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)

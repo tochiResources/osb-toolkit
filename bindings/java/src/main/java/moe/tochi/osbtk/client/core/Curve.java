@@ -34,13 +34,13 @@ import moe.tochi.osbtk.client.StrokeOptions;
 import java.util.List;
 
 /**
- * The clean `Curve` client.
+ * The OsbClient `Curve` client.
  */
 public final class Curve {
     private final CurveAPI api;
 
     /**
-     * Creates a Curve clean client.
+     * Creates a Curve OsbClient.
      *
      * @param api the Curve API
      */

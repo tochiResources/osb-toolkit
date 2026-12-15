@@ -6,7 +6,7 @@ import type { Node3dAddChildOptions, Node3dCreateOptions, Node3dTimeRangeOptions
 import { isNode3dAddChildOptions, isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../options';
 
 /**
- * The clean `Node3d` client.
+ * The osbClient `Node3d` client.
  */
 export class Node3d {
     /**

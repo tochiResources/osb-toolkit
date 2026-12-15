@@ -25,7 +25,7 @@ from typing import overload
 
 
 class Curve:
-    """The clean `Curve` client."""
+    """The osb_client `Curve` client."""
 
     def __init__(self, api: CurveAPI) -> None:
         """Binds this client to its generated API client."""

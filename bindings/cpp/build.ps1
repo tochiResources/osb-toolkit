@@ -20,7 +20,7 @@ if ($isWindows) {
     $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
 }
 
-foreach ($name in @("main", "sdk", "clean")) {
+foreach ($name in @("main", "sdk", "osb_client")) {
     $source = Join-Path $PSScriptRoot "test\$name.cpp"
     $exe = Join-Path $out "osbtk_cpp_$name.exe"
     if ($isWindows) {

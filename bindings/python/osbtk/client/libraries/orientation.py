@@ -11,7 +11,7 @@ from typing import overload
 
 
 class Orientation:
-    """The clean `Orientation` client."""
+    """The osb_client `Orientation` client."""
 
     def __init__(self, api: OrientationAPI) -> None:
         """Binds this client to its generated API client."""

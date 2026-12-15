@@ -326,15 +326,15 @@
 - [Vector4](./Vector4.md)
 - [VersionResult](./VersionResult.md)
 
-## Clean options
+## osbClient options
 
-Every `*Request` model is exposed to the clean SDKs as the matching `*Options` type.
+Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.
 Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the
 `Layer`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only
-handle fields have no options type; the clean client takes the bound handle
+handle fields have no options type; the osbClient takes the bound handle
 directly (shown as `—`).
 
-| Request model | Clean type | Client |
+| Request model | osbClient type | Client |
 | --- | --- | --- |
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
@@ -465,10 +465,10 @@ directly (shown as `—`).
 
 ## Unwrapped results
 
-The clean clients return ordinary values instead of these wrapper models;
+The osbClient clients return ordinary values instead of these wrapper models;
 the raw models stay available on the generated API clients.
 
-| Result model | Clean value |
+| Result model | osbClient value |
 | --- | --- |
 | [`OkResult`](./OkResult.md) | `void` |
 | [`BoolResult`](./BoolResult.md) | `boolean` |

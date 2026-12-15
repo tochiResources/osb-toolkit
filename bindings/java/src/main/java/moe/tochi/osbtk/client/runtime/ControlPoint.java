@@ -7,13 +7,13 @@ import moe.tochi.osbtk.client.ControlPointValueOptions;
 import java.util.List;
 
 /**
- * The clean `ControlPoint` client.
+ * The OsbClient `ControlPoint` client.
  */
 public final class ControlPoint {
     private final ControlPointAPI api;
 
     /**
-     * Creates a ControlPoint clean client.
+     * Creates a ControlPoint OsbClient.
      *
      * @param api the ControlPoint API
      */

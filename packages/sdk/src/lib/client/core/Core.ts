@@ -7,7 +7,7 @@ import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, In
 import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions, isMathOptions } from '../options';
 
 /**
- * The clean `Core` client.
+ * The osbClient `Core` client.
  */
 export class Core {
     /**

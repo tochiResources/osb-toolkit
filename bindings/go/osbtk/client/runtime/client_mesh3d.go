@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Mesh3d is the clean high-level client.
+// Mesh3d is the OsbClient high-level client.
 type Mesh3d struct {
 	api *osbtk.Mesh3dService
 }
 
-// NewMesh3d creates a Mesh3d clean client.
+// NewMesh3d creates a Mesh3d OsbClient.
 func NewMesh3d(api *osbtk.Mesh3dService) *Mesh3d {
 	return &Mesh3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsMesh3d(value any) bool {
 // options: A `Mesh3d.create` request.
 //
 // returns: A new 3D mesh node
-func (c *Mesh3d) Create(ctx context.Context, options clean.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Mesh3d) Create(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewMesh3dCreateRequest()
 	if options.Name != nil {
 		body.SetName(*options.Name)

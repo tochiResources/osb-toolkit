@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { runGenerator, targets } from '../shared';
-import { cleanGoNames, emitGoClient, renameGoTransport } from './post-process';
+import { normalizeGoNames, emitGoClient, renameGoTransport } from './post-process';
 
 /** Generates the Go SDK (models + one service per tag + the client). */
 export function generateGo(): void {
@@ -41,10 +41,10 @@ export function generateGo(): void {
       }
     }
     renameGoTransport(targets.go);
-    cleanGoNames(targets.go);
+    normalizeGoNames(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
-    // emitters' clean clients and `clientkit`; `gofmt` recurses directories.
+    // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.
     execSync('gofmt -w .', {
       cwd: targets.go,
       stdio: 'inherit',

@@ -1,4 +1,4 @@
-> Clean SDK type: `TimingTickOptions` ([`Beatmap`](../runtime/Beatmap.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `TimingTickOptions` ([`Beatmap`](../runtime/Beatmap.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # TimingTickRequest
 ## Properties

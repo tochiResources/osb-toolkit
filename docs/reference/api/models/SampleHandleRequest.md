@@ -1,4 +1,4 @@
-> Handle-bound only ([`Sample`](../runtime/Sample.md)): the clean client takes the bound handle directly, so no `<X>Options` type is generated.
+> Handle-bound only ([`Sample`](../runtime/Sample.md)): the osbClient takes the bound handle directly, so no `<X>Options` type is generated.
 
 # SampleHandleRequest
 ## Properties

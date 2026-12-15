@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Media is the clean high-level client.
+// Media is the OsbClient high-level client.
 type Media struct {
 	api *osbtk.MediaService
 }
 
-// NewMedia creates a Media clean client.
+// NewMedia creates a Media OsbClient.
 func NewMedia(api *osbtk.MediaService) *Media {
 	return &Media{api: api}
 }
@@ -30,7 +30,7 @@ func IsMedia(value any) bool {
 // options: An image-sequence encoding request (frames -> video).
 //
 // returns: The encoded video's metadata
-func (c *Media) EncodeVideo(ctx context.Context, options clean.EncodeVideoOptions) (*osbtk.MediaInfo, *http.Response, error) {
+func (c *Media) EncodeVideo(ctx context.Context, options osbClient.EncodeVideoOptions) (*osbtk.MediaInfo, *http.Response, error) {
 	body := osbtk.NewEncodeVideoRequest(options.Fps, options.InputPattern, options.Output)
 	if options.Codec != nil {
 		body.SetCodec(*options.Codec)
@@ -50,7 +50,7 @@ func (c *Media) EncodeVideo(ctx context.Context, options clean.EncodeVideoOption
 // options: A storyboard-to-video export request.
 //
 // returns: The exported video's metadata
-func (c *Media) ExportStoryboard(ctx context.Context, options clean.StoryboardVideoOptions) (*osbtk.MediaInfo, *http.Response, error) {
+func (c *Media) ExportStoryboard(ctx context.Context, options osbClient.StoryboardVideoOptions) (*osbtk.MediaInfo, *http.Response, error) {
 	body := osbtk.NewStoryboardVideoRequest(options.Height, options.Output, options.ResourceDir, options.Text, options.Width)
 	if options.AudioPath != nil {
 		body.SetAudioPath(*options.AudioPath)
@@ -85,7 +85,7 @@ func (c *Media) ExportStoryboard(ctx context.Context, options clean.StoryboardVi
 // options: An audio-extraction request (media -> audio file).
 //
 // returns: Acknowledged
-func (c *Media) ExtractAudio(ctx context.Context, options clean.ExtractAudioOptions) (*http.Response, error) {
+func (c *Media) ExtractAudio(ctx context.Context, options osbClient.ExtractAudioOptions) (*http.Response, error) {
 	body := osbtk.NewExtractAudioRequest(options.Input, options.Output)
 	_, resp, err := c.api.ExtractAudio(ctx).ExtractAudioRequest(*body).Execute()
 	return resp, err
@@ -97,7 +97,7 @@ func (c *Media) ExtractAudio(ctx context.Context, options clean.ExtractAudioOpti
 // options: A frame-extraction request (video -> image sequence).
 //
 // returns: The extracted frame count
-func (c *Media) ExtractFrames(ctx context.Context, options clean.ExtractFramesOptions) (*osbtk.FrameResult, *http.Response, error) {
+func (c *Media) ExtractFrames(ctx context.Context, options osbClient.ExtractFramesOptions) (*osbtk.FrameResult, *http.Response, error) {
 	body := osbtk.NewExtractFramesRequest(options.Input, options.OutputDir)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
@@ -129,7 +129,7 @@ func (c *Media) ExtractFrames(ctx context.Context, options clean.ExtractFramesOp
 // options: A request carrying a single file path.
 //
 // returns: The media metadata
-func (c *Media) Info(ctx context.Context, options clean.PathOptions) (*osbtk.MediaInfo, *http.Response, error) {
+func (c *Media) Info(ctx context.Context, options osbClient.PathOptions) (*osbtk.MediaInfo, *http.Response, error) {
 	body := osbtk.NewPathRequest(options.Path)
 	return c.api.Info(ctx).PathRequest(*body).Execute()
 }

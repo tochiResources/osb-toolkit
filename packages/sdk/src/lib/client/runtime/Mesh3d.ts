@@ -4,7 +4,7 @@ import type { Mesh3dCreateOptions } from '../options';
 import { isMesh3dCreateOptions } from '../options';
 
 /**
- * The clean `Mesh3d` client.
+ * The osbClient `Mesh3d` client.
  */
 export class Mesh3d {
     /**

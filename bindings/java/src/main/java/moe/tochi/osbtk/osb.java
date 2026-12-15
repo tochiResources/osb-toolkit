@@ -125,7 +125,7 @@ public final class osb {
             new moe.tochi.osbtk.client.core.Parsing(
                     new moe.tochi.osbtk.api.ParsingAPI(statelessClient()));
 
-    /** The clean generated {@code Helpers} client; the hand-written {@link Helpers} facade stays available. */
+    /** The OsbClient generated {@code Helpers} client; the hand-written {@link Helpers} facade stays available. */
     public static final moe.tochi.osbtk.client.runtime.Helpers HelpersClient =
             new moe.tochi.osbtk.client.runtime.Helpers(new HelpersAPI(statelessClient()));
 

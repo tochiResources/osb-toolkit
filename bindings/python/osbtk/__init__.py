@@ -1,6 +1,6 @@
 """osb SDK: typed, OpenAPI-generated models and clients over the native engine.
 
-Rust (``crates/osb-api``) is the source of truth. The generated clean clients in
+Rust (``crates/osb-api``) is the source of truth. The generated osb_client clients in
 ``osbtk.client`` are the primary surface; ``osb`` composes them with the handful
 of domain conveniences the contract cannot express - the effect runtime, the
 parsers/command helpers, the 3D bake and the shared motion-graphics helpers.
@@ -73,7 +73,7 @@ __all__ = [
 
 
 class _Osb:
-    """The SDK entry point: the generated clean clients plus the domain surfaces."""
+    """The SDK entry point: the generated osb_client clients plus the domain surfaces."""
 
     storyboarding = Storyboarding
     storyboarding3d = Storyboarding3d

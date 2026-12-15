@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Timeline` client.
+/// The OsbClient `Timeline` client.
 /// </summary>
 public sealed class Timeline
 {

@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Line3d is the clean high-level client.
+// Line3d is the OsbClient high-level client.
 type Line3d struct {
 	api *osbtk.Line3dService
 }
 
-// NewLine3d creates a Line3d clean client.
+// NewLine3d creates a Line3d OsbClient.
 func NewLine3d(api *osbtk.Line3dService) *Line3d {
 	return &Line3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsLine3d(value any) bool {
 // options: A `Line3d.create` request.
 //
 // returns: A new 3D line node
-func (c *Line3d) Create(ctx context.Context, options clean.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Line3d) Create(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -47,7 +47,7 @@ func (c *Line3d) Create(ctx context.Context, options clean.Line3dCreateOptions) 
 // options: A `Line3d.createEx` request (extended line with separate start/end thickness).
 //
 // returns: A new extended 3D line node
-func (c *Line3d) CreateEx(ctx context.Context, options clean.Line3dExCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Line3d) CreateEx(ctx context.Context, options osbClient.Line3dExCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewLine3dExCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

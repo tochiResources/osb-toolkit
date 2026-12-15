@@ -32,7 +32,7 @@ import moe.tochi.osbtk.api.SpriteAPI;
 import java.util.List;
 
 /**
- * The clean `Layer` client.
+ * The OsbClient `Layer` client.
  */
 public final class Layer {
     private final LayerAPI api;

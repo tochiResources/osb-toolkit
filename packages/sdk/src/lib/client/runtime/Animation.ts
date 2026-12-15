@@ -7,7 +7,7 @@ import type { SpriteTimeOptions } from '../options';
 import { isSpriteTimeOptions } from '../options';
 
 /**
- * The clean `Animation` client.
+ * The osbClient `Animation` client.
  */
 export class Animation extends Sprite {
     /**

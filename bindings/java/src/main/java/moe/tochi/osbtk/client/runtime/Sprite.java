@@ -44,7 +44,7 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * The clean `Sprite` client.
+ * The OsbClient `Sprite` client.
  */
 public final class Sprite {
     private final SpriteAPI api;

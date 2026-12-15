@@ -6,15 +6,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Helpers is the clean high-level client.
+// Helpers is the OsbClient high-level client.
 type Helpers struct {
 	api *osbtk.HelpersService
 }
 
-// NewHelpers creates a Helpers clean client.
+// NewHelpers creates a Helpers OsbClient.
 func NewHelpers(api *osbtk.HelpersService) *Helpers {
 	return &Helpers{api: api}
 }
@@ -31,7 +31,7 @@ func IsHelpers(value any) bool {
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The shared motion-graphics helper's result
-func (c *Helpers) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Helpers) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -49,7 +49,7 @@ func (c *Helpers) Call(ctx context.Context, options clean.HelperOptions) (any, *
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The helper's result (a command list or scalar)
-func (c *Helpers) Commands(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -67,7 +67,7 @@ func (c *Helpers) Commands(ctx context.Context, options clean.HelperOptions) (an
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The helper's result (a keyframe channel or vectors)
-func (c *Helpers) Keyframes(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Helpers) Keyframes(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)

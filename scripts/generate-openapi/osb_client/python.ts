@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
-  cleanResultInfo,
+  osbClientResultInfo,
   clear,
   operationSummary,
   optionFor,
@@ -179,12 +179,12 @@ function emitPythonOptions(dir: string, contract: Contract): void {
     .map(type => `\nfrom ..models.${snake(type)} import ${type}`)
     .join(
       ''
-    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert a clean options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n`;
+    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
 function pythonResult(tag: string, name: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
@@ -235,7 +235,7 @@ function pythonRequest(tag: string, source: string, options: boolean): string {
   return options ? `${source}(**to_kwargs(options))` : `${source}()`;
 }
 
-/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+/** The typed command helpers on the osb_client `Sprite` client (the three shapes). */
 function pythonSpriteExtras(): string {
   const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
@@ -314,7 +314,7 @@ function emitPython(contract: Contract): void {
     let hasOverload = false;
     for (const op of operations) {
       if (op.body) models.add(op.body);
-      const info = cleanResultInfo(tag, op);
+      const info = osbClientResultInfo(tag, op);
       if (info.kind === 'raw' && info.raw) models.add(info.raw);
       if (info.kind === 'point') models.add('Vector2');
       const option = optionFor(contract, op);
@@ -379,7 +379,7 @@ function emitPython(contract: Contract): void {
         } else if (isSample && op.name === 'create') {
           body = `        handle = self._api.${name}(${call})\n        return Sample(self._api, handle.layer, handle.sample)`;
         } else {
-          const info = cleanResultInfo(tag, op);
+          const info = osbClientResultInfo(tag, op);
           if (info.kind === 'void') {
             body = `        ${apiField}.${name}(${call})`;
           } else if (info.property) {
@@ -444,7 +444,7 @@ function emitPython(contract: Contract): void {
             ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
             : `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api`;
     const inheritance = isAnimation ? '(Sprite)' : '';
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
+    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The osb_client \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
     writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
     sections[section].push(tag);
   }

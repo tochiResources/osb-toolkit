@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Subdivision:
-    """The clean `Subdivision` client."""
+    """The osb_client `Subdivision` client."""
 
     def __init__(self, api: SubdivisionAPI) -> None:
         """Binds this client to its generated API client."""

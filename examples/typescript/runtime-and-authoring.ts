@@ -1,4 +1,4 @@
-// Runtime and authoring tour for the clean TypeScript SDK.
+// Runtime and authoring tour for the osbClient TypeScript SDK.
 //
 // Covers the live runtime, every runtime/tag client, typed handles, scene
 // value factories, beatmap queries, transactions, and generator context
@@ -181,7 +181,7 @@ async function main(): Promise<void> {
     const timingPointAt = await runtime.generator.timingPointAt(1000);
     const controlPointAt = await runtime.generator.controlPointAt(1000);
 
-    // Beatmap and control-point clean clients (constructed over the bridge).
+    // Beatmap and control-point osbClient clients (constructed over the bridge).
     const configuration = nativeConfiguration();
     const beatmapClient = new BeatmapClient(new BeatmapAPI(configuration));
     const beatmapInfo = await beatmapClient.info({ beatmap });
@@ -333,7 +333,7 @@ async function main(): Promise<void> {
     await runtime.generator.beginTransaction();
     await runtime.generator.commitTransaction();
 
-    // 2D/3D value factories and clean clients.
+    // 2D/3D value factories and osbClient clients.
     const sprite2d = await new Sprite2d(new Sprite2dAPI(configuration)).create({
       texturePath: 'sb/dot.png',
       origin: OsbOrigin.Centre,

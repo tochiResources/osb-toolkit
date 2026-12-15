@@ -70,7 +70,7 @@ The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 ## Rust
 
 ```rust
-use osb_sdk::clean::{CreateSpriteOptions, Runtime};
+use osb_sdk::osb_client::{CreateSpriteOptions, Runtime};
 use osb_sdk::models::{Easing, OsbOrigin, Vector2};
 
 let mut runtime = Runtime::new(640.0, 480.0);

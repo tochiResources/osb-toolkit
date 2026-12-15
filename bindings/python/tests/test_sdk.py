@@ -10,11 +10,11 @@ from pathlib import Path
 from osbtk import Generator, Runtime, osb
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
-    Animation as CleanAnimation,
-    Easing as CleanEasing,
-    Layer as CleanLayer,
-    Sample as CleanSample,
-    Sprite as CleanSprite,
+    Animation as OsbClientAnimation,
+    Easing as OsbClientEasing,
+    Layer as OsbClientLayer,
+    Sample as OsbClientSample,
+    Sprite as OsbClientSprite,
 )
 from osbtk.client.options import (
     CommandOptions,
@@ -129,17 +129,17 @@ class SdkTests(unittest.TestCase):
         finally:
             runtime.close()
 
-    def test_drives_the_handle_bound_clean_client(self) -> None:
+    def test_drives_the_handle_bound_osb_client(self) -> None:
         runtime = Runtime()
         try:
             handle = runtime.generator.layer_handle("Foreground")
-            layer = CleanLayer(runtime.layer, runtime.sprite, handle)
-            self.assertTrue(CleanLayer.instance_of(layer))
+            layer = OsbClientLayer(runtime.layer, runtime.sprite, handle)
+            self.assertTrue(OsbClientLayer.instance_of(layer))
 
             sprite = layer.create_sprite(
                 CreateSpriteOptions(path="sb/dot.png", origin="Centre")
             )
-            self.assertTrue(CleanSprite.instance_of(sprite))
+            self.assertTrue(OsbClientSprite.instance_of(sprite))
 
             sprite.command(
                 CommandOptions(
@@ -172,7 +172,7 @@ class SdkTests(unittest.TestCase):
         runtime = Runtime()
         try:
             handle = runtime.generator.layer_handle("Foreground")
-            layer = CleanLayer(runtime.layer, runtime.sprite, handle)
+            layer = OsbClientLayer(runtime.layer, runtime.sprite, handle)
             animation = layer.create_animation(
                 CreateAnimationOptions(
                     path="sb/anim.png",
@@ -183,8 +183,8 @@ class SdkTests(unittest.TestCase):
                     position=Vector2(x=0.0, y=0.0),
                 )
             )
-            self.assertTrue(CleanAnimation.instance_of(animation))
-            self.assertTrue(CleanSprite.instance_of(animation))
+            self.assertTrue(OsbClientAnimation.instance_of(animation))
+            self.assertTrue(OsbClientSprite.instance_of(animation))
             info = animation.info()
             self.assertEqual(info.texture_path, "sb/anim.png")
             self.assertIsNotNone(info.animation)
@@ -211,7 +211,7 @@ class SdkTests(unittest.TestCase):
             sample = layer.create_sample(
                 CreateSampleOptions(path="audio/hit.wav", time=500.0, volume=80.0)
             )
-            self.assertTrue(CleanSample.instance_of(sample))
+            self.assertTrue(OsbClientSample.instance_of(sample))
             sample_info = sample.info()
             self.assertEqual(sample_info.path, "audio/hit.wav")
             self.assertAlmostEqual(sample_info.volume, 80.0, places=4)
@@ -229,7 +229,7 @@ class SdkTests(unittest.TestCase):
 
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
         self.assertEqual(to_kwargs(EasingHelperOptions(from_=2.0)), {"from": 2.0})
-        eased = CleanEasing(EasingAPI(STATELESS)).stretch_easing(
+        eased = OsbClientEasing(EasingAPI(STATELESS)).stretch_easing(
             EasingHelperOptions(easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0)
         )
         self.assertAlmostEqual(eased, 0.0625, places=6)
@@ -238,7 +238,7 @@ class SdkTests(unittest.TestCase):
         with self.assertRaises(ApiException):
             osb.audio.fft("does-not-exist.wav")
 
-    def test_clean_helpers_accept_structured_input(self) -> None:
+    def test_osb_client_helpers_accept_structured_input(self) -> None:
         from osbtk.api.helpers_api import HelpersAPI
         from osbtk.client import Helpers
         from osbtk.client.options import HelperOptions

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Optimize` client.
+/// The OsbClient `Optimize` client.
 /// </summary>
 public sealed class Optimize
 {

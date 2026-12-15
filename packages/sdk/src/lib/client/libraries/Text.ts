@@ -7,7 +7,7 @@ import type { TextLayoutOptions } from '../options';
 import { isTextLayoutOptions } from '../options';
 
 /**
- * The clean `Text` client.
+ * The osbClient `Text` client.
  */
 export class Text {
     /**

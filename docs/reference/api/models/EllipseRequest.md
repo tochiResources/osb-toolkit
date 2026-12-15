@@ -1,4 +1,4 @@
-> Clean SDK type: `EllipseOptions` ([`Curve`](../core/Curve.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `EllipseOptions` ([`Curve`](../core/Curve.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # EllipseRequest
 ## Properties

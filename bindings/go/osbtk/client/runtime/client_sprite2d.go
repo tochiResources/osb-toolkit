@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Sprite2d is the clean high-level client.
+// Sprite2d is the OsbClient high-level client.
 type Sprite2d struct {
 	api *osbtk.Sprite2dService
 }
 
-// NewSprite2d creates a Sprite2d clean client.
+// NewSprite2d creates a Sprite2d OsbClient.
 func NewSprite2d(api *osbtk.Sprite2dService) *Sprite2d {
 	return &Sprite2d{api: api}
 }
@@ -30,7 +30,7 @@ func IsSprite2d(value any) bool {
 // options: A `Scene2d.createSprite` request: a sprite leaf.
 //
 // returns: A new 2D sprite node
-func (c *Sprite2d) Create(ctx context.Context, options clean.Scene2dCreateSpriteOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c *Sprite2d) Create(ctx context.Context, options osbClient.Scene2dCreateSpriteOptions) (*osbtk.Node2dInput, *http.Response, error) {
 	body := osbtk.NewScene2dCreateSpriteRequest(options.Origin, options.TexturePath)
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)

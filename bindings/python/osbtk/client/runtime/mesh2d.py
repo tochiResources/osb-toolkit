@@ -10,7 +10,7 @@ from typing import overload
 
 
 class Mesh2d:
-    """The clean `Mesh2d` client."""
+    """The osb_client `Mesh2d` client."""
 
     def __init__(self, api: Mesh2dAPI) -> None:
         """Binds this client to its generated API client."""

@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Text is the clean high-level client.
+// Text is the OsbClient high-level client.
 type Text struct {
 	api *osbtk.TextService
 }
 
-// NewText creates a Text clean client.
+// NewText creates a Text OsbClient.
 func NewText(api *osbtk.TextService) *Text {
 	return &Text{api: api}
 }
@@ -30,7 +30,7 @@ func IsText(value any) bool {
 // options: A text layout/plane request.
 //
 // returns: The laid-out glyphs
-func (c *Text) Layout(ctx context.Context, options clean.TextLayoutOptions) (*osbtk.TextLayoutResult, *http.Response, error) {
+func (c *Text) Layout(ctx context.Context, options osbClient.TextLayoutOptions) (*osbtk.TextLayoutResult, *http.Response, error) {
 	body := osbtk.NewTextLayoutRequest(options.Atlas, options.Text)
 	if options.LayoutOptions != nil {
 		body.SetLayoutOptions(*options.LayoutOptions)
@@ -44,7 +44,7 @@ func (c *Text) Layout(ctx context.Context, options clean.TextLayoutOptions) (*os
 // options: A text layout/plane request.
 //
 // returns: A text node ready for a scene
-func (c *Text) Plane(ctx context.Context, options clean.TextLayoutOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Text) Plane(ctx context.Context, options osbClient.TextLayoutOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewTextLayoutRequest(options.Atlas, options.Text)
 	if options.LayoutOptions != nil {
 		body.SetLayoutOptions(*options.LayoutOptions)

@@ -31,7 +31,7 @@ export function renameGoTransport(dir: string): void {
  * wrappers keep the generated `<Tag>API<Op>Request` name: dropping `API` would
  * collide with the request *schema* models (`Scene2dCreateNodeRequest`, ...).
  */
-export function cleanGoNames(dir: string): void {
+export function normalizeGoNames(dir: string): void {
   const renames: { cls: string; base: string }[] = [];
   for (const file of readdirSync(dir)) {
     if (!file.startsWith('api_') || !file.endsWith('.go')) continue;

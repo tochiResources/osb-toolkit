@@ -21,13 +21,13 @@ import moe.tochi.osbtk.client.Camera3dToScreenSpaceOptions;
 import java.util.List;
 
 /**
- * The clean `Camera3d` client.
+ * The OsbClient `Camera3d` client.
  */
 public final class Camera3d {
     private final Camera3dAPI api;
 
     /**
-     * Creates a Camera3d clean client.
+     * Creates a Camera3d OsbClient.
      *
      * @param api the Camera3d API
      */

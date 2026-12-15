@@ -1,4 +1,4 @@
-> Clean SDK type: `FitOptions` ([`Curve`](../core/Curve.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `FitOptions` ([`Curve`](../core/Curve.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # FitRequest
 ## Properties

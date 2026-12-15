@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Color is the clean high-level client.
+// Color is the OsbClient high-level client.
 type Color struct {
 	api *osbtk.ColorService
 }
 
-// NewColor creates a Color clean client.
+// NewColor creates a Color OsbClient.
 func NewColor(api *osbtk.ColorService) *Color {
 	return &Color{api: api}
 }
@@ -30,7 +30,7 @@ func IsColor(value any) bool {
 // options: A color helper's typed input.
 //
 // returns: The Color.adjustHue helper result
-func (c *Color) AdjustHue(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) AdjustHue(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -111,7 +111,7 @@ func (c *Color) AdjustHue(ctx context.Context, options clean.ColorOptions) (any,
 // options: A color helper's typed input.
 //
 // returns: The Color.apply helper result
-func (c *Color) Apply(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Apply(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -192,7 +192,7 @@ func (c *Color) Apply(ctx context.Context, options clean.ColorOptions) (any, *ht
 // options: A color helper's typed input.
 //
 // returns: The Color.applyChannel helper result
-func (c *Color) ApplyChannel(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) ApplyChannel(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -273,7 +273,7 @@ func (c *Color) ApplyChannel(ctx context.Context, options clean.ColorOptions) (a
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The color helper result
-func (c *Color) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Color) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -291,7 +291,7 @@ func (c *Color) Call(ctx context.Context, options clean.HelperOptions) (any, *ht
 // options: A color helper's typed input.
 //
 // returns: The Color.complement helper result
-func (c *Color) Complement(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Complement(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -372,7 +372,7 @@ func (c *Color) Complement(ctx context.Context, options clean.ColorOptions) (any
 // options: A color helper's typed input.
 //
 // returns: The Color.darken helper result
-func (c *Color) Darken(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Darken(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -453,7 +453,7 @@ func (c *Color) Darken(ctx context.Context, options clean.ColorOptions) (any, *h
 // options: A color helper's typed input.
 //
 // returns: The Color.desaturate helper result
-func (c *Color) Desaturate(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Desaturate(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -534,7 +534,7 @@ func (c *Color) Desaturate(ctx context.Context, options clean.ColorOptions) (any
 // options: A color helper's typed input.
 //
 // returns: The Color.fade helper result
-func (c *Color) Fade(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Fade(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -615,7 +615,7 @@ func (c *Color) Fade(ctx context.Context, options clean.ColorOptions) (any, *htt
 // options: A color helper's typed input.
 //
 // returns: The Color.fadeIn helper result
-func (c *Color) FadeIn(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) FadeIn(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -696,7 +696,7 @@ func (c *Color) FadeIn(ctx context.Context, options clean.ColorOptions) (any, *h
 // options: A color helper's typed input.
 //
 // returns: The Color.fadeOut helper result
-func (c *Color) FadeOut(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) FadeOut(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -777,7 +777,7 @@ func (c *Color) FadeOut(ctx context.Context, options clean.ColorOptions) (any, *
 // options: A color helper's typed input.
 //
 // returns: The Color.fromSpace helper result
-func (c *Color) FromSpace(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) FromSpace(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -858,7 +858,7 @@ func (c *Color) FromSpace(ctx context.Context, options clean.ColorOptions) (any,
 // options: A color helper's typed input.
 //
 // returns: The Color.gradient helper result
-func (c *Color) Gradient(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Gradient(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -939,7 +939,7 @@ func (c *Color) Gradient(ctx context.Context, options clean.ColorOptions) (any, 
 // options: A color helper's typed input.
 //
 // returns: The Color.gradientChannel helper result
-func (c *Color) GradientChannel(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) GradientChannel(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1020,7 +1020,7 @@ func (c *Color) GradientChannel(ctx context.Context, options clean.ColorOptions)
 // options: A color helper's typed input.
 //
 // returns: The Color.grayscale helper result
-func (c *Color) Grayscale(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Grayscale(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1101,7 +1101,7 @@ func (c *Color) Grayscale(ctx context.Context, options clean.ColorOptions) (any,
 // options: A color helper's typed input.
 //
 // returns: The Color.invert helper result
-func (c *Color) Invert(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Invert(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1182,7 +1182,7 @@ func (c *Color) Invert(ctx context.Context, options clean.ColorOptions) (any, *h
 // options: A color helper's typed input.
 //
 // returns: The Color.lighten helper result
-func (c *Color) Lighten(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Lighten(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1263,7 +1263,7 @@ func (c *Color) Lighten(ctx context.Context, options clean.ColorOptions) (any, *
 // options: A color helper's typed input.
 //
 // returns: The Color.mix helper result
-func (c *Color) Mix(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Mix(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1344,7 +1344,7 @@ func (c *Color) Mix(ctx context.Context, options clean.ColorOptions) (any, *http
 // options: A color helper's typed input.
 //
 // returns: The Color.offset helper result
-func (c *Color) Offset(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Offset(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1425,7 +1425,7 @@ func (c *Color) Offset(ctx context.Context, options clean.ColorOptions) (any, *h
 // options: A color helper's typed input.
 //
 // returns: The Color.offsetChannel helper result
-func (c *Color) OffsetChannel(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) OffsetChannel(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1506,7 +1506,7 @@ func (c *Color) OffsetChannel(ctx context.Context, options clean.ColorOptions) (
 // options: A color helper's typed input.
 //
 // returns: The Color.opacify helper result
-func (c *Color) Opacify(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Opacify(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1587,7 +1587,7 @@ func (c *Color) Opacify(ctx context.Context, options clean.ColorOptions) (any, *
 // options: A color helper's typed input.
 //
 // returns: The Color.randomize helper result
-func (c *Color) Randomize(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Randomize(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1668,7 +1668,7 @@ func (c *Color) Randomize(ctx context.Context, options clean.ColorOptions) (any,
 // options: A color helper's typed input.
 //
 // returns: The Color.randomizeChannel helper result
-func (c *Color) RandomizeChannel(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) RandomizeChannel(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1749,7 +1749,7 @@ func (c *Color) RandomizeChannel(ctx context.Context, options clean.ColorOptions
 // options: A color helper's typed input.
 //
 // returns: The Color.rotateHue helper result
-func (c *Color) RotateHue(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) RotateHue(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1830,7 +1830,7 @@ func (c *Color) RotateHue(ctx context.Context, options clean.ColorOptions) (any,
 // options: A color helper's typed input.
 //
 // returns: The Color.saturate helper result
-func (c *Color) Saturate(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Saturate(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1911,7 +1911,7 @@ func (c *Color) Saturate(ctx context.Context, options clean.ColorOptions) (any, 
 // options: A color helper's typed input.
 //
 // returns: The Color.scale helper result
-func (c *Color) Scale(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Scale(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -1992,7 +1992,7 @@ func (c *Color) Scale(ctx context.Context, options clean.ColorOptions) (any, *ht
 // options: A color helper's typed input.
 //
 // returns: The Color.scaleChannel helper result
-func (c *Color) ScaleChannel(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) ScaleChannel(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2073,7 +2073,7 @@ func (c *Color) ScaleChannel(ctx context.Context, options clean.ColorOptions) (a
 // options: A color helper's typed input.
 //
 // returns: The Color.setComponent helper result
-func (c *Color) SetComponent(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) SetComponent(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2154,7 +2154,7 @@ func (c *Color) SetComponent(ctx context.Context, options clean.ColorOptions) (a
 // options: A color helper's typed input.
 //
 // returns: The Color.shade helper result
-func (c *Color) Shade(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Shade(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2235,7 +2235,7 @@ func (c *Color) Shade(ctx context.Context, options clean.ColorOptions) (any, *ht
 // options: A color helper's typed input.
 //
 // returns: The Color.tint helper result
-func (c *Color) Tint(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Tint(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2316,7 +2316,7 @@ func (c *Color) Tint(ctx context.Context, options clean.ColorOptions) (any, *htt
 // options: A color helper's typed input.
 //
 // returns: The Color.toSpace helper result
-func (c *Color) ToSpace(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) ToSpace(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2397,7 +2397,7 @@ func (c *Color) ToSpace(ctx context.Context, options clean.ColorOptions) (any, *
 // options: A color helper's typed input.
 //
 // returns: The Color.transparentize helper result
-func (c *Color) Transparentize(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) Transparentize(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -2478,7 +2478,7 @@ func (c *Color) Transparentize(ctx context.Context, options clean.ColorOptions) 
 // options: A color helper's typed input.
 //
 // returns: The Color.withAlpha helper result
-func (c *Color) WithAlpha(ctx context.Context, options clean.ColorOptions) (any, *http.Response, error) {
+func (c *Color) WithAlpha(ctx context.Context, options osbClient.ColorOptions) (any, *http.Response, error) {
 	body := osbtk.NewColorRequest()
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)

@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `void`.
+> osbClient SDKs unwrap this result to `void`.
 
 # OkResult
 ## Properties

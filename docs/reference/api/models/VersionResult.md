@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `string`.
+> osbClient SDKs unwrap this result to `string`.
 
 # VersionResult
 ## Properties

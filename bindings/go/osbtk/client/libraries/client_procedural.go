@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Procedural is the clean high-level client.
+// Procedural is the OsbClient high-level client.
 type Procedural struct {
 	api *osbtk.ProceduralService
 }
 
-// NewProcedural creates a Procedural clean client.
+// NewProcedural creates a Procedural OsbClient.
 func NewProcedural(api *osbtk.ProceduralService) *Procedural {
 	return &Procedural{api: api}
 }
@@ -30,7 +30,7 @@ func IsProcedural(value any) bool {
 // options: A `Procedural.generate` request.
 //
 // returns: The generated sprite manifest
-func (c *Procedural) Generate(ctx context.Context, options clean.SpriteGenerateOptions) (*osbtk.SpriteManifestResult, *http.Response, error) {
+func (c *Procedural) Generate(ctx context.Context, options osbClient.SpriteGenerateOptions) (*osbtk.SpriteManifestResult, *http.Response, error) {
 	body := osbtk.NewSpriteGenerateRequest(options.Anchor, options.BitmapSize, options.Context, options.OutDir, options.Projection, options.SourcePath)
 	return c.api.Generate(ctx).SpriteGenerateRequest(*body).Execute()
 }

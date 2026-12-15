@@ -3,7 +3,7 @@ import type { HelperOptions, OriginHelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Origin` client.
+ * The osbClient `Origin` client.
  */
 export class Origin {
     /**

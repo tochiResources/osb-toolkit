@@ -16,7 +16,7 @@ from typing import overload
 
 
 class Core:
-    """The clean `Core` client."""
+    """The osb_client `Core` client."""
 
     def __init__(self, api: CoreAPI) -> None:
         """Binds this client to its generated API client."""

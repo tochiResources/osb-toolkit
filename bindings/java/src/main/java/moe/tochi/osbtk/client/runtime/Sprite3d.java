@@ -8,13 +8,13 @@ import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Sprite3d` client.
+ * The OsbClient `Sprite3d` client.
  */
 public final class Sprite3d {
     private final Sprite3dAPI api;
 
     /**
-     * Creates a Sprite3d clean client.
+     * Creates a Sprite3d OsbClient.
      *
      * @param api the Sprite3d API
      */

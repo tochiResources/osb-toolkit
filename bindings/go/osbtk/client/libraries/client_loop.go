@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Loop is the clean high-level client.
+// Loop is the OsbClient high-level client.
 type Loop struct {
 	api *osbtk.LoopService
 }
 
-// NewLoop creates a Loop clean client.
+// NewLoop creates a Loop OsbClient.
 func NewLoop(api *osbtk.LoopService) *Loop {
 	return &Loop{api: api}
 }
@@ -30,7 +30,7 @@ func IsLoop(value any) bool {
 // options: A `Loop.detect` request.
 //
 // returns: The detected loop period, if any
-func (c *Loop) Detect(ctx context.Context, options clean.LoopDetectOptions) (*osbtk.LoopDetectResult, *http.Response, error) {
+func (c *Loop) Detect(ctx context.Context, options osbClient.LoopDetectOptions) (*osbtk.LoopDetectResult, *http.Response, error) {
 	body := osbtk.NewLoopDetectRequest(options.MaxPeriod, options.MinPeriod, options.Samples, options.Tolerance)
 	return c.api.Detect(ctx).LoopDetectRequest(*body).Execute()
 }

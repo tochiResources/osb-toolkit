@@ -1475,5 +1475,5 @@ _FIELD_NAMES: Dict[str, str] = {
 }
 
 def to_kwargs(options: object) -> Dict[str, Any]:
-    """Convert a clean options dataclass to request model keyword arguments."""
+    """Convert an osb_client options dataclass to request model keyword arguments."""
     return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}

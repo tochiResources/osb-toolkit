@@ -22,13 +22,13 @@ import moe.tochi.osbtk.client.Scene2dTimeRangeOptions;
 import java.util.List;
 
 /**
- * The clean `Scene2d` client.
+ * The OsbClient `Scene2d` client.
  */
 public final class Scene2d {
     private final Scene2dAPI api;
 
     /**
-     * Creates a Scene2d clean client.
+     * Creates a Scene2d OsbClient.
      *
      * @param api the Scene2d API
      */

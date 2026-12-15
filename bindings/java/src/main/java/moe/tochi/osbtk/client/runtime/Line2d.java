@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.Line2dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Line2d` client.
+ * The OsbClient `Line2d` client.
  */
 public final class Line2d {
     private final Line2dAPI api;
 
     /**
-     * Creates a Line2d clean client.
+     * Creates a Line2d OsbClient.
      *
      * @param api the Line2d API
      */

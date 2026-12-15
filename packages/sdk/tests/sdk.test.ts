@@ -23,7 +23,7 @@ import {
   CurveKind,
   Easing,
   Generator,
-  Layer as CleanLayer,
+  Layer as OsbClientLayer,
   Line3d,
   Object3d,
   OsbLoopType,
@@ -34,7 +34,7 @@ import {
   ResponseError,
   Runtime,
   Sample,
-  Sprite as CleanSprite,
+  Sprite as OsbClientSprite,
   type StoryboardCommand,
   type Timeline,
   type TimelineClip,
@@ -112,7 +112,7 @@ describe('@tochii/osb-sdk-js', () => {
     ).toBeCloseTo(1.0, 6);
   });
 
-  it('drives the storyboard through the clean runtime client', async () => {
+  it('drives the storyboard through the osbClient runtime client', async () => {
     const runtime = new Runtime();
     try {
       const layer = await runtime.layer('Foreground');
@@ -196,7 +196,7 @@ describe('@tochii/osb-sdk-js', () => {
         position: { x: 0, y: 0 },
       });
       expect(Animation.instanceOf(animation)).toBe(true);
-      expect(CleanSprite.instanceOf(animation)).toBe(true);
+      expect(OsbClientSprite.instanceOf(animation)).toBe(true);
       expect(await animation.loopDuration()).toBe(200);
       expect(await animation.texturePathAt(100)).toBe('sb/frame2.png');
       expect(await animation.endTime()).toBe(0);
@@ -406,17 +406,17 @@ describe('@tochii/osb-sdk-js', () => {
     expect(timeline.clips[0]?.start).toBe(100);
   });
 
-  it('accepts options objects for the handle-bound clean client', async () => {
+  it('accepts options objects for the handle-bound osbClient', async () => {
     const runtime = new Runtime();
     try {
       const layer = await runtime.layer('Foreground');
-      expect(CleanLayer.instanceOf(layer)).toBe(true);
+      expect(OsbClientLayer.instanceOf(layer)).toBe(true);
 
       const sprite = await layer.createSprite({
         path: 'sb/dot.png',
         origin: OsbOrigin.Centre,
       });
-      expect(CleanSprite.instanceOf(sprite)).toBe(true);
+      expect(OsbClientSprite.instanceOf(sprite)).toBe(true);
 
       await sprite.command({
         kind: 'move',
@@ -533,7 +533,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(intersection.contours).toHaveLength(1);
   });
 
-  it('unwraps clean single-field results', async () => {
+  it('unwraps osbClient single-field results', async () => {
     expect(typeof (await Core.version())).toBe('string');
     expect(typeof (await Core.applyEasing({ easing: Easing.None, t: 0.5 }))).toBe('number');
     expect(

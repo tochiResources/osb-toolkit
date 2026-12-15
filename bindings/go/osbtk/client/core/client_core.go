@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Core is the clean high-level client.
+// Core is the OsbClient high-level client.
 type Core struct {
 	api *osbtk.CoreService
 }
 
-// NewCore creates a Core clean client.
+// NewCore creates a Core OsbClient.
 func NewCore(api *osbtk.CoreService) *Core {
 	return &Core{api: api}
 }
@@ -30,7 +30,7 @@ func IsCore(value any) bool {
 // options: An easing evaluation request.
 //
 // returns: The eased value
-func (c *Core) ApplyEasing(ctx context.Context, options clean.ApplyEasingOptions) (float64, *http.Response, error) {
+func (c *Core) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOptions) (float64, *http.Response, error) {
 	body := osbtk.NewApplyEasingRequest(options.Easing, options.T)
 	value, resp, err := c.api.ApplyEasing(ctx).ApplyEasingRequest(*body).Execute()
 	if err != nil {
@@ -45,7 +45,7 @@ func (c *Core) ApplyEasing(ctx context.Context, options clean.ApplyEasingOptions
 // options: A named-or-custom easing evaluation request.
 //
 // returns: The eased value (named easing or cubic-bezier)
-func (c *Core) EasingValue(ctx context.Context, options clean.EasingValueOptions) (float64, *http.Response, error) {
+func (c *Core) EasingValue(ctx context.Context, options osbClient.EasingValueOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingValueRequest(options.T)
 	if options.CubicBezier != nil {
 		body.SetCubicBezier(options.CubicBezier)
@@ -66,7 +66,7 @@ func (c *Core) EasingValue(ctx context.Context, options clean.EasingValueOptions
 // options: The anchor offset for an origin.
 //
 // returns: The anchor offset for the origin
-func (c *Core) GetOriginVector(ctx context.Context, options clean.GetOriginVectorOptions) (*osbtk.Vector2, *http.Response, error) {
+func (c *Core) GetOriginVector(ctx context.Context, options osbClient.GetOriginVectorOptions) (*osbtk.Vector2, *http.Response, error) {
 	body := osbtk.NewGetOriginVectorRequest(options.Height, options.Origin, options.Width)
 	return c.api.GetOriginVector(ctx).GetOriginVectorRequest(*body).Execute()
 }
@@ -77,7 +77,7 @@ func (c *Core) GetOriginVector(ctx context.Context, options clean.GetOriginVecto
 // options: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
 //
 // returns: Whether the sprite's bounds intersect the screen
-func (c *Core) InScreenBounds(ctx context.Context, options clean.InScreenBoundsOptions) (bool, *http.Response, error) {
+func (c *Core) InScreenBounds(ctx context.Context, options osbClient.InScreenBoundsOptions) (bool, *http.Response, error) {
 	body := osbtk.NewInScreenBoundsRequest(options.Origin, options.Position, options.Rotation, options.Size)
 	value, resp, err := c.api.InScreenBounds(ctx).InScreenBoundsRequest(*body).Execute()
 	if err != nil {
@@ -92,7 +92,7 @@ func (c *Core) InScreenBounds(ctx context.Context, options clean.InScreenBoundsO
 // options: A stateless math operation: a function name plus its positional arguments.
 //
 // returns: The stateless math result
-func (c *Core) Math(ctx context.Context, options clean.MathOptions) (*osbtk.MathResult, *http.Response, error) {
+func (c *Core) Math(ctx context.Context, options osbClient.MathOptions) (*osbtk.MathResult, *http.Response, error) {
 	body := osbtk.NewMathRequest(options.Name)
 	if options.Args != nil {
 		body.SetArgs(options.Args)

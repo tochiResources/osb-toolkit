@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Text:
-    """The clean `Text` client."""
+    """The osb_client `Text` client."""
 
     def __init__(self, api: TextAPI) -> None:
         """Binds this client to its generated API client."""

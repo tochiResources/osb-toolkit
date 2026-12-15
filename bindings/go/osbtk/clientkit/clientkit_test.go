@@ -9,8 +9,8 @@ import (
 	"testing"
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	cleanruntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 )
 
@@ -28,28 +28,28 @@ func TestScene2dValueOps(t *testing.T) {
 	ctx := context.Background()
 
 	name := "root"
-	root, _, err := client.Scene2d.CreateNode(ctx, clean.Scene2dCreateNodeOptions{Name: &name})
+	root, _, err := client.Scene2d.CreateNode(ctx, osbClient.Scene2dCreateNodeOptions{Name: &name})
 	if err != nil {
 		t.Fatal(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, clean.Scene2dCreateSpriteOptions{
+	sprite, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Scene2dCreateSpriteOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      osbtk.OSBORIGIN_CENTRE,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	scene, _, err := client.Scene2d.AddChild(ctx, clean.Scene2dAddChildOptions{
+	scene, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
 		Child: *sprite,
 		Scene: osbtk.Scene2dInput{Root: root},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := client.Scene2d.TimeRange(ctx, clean.Scene2dTimeRangeOptions{Scene: *scene}); err != nil {
+	if _, _, err := client.Scene2d.TimeRange(ctx, osbClient.Scene2dTimeRangeOptions{Scene: *scene}); err != nil {
 		t.Fatal(err)
 	}
-	storyboard, _, err := client.Scene2d.Generate(ctx, clean.Scene2dGenerateOptions{Input: *scene})
+	storyboard, _, err := client.Scene2d.Generate(ctx, osbClient.Scene2dGenerateOptions{Input: *scene})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -192,7 +192,7 @@ func TestGoldenEasingAndTimeline(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()
 	for _, testCase := range corpus.Easing {
-		actual, _, err := client.Helpers.Call(ctx, clean.HelperOptions{
+		actual, _, err := client.Helpers.Call(ctx, osbClient.HelperOptions{
 			Name:  "easing." + testCase.Name,
 			Input: testCase.Input,
 		})
@@ -219,7 +219,7 @@ func TestGoldenEasingAndTimeline(t *testing.T) {
 		}
 	}
 
-	duration, _, err := client.Helpers.Call(ctx, clean.HelperOptions{
+	duration, _, err := client.Helpers.Call(ctx, osbClient.HelperOptions{
 		Name:  "timeline.durationOf",
 		Input: map[string]any{"timeline": corpus.Timeline.Input},
 	})
@@ -229,7 +229,7 @@ func TestGoldenEasingAndTimeline(t *testing.T) {
 	if value, ok := duration.(float64); !ok || math.Abs(value-corpus.Timeline.Duration) > 1e-6 {
 		t.Fatalf("timeline duration: %v", duration)
 	}
-	flushed, _, err := client.Helpers.Call(ctx, clean.HelperOptions{
+	flushed, _, err := client.Helpers.Call(ctx, osbClient.HelperOptions{
 		Name:  "timeline.flushTimeline",
 		Input: map[string]any{"timeline": corpus.Timeline.Input},
 	})
@@ -261,14 +261,14 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()
 
-	leaf, _, err := client.Scene2d.CreateSprite(ctx, clean.Scene2dCreateSpriteOptions{
+	leaf, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Scene2dCreateSpriteOptions{
 		TexturePath: "sb/2d.png",
 		Origin:      osbtk.OSBORIGIN_CENTRE,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	subtree, _, err := client.Scene2d.AddChild(ctx, clean.Scene2dAddChildOptions{
+	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
 		Child: *leaf,
 		Scene: osbtk.Scene2dInput{},
 	})
@@ -276,25 +276,25 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	node, _, err := client.Scene3d.CreateSprite(ctx, clean.Scene3dCreateSpriteOptions{
+	node, _, err := client.Scene3d.CreateSprite(ctx, osbClient.Scene3dCreateSpriteOptions{
 		TexturePath: "sb/3d.png",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	node.Scene2d = *osbtk.NewNullableScene2dInput(subtree)
-	scene, _, err := client.Scene3d.AddChild(ctx, clean.Scene3dAddChildOptions{
+	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
 		Child: *node,
 		Scene: osbtk.Scene3dInput{Nodes: []osbtk.Node3dInput{}},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := client.Scene3d.TimeRange(ctx, clean.Scene3dTimeRangeOptions{Scene: *scene}); err != nil {
+	if _, _, err := client.Scene3d.TimeRange(ctx, osbClient.Scene3dTimeRangeOptions{Scene: *scene}); err != nil {
 		t.Fatal(err)
 	}
 	five := 5.0
-	baked, _, err := client.Scene3d.Generate(ctx, clean.Scene3dGenerateOptions{
+	baked, _, err := client.Scene3d.Generate(ctx, osbClient.Scene3dGenerateOptions{
 		Input: osbtk.Scene3dInput{
 			Nodes: scene.Nodes,
 			Camera: &osbtk.Camera3dInput{
@@ -326,7 +326,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	animation, _, err := layer.CreateAnimation(ctx, clean.CreateAnimationOptions{
+	animation, _, err := layer.CreateAnimation(ctx, osbClient.CreateAnimationOptions{
 		Path:       "sb/anim.png",
 		Frames:     2,
 		FrameDelay: 100.0,
@@ -337,7 +337,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !cleanruntime.IsAnimation(animation) {
+	if !osbClientRuntime.IsAnimation(animation) {
 		t.Fatal("not an animation")
 	}
 	info, _, err := animation.Info(ctx)
@@ -350,7 +350,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if meta := info.GetAnimation(); meta.Frames != 2 || meta.FrameDelay != 100.0 {
 		t.Fatalf("animation meta: %+v", meta)
 	}
-	frame, _, err := animation.FrameAt(ctx, clean.SpriteTimeOptions{Time: 125.0})
+	frame, _, err := animation.FrameAt(ctx, osbClient.SpriteTimeOptions{Time: 125.0})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -371,7 +371,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if endTime != 0.0 {
 		t.Fatalf("end time: %f", endTime)
 	}
-	texture, _, err := animation.TexturePathAt(ctx, clean.SpriteTimeOptions{Time: 100.0})
+	texture, _, err := animation.TexturePathAt(ctx, osbClient.SpriteTimeOptions{Time: 100.0})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -380,7 +380,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	}
 
 	volume := 80.0
-	sample, _, err := layer.CreateSample(ctx, clean.CreateSampleOptions{
+	sample, _, err := layer.CreateSample(ctx, osbClient.CreateSampleOptions{
 		Path:   "audio/hit.wav",
 		Time:   500.0,
 		Volume: &volume,
@@ -388,7 +388,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !cleanruntime.IsSample(sample) {
+	if !osbClientRuntime.IsSample(sample) {
 		t.Fatal("not a sample")
 	}
 	sampleInfo, _, err := sample.Info(ctx)
@@ -398,7 +398,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if sampleInfo.Path != "audio/hit.wav" || sampleInfo.Volume != 80.0 || sampleInfo.Exclude {
 		t.Fatalf("sample info: %+v", sampleInfo)
 	}
-	if _, err := sample.SetExclude(ctx, clean.SampleExcludeOptions{Exclude: true}); err != nil {
+	if _, err := sample.SetExclude(ctx, osbClient.SampleExcludeOptions{Exclude: true}); err != nil {
 		t.Fatal(err)
 	}
 	samples, _, err := layer.Samples(ctx)
@@ -408,7 +408,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	if len(samples.Samples) != 1 || !samples.Samples[0].Exclude {
 		t.Fatalf("samples: %+v", samples.Samples)
 	}
-	line, _, err := sample.WriteOsb(ctx, clean.SampleWriteOsbOptions{})
+	line, _, err := sample.WriteOsb(ctx, osbClient.SampleWriteOsbOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -433,7 +433,7 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	defer runtime.Close()
 
 	const seed int64 = 1234567890123
-	applied, _, err := runtime.Generator.Seed(ctx, clean.RandomSeedOptions{Seed: seed})
+	applied, _, err := runtime.Generator.Seed(ctx, osbClient.RandomSeedOptions{Seed: seed})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -450,7 +450,7 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	const minimum int64 = 1 << 40
 	random, _, err := runtime.Generator.RandomInt(
 		ctx,
-		clean.RandomIntOptions{Min: minimum, Max: minimum + 10},
+		osbClient.RandomIntOptions{Min: minimum, Max: minimum + 10},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -460,14 +460,14 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	}
 
 	client := newClient(t)
-	timeline, _, err := client.Timeline.New(ctx, clean.TimelineOptions{})
+	timeline, _, err := client.Timeline.New(ctx, osbClient.TimelineOptions{})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if _, ok := timeline.(map[string]any); !ok {
 		t.Fatalf("timeline: %T", timeline)
 	}
-	result, _, err := client.Curve.Boolean(ctx, clean.BooleanOptions{
+	result, _, err := client.Curve.Boolean(ctx, osbClient.BooleanOptions{
 		Clip:      []osbtk.Vector2{{X: 0, Y: 0}, {X: 10, Y: 0}, {X: 10, Y: 10}},
 		Operation: osbtk.BOOLEANOPERATION_UNION,
 		Subject:   []osbtk.Vector2{{X: 0, Y: 0}, {X: 10, Y: 0}, {X: 10, Y: 10}},

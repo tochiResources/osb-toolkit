@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.Scene2dCreateSpriteOptions;
 import java.util.List;
 
 /**
- * The clean `Sprite2d` client.
+ * The OsbClient `Sprite2d` client.
  */
 public final class Sprite2d {
     private final Sprite2dAPI api;
 
     /**
-     * Creates a Sprite2d clean client.
+     * Creates a Sprite2d OsbClient.
      *
      * @param api the Sprite2d API
      */

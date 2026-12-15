@@ -52,7 +52,7 @@ from typing import overload
 
 
 class Generator:
-    """The clean `Generator` client."""
+    """The osb_client `Generator` client."""
 
     def __init__(self, api: GeneratorAPI) -> None:
         """Binds this client to its generated API client."""

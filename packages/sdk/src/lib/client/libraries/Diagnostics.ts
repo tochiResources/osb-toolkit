@@ -6,7 +6,7 @@ import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextOptions } f
 import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextOptions } from '../options';
 
 /**
- * The clean `Diagnostics` client.
+ * The osbClient `Diagnostics` client.
  */
 export class Diagnostics {
     /**

@@ -5,7 +5,7 @@ import type { Triangle2dCreateOptions } from '../options';
 import { isTriangle2dCreateOptions } from '../options';
 
 /**
- * The clean `Triangle2d` client.
+ * The osbClient `Triangle2d` client.
  */
 export class Triangle2d {
     /**

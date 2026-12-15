@@ -1,4 +1,4 @@
-> Clean SDK type: `SampleWriteOsbOptions` ([`Sample`](../runtime/Sample.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `SampleWriteOsbOptions` ([`Sample`](../runtime/Sample.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # SampleWriteOsbRequest
 ## Properties

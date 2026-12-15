@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The clean `Color` client.
+ * The OsbClient `Color` client.
  */
 public final class Color {
     private final ColorAPI api;
 
     /**
-     * Creates a Color clean client.
+     * Creates a Color OsbClient.
      *
      * @param api the Color API
      */

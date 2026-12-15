@@ -5,7 +5,7 @@ import type { Mesh2dCreateOptions } from '../options';
 import { isMesh2dCreateOptions } from '../options';
 
 /**
- * The clean `Mesh2d` client.
+ * The osbClient `Mesh2d` client.
  */
 export class Mesh2d {
     /**

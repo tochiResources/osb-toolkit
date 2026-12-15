@@ -1,4 +1,4 @@
-// A minimal, runnable storyboard authored entirely through the clean
+// A minimal, runnable storyboard authored entirely through the osbClient
 // TypeScript runtime client. No texture/audio files are required to author the
 // model; the storyboard is read back, exported to `.osb` text, diagnosed, and
 // round-tripped through the parser.

@@ -19,7 +19,7 @@ from typing import overload
 
 
 class Scene2d:
-    """The clean `Scene2d` client."""
+    """The osb_client `Scene2d` client."""
 
     def __init__(self, api: Scene2dAPI) -> None:
         """Binds this client to its generated API client."""

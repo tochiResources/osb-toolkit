@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Easing` client.
+/// The OsbClient `Easing` client.
 /// </summary>
 public sealed class Easing
 {

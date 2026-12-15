@@ -9,7 +9,7 @@ from typing import overload
 
 
 class Triangle3d:
-    """The clean `Triangle3d` client."""
+    """The osb_client `Triangle3d` client."""
 
     def __init__(self, api: Triangle3dAPI) -> None:
         """Binds this client to its generated API client."""

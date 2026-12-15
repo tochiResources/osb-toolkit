@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Animation is the handle-bound clean client.
+// Animation is the handle-bound OsbClient.
 type Animation struct {
 	api    *osbtk.AnimationService
 	layer  int32
@@ -46,7 +46,7 @@ func (c *Animation) EndTime(ctx context.Context) (float64, *http.Response, error
 // options: A sprite handle pair plus a sample time.
 //
 // returns: The active animation frame
-func (c *Animation) FrameAt(ctx context.Context, options clean.SpriteTimeOptions) (*osbtk.FrameIndexResult, *http.Response, error) {
+func (c *Animation) FrameAt(ctx context.Context, options osbClient.SpriteTimeOptions) (*osbtk.FrameIndexResult, *http.Response, error) {
 	body := osbtk.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
 	return c.api.FrameAt(ctx).SpriteTimeRequest(*body).Execute()
 }
@@ -81,7 +81,7 @@ func (c *Animation) LoopDuration(ctx context.Context) (float64, *http.Response, 
 // options: A sprite handle pair plus a sample time.
 //
 // returns: The frame-numbered texture path at the time
-func (c *Animation) TexturePathAt(ctx context.Context, options clean.SpriteTimeOptions) (string, *http.Response, error) {
+func (c *Animation) TexturePathAt(ctx context.Context, options osbClient.SpriteTimeOptions) (string, *http.Response, error) {
 	body := osbtk.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
 	value, resp, err := c.api.TexturePathAt(ctx).SpriteTimeRequest(*body).Execute()
 	if err != nil {

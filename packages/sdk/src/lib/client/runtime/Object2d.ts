@@ -5,7 +5,7 @@ import type { Node2dAddChildOptions, Object2dStateOptions } from '../options';
 import { isNode2dAddChildOptions, isObject2dStateOptions } from '../options';
 
 /**
- * The clean `Object2d` client.
+ * The osbClient `Object2d` client.
  */
 export class Object2d {
     /**

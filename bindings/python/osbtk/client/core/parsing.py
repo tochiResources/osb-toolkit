@@ -19,7 +19,7 @@ from typing import overload
 
 
 class Parsing:
-    """The clean `Parsing` client."""
+    """The osb_client `Parsing` client."""
 
     def __init__(self, api: ParsingAPI) -> None:
         """Binds this client to its generated API client."""

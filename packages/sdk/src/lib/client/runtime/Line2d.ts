@@ -5,7 +5,7 @@ import type { Line2dCreateOptions } from '../options';
 import { isLine2dCreateOptions } from '../options';
 
 /**
- * The clean `Line2d` client.
+ * The osbClient `Line2d` client.
  */
 export class Line2d {
     /**

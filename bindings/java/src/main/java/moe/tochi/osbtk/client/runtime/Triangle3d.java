@@ -8,13 +8,13 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Triangle3d` client.
+ * The OsbClient `Triangle3d` client.
  */
 public final class Triangle3d {
     private final Triangle3dAPI api;
 
     /**
-     * Creates a Triangle3d clean client.
+     * Creates a Triangle3d OsbClient.
      *
      * @param api the Triangle3d API
      */

@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Procedural:
-    """The clean `Procedural` client."""
+    """The osb_client `Procedural` client."""
 
     def __init__(self, api: ProceduralAPI) -> None:
         """Binds this client to its generated API client."""

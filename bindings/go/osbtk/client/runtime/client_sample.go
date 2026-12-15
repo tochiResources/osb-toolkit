@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Sample is the handle-bound clean client.
+// Sample is the handle-bound OsbClient.
 type Sample struct {
 	api    *osbtk.SampleService
 	layer  int32
@@ -37,7 +37,7 @@ func IsSample(value any) bool {
 // options: Create a sound sample on a layer.
 //
 // returns: The new sample handle
-func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) (*Sample, *http.Response, error) {
+func (c *Sample) Create(ctx context.Context, options osbClient.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -68,7 +68,7 @@ func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, e
 // options: Set a sample's excluded flag.
 //
 // returns: Acknowledged
-func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOptions) (*http.Response, error) {
+func (c *Sample) SetExclude(ctx context.Context, options osbClient.SampleExcludeOptions) (*http.Response, error) {
 	body := osbtk.NewSampleExcludeRequest(options.Exclude, c.layer, c.sample)
 	_, resp, err := c.api.SetExclude(ctx).SampleExcludeRequest(*body).Execute()
 	return resp, err
@@ -80,7 +80,7 @@ func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOpti
 // options: Write one sample to its `.osb` text line with writer settings.
 //
 // returns: The sample's `.osb` line
-func (c *Sample) WriteOsb(ctx context.Context, options clean.SampleWriteOsbOptions) (string, *http.Response, error) {
+func (c *Sample) WriteOsb(ctx context.Context, options osbClient.SampleWriteOsbOptions) (string, *http.Response, error) {
 	body := osbtk.NewSampleWriteOsbRequest(c.layer, c.sample)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)

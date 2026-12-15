@@ -18,7 +18,7 @@ from typing import overload
 
 
 class Camera3d:
-    """The clean `Camera3d` client."""
+    """The osb_client `Camera3d` client."""
 
     def __init__(self, api: Camera3dAPI) -> None:
         """Binds this client to its generated API client."""

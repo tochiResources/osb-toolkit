@@ -1,6 +1,6 @@
 """The hand-written SDK layers that the contract cannot express.
 
-`osbtk.osb` composes the generated clean clients with these domain surfaces:
+`osbtk.osb` composes the generated osb_client clients with these domain surfaces:
 the effect runtime, the `.osu`/`.osb` parsing helpers, the 2D command helpers,
 the 3D bake and the shared motion-graphics helpers.
 """

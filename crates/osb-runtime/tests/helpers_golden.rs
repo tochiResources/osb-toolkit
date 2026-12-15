@@ -1,7 +1,7 @@
 //! Cross-language golden vectors for the easing/timeline helpers.
 //!
 //! The corpus is shared with the TypeScript and C# SDK tests (and the other
-//! bindings via the same helper ops), so the runtime and every clean client
+//! bindings via the same helper ops), so the runtime and every osbClient
 //! agree on the easing transforms and timeline resolution.
 
 use osb_runtime::animations::keyframes::Channel;

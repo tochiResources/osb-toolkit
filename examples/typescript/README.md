@@ -1,6 +1,6 @@
 # TypeScript SDK examples
 
-These examples use the public `@tochii/osb-sdk-js` entry point and the clean
+These examples use the public `@tochii/osb-sdk-js` entry point and the osbClient
 generated clients.
 
 | File                                                     | What it shows                                                                                                                                                                                                                                                          |
@@ -8,7 +8,7 @@ generated clients.
 | [`simple-storyboard.ts`](./simple-storyboard.ts)         | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested segments, diagnostics, `.osb` export and IO.                                                                                 |
 | [`runtime-and-authoring.ts`](./runtime-and-authoring.ts) | The live runtime surface: layers, sprites, animations, samples, beatmaps, camera/object helpers, scene value factories, transactions, context queries and transactions.                                                                                                |
 | [`stateless-libraries.ts`](./stateless-libraries.ts)     | The non-runtime/core surface: math, curves, parsers, keyframe/timeline/color/command/origin/easing helpers, audio, diagnostics, optimize/export, image, image generation, media, loop, orientation, procedural, subdivision, text, scene baking and helper namespaces. |
-| [`all-operations.ts`](./all-operations.ts)               | A compile-checked operation coverage manifest listing **every** clean client operation (grouped by tag) with its client expression and options-object/no-argument call shape.                                                                                          |
+| [`all-operations.ts`](./all-operations.ts)               | A compile-checked operation coverage manifest listing **every** osbClient client operation (grouped by tag) with its client expression and options-object/no-argument call shape.                                                                                      |
 
 Run the runnable examples from the repository root after building the native
 WASM package (`yarn test` builds it automatically):

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Triangle2d` client.
+/// The OsbClient `Triangle2d` client.
 /// </summary>
 public sealed class Triangle2d
 {

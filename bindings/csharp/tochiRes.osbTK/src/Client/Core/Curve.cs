@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Curve` client.
+/// The OsbClient `Curve` client.
 /// </summary>
 public sealed class Curve
 {

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Node3d` client.
+/// The OsbClient `Node3d` client.
 /// </summary>
 public sealed class Node3d
 {

@@ -10,13 +10,13 @@ import moe.tochi.osbtk.client.OrientationResolveOptions;
 import java.util.List;
 
 /**
- * The clean `Orientation` client.
+ * The OsbClient `Orientation` client.
  */
 public final class Orientation {
     private final OrientationAPI api;
 
     /**
-     * Creates a Orientation clean client.
+     * Creates a Orientation OsbClient.
      *
      * @param api the Orientation API
      */

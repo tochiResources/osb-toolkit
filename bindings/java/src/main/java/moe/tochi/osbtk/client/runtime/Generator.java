@@ -71,13 +71,13 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Generator` client.
+ * The OsbClient `Generator` client.
  */
 public final class Generator {
     private final GeneratorAPI api;
 
     /**
-     * Creates a Generator clean client.
+     * Creates a Generator OsbClient.
      *
      * @param api the Generator API
      */

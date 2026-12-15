@@ -10,7 +10,7 @@ import type { BeatmapTimeOptions, BeatmapValueOptions, DifficultyRangeOptions, T
 import { isDifficultyRangeOptions } from '../options';
 
 /**
- * The clean `Beatmap` client.
+ * The osbClient `Beatmap` client.
  */
 export class Beatmap {
     /**

@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `boolean`.
+> osbClient SDKs unwrap this result to `boolean`.
 
 # BoolResult
 ## Properties

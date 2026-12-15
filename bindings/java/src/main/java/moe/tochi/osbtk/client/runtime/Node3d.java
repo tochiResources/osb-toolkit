@@ -14,13 +14,13 @@ import moe.tochi.osbtk.client.Node3dTimeRangeOptions;
 import java.util.List;
 
 /**
- * The clean `Node3d` client.
+ * The OsbClient `Node3d` client.
  */
 public final class Node3d {
     private final Node3dAPI api;
 
     /**
-     * Creates a Node3d clean client.
+     * Creates a Node3d OsbClient.
      *
      * @param api the Node3d API
      */

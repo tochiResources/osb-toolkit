@@ -2,7 +2,7 @@
 // OpenAPI contract in `crates/osb-api`; this file wraps the native C ABI with
 // `purego` (no cgo) and holds the entry point, the runtime/generator and the
 // layer/sprite facade. The per-library facades live in `library_*.go`; the
-// composed clean-client surface is the `clientkit` subpackage.
+// composed OsbClient surface is the `clientkit` subpackage.
 package osbtk
 
 import (

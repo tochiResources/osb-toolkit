@@ -879,7 +879,7 @@ public class SdkTests
     }
 
     [Fact]
-    public void CleanHelpersAcceptStructuredInput()
+    public void OsbClientHelpersAcceptStructuredInput()
     {
         var options = new HelperOptions
         {

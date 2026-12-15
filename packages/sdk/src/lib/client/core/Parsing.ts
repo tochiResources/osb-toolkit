@@ -9,7 +9,7 @@ import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions,
 import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextOptions } from '../options';
 
 /**
- * The clean `Parsing` client.
+ * The osbClient `Parsing` client.
  */
 export class Parsing {
     /**

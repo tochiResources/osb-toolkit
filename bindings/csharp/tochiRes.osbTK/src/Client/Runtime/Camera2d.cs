@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Camera2d` client.
+/// The OsbClient `Camera2d` client.
 /// </summary>
 public sealed class Camera2d
 {

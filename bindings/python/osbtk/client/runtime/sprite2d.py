@@ -10,7 +10,7 @@ from typing import overload
 
 
 class Sprite2d:
-    """The clean `Sprite2d` client."""
+    """The osb_client `Sprite2d` client."""
 
     def __init__(self, api: Sprite2dAPI) -> None:
         """Binds this client to its generated API client."""

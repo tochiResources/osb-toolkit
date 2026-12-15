@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Audio` client.
+/// The OsbClient `Audio` client.
 /// </summary>
 public sealed class Audio
 {

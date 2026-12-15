@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Helpers` client.
+/// The OsbClient `Helpers` client.
 /// </summary>
 public sealed class Helpers
 {

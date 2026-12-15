@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Audio is the clean high-level client.
+// Audio is the OsbClient high-level client.
 type Audio struct {
 	api *osbtk.AudioService
 }
 
-// NewAudio creates a Audio clean client.
+// NewAudio creates a Audio OsbClient.
 func NewAudio(api *osbtk.AudioService) *Audio {
 	return &Audio{api: api}
 }
@@ -43,7 +43,7 @@ func (c *Audio) AudioDuration(ctx context.Context) (float64, *http.Response, err
 // options: An FFT request against a `.wav` file.
 //
 // returns: The FFT magnitudes
-func (c *Audio) Fft(ctx context.Context, options clean.FftOptions) (*osbtk.FftResult, *http.Response, error) {
+func (c *Audio) Fft(ctx context.Context, options osbClient.FftOptions) (*osbtk.FftResult, *http.Response, error) {
 	body := osbtk.NewFftRequest(options.Path)
 	if options.Cutoff != nil {
 		body.SetCutoff(*options.Cutoff)
@@ -81,7 +81,7 @@ func (c *Audio) Fft(ctx context.Context, options clean.FftOptions) (*osbtk.FftRe
 // options: An FFT request against the runtime's loaded audio.
 //
 // returns: The FFT magnitudes
-func (c *Audio) GetFft(ctx context.Context, options clean.GetFftOptions) (*osbtk.FftResult, *http.Response, error) {
+func (c *Audio) GetFft(ctx context.Context, options osbClient.GetFftOptions) (*osbtk.FftResult, *http.Response, error) {
 	body := osbtk.NewGetFftRequest(options.Magnitudes, options.Time)
 	if options.Cutoff != nil {
 		body.SetCutoff(*options.Cutoff)
@@ -116,7 +116,7 @@ func (c *Audio) GetFft(ctx context.Context, options clean.GetFftOptions) (*osbtk
 // options: Query the FFT frequency for an audio path or custom override.
 //
 // returns: The FFT frequency in hertz
-func (c *Audio) GetFftFrequency(ctx context.Context, options clean.FftFrequencyOptions) (float64, *http.Response, error) {
+func (c *Audio) GetFftFrequency(ctx context.Context, options osbClient.FftFrequencyOptions) (float64, *http.Response, error) {
 	body := osbtk.NewFftFrequencyRequest()
 	if options.CustomFrequency != nil {
 		body.SetCustomFrequency(*options.CustomFrequency)

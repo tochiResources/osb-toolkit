@@ -8,13 +8,13 @@ import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Mesh3d` client.
+ * The OsbClient `Mesh3d` client.
  */
 public final class Mesh3d {
     private final Mesh3dAPI api;
 
     /**
-     * Creates a Mesh3d clean client.
+     * Creates a Mesh3d OsbClient.
      *
      * @param api the Mesh3d API
      */

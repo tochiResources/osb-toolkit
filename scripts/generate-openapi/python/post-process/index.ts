@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export { protectTransport as protectPythonTransport } from './accessors';
-export { emitPythonClient } from '../../clean';
+export { emitPythonClient } from '../../osb_client';
 
 /** The command endpoint is a scalar, vector or color; pydantic must accept any. */
 export function relaxCommandValues(modelsDir: string): void {

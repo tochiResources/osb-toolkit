@@ -1,4 +1,4 @@
-// Stateless libraries tour for the clean TypeScript SDK.
+// Stateless libraries tour for the osbClient TypeScript SDK.
 //
 // Covers the generated core surface (Core, Curve, Parsing, and the Keyframe /
 // Timeline / Color / Command / Origin / Easing helper clients), plus the

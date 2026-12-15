@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Optimize is the clean high-level client.
+// Optimize is the OsbClient high-level client.
 type Optimize struct {
 	api *osbtk.OptimizeService
 }
 
-// NewOptimize creates a Optimize clean client.
+// NewOptimize creates a Optimize OsbClient.
 func NewOptimize(api *osbtk.OptimizeService) *Optimize {
 	return &Optimize{api: api}
 }
@@ -30,7 +30,7 @@ func IsOptimize(value any) bool {
 // options: A direct `.osb` export request from raw text.
 //
 // returns: The exported `.osb` text
-func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions) (string, *http.Response, error) {
+func (c *Optimize) ExportOsb(ctx context.Context, options osbClient.ExportOsbOptions) (string, *http.Response, error) {
 	body := osbtk.NewExportOsbRequest(options.Text)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)
@@ -48,7 +48,7 @@ func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions
 // options: A direct `.osb` export request from a storyboard model.
 //
 // returns: The exported `.osb` text
-func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportStoryboardOptions) (string, *http.Response, error) {
+func (c *Optimize) ExportStoryboard(ctx context.Context, options osbClient.ExportStoryboardOptions) (string, *http.Response, error) {
 	body := osbtk.NewExportStoryboardRequest(options.Storyboard)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)
@@ -66,7 +66,7 @@ func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportSto
 // options: An `.osb` optimization request.
 //
 // returns: The optimized `.osb` text and stats
-func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOptions) (*osbtk.OptimizeResult, *http.Response, error) {
+func (c *Optimize) OptimizeOsb(ctx context.Context, options osbClient.OptimizeOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeRequest(options.Options, options.Text)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)
@@ -80,7 +80,7 @@ func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOption
 // options: An `.osu` optimization request.
 //
 // returns: The optimized `.osu` text and stats
-func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOptions) (*osbtk.OptimizeOsuResult, *http.Response, error) {
+func (c *Optimize) OptimizeOsu(ctx context.Context, options osbClient.OptimizeOsuOptions) (*osbtk.OptimizeOsuResult, *http.Response, error) {
 	body := osbtk.NewOptimizeOsuRequest(options.Text)
 	return c.api.OptimizeOsu(ctx).OptimizeOsuRequest(*body).Execute()
 }
@@ -91,7 +91,7 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOpt
 // options: A live-model optimization/export request.
 //
 // returns: The optimized `.osb` text and stats
-func (c *Optimize) OptimizeStoryboard(ctx context.Context, options clean.OptimizeStoryboardOptions) (*osbtk.OptimizeResult, *http.Response, error) {
+func (c *Optimize) OptimizeStoryboard(ctx context.Context, options osbClient.OptimizeStoryboardOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeStoryboardRequest(options.Options, options.Storyboard)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)

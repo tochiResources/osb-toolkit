@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The clean `Command` client.
+/// The OsbClient `Command` client.
 /// </summary>
 public sealed class Command
 {

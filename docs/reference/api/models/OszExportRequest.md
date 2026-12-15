@@ -1,4 +1,4 @@
-> Clean SDK type: `OszExportOptions` ([`Parsing`](../core/Parsing.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `OszExportOptions` ([`Parsing`](../core/Parsing.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # OszExportRequest
 ## Properties

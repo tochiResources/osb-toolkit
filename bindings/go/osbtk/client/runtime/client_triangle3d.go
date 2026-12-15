@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Triangle3d is the clean high-level client.
+// Triangle3d is the OsbClient high-level client.
 type Triangle3d struct {
 	api *osbtk.Triangle3dService
 }
 
-// NewTriangle3d creates a Triangle3d clean client.
+// NewTriangle3d creates a Triangle3d OsbClient.
 func NewTriangle3d(api *osbtk.Triangle3dService) *Triangle3d {
 	return &Triangle3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsTriangle3d(value any) bool {
 // options: A `Triangle3d.create` request.
 //
 // returns: A new 3D triangle node
-func (c *Triangle3d) Create(ctx context.Context, options clean.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Triangle3d) Create(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

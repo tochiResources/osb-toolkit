@@ -10,13 +10,13 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The clean `Easing` client.
+ * The OsbClient `Easing` client.
  */
 public final class Easing {
     private final EasingAPI api;
 
     /**
-     * Creates a Easing clean client.
+     * Creates a Easing OsbClient.
      *
      * @param api the Easing API
      */

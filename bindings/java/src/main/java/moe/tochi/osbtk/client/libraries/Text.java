@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.TextLayoutOptions;
 import java.util.List;
 
 /**
- * The clean `Text` client.
+ * The OsbClient `Text` client.
  */
 public final class Text {
     private final TextAPI api;
 
     /**
-     * Creates a Text clean client.
+     * Creates a Text OsbClient.
      *
      * @param api the Text API
      */

@@ -9,7 +9,7 @@ from typing import overload
 
 
 class Timeline:
-    """The clean `Timeline` client."""
+    """The osb_client `Timeline` client."""
 
     def __init__(self, api: TimelineAPI) -> None:
         """Binds this client to its generated API client."""

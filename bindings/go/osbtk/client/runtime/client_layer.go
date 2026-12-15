@@ -5,10 +5,10 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Layer is the handle-bound clean layer client.
+// Layer is the handle-bound OsbClient layer.
 type Layer struct {
 	api        *osbtk.LayerService
 	sprites    *osbtk.SpriteService
@@ -39,7 +39,7 @@ func IsLayer(value any) bool {
 // options: Record a depth index on a segment.
 //
 // returns: Acknowledged
-func (c *Layer) AddIndex(ctx context.Context, options clean.SegmentAddIndexOptions) (*http.Response, error) {
+func (c *Layer) AddIndex(ctx context.Context, options osbClient.SegmentAddIndexOptions) (*http.Response, error) {
 	body := osbtk.NewSegmentAddIndexRequest(options.Index, c.handle)
 	_, resp, err := c.api.AddIndex(ctx).SegmentAddIndexRequest(*body).Execute()
 	return resp, err
@@ -51,7 +51,7 @@ func (c *Layer) AddIndex(ctx context.Context, options clean.SegmentAddIndexOptio
 // options: Move a segment to another osu! layer (`ChangePosition`).
 //
 // returns: Acknowledged
-func (c *Layer) ChangePosition(ctx context.Context, options clean.SegmentChangePositionOptions) (*http.Response, error) {
+func (c *Layer) ChangePosition(ctx context.Context, options osbClient.SegmentChangePositionOptions) (*http.Response, error) {
 	body := osbtk.NewSegmentChangePositionRequest(c.handle, options.OsbLayer)
 	_, resp, err := c.api.ChangePosition(ctx).SegmentChangePositionRequest(*body).Execute()
 	return resp, err
@@ -77,7 +77,7 @@ func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
 // options: Create an animation sprite.
 //
 // returns: The new animation handle
-func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimationOptions) (*Animation, *http.Response, error) {
+func (c *Layer) CreateAnimation(ctx context.Context, options osbClient.CreateAnimationOptions) (*Animation, *http.Response, error) {
 	body := osbtk.NewCreateAnimationRequest(options.FrameDelay, options.Frames, options.LoopType, options.Origin, options.Path, options.Position)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -96,7 +96,7 @@ func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimati
 // options: Create a sound sample on a layer.
 //
 // returns: The new sample handle
-func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOptions) (*Sample, *http.Response, error) {
+func (c *Layer) CreateSample(ctx context.Context, options osbClient.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -132,7 +132,7 @@ func (c *Layer) CreateSegment(ctx context.Context) (*Layer, *http.Response, erro
 // options: Create a sprite.
 //
 // returns: The new sprite handle
-func (c *Layer) CreateSprite(ctx context.Context, options clean.CreateSpriteOptions) (*Sprite, *http.Response, error) {
+func (c *Layer) CreateSprite(ctx context.Context, options osbClient.CreateSpriteOptions) (*Sprite, *http.Response, error) {
 	body := osbtk.NewCreateSpriteRequest(options.Origin, options.Path)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -215,7 +215,7 @@ func (c *Layer) MoveToTop(ctx context.Context) (*http.Response, error) {
 // options: Set a segment's reverse-depth flag.
 //
 // returns: Acknowledged
-func (c *Layer) ReverseDepth(ctx context.Context, options clean.SegmentReverseDepthOptions) (*http.Response, error) {
+func (c *Layer) ReverseDepth(ctx context.Context, options osbClient.SegmentReverseDepthOptions) (*http.Response, error) {
 	body := osbtk.NewSegmentReverseDepthRequest(c.handle, options.Value)
 	_, resp, err := c.api.ReverseDepth(ctx).SegmentReverseDepthRequest(*body).Execute()
 	return resp, err

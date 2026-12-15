@@ -65,10 +65,10 @@ public static partial class osb
                 _sample = new SampleApi(transport, transport, DefaultConfiguration);
             }
 
-            /// <summary>The clean audio client bound to this runtime.</summary>
+            /// <summary>The OsbClient audio client bound to this runtime.</summary>
             public Client.Runtime.Audio Audio => _audio;
 
-            /// <summary>The clean generator/client context bound to this runtime.</summary>
+            /// <summary>The OsbClient generator/client context bound to this runtime.</summary>
             public Client.Runtime.Generator Generator => _generator;
 
             /// <summary>The number of sprites on the storyboard.</summary>
@@ -106,7 +106,7 @@ public static partial class osb
             /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
             public double Random(double min, double max) => _generator.Random(max, min);
 
-            /// <summary>Returns (creating on first use) the generated clean layer by name.</summary>
+            /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
             public Client.Runtime.Layer Layer(string name)
             {
                 ArgumentException.ThrowIfNullOrEmpty(name);
@@ -117,7 +117,7 @@ public static partial class osb
             /// <summary>Returns a standard osu! layer.</summary>
             public Client.Runtime.Layer Layer(OsbLayer layer) => Layer(layer.ToString());
 
-            /// <summary>Returns (creating on first use) the generated clean layer by name.</summary>
+            /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
             public Client.Runtime.Layer GetLayer(string name) => Layer(name);
 
             /// <summary>Returns a standard osu! layer.</summary>

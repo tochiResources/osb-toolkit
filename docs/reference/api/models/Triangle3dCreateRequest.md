@@ -1,4 +1,4 @@
-> Clean SDK type: `Triangle3dCreateOptions` ([`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Triangle3dCreateOptions` ([`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Triangle3dCreateRequest
 ## Properties

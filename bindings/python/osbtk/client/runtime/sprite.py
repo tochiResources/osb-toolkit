@@ -33,7 +33,7 @@ from typing import overload
 
 
 class Sprite:
-    """The clean `Sprite` client."""
+    """The osb_client `Sprite` client."""
 
     def __init__(self, api: SpriteAPI, layer: int, sprite: int) -> None:
         """Binds this client to a layer/sprite handle pair."""

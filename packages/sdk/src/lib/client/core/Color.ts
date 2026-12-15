@@ -3,7 +3,7 @@ import type { ColorOptions, HelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Color` client.
+ * The osbClient `Color` client.
  */
 export class Color {
     /**

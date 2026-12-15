@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
-  cleanResultInfo,
+  osbClientResultInfo,
   clear,
   isBindingProperty,
   operationSummary,
@@ -64,7 +64,7 @@ const JAVA_RESERVED = new Set([
   'while',
 ]);
 
-/** The clean Java method name for an operation (reserved words get an `Op` suffix). */
+/** The OsbClient Java method name for an operation (reserved words get an `Op` suffix). */
 function javaMethodName(name: string): string {
   return JAVA_RESERVED.has(name) ? `${name}Op` : name;
 }
@@ -197,7 +197,7 @@ function emitJavaOptions(dir: string, contract: Contract): void {
 }
 
 function javaResult(tag: string, name: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
@@ -253,7 +253,7 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
   return `new ${source}()\n${properties}`;
 }
 
-/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+/** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function javaSpriteExtras(): string {
   const scalar = (
     name: string,
@@ -356,7 +356,7 @@ function emitJava(contract: Contract): void {
     const optionNames = new Set<string>();
     for (const op of operations) {
       if (op.body) models.add(op.body);
-      const info = cleanResultInfo(tag, op);
+      const info = osbClientResultInfo(tag, op);
       if (info.kind === 'raw' && info.raw) models.add(info.raw);
       if (info.kind === 'point') models.add('Vector2');
       if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
@@ -420,7 +420,7 @@ function emitJava(contract: Contract): void {
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        SampleHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sample(this.api, handle.getLayer(), handle.getSample());\n    }`;
         } else {
-          const info = cleanResultInfo(tag, op);
+          const info = osbClientResultInfo(tag, op);
           if (info.kind === 'void') {
             text = `    public void ${javaMethodName(op.name)}(${args}) throws ApiException {\n        api.${javaApiMethodName(op.name)}(${call});\n    }`;
           } else {
@@ -484,8 +484,8 @@ function emitJava(contract: Contract): void {
         ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates an unbound sample client.\n     *\n     * @param api the sample API\n     */\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    /**\n     * Creates a sample client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
         : bound
           ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    /**\n     * Creates a ${tag} client bound to a layer/sprite handle pair.\n     *\n     * @param api the ${tag} API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-          : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${tag} clean client.\n     *\n     * @param api the ${tag} API\n     */\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
-    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
+          : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${tag} OsbClient.\n     *\n     * @param api the ${tag} API\n     */\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
+    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The OsbClient \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
   }
 }

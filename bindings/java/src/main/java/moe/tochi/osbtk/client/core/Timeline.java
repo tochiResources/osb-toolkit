@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.TimelineOptions;
 import java.util.List;
 
 /**
- * The clean `Timeline` client.
+ * The OsbClient `Timeline` client.
  */
 public final class Timeline {
     private final TimelineAPI api;
 
     /**
-     * Creates a Timeline clean client.
+     * Creates a Timeline OsbClient.
      *
      * @param api the Timeline API
      */

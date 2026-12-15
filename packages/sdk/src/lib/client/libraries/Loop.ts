@@ -5,7 +5,7 @@ import type { LoopDetectOptions } from '../options';
 import { isLoopDetectOptions } from '../options';
 
 /**
- * The clean `Loop` client.
+ * The osbClient `Loop` client.
  */
 export class Loop {
     /**

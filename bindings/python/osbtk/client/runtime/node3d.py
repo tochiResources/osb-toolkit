@@ -13,7 +13,7 @@ from typing import overload
 
 
 class Node3d:
-    """The clean `Node3d` client."""
+    """The osb_client `Node3d` client."""
 
     def __init__(self, api: Node3dAPI) -> None:
         """Binds this client to its generated API client."""

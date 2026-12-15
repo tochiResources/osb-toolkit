@@ -7,7 +7,7 @@ import type { SubdivisionOptions } from '../options';
 import { isSubdivisionOptions } from '../options';
 
 /**
- * The clean `Subdivision` client.
+ * The osbClient `Subdivision` client.
  */
 export class Subdivision {
     /**

@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Loop` client.
+/// The OsbClient `Loop` client.
 /// </summary>
 public sealed class Loop
 {

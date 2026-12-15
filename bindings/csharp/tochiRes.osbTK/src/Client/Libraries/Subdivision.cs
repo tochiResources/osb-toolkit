@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Subdivision` client.
+/// The OsbClient `Subdivision` client.
 /// </summary>
 public sealed class Subdivision
 {

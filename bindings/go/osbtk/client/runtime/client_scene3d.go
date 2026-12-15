@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Scene3d is the clean high-level client.
+// Scene3d is the OsbClient high-level client.
 type Scene3d struct {
 	api *osbtk.Scene3dService
 }
 
-// NewScene3d creates a Scene3d clean client.
+// NewScene3d creates a Scene3d OsbClient.
 func NewScene3d(api *osbtk.Scene3dService) *Scene3d {
 	return &Scene3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsScene3d(value any) bool {
 // options: A `Scene3d.addChild` request: append a node to a scene's root list.
 //
 // returns: The updated scene
-func (c *Scene3d) AddChild(ctx context.Context, options clean.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+func (c *Scene3d) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
 	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
 	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
 }
@@ -41,7 +41,7 @@ func (c *Scene3d) AddChild(ctx context.Context, options clean.Scene3dAddChildOpt
 // options: A `Camera3d.create` request.
 //
 // returns: A new 3D camera value
-func (c *Scene3d) CreateCamera(ctx context.Context, options clean.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
+func (c *Scene3d) CreateCamera(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
 	body := osbtk.NewCamera3dCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
@@ -55,7 +55,7 @@ func (c *Scene3d) CreateCamera(ctx context.Context, options clean.Camera3dCreate
 // options: A `Line3d.create` request.
 //
 // returns: A new 3D line node
-func (c *Scene3d) CreateLine(ctx context.Context, options clean.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -72,7 +72,7 @@ func (c *Scene3d) CreateLine(ctx context.Context, options clean.Line3dCreateOpti
 // options: A `Mesh3d.create` request.
 //
 // returns: A new 3D mesh node
-func (c *Scene3d) CreateMesh(ctx context.Context, options clean.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Scene3d) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewMesh3dCreateRequest()
 	if options.Name != nil {
 		body.SetName(*options.Name)
@@ -86,7 +86,7 @@ func (c *Scene3d) CreateMesh(ctx context.Context, options clean.Mesh3dCreateOpti
 // options: A `Node3d.create` request: an empty group node.
 //
 // returns: A new 3D node
-func (c *Scene3d) CreateNode(ctx context.Context, options clean.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Scene3d) CreateNode(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewNode3dCreateRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -103,7 +103,7 @@ func (c *Scene3d) CreateNode(ctx context.Context, options clean.Node3dCreateOpti
 // options: A `Scene3d.createSprite` request: a sprite node.
 //
 // returns: A new 3D sprite node
-func (c *Scene3d) CreateSprite(ctx context.Context, options clean.Scene3dCreateSpriteOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Scene3d) CreateSprite(ctx context.Context, options osbClient.Scene3dCreateSpriteOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewScene3dCreateSpriteRequest(options.TexturePath)
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
@@ -120,7 +120,7 @@ func (c *Scene3d) CreateSprite(ctx context.Context, options clean.Scene3dCreateS
 // options: A `Triangle3d.create` request.
 //
 // returns: A new 3D triangle node
-func (c *Scene3d) CreateTriangle(ctx context.Context, options clean.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *Scene3d) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -137,7 +137,7 @@ func (c *Scene3d) CreateTriangle(ctx context.Context, options clean.Triangle3dCr
 // options: A `Scene3d.generate` request: a plain 3D scene.
 //
 // returns: Baked command spans
-func (c *Scene3d) Generate(ctx context.Context, options clean.Scene3dGenerateOptions) (*osbtk.BakedStoryboard, *http.Response, error) {
+func (c *Scene3d) Generate(ctx context.Context, options osbClient.Scene3dGenerateOptions) (*osbtk.BakedStoryboard, *http.Response, error) {
 	body := osbtk.NewScene3dGenerateRequest(options.Input)
 	return c.api.Generate(ctx).Scene3dGenerateRequest(*body).Execute()
 }
@@ -148,7 +148,7 @@ func (c *Scene3d) Generate(ctx context.Context, options clean.Scene3dGenerateOpt
 // options: A `Scene3d.timeRange` request: read a scene's keyframed span.
 //
 // returns: The scene's keyframed span
-func (c *Scene3d) TimeRange(ctx context.Context, options clean.Scene3dTimeRangeOptions) (*osbtk.Scene3dTimeRangeResult, *http.Response, error) {
+func (c *Scene3d) TimeRange(ctx context.Context, options osbClient.Scene3dTimeRangeOptions) (*osbtk.Scene3dTimeRangeResult, *http.Response, error) {
 	body := osbtk.NewScene3dTimeRangeRequest(options.Scene)
 	return c.api.TimeRange(ctx).Scene3dTimeRangeRequest(*body).Execute()
 }

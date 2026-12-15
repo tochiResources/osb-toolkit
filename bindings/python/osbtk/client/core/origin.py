@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Origin:
-    """The clean `Origin` client."""
+    """The osb_client `Origin` client."""
 
     def __init__(self, api: OriginAPI) -> None:
         """Binds this client to its generated API client."""

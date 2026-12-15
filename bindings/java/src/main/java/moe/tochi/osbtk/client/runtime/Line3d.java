@@ -10,13 +10,13 @@ import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Line3d` client.
+ * The OsbClient `Line3d` client.
  */
 public final class Line3d {
     private final Line3dAPI api;
 
     /**
-     * Creates a Line3d clean client.
+     * Creates a Line3d OsbClient.
      *
      * @param api the Line3d API
      */

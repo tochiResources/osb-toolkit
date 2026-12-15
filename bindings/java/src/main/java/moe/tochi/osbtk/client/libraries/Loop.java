@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.LoopDetectOptions;
 import java.util.List;
 
 /**
- * The clean `Loop` client.
+ * The OsbClient `Loop` client.
  */
 public final class Loop {
     private final LoopAPI api;
 
     /**
-     * Creates a Loop clean client.
+     * Creates a Loop OsbClient.
      *
      * @param api the Loop API
      */

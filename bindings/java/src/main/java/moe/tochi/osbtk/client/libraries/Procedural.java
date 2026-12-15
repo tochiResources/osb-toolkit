@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.SpriteGenerateOptions;
 import java.util.List;
 
 /**
- * The clean `Procedural` client.
+ * The OsbClient `Procedural` client.
  */
 public final class Procedural {
     private final ProceduralAPI api;
 
     /**
-     * Creates a Procedural clean client.
+     * Creates a Procedural OsbClient.
      *
      * @param api the Procedural API
      */

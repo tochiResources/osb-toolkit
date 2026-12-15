@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Procedural` client.
+/// The OsbClient `Procedural` client.
 /// </summary>
 public sealed class Procedural
 {

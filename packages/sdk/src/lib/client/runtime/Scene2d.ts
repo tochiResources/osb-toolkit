@@ -10,7 +10,7 @@ import type { Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dCreateSpr
 import { isScene2dAddChildOptions, isScene2dCreateNodeOptions, isScene2dCreateSpriteOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../options';
 
 /**
- * The clean `Scene2d` client.
+ * The osbClient `Scene2d` client.
  */
 export class Scene2d {
     /**

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 /**
  * Drops the `*WithHttpInfo` declarations from the generated API interfaces and
- * makes the class implementations protected and `_`-prefixed, so only the clean
+ * makes the class implementations protected and `_`-prefixed, so only the osbClient
  * operations are publicly reachable.
  */
 export function protectTransport(apiDir: string): void {

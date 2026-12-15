@@ -6,7 +6,7 @@ import type { Node2dAddChildOptions, Node2dCreateOptions, Node2dTimeRangeOptions
 import { isNode2dAddChildOptions, isNode2dCreateOptions, isNode2dTimeRangeOptions } from '../options';
 
 /**
- * The clean `Node2d` client.
+ * The osbClient `Node2d` client.
  */
 export class Node2d {
     /**

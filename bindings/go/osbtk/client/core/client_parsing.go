@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Parsing is the clean high-level client.
+// Parsing is the OsbClient high-level client.
 type Parsing struct {
 	api *osbtk.ParsingService
 }
 
-// NewParsing creates a Parsing clean client.
+// NewParsing creates a Parsing OsbClient.
 func NewParsing(api *osbtk.ParsingService) *Parsing {
 	return &Parsing{api: api}
 }
@@ -30,7 +30,7 @@ func IsParsing(value any) bool {
 // options: A request to export a beatmap as `.osu` text.
 //
 // returns: The serialized .osu text
-func (c *Parsing) ExportOsu(ctx context.Context, options clean.ExportOsuOptions) (*osbtk.ExportOsuResult, *http.Response, error) {
+func (c *Parsing) ExportOsu(ctx context.Context, options osbClient.ExportOsuOptions) (*osbtk.ExportOsuResult, *http.Response, error) {
 	body := osbtk.NewExportOsuRequest(options.Beatmap)
 	return c.api.ExportOsu(ctx).ExportOsuRequest(*body).Execute()
 }
@@ -41,7 +41,7 @@ func (c *Parsing) ExportOsu(ctx context.Context, options clean.ExportOsuOptions)
 // options: An `.osz` export request.
 //
 // returns: The written archive manifest
-func (c *Parsing) ExportOsz(ctx context.Context, options clean.OszExportOptions) (*osbtk.OszManifest, *http.Response, error) {
+func (c *Parsing) ExportOsz(ctx context.Context, options osbClient.OszExportOptions) (*osbtk.OszManifest, *http.Response, error) {
 	body := osbtk.NewOszExportRequest(options.Files, options.Output)
 	return c.api.ExportOsz(ctx).OszExportRequest(*body).Execute()
 }
@@ -52,7 +52,7 @@ func (c *Parsing) ExportOsz(ctx context.Context, options clean.OszExportOptions)
 // options: An `.osz` import request.
 //
 // returns: The extracted archive manifest
-func (c *Parsing) ImportOsz(ctx context.Context, options clean.OszImportOptions) (*osbtk.OszManifest, *http.Response, error) {
+func (c *Parsing) ImportOsz(ctx context.Context, options osbClient.OszImportOptions) (*osbtk.OszManifest, *http.Response, error) {
 	body := osbtk.NewOszImportRequest(options.OutputDir, options.Path)
 	return c.api.ImportOsz(ctx).OszImportRequest(*body).Execute()
 }
@@ -63,7 +63,7 @@ func (c *Parsing) ImportOsz(ctx context.Context, options clean.OszImportOptions)
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The storyboard summary
-func (c *Parsing) ParseOsb(ctx context.Context, options clean.TextOptions) (*osbtk.ParseOsbResult, *http.Response, error) {
+func (c *Parsing) ParseOsb(ctx context.Context, options osbClient.TextOptions) (*osbtk.ParseOsbResult, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api.ParseOsb(ctx).TextRequest(*body).Execute()
 }
@@ -74,7 +74,7 @@ func (c *Parsing) ParseOsb(ctx context.Context, options clean.TextOptions) (*osb
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The parsed beatmap
-func (c *Parsing) ParseOsu(ctx context.Context, options clean.TextOptions) (*osbtk.Beatmap, *http.Response, error) {
+func (c *Parsing) ParseOsu(ctx context.Context, options osbClient.TextOptions) (*osbtk.Beatmap, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api.ParseOsu(ctx).TextRequest(*body).Execute()
 }
@@ -85,7 +85,7 @@ func (c *Parsing) ParseOsu(ctx context.Context, options clean.TextOptions) (*osb
 // options: A request carrying a single file path.
 //
 // returns: The parsed beatmap
-func (c *Parsing) ParseOsuFile(ctx context.Context, options clean.PathOptions) (*osbtk.Beatmap, *http.Response, error) {
+func (c *Parsing) ParseOsuFile(ctx context.Context, options osbClient.PathOptions) (*osbtk.Beatmap, *http.Response, error) {
 	body := osbtk.NewPathRequest(options.Path)
 	return c.api.ParseOsuFile(ctx).PathRequest(*body).Execute()
 }
@@ -96,7 +96,7 @@ func (c *Parsing) ParseOsuFile(ctx context.Context, options clean.PathOptions) (
 // options: A Douglas-Peucker simplification request.
 //
 // returns: The simplified polyline
-func (c *Parsing) Simplify(ctx context.Context, options clean.SimplifyOptions) (*osbtk.PointListResult, *http.Response, error) {
+func (c *Parsing) Simplify(ctx context.Context, options osbClient.SimplifyOptions) (*osbtk.PointListResult, *http.Response, error) {
 	body := osbtk.NewSimplifyRequest(options.Points, options.Tolerance)
 	return c.api.Simplify(ctx).SimplifyRequest(*body).Execute()
 }

@@ -3,7 +3,7 @@ import type { HelperOptions, TimelineOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Timeline` client.
+ * The osbClient `Timeline` client.
  */
 export class Timeline {
     /**

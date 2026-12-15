@@ -13,13 +13,13 @@ import moe.tochi.osbtk.client.GetFftOptions;
 import java.util.List;
 
 /**
- * The clean `Audio` client.
+ * The OsbClient `Audio` client.
  */
 public final class Audio {
     private final AudioAPI api;
 
     /**
-     * Creates a Audio clean client.
+     * Creates a Audio OsbClient.
      *
      * @param api the Audio API
      */

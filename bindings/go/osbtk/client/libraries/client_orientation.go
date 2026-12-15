@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Orientation is the clean high-level client.
+// Orientation is the OsbClient high-level client.
 type Orientation struct {
 	api *osbtk.OrientationService
 }
 
-// NewOrientation creates a Orientation clean client.
+// NewOrientation creates a Orientation OsbClient.
 func NewOrientation(api *osbtk.OrientationService) *Orientation {
 	return &Orientation{api: api}
 }
@@ -30,7 +30,7 @@ func IsOrientation(value any) bool {
 // options: An `Orientation.resolve` request.
 //
 // returns: The resolved screen rotation and scale
-func (c *Orientation) Resolve(ctx context.Context, options clean.OrientationResolveOptions) (*osbtk.ResolvedSpriteOutput, *http.Response, error) {
+func (c *Orientation) Resolve(ctx context.Context, options osbClient.OrientationResolveOptions) (*osbtk.ResolvedSpriteOutput, *http.Response, error) {
 	body := osbtk.NewOrientationResolveRequest(options.Context, options.Orientation)
 	return c.api.Resolve(ctx).OrientationResolveRequest(*body).Execute()
 }

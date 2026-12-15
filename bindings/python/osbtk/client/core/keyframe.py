@@ -12,7 +12,7 @@ from typing import overload
 
 
 class Keyframe:
-    """The clean `Keyframe` client."""
+    """The osb_client `Keyframe` client."""
 
     def __init__(self, api: KeyframeAPI) -> None:
         """Binds this client to its generated API client."""

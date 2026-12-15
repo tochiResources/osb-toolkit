@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `ImageGen` client.
+/// The OsbClient `ImageGen` client.
 /// </summary>
 public sealed class ImageGen
 {

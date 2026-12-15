@@ -23,13 +23,13 @@ import moe.tochi.osbtk.client.TextOptions;
 import java.util.List;
 
 /**
- * The clean `Parsing` client.
+ * The OsbClient `Parsing` client.
  */
 public final class Parsing {
     private final ParsingAPI api;
 
     /**
-     * Creates a Parsing clean client.
+     * Creates a Parsing OsbClient.
      *
      * @param api the Parsing API
      */

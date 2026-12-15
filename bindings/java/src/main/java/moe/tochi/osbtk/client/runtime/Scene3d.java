@@ -30,13 +30,13 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Scene3d` client.
+ * The OsbClient `Scene3d` client.
  */
 public final class Scene3d {
     private final Scene3dAPI api;
 
     /**
-     * Creates a Scene3d clean client.
+     * Creates a Scene3d OsbClient.
      *
      * @param api the Scene3d API
      */

@@ -11,7 +11,7 @@ from typing import overload
 
 
 class Object2d:
-    """The clean `Object2d` client."""
+    """The osb_client `Object2d` client."""
 
     def __init__(self, api: Object2dAPI) -> None:
         """Binds this client to its generated API client."""

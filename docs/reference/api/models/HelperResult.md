@@ -1,4 +1,4 @@
-> Clean SDKs unwrap this result to `unknown`.
+> osbClient SDKs unwrap this result to `unknown`.
 
 # HelperResult
 ## Properties

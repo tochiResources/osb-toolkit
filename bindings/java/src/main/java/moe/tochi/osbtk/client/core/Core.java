@@ -19,13 +19,13 @@ import moe.tochi.osbtk.client.MathOptions;
 import java.util.List;
 
 /**
- * The clean `Core` client.
+ * The OsbClient `Core` client.
  */
 public final class Core {
     private final CoreAPI api;
 
     /**
-     * Creates a Core clean client.
+     * Creates a Core OsbClient.
      *
      * @param api the Core API
      */

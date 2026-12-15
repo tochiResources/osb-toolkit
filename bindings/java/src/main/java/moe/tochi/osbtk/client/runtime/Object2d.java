@@ -11,13 +11,13 @@ import moe.tochi.osbtk.client.Object2dStateOptions;
 import java.util.List;
 
 /**
- * The clean `Object2d` client.
+ * The OsbClient `Object2d` client.
  */
 public final class Object2d {
     private final Object2dAPI api;
 
     /**
-     * Creates a Object2d clean client.
+     * Creates a Object2d OsbClient.
      *
      * @param api the Object2d API
      */

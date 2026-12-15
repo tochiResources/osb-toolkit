@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Origin is the clean high-level client.
+// Origin is the OsbClient high-level client.
 type Origin struct {
 	api *osbtk.OriginService
 }
 
-// NewOrigin creates a Origin clean client.
+// NewOrigin creates a Origin OsbClient.
 func NewOrigin(api *osbtk.OriginService) *Origin {
 	return &Origin{api: api}
 }
@@ -30,7 +30,7 @@ func IsOrigin(value any) bool {
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The origin helper result
-func (c *Origin) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Origin) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -48,7 +48,7 @@ func (c *Origin) Call(ctx context.Context, options clean.HelperOptions) (any, *h
 // options: An origin helper's typed input.
 //
 // returns: The Origin.getOriginVector helper result
-func (c *Origin) GetOriginVector(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+func (c *Origin) GetOriginVector(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewOriginHelperRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -87,7 +87,7 @@ func (c *Origin) GetOriginVector(ctx context.Context, options clean.OriginHelper
 // options: An origin helper's typed input.
 //
 // returns: The Origin.inScreenBounds helper result
-func (c *Origin) InScreenBounds(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+func (c *Origin) InScreenBounds(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewOriginHelperRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -126,7 +126,7 @@ func (c *Origin) InScreenBounds(ctx context.Context, options clean.OriginHelperO
 // options: An origin helper's typed input.
 //
 // returns: The Origin.resolveAnchor helper result
-func (c *Origin) ResolveAnchor(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+func (c *Origin) ResolveAnchor(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewOriginHelperRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -165,7 +165,7 @@ func (c *Origin) ResolveAnchor(ctx context.Context, options clean.OriginHelperOp
 // options: An origin helper's typed input.
 //
 // returns: The Origin.resolveAnchor3d helper result
-func (c *Origin) ResolveAnchor3d(ctx context.Context, options clean.OriginHelperOptions) (any, *http.Response, error) {
+func (c *Origin) ResolveAnchor3d(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewOriginHelperRequest()
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)

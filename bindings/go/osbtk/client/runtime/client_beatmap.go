@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Beatmap is the clean high-level client.
+// Beatmap is the OsbClient high-level client.
 type Beatmap struct {
 	api *osbtk.BeatmapService
 }
 
-// NewBeatmap creates a Beatmap clean client.
+// NewBeatmap creates a Beatmap OsbClient.
 func NewBeatmap(api *osbtk.BeatmapService) *Beatmap {
 	return &Beatmap{api: api}
 }
@@ -30,7 +30,7 @@ func IsBeatmap(value any) bool {
 // options: A `Beatmap.*` value query.
 //
 // returns: The beat duration at the time
-func (c *Beatmap) BeatDurationAt(ctx context.Context, options clean.BeatmapTimeOptions) (float64, *http.Response, error) {
+func (c *Beatmap) BeatDurationAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (float64, *http.Response, error) {
 	body := osbtk.NewBeatmapTimeRequest(options.Beatmap, options.Time)
 	value, resp, err := c.api.BeatDurationAt(ctx).BeatmapTimeRequest(*body).Execute()
 	if err != nil {
@@ -45,7 +45,7 @@ func (c *Beatmap) BeatDurationAt(ctx context.Context, options clean.BeatmapTimeO
 // options: A `Beatmap.*` value query.
 //
 // returns: The BPM at the time
-func (c *Beatmap) BpmAt(ctx context.Context, options clean.BeatmapTimeOptions) (float64, *http.Response, error) {
+func (c *Beatmap) BpmAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (float64, *http.Response, error) {
 	body := osbtk.NewBeatmapTimeRequest(options.Beatmap, options.Time)
 	value, resp, err := c.api.BpmAt(ctx).BeatmapTimeRequest(*body).Execute()
 	if err != nil {
@@ -60,7 +60,7 @@ func (c *Beatmap) BpmAt(ctx context.Context, options clean.BeatmapTimeOptions) (
 // options: A `Beatmap.*` value query.
 //
 // returns: The active control point, if any
-func (c *Beatmap) ControlPointAt(ctx context.Context, options clean.BeatmapTimeOptions) (*osbtk.OptionalControlPointResult, *http.Response, error) {
+func (c *Beatmap) ControlPointAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (*osbtk.OptionalControlPointResult, *http.Response, error) {
 	body := osbtk.NewBeatmapTimeRequest(options.Beatmap, options.Time)
 	return c.api.ControlPointAt(ctx).BeatmapTimeRequest(*body).Execute()
 }
@@ -71,7 +71,7 @@ func (c *Beatmap) ControlPointAt(ctx context.Context, options clean.BeatmapTimeO
 // options: A value request carrying a beatmap.
 //
 // returns: The beatmap's control points
-func (c *Beatmap) ControlPoints(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.ControlPointsResult, *http.Response, error) {
+func (c *Beatmap) ControlPoints(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.ControlPointsResult, *http.Response, error) {
 	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
 	return c.api.ControlPoints(ctx).BeatmapValueRequest(*body).Execute()
 }
@@ -82,7 +82,7 @@ func (c *Beatmap) ControlPoints(ctx context.Context, options clean.BeatmapValueO
 // options: A `Beatmap.difficultyRange` request.
 //
 // returns: The scaled difficulty value
-func (c *Beatmap) DifficultyRange(ctx context.Context, options clean.DifficultyRangeOptions) (float64, *http.Response, error) {
+func (c *Beatmap) DifficultyRange(ctx context.Context, options osbClient.DifficultyRangeOptions) (float64, *http.Response, error) {
 	body := osbtk.NewDifficultyRangeRequest(options.Difficulty, options.Max, options.Mid, options.Min)
 	value, resp, err := c.api.DifficultyRange(ctx).DifficultyRangeRequest(*body).Execute()
 	if err != nil {
@@ -97,7 +97,7 @@ func (c *Beatmap) DifficultyRange(ctx context.Context, options clean.DifficultyR
 // options: A value request carrying a beatmap.
 //
 // returns: The number of hit objects
-func (c *Beatmap) HitObjectCount(ctx context.Context, options clean.BeatmapValueOptions) (float64, *http.Response, error) {
+func (c *Beatmap) HitObjectCount(ctx context.Context, options osbClient.BeatmapValueOptions) (float64, *http.Response, error) {
 	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
 	value, resp, err := c.api.HitObjectCount(ctx).BeatmapValueRequest(*body).Execute()
 	if err != nil {
@@ -112,7 +112,7 @@ func (c *Beatmap) HitObjectCount(ctx context.Context, options clean.BeatmapValue
 // options: A value request carrying a beatmap.
 //
 // returns: The beatmap's hit objects
-func (c *Beatmap) HitObjects(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.HitObjectsResult, *http.Response, error) {
+func (c *Beatmap) HitObjects(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.HitObjectsResult, *http.Response, error) {
 	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
 	return c.api.HitObjects(ctx).BeatmapValueRequest(*body).Execute()
 }
@@ -123,7 +123,7 @@ func (c *Beatmap) HitObjects(ctx context.Context, options clean.BeatmapValueOpti
 // options: A value request carrying a beatmap.
 //
 // returns: The beatmap model
-func (c *Beatmap) Info(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.Beatmap, *http.Response, error) {
+func (c *Beatmap) Info(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.Beatmap, *http.Response, error) {
 	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
 	return c.api.Info(ctx).BeatmapValueRequest(*body).Execute()
 }
@@ -134,7 +134,7 @@ func (c *Beatmap) Info(ctx context.Context, options clean.BeatmapValueOptions) (
 // options: A `Beatmap.*` value query.
 //
 // returns: The active red timing point
-func (c *Beatmap) TimingPointAt(ctx context.Context, options clean.BeatmapTimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
+func (c *Beatmap) TimingPointAt(ctx context.Context, options osbClient.BeatmapTimeOptions) (*osbtk.ControlPoint, *http.Response, error) {
 	body := osbtk.NewBeatmapTimeRequest(options.Beatmap, options.Time)
 	return c.api.TimingPointAt(ctx).BeatmapTimeRequest(*body).Execute()
 }
@@ -145,7 +145,7 @@ func (c *Beatmap) TimingPointAt(ctx context.Context, options clean.BeatmapTimeOp
 // options: A value request carrying a beatmap.
 //
 // returns: The beatmap's red timing points
-func (c *Beatmap) TimingPoints(ctx context.Context, options clean.BeatmapValueOptions) (*osbtk.TimingPointsResult, *http.Response, error) {
+func (c *Beatmap) TimingPoints(ctx context.Context, options osbClient.BeatmapValueOptions) (*osbtk.TimingPointsResult, *http.Response, error) {
 	body := osbtk.NewBeatmapValueRequest(options.Beatmap)
 	return c.api.TimingPoints(ctx).BeatmapValueRequest(*body).Execute()
 }
@@ -156,7 +156,7 @@ func (c *Beatmap) TimingPoints(ctx context.Context, options clean.BeatmapValueOp
 // options: A stateless `Beatmap.timingTicks` request.
 //
 // returns: The timing ticks in the requested range
-func (c *Beatmap) TimingTicks(ctx context.Context, options clean.TimingTickOptions) (*osbtk.TimingTicksResult, *http.Response, error) {
+func (c *Beatmap) TimingTicks(ctx context.Context, options osbClient.TimingTickOptions) (*osbtk.TimingTicksResult, *http.Response, error) {
 	body := osbtk.NewTimingTickRequest(options.Beatmap, options.EndTime, options.SnapDivisor, options.StartTime)
 	return c.api.TimingTicks(ctx).TimingTickRequest(*body).Execute()
 }

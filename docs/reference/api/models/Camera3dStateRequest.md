@@ -1,4 +1,4 @@
-> Clean SDK type: `Camera3dStateOptions` ([`Camera3d`](../runtime/Camera3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Camera3dStateOptions` ([`Camera3d`](../runtime/Camera3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Camera3dStateRequest
 ## Properties

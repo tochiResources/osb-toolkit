@@ -11,7 +11,7 @@ from typing import overload
 
 
 class Image:
-    """The clean `Image` client."""
+    """The osb_client `Image` client."""
 
     def __init__(self, api: ImageAPI) -> None:
         """Binds this client to its generated API client."""

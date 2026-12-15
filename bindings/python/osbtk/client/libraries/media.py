@@ -14,7 +14,7 @@ from typing import overload
 
 
 class Media:
-    """The clean `Media` client."""
+    """The osb_client `Media` client."""
 
     def __init__(self, api: MediaAPI) -> None:
         """Binds this client to its generated API client."""

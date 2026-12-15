@@ -5,7 +5,7 @@ import type { Scene2dCreateSpriteOptions } from '../options';
 import { isScene2dCreateSpriteOptions } from '../options';
 
 /**
- * The clean `Sprite2d` client.
+ * The osbClient `Sprite2d` client.
  */
 export class Sprite2d {
     /**

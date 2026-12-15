@@ -1,4 +1,4 @@
-> Clean SDK type: `Line2dCreateOptions` ([`Line2d`](../runtime/Line2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Line2dCreateOptions` ([`Line2d`](../runtime/Line2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Line2dCreateRequest
 ## Properties

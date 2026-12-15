@@ -20,13 +20,13 @@ import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
 
 /**
- * The clean `Optimize` client.
+ * The OsbClient `Optimize` client.
  */
 public final class Optimize {
     private final OptimizeAPI api;
 
     /**
-     * Creates a Optimize clean client.
+     * Creates a Optimize OsbClient.
      *
      * @param api the Optimize API
      */

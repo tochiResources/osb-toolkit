@@ -10,7 +10,7 @@ from typing import overload
 
 
 class Line2d:
-    """The clean `Line2d` client."""
+    """The osb_client `Line2d` client."""
 
     def __init__(self, api: Line2dAPI) -> None:
         """Binds this client to its generated API client."""

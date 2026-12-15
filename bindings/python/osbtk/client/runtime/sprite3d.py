@@ -9,7 +9,7 @@ from typing import overload
 
 
 class Sprite3d:
-    """The clean `Sprite3d` client."""
+    """The osb_client `Sprite3d` client."""
 
     def __init__(self, api: Sprite3dAPI) -> None:
         """Binds this client to its generated API client."""

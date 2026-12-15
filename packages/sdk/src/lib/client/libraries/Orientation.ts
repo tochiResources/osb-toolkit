@@ -6,7 +6,7 @@ import type { OrientationResolveOptions } from '../options';
 import { isOrientationResolveOptions } from '../options';
 
 /**
- * The clean `Orientation` client.
+ * The osbClient `Orientation` client.
  */
 export class Orientation {
     /**

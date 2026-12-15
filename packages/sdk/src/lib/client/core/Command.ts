@@ -3,7 +3,7 @@ import type { CommandHelperOptions, HelperOptions } from '../options';
 import { isHelperOptions } from '../options';
 
 /**
- * The clean `Command` client.
+ * The osbClient `Command` client.
  */
 export class Command {
     /**

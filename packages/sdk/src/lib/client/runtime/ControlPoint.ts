@@ -2,7 +2,7 @@ import { ControlPointAPI } from '../../api/ControlPointAPI';
 import type { ControlPointValueOptions } from '../options';
 
 /**
- * The clean `ControlPoint` client.
+ * The osbClient `ControlPoint` client.
  */
 export class ControlPoint {
     /**

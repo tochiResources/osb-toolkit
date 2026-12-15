@@ -5,7 +5,7 @@ import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, Pat
 import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions, isStoryboardVideoOptions } from '../options';
 
 /**
- * The clean `Media` client.
+ * The osbClient `Media` client.
  */
 export class Media {
     /**

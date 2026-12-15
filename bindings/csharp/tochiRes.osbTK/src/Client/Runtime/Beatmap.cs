@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Beatmap` client.
+/// The OsbClient `Beatmap` client.
 /// </summary>
 public sealed class Beatmap
 {

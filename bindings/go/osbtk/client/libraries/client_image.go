@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Image is the clean high-level client.
+// Image is the OsbClient high-level client.
 type Image struct {
 	api *osbtk.ImageService
 }
 
-// NewImage creates a Image clean client.
+// NewImage creates a Image OsbClient.
 func NewImage(api *osbtk.ImageService) *Image {
 	return &Image{api: api}
 }
@@ -30,7 +30,7 @@ func IsImage(value any) bool {
 // options: A request carrying a single file path.
 //
 // returns: The image's metadata
-func (c *Image) Info(ctx context.Context, options clean.PathOptions) (*osbtk.ImageInfo, *http.Response, error) {
+func (c *Image) Info(ctx context.Context, options osbClient.PathOptions) (*osbtk.ImageInfo, *http.Response, error) {
 	body := osbtk.NewPathRequest(options.Path)
 	return c.api.Info(ctx).PathRequest(*body).Execute()
 }
@@ -41,7 +41,7 @@ func (c *Image) Info(ctx context.Context, options clean.PathOptions) (*osbtk.Ima
 // options: An image processing request: read `path`, apply `options`, write `output`.
 //
 // returns: The processed image's metadata
-func (c *Image) Process(ctx context.Context, options clean.ImageProcessOptions) (*osbtk.ImageInfo, *http.Response, error) {
+func (c *Image) Process(ctx context.Context, options osbClient.ImageProcessOptions) (*osbtk.ImageInfo, *http.Response, error) {
 	body := osbtk.NewImageProcessRequest(options.Options, options.Output, options.Path)
 	return c.api.Process(ctx).ImageProcessRequest(*body).Execute()
 }

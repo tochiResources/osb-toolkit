@@ -5,7 +5,7 @@ import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions }
 import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../options';
 
 /**
- * The clean `Sample` client.
+ * The osbClient `Sample` client.
  */
 export class Sample {
     /**

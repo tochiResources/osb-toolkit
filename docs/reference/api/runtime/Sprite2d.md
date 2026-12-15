@@ -1,6 +1,6 @@
 # Sprite2d
 
-The clean `Sprite2d` client. Its overloads take positional values from the
+The osbClient `Sprite2d` client. Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 

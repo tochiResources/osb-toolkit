@@ -1,2 +1,2 @@
-export { emitGoClient } from '../../clean';
-export { cleanGoNames, renameGoTransport } from './naming';
+export { emitGoClient } from '../../osb_client';
+export { normalizeGoNames, renameGoTransport } from './naming';

@@ -1,4 +1,4 @@
-> Clean SDK type: `ExportStoryboardOptions` ([`Optimize`](../libraries/Optimize.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `ExportStoryboardOptions` ([`Optimize`](../libraries/Optimize.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # ExportStoryboardRequest
 ## Properties

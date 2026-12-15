@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import java.util.List;
 
 /**
- * The clean `Mesh2d` client.
+ * The OsbClient `Mesh2d` client.
  */
 public final class Mesh2d {
     private final Mesh2dAPI api;
 
     /**
-     * Creates a Mesh2d clean client.
+     * Creates a Mesh2d OsbClient.
      *
      * @param api the Mesh2d API
      */

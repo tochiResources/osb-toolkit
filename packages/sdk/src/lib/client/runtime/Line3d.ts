@@ -4,7 +4,7 @@ import type { Line3dCreateOptions, Line3dExCreateOptions } from '../options';
 import { isLine3dCreateOptions, isLine3dExCreateOptions } from '../options';
 
 /**
- * The clean `Line3d` client.
+ * The osbClient `Line3d` client.
  */
 export class Line3d {
     /**

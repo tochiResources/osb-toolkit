@@ -5,7 +5,7 @@ import { root } from '../shared';
 import { optionFor, orderedProperties, readContract, sectionOf } from './shared';
 import { tsPropertyType, tsResultType } from './typescript';
 
-/** Result wrappers the clean clients unwrap into ordinary values. */
+/** Result wrappers the osbClient clients unwrap into ordinary values. */
 const unwrappedResults: Record<string, string> = {
   OkResult: '`void`',
   BoolResult: '`boolean`',
@@ -30,7 +30,7 @@ interface RequestUsage {
   tags: string[];
 }
 
-/** Adds the clean mapping notes to the raw model pages and rebuilds their index. */
+/** Adds the osbClient mapping notes to the raw model pages and rebuilds their index. */
 function annotateModels(output: string, requests: Map<string, RequestUsage>): void {
   const models = join(output, 'models');
   const files = readdirSync(models).filter(file => file.endsWith('.md') && file !== 'index.md');
@@ -45,17 +45,17 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
         .join(', ');
       if (usage.properties === 0) {
         notes.push(
-          `Handle-bound only${clients ? ` (${clients})` : ''}: the clean client takes the bound handle directly, so no \`<X>Options\` type is generated.`
+          `Handle-bound only${clients ? ` (${clients})` : ''}: the osbClient takes the bound handle directly, so no \`<X>Options\` type is generated.`
         );
       } else {
         notes.push(
-          `Clean SDK type: \`${usage.option}\`${clients ? ` (${clients})` : ''}. ` +
+          `osbClient SDK type: \`${usage.option}\`${clients ? ` (${clients})` : ''}. ` +
             'Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.'
         );
       }
     }
     if (unwrappedResults[name]) {
-      notes.push(`Clean SDKs unwrap this result to ${unwrappedResults[name]}.`);
+      notes.push(`osbClient SDKs unwrap this result to ${unwrappedResults[name]}.`);
     }
     if (notes.length > 0) {
       writeFileSync(
@@ -73,8 +73,8 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       const clients = usage.tags
         .map(tag => `[\`${tag}\`](../${sectionOf(tag)}/${tag}.md)`)
         .join(', ');
-      const cleanType = usage.properties > 0 ? `\`${usage.option}\`` : '—';
-      return `| [\`${request}\`](./${request}.md) | ${cleanType} | ${clients} |`;
+      const osbClientType = usage.properties > 0 ? `\`${usage.option}\`` : '—';
+      return `| [\`${request}\`](./${request}.md) | ${osbClientType} | ${clients} |`;
     });
   const resultRows = Object.entries(unwrappedResults).map(
     ([name, value]) => `| [\`${name}\`](./${name}.md) | ${value} |`
@@ -87,24 +87,24 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       '',
       ...modelList,
       '',
-      '## Clean options',
+      '## osbClient options',
       '',
-      'Every `*Request` model is exposed to the clean SDKs as the matching `*Options` type.',
+      'Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.',
       'Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the',
       '`Layer`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only',
-      'handle fields have no options type; the clean client takes the bound handle',
+      'handle fields have no options type; the osbClient takes the bound handle',
       'directly (shown as `—`).',
       '',
-      '| Request model | Clean type | Client |',
+      '| Request model | osbClient type | Client |',
       '| --- | --- | --- |',
       ...requestRows,
       '',
       '## Unwrapped results',
       '',
-      'The clean clients return ordinary values instead of these wrapper models;',
+      'The osbClient clients return ordinary values instead of these wrapper models;',
       'the raw models stay available on the generated API clients.',
       '',
-      '| Result model | Clean value |',
+      '| Result model | osbClient value |',
       '| --- | --- |',
       ...resultRows,
       '',
@@ -113,21 +113,21 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
   );
 }
 
-const rustDoc = `# Rust clean module
+const rustDoc = `# Rust osb_client module
 
-The \`osb-sdk\` crate generates \`crates/osb-sdk/src/clean.rs\`: one \`<X>Options\`
+The \`osb-sdk\` crate generates \`crates/osb-sdk/src/osb_client.rs\`: one \`<X>Options\`
 struct per request and one client per tag.
 
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
-  \`clean::Client\`.
+  \`osb_client::Client\`.
 - The handle-bound \`Generator\`, \`Layer\` and \`Sprite\` clients live behind
-  \`clean::Runtime\`, which owns the hand-written \`Runtime\`.
+  \`osb_client::Runtime\`, which owns the hand-written \`Runtime\`.
 - \`Audio::fft\` works without a runtime; \`Runtime::audio()\` binds the same
   client to a runtime for \`get_fft\` and \`audio_duration\`.
 
 \`\`\`rust
-use osb_sdk::clean::*;
+use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
 let mut runtime = Runtime::new(640.0, 480.0);
@@ -150,15 +150,15 @@ sprite.command(CommandOptions {
 \`\`\`
 `;
 
-const cppDoc = `# C++ clean header
+const cppDoc = `# C++ osb_client header
 
-\`bindings/cpp/osbtk_clean.hpp\` is generated from the contract alongside
+\`bindings/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
 \`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs and one class per tag.
 
 - Stateless clients (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Optimize\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
-  \`osbtk::clean::Client\`.
-- \`osbtk::clean::Runtime\` owns an \`sdk::Runtime\` and exposes \`generator()\`,
+  \`osbtk::osb_client::Client\`.
+- \`osbtk::osb_client::Runtime\` owns an \`sdk::Runtime\` and exposes \`generator()\`,
   \`audio()\`, \`layer(name)\` and \`sprite(layer, sprite)\`.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
@@ -168,9 +168,9 @@ const cppDoc = `# C++ clean header
 
 \`\`\`cpp
 osbtk::Library library(path);
-osbtk::clean::Runtime runtime(library);
-osbtk::clean::Layer layer = runtime.layer("Foreground");
-osbtk::clean::Sprite sprite =
+osbtk::osb_client::Runtime runtime(library);
+osbtk::osb_client::Layer layer = runtime.layer("Foreground");
+osbtk::osb_client::Sprite sprite =
     layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
 sprite.command(
     {"move", 0.0, 1000.0, "None", R"({"x":0,"y":0})", R"({"x":100,"y":0})", ""});
@@ -178,11 +178,11 @@ sprite.command(
 `;
 
 /**
- * Writes the class-shaped SDK reference from the contract: the clean clients,
+ * Writes the class-shaped SDK reference from the contract: the osbClient clients,
  * their `<X>Options` types, the positional overloads and the unwrapped result
  * shapes. The raw model pages are generated separately from OpenAPI markdown.
  */
-export function emitCleanDocs(): void {
+export function emitOsbClientDocs(): void {
   const contract = readContract();
   const output = join(root, 'docs', 'reference', 'api');
   const sections: Record<'runtime' | 'core' | 'libraries', string[]> = {
@@ -217,7 +217,7 @@ export function emitCleanDocs(): void {
     const lines = [
       `# ${tag}`,
       '',
-      `The clean \`${tag}\` client. Its overloads take positional values from the`,
+      `The osbClient \`${tag}\` client. Its overloads take positional values from the`,
       'smallest required arity upward, then the `<X>Options` form; results are',
       'unwrapped into ordinary values.',
       '',
@@ -308,16 +308,16 @@ export function emitCleanDocs(): void {
       '',
       list(sections.libraries),
       '',
-      '## Clean mapping',
+      '## osbClient mapping',
       '',
-      'Every `*Request` model maps to a `<X>Options` type in the clean SDKs,',
+      'Every `*Request` model maps to a `<X>Options` type in the osbClient SDKs,',
       'and wrapper results are unwrapped into ordinary values. The',
-      '[models index](./models/index.md#clean-options) lists both mappings.',
+      '[models index](./models/index.md#osbclient-options) lists both mappings.',
       '',
-      '## Other clean surfaces',
+      '## Other osbClient surfaces',
       '',
-      '- [Rust clean module](./rust.md)',
-      '- [C++ clean header](./cpp.md)',
+      '- [Rust osb_client module](./rust.md)',
+      '- [C++ osb_client header](./cpp.md)',
       '',
       '## Models',
       '',

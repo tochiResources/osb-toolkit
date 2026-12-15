@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Command is the clean high-level client.
+// Command is the OsbClient high-level client.
 type Command struct {
 	api *osbtk.CommandService
 }
 
-// NewCommand creates a Command clean client.
+// NewCommand creates a Command OsbClient.
 func NewCommand(api *osbtk.CommandService) *Command {
 	return &Command{api: api}
 }
@@ -30,7 +30,7 @@ func IsCommand(value any) bool {
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.alignCommands helper result
-func (c *Command) AlignCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) AlignCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -123,7 +123,7 @@ func (c *Command) AlignCommands(ctx context.Context, options clean.CommandHelper
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.applyBezier helper result
-func (c *Command) ApplyBezier(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) ApplyBezier(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -216,7 +216,7 @@ func (c *Command) ApplyBezier(ctx context.Context, options clean.CommandHelperOp
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.applyEasing helper result
-func (c *Command) ApplyEasing(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) ApplyEasing(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -309,7 +309,7 @@ func (c *Command) ApplyEasing(ctx context.Context, options clean.CommandHelperOp
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The command helper result
-func (c *Command) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Command) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -327,7 +327,7 @@ func (c *Command) Call(ctx context.Context, options clean.HelperOptions) (any, *
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.duplicateCommands helper result
-func (c *Command) DuplicateCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) DuplicateCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -420,7 +420,7 @@ func (c *Command) DuplicateCommands(ctx context.Context, options clean.CommandHe
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.filterCommands helper result
-func (c *Command) FilterCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) FilterCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -513,7 +513,7 @@ func (c *Command) FilterCommands(ctx context.Context, options clean.CommandHelpe
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.flattenCommands helper result
-func (c *Command) FlattenCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) FlattenCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -606,7 +606,7 @@ func (c *Command) FlattenCommands(ctx context.Context, options clean.CommandHelp
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.mapCommands helper result
-func (c *Command) MapCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) MapCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -699,7 +699,7 @@ func (c *Command) MapCommands(ctx context.Context, options clean.CommandHelperOp
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.mergeCommands helper result
-func (c *Command) MergeCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) MergeCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -792,7 +792,7 @@ func (c *Command) MergeCommands(ctx context.Context, options clean.CommandHelper
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.quantizeCommands helper result
-func (c *Command) QuantizeCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) QuantizeCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -885,7 +885,7 @@ func (c *Command) QuantizeCommands(ctx context.Context, options clean.CommandHel
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.randomizeCommands helper result
-func (c *Command) RandomizeCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) RandomizeCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -978,7 +978,7 @@ func (c *Command) RandomizeCommands(ctx context.Context, options clean.CommandHe
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.removeCommands helper result
-func (c *Command) RemoveCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) RemoveCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1071,7 +1071,7 @@ func (c *Command) RemoveCommands(ctx context.Context, options clean.CommandHelpe
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.reverseCommands helper result
-func (c *Command) ReverseCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) ReverseCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1164,7 +1164,7 @@ func (c *Command) ReverseCommands(ctx context.Context, options clean.CommandHelp
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.scaleCommands helper result
-func (c *Command) ScaleCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) ScaleCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1257,7 +1257,7 @@ func (c *Command) ScaleCommands(ctx context.Context, options clean.CommandHelper
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.selectCommands helper result
-func (c *Command) SelectCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) SelectCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1350,7 +1350,7 @@ func (c *Command) SelectCommands(ctx context.Context, options clean.CommandHelpe
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.setEasing helper result
-func (c *Command) SetEasing(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) SetEasing(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1443,7 +1443,7 @@ func (c *Command) SetEasing(ctx context.Context, options clean.CommandHelperOpti
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.shiftCommands helper result
-func (c *Command) ShiftCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) ShiftCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -1536,7 +1536,7 @@ func (c *Command) ShiftCommands(ctx context.Context, options clean.CommandHelper
 // options: A 2D command helper's typed input.
 //
 // returns: The Command.splitCommands helper result
-func (c *Command) SplitCommands(ctx context.Context, options clean.CommandHelperOptions) (any, *http.Response, error) {
+func (c *Command) SplitCommands(ctx context.Context, options osbClient.CommandHelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewCommandHelperRequest(options.Commands)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)

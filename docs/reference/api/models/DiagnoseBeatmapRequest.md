@@ -1,4 +1,4 @@
-> Clean SDK type: `DiagnoseBeatmapOptions` ([`Diagnostics`](../libraries/Diagnostics.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `DiagnoseBeatmapOptions` ([`Diagnostics`](../libraries/Diagnostics.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # DiagnoseBeatmapRequest
 ## Properties

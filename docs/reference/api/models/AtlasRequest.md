@@ -1,4 +1,4 @@
-> Clean SDK type: `AtlasOptions` ([`ImageGen`](../libraries/ImageGen.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `AtlasOptions` ([`ImageGen`](../libraries/ImageGen.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # AtlasRequest
 ## Properties

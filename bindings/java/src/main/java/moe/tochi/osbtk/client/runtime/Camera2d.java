@@ -9,13 +9,13 @@ import moe.tochi.osbtk.client.Camera2dStateOptions;
 import java.util.List;
 
 /**
- * The clean `Camera2d` client.
+ * The OsbClient `Camera2d` client.
  */
 public final class Camera2d {
     private final Camera2dAPI api;
 
     /**
-     * Creates a Camera2d clean client.
+     * Creates a Camera2d OsbClient.
      *
      * @param api the Camera2d API
      */

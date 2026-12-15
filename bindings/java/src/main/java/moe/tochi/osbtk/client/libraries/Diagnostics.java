@@ -14,13 +14,13 @@ import moe.tochi.osbtk.client.TextOptions;
 import java.util.List;
 
 /**
- * The clean `Diagnostics` client.
+ * The OsbClient `Diagnostics` client.
  */
 public final class Diagnostics {
     private final DiagnosticsAPI api;
 
     /**
-     * Creates a Diagnostics clean client.
+     * Creates a Diagnostics OsbClient.
      *
      * @param api the Diagnostics API
      */

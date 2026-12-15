@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Generator` client.
+/// The OsbClient `Generator` client.
 /// </summary>
 public sealed class Generator
 {

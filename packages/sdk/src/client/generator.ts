@@ -33,10 +33,10 @@ import {
 export class Runtime {
   private readonly handle: native.Runtime;
 
-  /** The clean generator client bound to this runtime. */
+  /** The osbClient generator client bound to this runtime. */
   readonly generator: GeneratorClient;
 
-  /** The clean audio client bound to this runtime. */
+  /** The osbClient audio client bound to this runtime. */
   readonly audio: Audio;
 
   private readonly layerApi: LayerAPI;

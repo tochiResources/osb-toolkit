@@ -16,7 +16,7 @@ import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, 
 import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isSegmentAddIndexOptions, isSegmentChangePositionOptions, isSegmentReverseDepthOptions } from '../options';
 
 /**
- * The clean `Layer` client.
+ * The osbClient `Layer` client.
  */
 export class Layer {
     /**

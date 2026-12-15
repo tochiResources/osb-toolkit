@@ -16,7 +16,7 @@ public abstract class Generator
     protected Generator(double width = 640, double height = 480) =>
         Runtime = new osb.Storyboarding.Runtime(width, height);
 
-    /// <summary>Returns the generated clean layer by name.</summary>
+    /// <summary>Returns the generated OsbClient layer by name.</summary>
     public Client.Runtime.Layer GetLayer(string name) => Runtime.Layer(name);
 
     /// <summary>Returns a standard layer.</summary>

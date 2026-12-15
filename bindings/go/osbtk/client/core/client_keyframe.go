@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Keyframe is the clean high-level client.
+// Keyframe is the OsbClient high-level client.
 type Keyframe struct {
 	api *osbtk.KeyframeService
 }
 
-// NewKeyframe creates a Keyframe clean client.
+// NewKeyframe creates a Keyframe OsbClient.
 func NewKeyframe(api *osbtk.KeyframeService) *Keyframe {
 	return &Keyframe{api: api}
 }
@@ -30,7 +30,7 @@ func IsKeyframe(value any) bool {
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.alignKeyframes helper result
-func (c *Keyframe) AlignKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) AlignKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -150,7 +150,7 @@ func (c *Keyframe) AlignKeyframes(ctx context.Context, options clean.KeyframeOpt
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The keyframe helper result
-func (c *Keyframe) Call(ctx context.Context, options clean.HelperOptions) (any, *http.Response, error) {
+func (c *Keyframe) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
@@ -168,7 +168,7 @@ func (c *Keyframe) Call(ctx context.Context, options clean.HelperOptions) (any, 
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.easeKeyframes helper result
-func (c *Keyframe) EaseKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) EaseKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -288,7 +288,7 @@ func (c *Keyframe) EaseKeyframes(ctx context.Context, options clean.KeyframeOpti
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.flatten helper result
-func (c *Keyframe) Flatten(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Flatten(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -408,7 +408,7 @@ func (c *Keyframe) Flatten(ctx context.Context, options clean.KeyframeOptions) (
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.loopKeyframes helper result
-func (c *Keyframe) LoopKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) LoopKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -528,7 +528,7 @@ func (c *Keyframe) LoopKeyframes(ctx context.Context, options clean.KeyframeOpti
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.mergeKeyframes helper result
-func (c *Keyframe) MergeKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) MergeKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -648,7 +648,7 @@ func (c *Keyframe) MergeKeyframes(ctx context.Context, options clean.KeyframeOpt
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.mirror helper result
-func (c *Keyframe) Mirror(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Mirror(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -768,7 +768,7 @@ func (c *Keyframe) Mirror(ctx context.Context, options clean.KeyframeOptions) (a
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.offsetKeyframes helper result
-func (c *Keyframe) OffsetKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) OffsetKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -888,7 +888,7 @@ func (c *Keyframe) OffsetKeyframes(ctx context.Context, options clean.KeyframeOp
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.pulse helper result
-func (c *Keyframe) Pulse(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Pulse(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1008,7 +1008,7 @@ func (c *Keyframe) Pulse(ctx context.Context, options clean.KeyframeOptions) (an
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.randomize helper result
-func (c *Keyframe) Randomize(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Randomize(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1128,7 +1128,7 @@ func (c *Keyframe) Randomize(ctx context.Context, options clean.KeyframeOptions)
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.repeatKeyframes helper result
-func (c *Keyframe) RepeatKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) RepeatKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1248,7 +1248,7 @@ func (c *Keyframe) RepeatKeyframes(ctx context.Context, options clean.KeyframeOp
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.resampleKeyframes helper result
-func (c *Keyframe) ResampleKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) ResampleKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1368,7 +1368,7 @@ func (c *Keyframe) ResampleKeyframes(ctx context.Context, options clean.Keyframe
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.reverseKeyframes helper result
-func (c *Keyframe) ReverseKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) ReverseKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1488,7 +1488,7 @@ func (c *Keyframe) ReverseKeyframes(ctx context.Context, options clean.KeyframeO
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.scaleKeyframes helper result
-func (c *Keyframe) ScaleKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) ScaleKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1608,7 +1608,7 @@ func (c *Keyframe) ScaleKeyframes(ctx context.Context, options clean.KeyframeOpt
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.scatter helper result
-func (c *Keyframe) Scatter(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Scatter(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1728,7 +1728,7 @@ func (c *Keyframe) Scatter(ctx context.Context, options clean.KeyframeOptions) (
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.simplifyKeyframes helper result
-func (c *Keyframe) SimplifyKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) SimplifyKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1848,7 +1848,7 @@ func (c *Keyframe) SimplifyKeyframes(ctx context.Context, options clean.Keyframe
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.smoothKeyframes helper result
-func (c *Keyframe) SmoothKeyframes(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) SmoothKeyframes(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -1968,7 +1968,7 @@ func (c *Keyframe) SmoothKeyframes(ctx context.Context, options clean.KeyframeOp
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
 //
 // returns: The Keyframe.stagger helper result
-func (c *Keyframe) Stagger(ctx context.Context, options clean.KeyframeOptions) (any, *http.Response, error) {
+func (c *Keyframe) Stagger(ctx context.Context, options osbClient.KeyframeOptions) (any, *http.Response, error) {
 	body := osbtk.NewKeyframeRequest()
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)

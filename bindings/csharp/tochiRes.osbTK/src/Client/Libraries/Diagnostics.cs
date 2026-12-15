@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The clean `Diagnostics` client.
+/// The OsbClient `Diagnostics` client.
 /// </summary>
 public sealed class Diagnostics
 {

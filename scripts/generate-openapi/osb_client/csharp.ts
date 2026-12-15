@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
-  cleanResultInfo,
+  osbClientResultInfo,
   clear,
   isBindingProperty,
   operationSummary,
@@ -140,7 +140,7 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
   return `new Model.${source}(${properties.join(', ')})`;
 }
 
-/** The typed command helpers on the clean `Sprite` client (the three shapes). */
+/** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function csharpSpriteExtras(): string {
   const doc = (summary: string) => `    /// <summary>\n    /// ${summary}\n    /// </summary>\n`;
   const scalar = (name: string, kind: string) => {
@@ -313,7 +313,7 @@ function emitCSharp(contract: Contract): void {
         } else if (isLayer && op.name === 'createSegment') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
         } else {
-          const info = cleanResultInfo(tag, op);
+          const info = osbClientResultInfo(tag, op);
           const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
           if (info.kind === 'void' && isSprite) {
             text = `    public Sprite ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
@@ -407,13 +407,13 @@ function emitCSharp(contract: Contract): void {
             : `    private readonly ${tag}API api;\n\n${ctorDoc}    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
     const modifiers = tag === 'Sprite' || tag === 'Animation' ? '' : ' sealed';
     const inheritance = tag === 'Animation' ? ' : Sprite' : '';
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The OsbClient \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }
 
 function csharpResult(tag: string, name: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';

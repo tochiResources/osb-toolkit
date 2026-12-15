@@ -7,7 +7,7 @@ import type { AtlasOptions, RenderShapesOptions } from '../options';
 import { isAtlasOptions, isRenderShapesOptions } from '../options';
 
 /**
- * The clean `ImageGen` client.
+ * The osbClient `ImageGen` client.
  */
 export class ImageGen {
     /**

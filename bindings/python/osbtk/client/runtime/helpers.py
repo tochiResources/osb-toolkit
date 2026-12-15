@@ -8,7 +8,7 @@ from typing import overload
 
 
 class Helpers:
-    """The clean `Helpers` client."""
+    """The osb_client `Helpers` client."""
 
     def __init__(self, api: HelpersAPI) -> None:
         """Binds this client to its generated API client."""

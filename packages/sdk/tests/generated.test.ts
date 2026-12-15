@@ -18,7 +18,7 @@ function filesUnder(dir: string): string[] {
   });
 }
 
-describe('generated clean options', () => {
+describe('generated osbClient options', () => {
   const files = filesUnder(bindings).map(file => ({
     path: relative(root, file),
     source: readFileSync(file, 'utf8'),
@@ -156,8 +156,8 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-describe('generated clean TS/C# documentation', () => {
-  it('documents every public clean TypeScript client member and option', () => {
+describe('generated osbClient TS/C# documentation', () => {
+  it('documents every public osbClient TypeScript client member and option', () => {
     const rootTs = join(root, 'packages/sdk/src/lib');
     const clientDir = join(rootTs, 'client');
     const clientFiles = filesUnder(clientDir).filter(
@@ -209,7 +209,7 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean TypeScript model export', () => {
+  it('documents every public osbClient TypeScript model export', () => {
     const modelsDir = join(root, 'packages/sdk/src/lib/models');
     const missing: string[] = [];
     for (const file of filesUnder(modelsDir).filter(file => file.endsWith('.ts'))) {
@@ -231,7 +231,7 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean C# client member and option', () => {
+  it('documents every public osbClient C# client member and option', () => {
     const clientRoot = join(bindings, 'csharp/tochiRes.osbTK/src/Client');
     const missing: string[] = [];
     for (const file of filesUnder(clientRoot).filter(file => file.endsWith('.cs'))) {
@@ -265,7 +265,7 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean Python client member, option and helper', () => {
+  it('documents every public osbClient Python client member, option and helper', () => {
     const clientRoot = join(bindings, 'python/osbtk/client');
     const missing: string[] = [];
     for (const file of filesUnder(clientRoot).filter(file => file.endsWith('.py'))) {
@@ -298,7 +298,7 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean Go client member and option', () => {
+  it('documents every public osbClient Go client member and option', () => {
     const roots = [join(bindings, 'go/osbtk/client'), join(bindings, 'go/osbtk/clientkit')];
     const missing: string[] = [];
     for (const dir of roots) {
@@ -336,7 +336,7 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean Java client member and option', () => {
+  it('documents every public osbClient Java client member and option', () => {
     const clientRoot = join(bindings, 'java/src/main/java/moe/tochi/osbtk/client');
     const missing: string[] = [];
     for (const file of filesUnder(clientRoot).filter(file => file.endsWith('.java'))) {
@@ -350,8 +350,8 @@ describe('generated clean TS/C# documentation', () => {
     expect(missing).toEqual([]);
   });
 
-  it('documents every public clean C++ client, option and model member', () => {
-    const file = join(bindings, 'cpp/osbtk_clean.hpp');
+  it('documents every public osbClient C++ client, option and model member', () => {
+    const file = join(bindings, 'cpp/osbtk_osb_client.hpp');
     const lines = readFileSync(file, 'utf8').split('\n');
     const missing: string[] = [];
     let inStruct = false;
@@ -413,8 +413,8 @@ describe('generated clean TS/C# documentation', () => {
   });
 });
 
-describe('generated clean client coverage', () => {
-  it('exposes every OpenAPI operation in both clean TS and C# clients', () => {
+describe('generated osbClient client coverage', () => {
+  it('exposes every OpenAPI operation in both osbClient TS and C# clients', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));
     const tsRoot = join(root, 'packages/sdk/src/lib/client');
     const csRoot = join(bindings, 'csharp/tochiRes.osbTK/src/Client');
@@ -457,7 +457,7 @@ describe('generated clean client coverage', () => {
     expect(missing).toEqual([]);
   });
 
-  it('exposes every OpenAPI operation in Python, Go, Java and C++ clean clients', () => {
+  it('exposes every OpenAPI operation in Python, Go, Java and C++ osbClient clients', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));
     const classesByFile = (dir: string, suffix: string, pattern: RegExp): Map<string, string> => {
       const map = new Map<string, string>();
@@ -483,7 +483,7 @@ describe('generated clean client coverage', () => {
       /^public final class (\w+)/gm
     );
     const cppByTag = new Map<string, string>();
-    const cppLines = readFileSync(join(bindings, 'cpp/osbtk_clean.hpp'), 'utf8').split('\n');
+    const cppLines = readFileSync(join(bindings, 'cpp/osbtk_osb_client.hpp'), 'utf8').split('\n');
     let cppTag: string | null = null;
     let cppBuffer: string[] = [];
     for (const line of cppLines) {
@@ -508,26 +508,26 @@ describe('generated clean client coverage', () => {
       const pySource = pyByTag.get(tag);
       if (!pySource) missing.push(`Python client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\bdef ${escapeRegExp(snakeCase(name))}\\s*\\(`).test(pySource)) {
-        missing.push(`Python ${tag}.${name} missing from clean client`);
+        missing.push(`Python ${tag}.${name} missing from osbClient client`);
       }
       const goSource = goByTag.get(tag);
       if (!goSource) missing.push(`Go client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bfunc\\s+\\([^)]*\\)\\s+${escapeRegExp(pascal(name))}\\s*\\(`).test(goSource)
       ) {
-        missing.push(`Go ${tag}.${name} missing from clean client`);
+        missing.push(`Go ${tag}.${name} missing from osbClient client`);
       }
       const javaSource = javaByTag.get(tag);
       if (!javaSource) missing.push(`Java client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(name)}(?:Op)?\\s*\\(`).test(javaSource)
       ) {
-        missing.push(`Java ${tag}.${name} missing from clean client`);
+        missing.push(`Java ${tag}.${name} missing from osbClient client`);
       }
       const cppSource = cppByTag.get(tag);
       if (!cppSource) missing.push(`C++ client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\b${escapeRegExp(snakeCase(name))}_?\\s*\\(`).test(cppSource)) {
-        missing.push(`C++ ${tag}.${name} missing from clean client`);
+        missing.push(`C++ ${tag}.${name} missing from osbClient client`);
       }
     }
     expect(missing).toEqual([]);

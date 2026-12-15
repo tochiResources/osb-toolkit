@@ -18,7 +18,7 @@ from typing import overload
 
 
 class Beatmap:
-    """The clean `Beatmap` client."""
+    """The osb_client `Beatmap` client."""
 
     def __init__(self, api: BeatmapAPI) -> None:
         """Binds this client to its generated API client."""

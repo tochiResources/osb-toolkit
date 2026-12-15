@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Camera3d is the clean high-level client.
+// Camera3d is the OsbClient high-level client.
 type Camera3d struct {
 	api *osbtk.Camera3dService
 }
 
-// NewCamera3d creates a Camera3d clean client.
+// NewCamera3d creates a Camera3d OsbClient.
 func NewCamera3d(api *osbtk.Camera3dService) *Camera3d {
 	return &Camera3d{api: api}
 }
@@ -30,7 +30,7 @@ func IsCamera3d(value any) bool {
 // options: A `Camera3d.create` request.
 //
 // returns: A new 3D camera value
-func (c *Camera3d) Create(ctx context.Context, options clean.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
+func (c *Camera3d) Create(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
 	body := osbtk.NewCamera3dCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
@@ -44,7 +44,7 @@ func (c *Camera3d) Create(ctx context.Context, options clean.Camera3dCreateOptio
 // options: A `Camera3d.linearizeZ` request.
 //
 // returns: The linearized depth
-func (c *Camera3d) LinearizeZ(ctx context.Context, options clean.Camera3dLinearizeZOptions) (float64, *http.Response, error) {
+func (c *Camera3d) LinearizeZ(ctx context.Context, options osbClient.Camera3dLinearizeZOptions) (float64, *http.Response, error) {
 	body := osbtk.NewCamera3dLinearizeZRequest(options.Camera, options.Z)
 	value, resp, err := c.api.LinearizeZ(ctx).Camera3dLinearizeZRequest(*body).Execute()
 	if err != nil {
@@ -59,7 +59,7 @@ func (c *Camera3d) LinearizeZ(ctx context.Context, options clean.Camera3dLineari
 // options: A `Camera3d.opacityAt` request.
 //
 // returns: The distance fade opacity
-func (c *Camera3d) OpacityAt(ctx context.Context, options clean.Camera3dOpacityAtOptions) (float64, *http.Response, error) {
+func (c *Camera3d) OpacityAt(ctx context.Context, options osbClient.Camera3dOpacityAtOptions) (float64, *http.Response, error) {
 	body := osbtk.NewCamera3dOpacityAtRequest(options.Camera, options.Distance)
 	value, resp, err := c.api.OpacityAt(ctx).Camera3dOpacityAtRequest(*body).Execute()
 	if err != nil {
@@ -74,7 +74,7 @@ func (c *Camera3d) OpacityAt(ctx context.Context, options clean.Camera3dOpacityA
 // options: A request to sample a 3D camera.
 //
 // returns: The sampled 3D camera
-func (c *Camera3d) StateAt(ctx context.Context, options clean.Camera3dStateOptions) (*osbtk.Camera3dState, *http.Response, error) {
+func (c *Camera3d) StateAt(ctx context.Context, options osbClient.Camera3dStateOptions) (*osbtk.Camera3dState, *http.Response, error) {
 	body := osbtk.NewCamera3dStateRequest(options.Camera, options.Time)
 	return c.api.StateAt(ctx).Camera3dStateRequest(*body).Execute()
 }
@@ -85,7 +85,7 @@ func (c *Camera3d) StateAt(ctx context.Context, options clean.Camera3dStateOptio
 // options: A `Camera3d.toScreenSpace` request.
 //
 // returns: The projected screen-space point `(x, y, depth, w)`
-func (c *Camera3d) ToScreenSpace(ctx context.Context, options clean.Camera3dToScreenSpaceOptions) (*osbtk.Vector4, *http.Response, error) {
+func (c *Camera3d) ToScreenSpace(ctx context.Context, options osbClient.Camera3dToScreenSpaceOptions) (*osbtk.Vector4, *http.Response, error) {
 	body := osbtk.NewCamera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform)
 	return c.api.ToScreenSpace(ctx).Camera3dToScreenSpaceRequest(*body).Execute()
 }

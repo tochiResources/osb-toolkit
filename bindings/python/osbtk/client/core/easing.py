@@ -11,7 +11,7 @@ from typing import overload
 
 
 class Easing:
-    """The clean `Easing` client."""
+    """The osb_client `Easing` client."""
 
     def __init__(self, api: EasingAPI) -> None:
         """Binds this client to its generated API client."""

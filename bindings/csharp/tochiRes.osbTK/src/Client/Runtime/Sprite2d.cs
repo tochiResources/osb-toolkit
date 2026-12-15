@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Sprite2d` client.
+/// The OsbClient `Sprite2d` client.
 /// </summary>
 public sealed class Sprite2d
 {

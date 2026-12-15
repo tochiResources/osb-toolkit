@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `ControlPoint` client.
+/// The OsbClient `ControlPoint` client.
 /// </summary>
 public sealed class ControlPoint
 {

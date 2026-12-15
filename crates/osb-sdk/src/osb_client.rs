@@ -1,5 +1,5 @@
-//! The clean high-level Rust clients: one class per contract tag with
-//! `<X>Options` inputs, mirroring the generated clean clients in the other SDKs.
+//! The osb_client high-level Rust clients: one class per contract tag with
+//! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap `crate::Client`; [`Runtime`] owns a live
 //! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer` and
@@ -703,7 +703,7 @@ pub struct Triangle2dCreateOptions {
     pub origin: Option<models::OsbOrigin>,
 }
 
-/// The clean `Core` client.
+/// The osb_client `Core` client.
 pub struct Core;
 
 impl Core {
@@ -741,7 +741,7 @@ impl Core {
     }
 }
 
-/// The clean `Curve` client.
+/// The osb_client `Curve` client.
 pub struct Curve;
 
 impl Curve {
@@ -847,7 +847,7 @@ impl Curve {
     }
 }
 
-/// The clean `Parsing` client.
+/// The osb_client `Parsing` client.
 pub struct Parsing;
 
 impl Parsing {
@@ -882,7 +882,7 @@ impl Parsing {
     }
 }
 
-/// The clean `Diagnostics` client.
+/// The osb_client `Diagnostics` client.
 pub struct Diagnostics;
 
 impl Diagnostics {
@@ -897,7 +897,7 @@ impl Diagnostics {
     }
 }
 
-/// The clean `Helpers` client.
+/// The osb_client `Helpers` client.
 pub struct Helpers;
 
 impl Helpers {
@@ -917,7 +917,7 @@ impl Helpers {
     }
 }
 
-/// The clean `Image` client.
+/// The osb_client `Image` client.
 pub struct Image;
 
 impl Image {
@@ -932,7 +932,7 @@ impl Image {
     }
 }
 
-/// The clean `ImageGen` client.
+/// The osb_client `ImageGen` client.
 pub struct ImageGen;
 
 impl ImageGen {
@@ -959,7 +959,7 @@ impl ImageGen {
     }
 }
 
-/// The clean `Media` client.
+/// The osb_client `Media` client.
 pub struct Media;
 
 impl Media {
@@ -1026,7 +1026,7 @@ impl Media {
     }
 }
 
-/// The clean `Optimize` client.
+/// The osb_client `Optimize` client.
 pub struct Optimize;
 
 impl Optimize {
@@ -1052,7 +1052,7 @@ impl Optimize {
     }
 }
 
-/// The clean `Scene2d` client.
+/// The osb_client `Scene2d` client.
 pub struct Scene2d;
 
 impl Scene2d {
@@ -1106,7 +1106,7 @@ impl Scene2d {
     }
 }
 
-/// The clean `Scene3d` client.
+/// The osb_client `Scene3d` client.
 pub struct Scene3d;
 
 impl Scene3d {
@@ -1160,7 +1160,7 @@ impl Scene3d {
     }
 }
 
-/// The clean `Line2d` client.
+/// The osb_client `Line2d` client.
 pub struct Line2d;
 
 impl Line2d {
@@ -1174,7 +1174,7 @@ impl Line2d {
     }
 }
 
-/// The clean `Triangle2d` client.
+/// The osb_client `Triangle2d` client.
 pub struct Triangle2d;
 
 impl Triangle2d {
@@ -1188,7 +1188,7 @@ impl Triangle2d {
     }
 }
 
-/// The clean `Mesh2d` client.
+/// The osb_client `Mesh2d` client.
 pub struct Mesh2d;
 
 impl Mesh2d {
@@ -1203,7 +1203,7 @@ impl Mesh2d {
     }
 }
 
-/// The clean `Audio` client. `fft` is stateless; `get_fft` and
+/// The osb_client `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
     runtime: Option<&'a mut crate::Runtime>,
@@ -1269,7 +1269,7 @@ impl<'a> Audio<'a> {
     }
 }
 
-/// The clean `Generator` client bound to a live runtime.
+/// The osb_client `Generator` client bound to a live runtime.
 pub struct Generator<'a> {
     runtime: &'a mut crate::Runtime,
 }
@@ -1342,7 +1342,7 @@ impl<'a> Generator<'a> {
     }
 }
 
-/// The clean `Layer` client bound to a live runtime.
+/// The osb_client `Layer` client bound to a live runtime.
 pub struct Layer<'a> {
     runtime: &'a mut crate::Runtime,
     handle: models::LayerHandle,
@@ -1490,7 +1490,7 @@ impl<'a> Layer<'a> {
     }
 }
 
-/// The clean `Sprite` client bound to a live runtime.
+/// The osb_client `Sprite` client bound to a live runtime.
 pub struct Sprite<'a> {
     runtime: &'a mut crate::Runtime,
     handle: models::Handle,
@@ -1560,7 +1560,7 @@ impl<'a> Sprite<'a> {
     }
 }
 
-/// A live storyboard runtime: the clean entry point for the handle-bound clients.
+/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
 pub struct Runtime {
     inner: crate::Runtime,
 }
@@ -1579,14 +1579,14 @@ impl Runtime {
         }
     }
 
-    /// The clean generator client bound to this runtime.
+    /// The osb_client generator client bound to this runtime.
     pub fn generator(&mut self) -> Generator<'_> {
         Generator {
             runtime: &mut self.inner,
         }
     }
 
-    /// The clean audio client bound to this runtime.
+    /// The osb_client audio client bound to this runtime.
     pub fn audio(&mut self) -> Audio<'_> {
         Audio {
             runtime: Some(&mut self.inner),
@@ -1620,7 +1620,7 @@ fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
     Ok(result.value.unwrap_or(Value::Null))
 }
 
-/// The composed stateless clean client, mirroring the other SDKs' entry points.
+/// The composed stateless osb_client, mirroring the other SDKs' entry points.
 pub struct Client {
     pub audio: Audio<'static>,
     pub core: Core,

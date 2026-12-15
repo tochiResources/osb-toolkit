@@ -17,7 +17,7 @@ from typing import overload
 
 
 class Optimize:
-    """The clean `Optimize` client."""
+    """The osb_client `Optimize` client."""
 
     def __init__(self, api: OptimizeAPI) -> None:
         """Binds this client to its generated API client."""

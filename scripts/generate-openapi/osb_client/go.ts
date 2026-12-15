@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
-  cleanResultInfo,
+  osbClientResultInfo,
   clear,
   isBindingProperty,
   operationSummary,
@@ -159,7 +159,7 @@ function goRequest(tag: string, source: string, contract: Contract): string[] {
 }
 
 function goResult(tag: string, name: string, op: Operation): string {
-  const info = cleanResultInfo(tag, op);
+  const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
       return '*Sprite';
@@ -392,11 +392,11 @@ function emitGo(contract: Contract): void {
           args += ', sprite int32';
           body = goRequest(tag, op.body, contract);
         } else if (option && op.body) {
-          if (hasOptions) args += `, options clean.${option.name}`;
+          if (hasOptions) args += `, options osbClient.${option.name}`;
           body = goRequest(tag, option.source, contract);
         }
         const result = goResult(tag, op.name, op);
-        const info = cleanResultInfo(tag, op);
+        const info = osbClientResultInfo(tag, op);
         const call = op.body
           ? `c.api.${name}(ctx).${op.body}(*body).Execute()`
           : `c.api.${name}(ctx).Execute()`;
@@ -442,14 +442,14 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\n// NewLayer creates a layer client bound to the given handle.\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\n// NewLayerWithServices creates a layer client bound to the given handle with animation and sample services.\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
+      ? `// Layer is the handle-bound OsbClient layer.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\n// NewLayer creates a layer client bound to the given handle.\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\n// NewLayerWithServices creates a layer client bound to the given handle with animation and sample services.\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
       : isSample
-        ? `// Sample is the handle-bound clean client.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\n// NewSample creates a sample client, optionally bound to a layer/sample handle pair.\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
+        ? `// Sample is the handle-bound OsbClient.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\n// NewSample creates a sample client, optionally bound to a layer/sample handle pair.\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
         : isBound
-          ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\n// New${tag} creates a ${tag} client bound to a layer/sprite handle pair.\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
-          : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\n// New${tag} creates a ${tag} clean client.\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
+          ? `// ${tag} is the handle-bound OsbClient.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\n// New${tag} creates a ${tag} client bound to a layer/sprite handle pair.\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
+          : `// ${tag} is the OsbClient high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\n// New${tag} creates a ${tag} OsbClient.\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
     const optionsImport = usesOptions
-      ? '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
+      ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
       : '';
     const fmtImport = tag === 'Helpers' ? '\t"fmt"\n' : '';
     const extraMethods = tag === 'Helpers' ? `\n\n${goTypedHelpers()}` : '';
@@ -497,7 +497,7 @@ const clientkitCore = new Set([
 ]);
 const runtimeLive = new Set(['Audio', 'Generator']);
 
-/** Writes the composed clean `clientkit` facade over the generated clients. */
+/** Writes the composed OsbClient `clientkit` facade over the generated clients. */
 function emitGoClientkit(contract: Contract): void {
   const tags = [...contract.operations.keys()].sort();
   const runtime = tags.filter(tag => clientkitRuntime.has(tag));
@@ -516,16 +516,16 @@ function emitGoClientkit(contract: Contract): void {
     '',
   ];
   if (coreTags.length > 0) {
-    if (hasCore) fields.push('\t// Core is the Core clean client.', '\tCore *core.Core');
+    if (hasCore) fields.push('\t// Core is the Core OsbClient.', '\tCore *core.Core');
     for (const tag of coreExtra)
-      fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *core.${tag}`);
+      fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *core.${tag}`);
     fields.push('');
   }
   for (const tag of runtime)
-    fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *cleanruntime.${tag}`);
+    fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *osbClientRuntime.${tag}`);
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
   for (const tag of libraries)
-    fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *libraries.${tag}`);
+    fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *libraries.${tag}`);
 
   const inits: string[] = ['\t\tAPI: api,'];
   if (coreTags.length > 0) {
@@ -534,9 +534,9 @@ function emitGoClientkit(contract: Contract): void {
   }
   for (const tag of runtime) {
     if (tag === 'Animation') {
-      inits.push('\t\tAnimation: cleanruntime.NewAnimation(api.AnimationAPI, 0, 0),');
+      inits.push('\t\tAnimation: osbClientRuntime.NewAnimation(api.AnimationAPI, 0, 0),');
     } else {
-      inits.push(`\t\t${tag}: cleanruntime.New${tag}(api.${tag}API),`);
+      inits.push(`\t\t${tag}: osbClientRuntime.New${tag}(api.${tag}API),`);
     }
   }
   for (const tag of libraries) inits.push(`\t\t${tag}: libraries.New${tag}(api.${tag}API),`);
@@ -552,16 +552,16 @@ function emitGoClientkit(contract: Contract): void {
     ...(libraries.length > 0
       ? ['\tlibraries "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/libraries"']
       : []),
-    '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"',
-    '\tcleanruntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"',
+    '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"',
+    '\tosbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"',
   ];
 
-  const text = `// Code generated by scripts/generate-openapi/clean/go.ts; DO NOT EDIT.
+  const text = `// Code generated by scripts/generate-openapi/osb_client/go.ts; DO NOT EDIT.
 
-// Package clientkit composes the generated clean clients over the native
+// Package clientkit composes the generated OsbClient clients over the native
 // bridge. The root osbtk package cannot import its own client subpackages (they
 // import the generated models from the root), so this subpackage is the
-// composed clean surface: one Client for the stateless libraries and one
+// composed OsbClient surface: one Client for the stateless libraries and one
 // Runtime that resolves handle-bound Layer/Sprite values.
 package clientkit
 
@@ -569,7 +569,7 @@ import (
 ${importLines.join('\n')}
 )
 
-// Client is the stateless SDK surface: the core and library clean clients.
+// Client is the stateless SDK surface: the core and library OsbClient clients.
 type Client struct {
 ${fields.join('\n')}
 }
@@ -585,13 +585,13 @@ ${inits.join('\n')}
 	}, nil
 }
 
-// Runtime is a live storyboard runtime with the clean generator/audio clients
+// Runtime is a live storyboard runtime with the OsbClient generator/audio clients
 // and helpers that bind Layer/Sprite handles.
 type Runtime struct {
 	// Runtime is the underlying native runtime.
 	*osbtk.Runtime
 
-${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} clean client.\n\t${tag} *cleanruntime.${tag}`).join('\n')}
+${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} OsbClient.\n\t${tag} *osbClientRuntime.${tag}`).join('\n')}
 
 	layers     *osbtk.LayerService
 	sprites    *osbtk.SpriteService
@@ -607,7 +607,7 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 	}
 	return &Runtime{
 		Runtime: instance,
-${live.map(tag => `\t\t${tag}: cleanruntime.New${tag}(instance.${tag}()),`).join('\n')}
+${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).join('\n')}
 		layers:     instance.Layer(),
 		sprites:    instance.Sprite(),
 		animations: instance.Animation(),
@@ -616,23 +616,23 @@ ${live.map(tag => `\t\t${tag}: cleanruntime.New${tag}(instance.${tag}()),`).join
 }
 
 // Layer resolves (creating on first use) a layer by name and binds its handle.
-func (r *Runtime) Layer(name string) (*cleanruntime.Layer, error) {
+func (r *Runtime) Layer(name string) (*osbClientRuntime.Layer, error) {
 	if name == "" {
 		return nil, errors.New("osbtk: layer name is required")
 	}
 	handle, _, err := r.Generator.LayerHandle(
 		context.Background(),
-		clean.LayerHandleOptions{Name: name},
+		osbClient.LayerHandleOptions{Name: name},
 	)
 	if err != nil {
 		return nil, err
 	}
-	return cleanruntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
+	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
 }
 
 // Sprite binds an existing layer/sprite handle pair.
-func (r *Runtime) Sprite(layer, sprite int32) *cleanruntime.Sprite {
-	return cleanruntime.NewSprite(r.sprites, layer, sprite)
+func (r *Runtime) Sprite(layer, sprite int32) *osbClientRuntime.Sprite {
+	return osbClientRuntime.NewSprite(r.sprites, layer, sprite)
 }
 `;
   writeFileSync(join(targets.go, 'clientkit', 'clientkit.go'), text, 'utf8');

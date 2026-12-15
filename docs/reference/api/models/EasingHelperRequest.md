@@ -1,4 +1,4 @@
-> Clean SDK type: `EasingHelperOptions` ([`Easing`](../core/Easing.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `EasingHelperOptions` ([`Easing`](../core/Easing.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # EasingHelperRequest
 ## Properties

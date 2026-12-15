@@ -5,15 +5,15 @@ import (
 	"net/http"
 
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Line2d is the clean high-level client.
+// Line2d is the OsbClient high-level client.
 type Line2d struct {
 	api *osbtk.Line2dService
 }
 
-// NewLine2d creates a Line2d clean client.
+// NewLine2d creates a Line2d OsbClient.
 func NewLine2d(api *osbtk.Line2dService) *Line2d {
 	return &Line2d{api: api}
 }
@@ -30,7 +30,7 @@ func IsLine2d(value any) bool {
 // options: A `Line2d.create` request.
 //
 // returns: A new 2D line node
-func (c *Line2d) Create(ctx context.Context, options clean.Line2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c *Line2d) Create(ctx context.Context, options osbClient.Line2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
 	body := osbtk.NewLine2dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

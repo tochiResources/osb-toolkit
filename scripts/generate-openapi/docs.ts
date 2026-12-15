@@ -3,14 +3,14 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { emitCleanDocs } from './clean';
+import { emitOsbClientDocs } from './osb_client';
 import { root, specPath } from './shared';
 
 /** Where the generated SDK reference is written (VitePress source). */
 const output = join(root, 'docs', 'reference', 'api');
 
 /**
- * Generates the SDK reference from the checked-in contract: the clean
+ * Generates the SDK reference from the checked-in contract: the osbClient
  * class/options pages come from the contract metadata, while the raw
  * request/response models stay verbatim from the OpenAPI markdown generator.
  */
@@ -50,7 +50,7 @@ export function generateDocs(): void {
       'utf8'
     );
 
-    emitCleanDocs();
+    emitOsbClientDocs();
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

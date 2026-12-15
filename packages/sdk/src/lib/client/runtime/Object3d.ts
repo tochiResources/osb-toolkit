@@ -6,7 +6,7 @@ import type { Node3dAddChildOptions, Object3dRotationFlipOptions, Object3dStateO
 import { isNode3dAddChildOptions, isObject3dRotationFlipOptions, isObject3dStateOptions, isParseBytesOptions, isParseObjOptions } from '../options';
 
 /**
- * The clean `Object3d` client.
+ * The osbClient `Object3d` client.
  */
 export class Object3d {
     /**

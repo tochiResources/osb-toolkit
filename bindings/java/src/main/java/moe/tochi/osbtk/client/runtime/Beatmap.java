@@ -19,13 +19,13 @@ import moe.tochi.osbtk.client.TimingTickOptions;
 import java.util.List;
 
 /**
- * The clean `Beatmap` client.
+ * The OsbClient `Beatmap` client.
  */
 public final class Beatmap {
     private final BeatmapAPI api;
 
     /**
-     * Creates a Beatmap clean client.
+     * Creates a Beatmap OsbClient.
      *
      * @param api the Beatmap API
      */

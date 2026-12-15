@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Scene2d` client.
+/// The OsbClient `Scene2d` client.
 /// </summary>
 public sealed class Scene2d
 {

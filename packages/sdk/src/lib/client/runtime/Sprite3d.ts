@@ -4,7 +4,7 @@ import type { Sprite3dCreateOptions } from '../options';
 import { isSprite3dCreateOptions } from '../options';
 
 /**
- * The clean `Sprite3d` client.
+ * The osbClient `Sprite3d` client.
  */
 export class Sprite3d {
     /**

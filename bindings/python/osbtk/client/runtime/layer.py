@@ -28,7 +28,7 @@ from typing import overload
 
 
 class Layer:
-    """The clean `Layer` client."""
+    """The osb_client `Layer` client."""
 
     def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:
         """Binds this client to a layer handle."""

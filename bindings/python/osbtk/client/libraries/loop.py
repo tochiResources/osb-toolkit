@@ -10,7 +10,7 @@ from typing import overload
 
 
 class Loop:
-    """The clean `Loop` client."""
+    """The osb_client `Loop` client."""
 
     def __init__(self, api: LoopAPI) -> None:
         """Binds this client to its generated API client."""

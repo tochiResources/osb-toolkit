@@ -7,7 +7,7 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The clean `Layer` client.
+/// The OsbClient `Layer` client.
 /// </summary>
 public sealed class Layer
 {
