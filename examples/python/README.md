@@ -21,7 +21,7 @@ file staging and host helpers live in
 | [`beatmaps.py`](./runtime/beatmaps.py)                                   | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`sprites.py`](./runtime/sprites.py)                                     | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`animations_and_samples.py`](./runtime/animations_and_samples.py)       | Typed Animation and Sample handles, helpers, metadata and class guards.         |
-| [`layers_and_groups.py`](./runtime/layers_and_groups.py)                 | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`layers_and_groups.py`](./runtime/layers_and_groups.py)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.py`](./runtime/transactions.py)                           | Runtime and generator transaction rollback/commit behavior.                     |
 | [`value_clients_2d.py`](./runtime/value_clients_2d.py)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value_clients_3d.py`](./runtime/value_clients_3d.py)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

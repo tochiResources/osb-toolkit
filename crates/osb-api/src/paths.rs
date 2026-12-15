@@ -57,10 +57,10 @@ use crate::request::{
     StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
-    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupCleanResult,
-    GroupDiscardResult, GroupIndexesResult, ImportOsbResult, IntResult, LoadBeatmapResult,
-    OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SeedResult,
-    SpriteCountResult, StringResult, VersionResult,
+    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupDiscardResult,
+    GroupFlushResult, GroupIndexesResult, ImportOsbResult, IntResult, LoadBeatmapResult, OkResult,
+    ParseOsbResult, PointListResult, RandomResult, ScalarResult, SeedResult, SpriteCountResult,
+    StringResult, VersionResult,
 };
 use crate::runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapNameRequest, BeatmapTimeRequest,
@@ -730,15 +730,15 @@ pub(crate) fn group_move_to_bottom() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Layer.clean",
+    path = "/runtime/Layer.flush",
     tag = "Layer",
-    operation_id = "Layer.clean",
-    description = "Remove zero-duration sprites from the layer or group and return the removed count.",
+    operation_id = "Layer.flush",
+    description = "Flush zero-duration sprites from the layer or group and return the removed count.",
     request_body = GroupRequest,
-    responses((status = 200, description = "The number of sprites removed", body = GroupCleanResult))
+    responses((status = 200, description = "The number of sprites removed", body = GroupFlushResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn group_clean() {}
+pub(crate) fn group_flush() {}
 
 #[utoipa::path(
     post,
@@ -840,15 +840,15 @@ pub(crate) fn group_samples() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Group.clean",
+    path = "/runtime/Group.flush",
     tag = "Group",
-    operation_id = "Group.clean",
-    description = "Remove zero-duration sprites from the group and return the removed count.",
+    operation_id = "Group.flush",
+    description = "Flush zero-duration sprites from the group and return the removed count.",
     request_body = GroupRequest,
-    responses((status = 200, description = "The number of sprites removed", body = GroupCleanResult))
+    responses((status = 200, description = "The number of sprites removed", body = GroupFlushResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn group_clean_op() {}
+pub(crate) fn group_flush_op() {}
 
 #[utoipa::path(
     post,

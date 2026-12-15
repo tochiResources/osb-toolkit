@@ -47,19 +47,19 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The result of cleaning a group.
+ * The result of flushing a group.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
-public class GroupCleanResult {
+public class GroupFlushResult {
   public static final String SERIALIZED_NAME_REMOVED = "removed";
   @SerializedName(SERIALIZED_NAME_REMOVED)
   @javax.annotation.Nonnull
   private Integer removed;
 
-  public GroupCleanResult() {
+  public GroupFlushResult() {
   }
 
-  public GroupCleanResult removed(@javax.annotation.Nonnull Integer removed) {
+  public GroupFlushResult removed(@javax.annotation.Nonnull Integer removed) {
     this.removed = removed;
     return this;
   }
@@ -88,8 +88,8 @@ public class GroupCleanResult {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    GroupCleanResult groupCleanResult = (GroupCleanResult) o;
-    return Objects.equals(this.removed, groupCleanResult.removed);
+    GroupFlushResult groupFlushResult = (GroupFlushResult) o;
+    return Objects.equals(this.removed, groupFlushResult.removed);
   }
 
   @Override
@@ -100,7 +100,7 @@ public class GroupCleanResult {
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class GroupCleanResult {\n");
+    sb.append("class GroupFlushResult {\n");
     sb.append("    removed: ").append(toIndentedString(removed)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -130,25 +130,25 @@ public class GroupCleanResult {
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to GroupCleanResult
+   * @throws IOException if the JSON Element is invalid with respect to GroupFlushResult
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!GroupCleanResult.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GroupCleanResult is not found in the empty JSON string", GroupCleanResult.openapiRequiredFields.toString()));
+        if (!GroupFlushResult.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in GroupFlushResult is not found in the empty JSON string", GroupFlushResult.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!GroupCleanResult.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `GroupCleanResult` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!GroupFlushResult.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `GroupFlushResult` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : GroupCleanResult.openapiRequiredFields) {
+      for (String requiredField : GroupFlushResult.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
@@ -160,22 +160,22 @@ public class GroupCleanResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupCleanResult.class.isAssignableFrom(type.getRawType())) {
-         return null; // this class only serializes 'GroupCleanResult' and its subtypes
+       if (!GroupFlushResult.class.isAssignableFrom(type.getRawType())) {
+         return null; // this class only serializes 'GroupFlushResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<GroupCleanResult> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(GroupCleanResult.class));
+       final TypeAdapter<GroupFlushResult> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(GroupFlushResult.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<GroupCleanResult>() {
+       return (TypeAdapter<T>) new TypeAdapter<GroupFlushResult>() {
            @Override
-           public void write(JsonWriter out, GroupCleanResult value) throws IOException {
+           public void write(JsonWriter out, GroupFlushResult value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public GroupCleanResult read(JsonReader in) throws IOException {
+           public GroupFlushResult read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -186,18 +186,18 @@ public class GroupCleanResult {
   }
 
   /**
-   * Create an instance of GroupCleanResult given an JSON string
+   * Create an instance of GroupFlushResult given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of GroupCleanResult
-   * @throws IOException if the JSON string is invalid with respect to GroupCleanResult
+   * @return An instance of GroupFlushResult
+   * @throws IOException if the JSON string is invalid with respect to GroupFlushResult
    */
-  public static GroupCleanResult fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, GroupCleanResult.class);
+  public static GroupFlushResult fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, GroupFlushResult.class);
   }
 
   /**
-   * Convert an instance of GroupCleanResult to an JSON string
+   * Convert an instance of GroupFlushResult to an JSON string
    *
    * @return JSON string
    */

@@ -1264,8 +1264,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
       return 'runtime_->exec("Layer.addIndex", "{\\"layer\\":" + std::to_string(handle_) + ",\\"index\\":" + sdk::detail::number(options.index) + "}");';
     case 'Layer.changePosition':
       return 'runtime_->exec("Layer.changePosition", "{\\"layer\\":" + std::to_string(handle_) + ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");';
-    case 'Layer.clean':
-      return 'return static_cast<int>(runtime_->exec("Layer.clean", "{\\"layer\\":" + std::to_string(handle_) + "}").at("removed").number());';
+    case 'Layer.flush':
+      return 'return static_cast<int>(runtime_->exec("Layer.flush", "{\\"layer\\":" + std::to_string(handle_) + "}").at("removed").number());';
     case 'Layer.createAnimation':
       return [
         'std::string body = "{\\"layerHandle\\":" + std::to_string(handle_)',

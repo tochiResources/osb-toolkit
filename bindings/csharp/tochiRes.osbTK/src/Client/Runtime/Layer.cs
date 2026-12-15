@@ -69,12 +69,6 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// Remove zero-duration sprites from the layer or group and return the removed count.
-    /// </summary>
-    /// <returns>The number of sprites removed</returns>
-    public int Clean() => api.Clean(new Model.GroupRequest(this.handle)).Removed;
-
-    /// <summary>
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
@@ -216,6 +210,12 @@ public sealed class Layer
     /// <param name="sprite">The sprite handle.</param>
     /// <returns>Whether the sprite was discarded</returns>
     public bool DiscardSprite(int sprite) => api.DiscardSprite(new Model.HandleRequest(this.handle, sprite)).Value;
+
+    /// <summary>
+    /// Flush zero-duration sprites from the layer or group and return the removed count.
+    /// </summary>
+    /// <returns>The number of sprites removed</returns>
+    public int Flush() => api.Flush(new Model.GroupRequest(this.handle)).Removed;
 
     /// <summary>
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.

@@ -121,16 +121,6 @@ public final class Layer {
     }
 
     /**
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     *
-     * @return The number of sprites removed
-     */
-    public int clean() throws ApiException {
-        return api.clean(new GroupRequest()
-            .layer(this.handle)).getRemoved();
-    }
-
-    /**
      * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
@@ -327,6 +317,16 @@ public final class Layer {
         return api.discardSprite(new HandleRequest()
             .layer(this.handle)
             .sprite(sprite)).getValue();
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     *
+     * @return The number of sprites removed
+     */
+    public int flush() throws ApiException {
+        return api.flush(new GroupRequest()
+            .layer(this.handle)).getRemoved();
     }
 
     /**

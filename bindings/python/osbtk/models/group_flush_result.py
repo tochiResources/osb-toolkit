@@ -24,9 +24,9 @@ from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class GroupCleanResult(BaseModel):
+class GroupFlushResult(BaseModel):
     """
-    The result of cleaning a group.
+    The result of flushing a group.
     """ # noqa: E501
     removed: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of zero-duration sprites removed.")
     __properties: ClassVar[List[str]] = ["removed"]
@@ -49,7 +49,7 @@ class GroupCleanResult(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of GroupCleanResult from a JSON string"""
+        """Create an instance of GroupFlushResult from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -74,7 +74,7 @@ class GroupCleanResult(BaseModel):
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of GroupCleanResult from a dict"""
+        """Create an instance of GroupFlushResult from a dict"""
         if obj is None:
             return None
 

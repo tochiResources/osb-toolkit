@@ -254,9 +254,9 @@ impl Storyboard {
         self.layers[handle.layer].discard_sprite(handle.sprite)
     }
 
-    /// Removes zero-duration sprites from a group (`Clean`), returning the count.
-    pub fn clean(&mut self, handle: LayerHandle) -> usize {
-        self.layers[handle.0].clean()
+    /// Flushes zero-duration sprites from a group (`Flush`), returning the count.
+    pub fn flush(&mut self, handle: LayerHandle) -> usize {
+        self.layers[handle.0].flush()
     }
 
     // -- group transform resolution ----------------------------------------
@@ -1255,7 +1255,7 @@ mod tests {
     }
 
     #[test]
-    fn clean_and_discard() {
+    fn flush_and_discard() {
         let (mut storyboard, mut context) = runtime(1920.0, 1080.0);
         let rt = Runtime::new(&mut storyboard, &mut context);
         let layer = rt.storyboard.layer_handle("Foreground");
@@ -1266,7 +1266,7 @@ mod tests {
             .fade(keep, 0.0, 100.0, 0.0, 1.0, crate::animations::Easing::None);
         rt.storyboard
             .create_sprite(layer, "sb/b.png", OsbOrigin::Centre);
-        assert_eq!(rt.storyboard.clean(layer), 1);
+        assert_eq!(rt.storyboard.flush(layer), 1);
         assert_eq!(rt.storyboard.group(layer).len(), 1);
         assert_eq!(rt.storyboard.sprite_count(), 1);
 

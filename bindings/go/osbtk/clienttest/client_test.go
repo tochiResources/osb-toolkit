@@ -64,7 +64,7 @@ func TestHandleBoundOsbClient(t *testing.T) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := layer.Clean(context.Background()); err != nil {
+	if _, _, err := layer.Flush(context.Background()); err != nil {
 		t.Fatal(err)
 	}
 

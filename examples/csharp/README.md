@@ -28,7 +28,7 @@ point. A small build target stamps the selected entry point so incremental
 | [`Beatmaps.cs`](./runtime/Beatmaps.cs)                             | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`Sprites.cs`](./runtime/Sprites.cs)                               | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`AnimationsAndSamples.cs`](./runtime/AnimationsAndSamples.cs)     | Typed Animation and Sample handles, helpers, metadata and class guards.         |
-| [`LayersAndGroups.cs`](./runtime/LayersAndGroups.cs)               | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`LayersAndGroups.cs`](./runtime/LayersAndGroups.cs)               | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`Transactions.cs`](./runtime/Transactions.cs)                     | Runtime and generator transaction rollback/commit behavior.                     |
 | [`ValueClients2d.cs`](./runtime/ValueClients2d.cs)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`ValueClients3d.cs`](./runtime/ValueClients3d.cs)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

@@ -23,7 +23,7 @@ discovery and host helpers live in
 | [`beatmaps.cpp`](./runtime/beatmaps.cpp)                                   | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`sprites.cpp`](./runtime/sprites.cpp)                                     | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`animations_and_samples.cpp`](./runtime/animations_and_samples.cpp)       | Typed Animation and Sample handles, helpers, metadata and class relationships.  |
-| [`layers_and_groups.cpp`](./runtime/layers_and_groups.cpp)                 | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`layers_and_groups.cpp`](./runtime/layers_and_groups.cpp)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.cpp`](./runtime/transactions.cpp)                           | Runtime and generator transaction rollback/commit behavior.                     |
 | [`value_clients_2d.cpp`](./runtime/value_clients_2d.cpp)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value_clients_3d.cpp`](./runtime/value_clients_3d.cpp)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

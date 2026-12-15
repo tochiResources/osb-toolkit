@@ -1251,13 +1251,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await group.changePosition(options)',
   },
   {
-    operation: 'Group.clean',
-    tag: 'Group',
-    client: 'group',
-    method: 'clean',
-    call: 'await group.clean()',
-  },
-  {
     operation: 'Group.clearAllCommands',
     tag: 'Group',
     client: 'group',
@@ -1333,6 +1326,13 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'group',
     method: 'discardSprite',
     call: 'await group.discardSprite(sprite)',
+  },
+  {
+    operation: 'Group.flush',
+    tag: 'Group',
+    client: 'group',
+    method: 'flush',
+    call: 'await group.flush()',
   },
   {
     operation: 'Group.inScreenBounds',
@@ -1601,13 +1601,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await layer.changePosition(options)',
   },
   {
-    operation: 'Layer.clean',
-    tag: 'Layer',
-    client: 'layer',
-    method: 'clean',
-    call: 'await layer.clean()',
-  },
-  {
     operation: 'Layer.createAnimation',
     tag: 'Layer',
     client: 'layer',
@@ -1648,6 +1641,13 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'layer',
     method: 'discardSprite',
     call: 'await layer.discardSprite(sprite)',
+  },
+  {
+    operation: 'Layer.flush',
+    tag: 'Layer',
+    client: 'layer',
+    method: 'flush',
+    call: 'await layer.flush()',
   },
   {
     operation: 'Layer.indexes',

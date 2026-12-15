@@ -1,4 +1,4 @@
-// Layer listings, depth/index controls, clean/discard and nested groups.
+// Layer listings, depth/index controls, flush/discard and nested groups.
 #include "../shared/helpers.hpp"
 
 int main() {
@@ -55,7 +55,7 @@ int main() {
         group_index.index = 2.0;
         group.add_index(group_index);
         const osbtk::sdk::Json group_indexes = group.indexes();
-        const int cleaned = foreground.clean();
+        const int flushed = foreground.flush();
 
         osbtk::osb_client::CreateSpriteOptions discard_options;
         discard_options.path = "sb/extra.png";
@@ -78,7 +78,7 @@ int main() {
         examples::print_field("samples", static_cast<int>(samples.at("samples").array().size()));
         examples::print_field("indexesBefore", indexes_before);
         examples::print_field("groupIndexes", group_indexes);
-        examples::print_field("cleaned", cleaned);
+        examples::print_field("flushed", flushed);
         examples::print_field("discardedSprite", discarded_sprite);
         examples::print_field("groupChild", group_child_info.at("texturePath").string());
         examples::print_field("discardedLayerCount", discarded_layer_count);

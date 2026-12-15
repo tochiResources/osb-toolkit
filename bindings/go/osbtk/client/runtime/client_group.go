@@ -57,20 +57,6 @@ func (c *Group) ChangePosition(ctx context.Context, options osbClient.GroupChang
 	return resp, err
 }
 
-// Clean: Remove zero-duration sprites from the group and return the removed count.
-//
-// ctx: The request context.
-//
-// returns: The number of sprites removed
-func (c *Group) Clean(ctx context.Context) (int32, *http.Response, error) {
-	body := osbtk.NewGroupRequest(c.handle)
-	value, resp, err := c.api.Clean(ctx).GroupRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Removed, resp, nil
-}
-
 // ClearAllCommands: Remove all transform commands from the group and report whether any were cleared.
 //
 // ctx: The request context.
@@ -273,6 +259,20 @@ func (c *Group) DiscardSprite(ctx context.Context, sprite int32) (bool, *http.Re
 		return false, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// Flush: Flush zero-duration sprites from the group and return the removed count.
+//
+// ctx: The request context.
+//
+// returns: The number of sprites removed
+func (c *Group) Flush(ctx context.Context) (int32, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Flush(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Removed, resp, nil
 }
 
 // InScreenBounds: Check whether the group's sampled bounds intersect the screen at a time.

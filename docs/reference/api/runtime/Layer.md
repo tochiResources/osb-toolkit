@@ -40,14 +40,6 @@ Move a group to another osu! layer (`ChangePosition`).
 | --- | --- | --- | --- |
 | `osbLayer` | `OsbLayer` | yes | The destination osu! layer. |
 
-### `clean`
-
-Remove zero-duration sprites from the layer or group and return the removed count.
-
-```ts
-clean(): number
-```
-
 ### `createAnimation`
 
 Create an animation sprite on a layer or group and return its layer/sprite handle.
@@ -138,6 +130,14 @@ Exclude a sprite from storyboard output and report whether it existed.
 
 ```ts
 discardSprite(sprite: number): boolean
+```
+
+### `flush`
+
+Flush zero-duration sprites from the layer or group and return the removed count.
+
+```ts
+flush(): number
 ```
 
 ### `indexes`

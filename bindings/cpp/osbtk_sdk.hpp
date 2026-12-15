@@ -2010,8 +2010,8 @@ public:
         return *this;
     }
 
-    /// `Clean`.
-    Json clean() { return runtime_->exec("Layer.clean", "{\"layer\":" + std::to_string(handle_) + "}"); }
+    /// `Flush`.
+    Json flush() { return runtime_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}"); }
 
     /// `Discard`.
     Json discard() { return runtime_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}"); }

@@ -1,4 +1,4 @@
-"""Layer listings, depth/index controls, clean/discard and nested groups.
+"""Layer listings, depth/index controls, flush/discard and nested groups.
 
 Run from the repository root:
     python examples/python/runtime/layers_and_groups.py
@@ -60,7 +60,7 @@ def main() -> None:
         group = foreground.create_group()
         group.add_index(2)
         group_indexes = group.indexes()
-        cleaned = foreground.clean()
+        flushed = foreground.flush()
         discard_target = foreground.create_sprite(
             CreateSpriteOptions(path="sb/extra.png", origin=OsbOrigin.CENTRE)
         )
@@ -80,7 +80,7 @@ def main() -> None:
                 "samples": len(samples.samples),
                 "indexesBefore": indexes_before,
                 "groupIndexes": group_indexes,
-                "cleaned": cleaned,
+                "flushed": flushed,
                 "discardedSprite": discarded_sprite,
                 "groupChild": group_child_info.texture_path,
                 "discardedLayerCount": discarded_layer_count,

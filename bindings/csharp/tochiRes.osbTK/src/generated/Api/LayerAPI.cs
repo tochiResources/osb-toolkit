@@ -70,26 +70,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="groupChangePositionRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <remarks>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <returns>GroupCleanResult</returns>
-        GroupCleanResult Clean(GroupRequest groupRequest);
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <remarks>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <returns>ApiResponse of GroupCleanResult</returns>
-        /// <summary>
         /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
@@ -209,6 +189,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <remarks>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupFlushResult</returns>
+        GroupFlushResult Flush(GroupRequest groupRequest);
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <remarks>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupFlushResult</returns>
         /// <summary>
         /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
@@ -383,28 +383,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <remarks>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of GroupCleanResult</returns>
-        System.Threading.Tasks.Task<GroupCleanResult> CleanAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <remarks>
-        /// Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (GroupCleanResult)</returns>
-        /// <summary>
         /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
@@ -536,6 +514,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <remarks>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupFlushResult</returns>
+        System.Threading.Tasks.Task<GroupFlushResult> FlushAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <remarks>
+        /// Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupFlushResult)</returns>
         /// <summary>
         /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
@@ -1109,123 +1109,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ChangePosition", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <returns>GroupCleanResult</returns>
-        public GroupCleanResult Clean(GroupRequest groupRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> localVarResponse = _CleanWithHttpInfo(groupRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <returns>ApiResponse of GroupCleanResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> _CleanWithHttpInfo(GroupRequest groupRequest)
-        {
-            // verify the required parameter 'groupRequest' is set
-            if (groupRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Clean");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = groupRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<GroupCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("Clean", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of GroupCleanResult</returns>
-        public async System.Threading.Tasks.Task<GroupCleanResult> CleanAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> localVarResponse = await _CleanWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="groupRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (GroupCleanResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<GroupCleanResult>> _CleanWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'groupRequest' is set
-            if (groupRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Clean");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = groupRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<GroupCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("Clean", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1928,6 +1811,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("DiscardSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count. Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupFlushResult</returns>
+        public GroupFlushResult Flush(GroupRequest groupRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<GroupFlushResult> localVarResponse = _FlushWithHttpInfo(groupRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count. Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupFlushResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<GroupFlushResult> _FlushWithHttpInfo(GroupRequest groupRequest)
+        {
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Flush");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = groupRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<GroupFlushResult>("/runtime/Layer.flush", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Flush", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count. Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of GroupFlushResult</returns>
+        public async System.Threading.Tasks.Task<GroupFlushResult> FlushAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<GroupFlushResult> localVarResponse = await _FlushWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Flush zero-duration sprites from the layer or group and return the removed count. Flush zero-duration sprites from the layer or group and return the removed count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (GroupFlushResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<GroupFlushResult>> _FlushWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Flush");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = groupRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GroupFlushResult>("/runtime/Layer.flush", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Flush", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

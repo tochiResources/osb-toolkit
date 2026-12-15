@@ -125,14 +125,6 @@ class Group:
         options = args[0] if args and isinstance(args[0], GroupChangePositionOptions) else GroupChangePositionOptions(*args, **kwargs)
         self._api.change_position(GroupChangePositionRequest(layer=self._handle, **to_kwargs(options)))
 
-    def clean(self) -> int:
-        """Remove zero-duration sprites from the group and return the removed count.
-
-        Returns:
-            The number of sprites removed
-        """
-        return self._api.clean(GroupRequest(layer=self._handle)).removed
-
     @overload
     def clear_all_commands(self) -> bool:
         """Remove all transform commands from the group and report whether any were cleared.
@@ -652,6 +644,14 @@ class Group:
             Whether the sprite was discarded
         """
         return self._api.discard_sprite(HandleRequest(layer=self._handle, sprite=sprite)).value
+
+    def flush(self) -> int:
+        """Flush zero-duration sprites from the group and return the removed count.
+
+        Returns:
+            The number of sprites removed
+        """
+        return self._api.flush(GroupRequest(layer=self._handle)).removed
 
     @overload
     def in_screen_bounds(self, size: Vector2, time: float) -> bool:

@@ -69,12 +69,6 @@ public sealed class Group
     }
 
     /// <summary>
-    /// Remove zero-duration sprites from the group and return the removed count.
-    /// </summary>
-    /// <returns>The number of sprites removed</returns>
-    public int Clean() => api.Clean(new Model.GroupRequest(this.handle)).Removed;
-
-    /// <summary>
     /// Remove all transform commands from the group and report whether any were cleared.
     /// </summary>
     /// <returns>Whether any commands were cleared</returns>
@@ -415,6 +409,12 @@ public sealed class Group
     /// <param name="sprite">The sprite handle.</param>
     /// <returns>Whether the sprite was discarded</returns>
     public bool DiscardSprite(int sprite) => api.DiscardSprite(new Model.HandleRequest(this.handle, sprite)).Value;
+
+    /// <summary>
+    /// Flush zero-duration sprites from the group and return the removed count.
+    /// </summary>
+    /// <returns>The number of sprites removed</returns>
+    public int Flush() => api.Flush(new Model.GroupRequest(this.handle)).Removed;
 
     /// <summary>
     /// Check whether the group's sampled bounds intersect the screen at a time.

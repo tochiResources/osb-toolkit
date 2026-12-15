@@ -68,7 +68,7 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.GroupAddIndexRequest;
 import moe.tochi.osbtk.model.GroupChangePositionRequest;
-import moe.tochi.osbtk.model.GroupCleanResult;
+import moe.tochi.osbtk.model.GroupFlushResult;
 import moe.tochi.osbtk.model.GroupDiscardResult;
 import moe.tochi.osbtk.model.GroupIndexesResult;
 import moe.tochi.osbtk.model.GroupRequest;
@@ -1622,9 +1622,9 @@ public final class osb {
             return this;
         }
 
-        /** {@code Clean}. */
-        public GroupCleanResult clean() throws ApiException {
-            return api.clean(new GroupRequest().layer(this.handle));
+        /** {@code Flush}. */
+        public GroupFlushResult flush() throws ApiException {
+            return api.flush(new GroupRequest().layer(this.handle));
         }
 
         /** {@code Discard}. */

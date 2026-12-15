@@ -8901,38 +8901,6 @@
         "summary": "Move the group to a different standard osu! layer."
       }
     },
-    "/runtime/Group.clean": {
-      "post": {
-        "tags": [
-          "Group"
-        ],
-        "description": "Remove zero-duration sprites from the group and return the removed count.",
-        "operationId": "Group.clean",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GroupRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The number of sprites removed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GroupCleanResult"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Remove zero-duration sprites from the group and return the removed count."
-      }
-    },
     "/runtime/Group.clearAllCommands": {
       "post": {
         "tags": [
@@ -9283,6 +9251,38 @@
           }
         },
         "summary": "Exclude a direct child sprite of the group from output and report whether it existed."
+      }
+    },
+    "/runtime/Group.flush": {
+      "post": {
+        "tags": [
+          "Group"
+        ],
+        "description": "Flush zero-duration sprites from the group and return the removed count.",
+        "operationId": "Group.flush",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The number of sprites removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupFlushResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Flush zero-duration sprites from the group and return the removed count."
       }
     },
     "/runtime/Group.inScreenBounds": {
@@ -9701,38 +9701,6 @@
         "summary": "Move the layer or group to a different standard osu! layer."
       }
     },
-    "/runtime/Layer.clean": {
-      "post": {
-        "tags": [
-          "Layer"
-        ],
-        "description": "Remove zero-duration sprites from the layer or group and return the removed count.",
-        "operationId": "Layer.clean",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/GroupRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The number of sprites removed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/GroupCleanResult"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Remove zero-duration sprites from the layer or group and return the removed count."
-      }
-    },
     "/runtime/Layer.createAnimation": {
       "post": {
         "tags": [
@@ -9923,6 +9891,38 @@
           }
         },
         "summary": "Exclude a sprite from storyboard output and report whether it existed."
+      }
+    },
+    "/runtime/Layer.flush": {
+      "post": {
+        "tags": [
+          "Layer"
+        ],
+        "description": "Flush zero-duration sprites from the layer or group and return the removed count.",
+        "operationId": "Layer.flush",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GroupRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The number of sprites removed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GroupFlushResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Flush zero-duration sprites from the layer or group and return the removed count."
       }
     },
     "/runtime/Layer.indexes": {
@@ -14692,20 +14692,6 @@
           }
         }
       },
-      "GroupCleanResult": {
-        "type": "object",
-        "description": "The result of cleaning a group.",
-        "required": [
-          "removed"
-        ],
-        "properties": {
-          "removed": {
-            "type": "integer",
-            "description": "The number of zero-duration sprites removed.",
-            "minimum": 0
-          }
-        }
-      },
       "GroupClearCommandsRequest": {
         "type": "object",
         "description": "Clear commands of one kind on a group, optionally within a time range.",
@@ -14886,6 +14872,20 @@
           "layerCount": {
             "type": "integer",
             "description": "The number of remaining top-level layers.",
+            "minimum": 0
+          }
+        }
+      },
+      "GroupFlushResult": {
+        "type": "object",
+        "description": "The result of flushing a group.",
+        "required": [
+          "removed"
+        ],
+        "properties": {
+          "removed": {
+            "type": "integer",
+            "description": "The number of zero-duration sprites removed.",
             "minimum": 0
           }
         }

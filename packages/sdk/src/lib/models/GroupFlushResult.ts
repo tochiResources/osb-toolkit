@@ -14,11 +14,11 @@
 
 import { mapValues } from '../runtime';
 /**
- * The result of cleaning a group.
+ * The result of flushing a group.
  * @export
- * @interface GroupCleanResult
+ * @interface GroupFlushResult
  */
-export interface GroupCleanResult {
+export interface GroupFlushResult {
     /**
      * The number of zero-duration sprites removed.
      */
@@ -26,24 +26,24 @@ export interface GroupCleanResult {
 }
 
 /**
- * Check if a given object implements the GroupCleanResult interface.
+ * Check if a given object implements the GroupFlushResult interface.
  */
-export function instanceOfGroupCleanResult(value: object): value is GroupCleanResult {
+export function instanceOfGroupFlushResult(value: object): value is GroupFlushResult {
     if (!('removed' in value) || value['removed'] === undefined) return false;
     return true;
 }
 
 /**
- * Decodes JSON data into `GroupCleanResult`.
+ * Decodes JSON data into `GroupFlushResult`.
  */
-export function GroupCleanResultFromJSON(json: any): GroupCleanResult {
-    return GroupCleanResultFromJSONTyped(json, false);
+export function GroupFlushResultFromJSON(json: any): GroupFlushResult {
+    return GroupFlushResultFromJSONTyped(json, false);
 }
 
 /**
- * Decodes JSON data into `GroupCleanResult`, optionally ignoring discriminators.
+ * Decodes JSON data into `GroupFlushResult`, optionally ignoring discriminators.
  */
-export function GroupCleanResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupCleanResult {
+export function GroupFlushResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): GroupFlushResult {
     if (json == null) {
         return json;
     }
@@ -54,16 +54,16 @@ export function GroupCleanResultFromJSONTyped(json: any, ignoreDiscriminator: bo
 }
 
 /**
- * Encodes `GroupCleanResult` as JSON-compatible data.
+ * Encodes `GroupFlushResult` as JSON-compatible data.
  */
-export function GroupCleanResultToJSON(json: any): GroupCleanResult {
-    return GroupCleanResultToJSONTyped(json, false);
+export function GroupFlushResultToJSON(json: any): GroupFlushResult {
+    return GroupFlushResultToJSONTyped(json, false);
 }
 
 /**
- * Encodes `GroupCleanResult` as JSON-compatible data, optionally ignoring discriminators.
+ * Encodes `GroupFlushResult` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function GroupCleanResultToJSONTyped(value?: GroupCleanResult | null, ignoreDiscriminator: boolean = false): any {
+export function GroupFlushResultToJSONTyped(value?: GroupFlushResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

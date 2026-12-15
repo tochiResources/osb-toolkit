@@ -147,7 +147,7 @@ const hud = await runtime.layer('Hud', OsbLayer.Pass); // resolves or creates
 ```
 
 Layers and groups can host nested groups. A `Group` exposes the layer container
-operations (sprites, animations, samples, clean/discard, depth ordering) and
+operations (sprites, animations, samples, flush/discard, depth ordering) and
 sprite-style transform commands that resolve with vector math into every
 descendant sprite:
 

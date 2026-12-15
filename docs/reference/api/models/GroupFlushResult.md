@@ -1,6 +1,6 @@
 > osbClient SDKs unwrap this result to `number`.
 
-# GroupCleanResult
+# GroupFlushResult
 ## Properties
 
 | Name | Type | Description | Notes |

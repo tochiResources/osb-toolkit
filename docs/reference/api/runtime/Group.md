@@ -40,14 +40,6 @@ Move a group to another osu! layer (`ChangePosition`).
 | --- | --- | --- | --- |
 | `osbLayer` | `OsbLayer` | yes | The destination osu! layer. |
 
-### `clean`
-
-Remove zero-duration sprites from the group and return the removed count.
-
-```ts
-clean(): number
-```
-
 ### `clearAllCommands`
 
 Remove all transform commands from the group and report whether any were cleared.
@@ -233,6 +225,14 @@ Exclude a direct child sprite of the group from output and report whether it exi
 
 ```ts
 discardSprite(): boolean
+```
+
+### `flush`
+
+Flush zero-duration sprites from the group and return the removed count.
+
+```ts
+flush(): number
 ```
 
 ### `inScreenBounds`

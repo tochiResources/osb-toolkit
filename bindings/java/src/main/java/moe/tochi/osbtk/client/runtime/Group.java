@@ -142,16 +142,6 @@ public final class Group {
     }
 
     /**
-     * Remove zero-duration sprites from the group and return the removed count.
-     *
-     * @return The number of sprites removed
-     */
-    public int clean() throws ApiException {
-        return api.clean(new GroupRequest()
-            .layer(this.handle)).getRemoved();
-    }
-
-    /**
      * Remove all transform commands from the group and report whether any were cleared.
      *
      * @return Whether any commands were cleared
@@ -619,6 +609,16 @@ public final class Group {
         return api.discardSprite(new HandleRequest()
             .layer(this.handle)
             .sprite(sprite)).getValue();
+    }
+
+    /**
+     * Flush zero-duration sprites from the group and return the removed count.
+     *
+     * @return The number of sprites removed
+     */
+    public int flush() throws ApiException {
+        return api.flush(new GroupRequest()
+            .layer(this.handle)).getRemoved();
     }
 
     /**

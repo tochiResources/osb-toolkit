@@ -122,11 +122,11 @@ from osbtk.models.glyph_input import GlyphInput
 from osbtk.models.group_add_index_request import GroupAddIndexRequest
 from osbtk.models.group_bounds_request import GroupBoundsRequest
 from osbtk.models.group_change_position_request import GroupChangePositionRequest
-from osbtk.models.group_clean_result import GroupCleanResult
 from osbtk.models.group_clear_commands_request import GroupClearCommandsRequest
 from osbtk.models.group_clear_request import GroupClearRequest
 from osbtk.models.group_command_request import GroupCommandRequest
 from osbtk.models.group_discard_result import GroupDiscardResult
+from osbtk.models.group_flush_result import GroupFlushResult
 from osbtk.models.group_indexes_result import GroupIndexesResult
 from osbtk.models.group_initial_state_request import GroupInitialStateRequest
 from osbtk.models.group_request import GroupRequest

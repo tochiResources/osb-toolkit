@@ -1,4 +1,4 @@
-// Layer listings, depth/index controls, clean/discard and nested groups.
+// Layer listings, depth/index controls, flush/discard and nested groups.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example layers_and_groups
@@ -56,7 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }))?;
 
     let indexes_before;
-    let cleaned;
+    let flushed;
     let discarded_sprite;
     let group_indexes;
     let group_child_info;
@@ -69,7 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         foreground.move_to_bottom()?;
         foreground.set_reverse_depth(true)?;
         foreground.change_position(OsbLayer::Foreground)?;
-        cleaned = foreground.clean()?.removed;
+        flushed = foreground.flush()?.removed;
         let discard_target = foreground.create_sprite("sb/extra.png", OsbOrigin::Centre)?;
         let discard_target_info = foreground.runtime().sprite_info(&discard_target)?;
         let _ = discard_target_info.texture_path;
@@ -100,7 +100,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "samples": samples.samples.len(),
         "indexesBefore": indexes_before,
         "groupIndexes": group_indexes,
-        "cleaned": cleaned,
+        "flushed": flushed,
         "discardedSprite": discarded_sprite,
         "groupChild": group_child_info.texture_path,
         "discardedLayerCount": discarded_layer_count,

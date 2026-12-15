@@ -95,7 +95,7 @@ pub use request::{
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,
-    GroupCleanResult, GroupDiscardResult, GroupIndexesResult, ImportOsbResult, IntResult,
+    GroupDiscardResult, GroupFlushResult, GroupIndexesResult, ImportOsbResult, IntResult,
     LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
     SeedResult, SpriteCountResult, StringResult, VersionResult,
 };

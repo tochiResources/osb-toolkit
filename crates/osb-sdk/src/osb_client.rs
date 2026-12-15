@@ -1484,14 +1484,6 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
-    /// Remove zero-duration sprites from the layer or group and return the removed count.
-    pub fn clean(&mut self) -> Result<i32, Error> {
-        let result: models::GroupCleanResult = self
-            .runtime
-            .exec(json!({ "op": "Layer.clean", "layer": self.handle.layer }))?;
-        Ok(result.removed)
-    }
-
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     pub fn create_animation(
         &mut self,
@@ -1577,6 +1569,14 @@ impl<'a> Layer<'a> {
         Ok(result.value)
     }
 
+    /// Flush zero-duration sprites from the layer or group and return the removed count.
+    pub fn flush(&mut self) -> Result<i32, Error> {
+        let result: models::GroupFlushResult = self
+            .runtime
+            .exec(json!({ "op": "Layer.flush", "layer": self.handle.layer }))?;
+        Ok(result.removed)
+    }
+
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
     pub fn indexes(&mut self) -> Result<models::GroupIndexesResult, Error> {
         self.runtime
@@ -1630,14 +1630,6 @@ impl<'a> Group<'a> {
     pub fn change_position(&mut self, options: GroupChangePositionOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
         Ok(())
-    }
-
-    /// Remove zero-duration sprites from the group and return the removed count.
-    pub fn clean(&mut self) -> Result<i32, Error> {
-        let result: models::GroupCleanResult = self
-            .runtime
-            .exec(json!({ "op": "Group.clean", "layer": self.handle.layer }))?;
-        Ok(result.removed)
     }
 
     /// Remove all transform commands from the group and report whether any were cleared.
@@ -1787,6 +1779,14 @@ impl<'a> Group<'a> {
             json!({ "op": "Group.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
         )?;
         Ok(result.value)
+    }
+
+    /// Flush zero-duration sprites from the group and return the removed count.
+    pub fn flush(&mut self) -> Result<i32, Error> {
+        let result: models::GroupFlushResult = self
+            .runtime
+            .exec(json!({ "op": "Group.flush", "layer": self.handle.layer }))?;
+        Ok(result.removed)
     }
 
     /// Check whether the group's sampled bounds intersect the screen at a time.

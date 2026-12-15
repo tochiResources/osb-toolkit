@@ -44,15 +44,15 @@ import {
     GroupChangePositionRequestToJSON,
 } from '../models/GroupChangePositionRequest';
 import {
-    type GroupCleanResult,
-    GroupCleanResultFromJSON,
-    GroupCleanResultToJSON,
-} from '../models/GroupCleanResult';
-import {
     type GroupDiscardResult,
     GroupDiscardResultFromJSON,
     GroupDiscardResultToJSON,
 } from '../models/GroupDiscardResult';
+import {
+    type GroupFlushResult,
+    GroupFlushResultFromJSON,
+    GroupFlushResultToJSON,
+} from '../models/GroupFlushResult';
 import {
     type GroupIndexesResult,
     GroupIndexesResultFromJSON,
@@ -118,13 +118,6 @@ export interface ApiLayerAPIChangePositionRequest {
     groupChangePositionRequest: GroupChangePositionRequest;
 }
 
-export interface ApiLayerAPICleanRequest {
-    /**
-     * 
-     */
-    groupRequest: GroupRequest;
-}
-
 export interface ApiLayerAPICreateAnimationOperationRequest {
     /**
      * 
@@ -165,6 +158,13 @@ export interface ApiLayerAPIDiscardSpriteRequest {
      * 
      */
     handleRequest: HandleRequest;
+}
+
+export interface ApiLayerAPIFlushRequest {
+    /**
+     * 
+     */
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPIIndexesRequest {
@@ -309,55 +309,6 @@ export class LayerAPI extends runtime.BaseAPI {
      */
     async changePosition(groupChangePositionRequest: GroupChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._changePositionRaw({ groupChangePositionRequest: groupChangePositionRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for clean without sending the request
-     */
-    protected async _cleanRequestOpts(requestParameters: ApiLayerAPICleanRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['groupRequest'] == null) {
-            throw new runtime.RequiredError(
-                'groupRequest',
-                'Required parameter "groupRequest" was null or undefined when calling clean().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.clean`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: GroupRequestToJSON(requestParameters['groupRequest']),
-        };
-    }
-
-    /**
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     */
-    protected async _cleanRaw(requestParameters: ApiLayerAPICleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupCleanResult>> {
-        const requestOptions = await this._cleanRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => GroupCleanResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     */
-    async clean(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupCleanResult> {
-        const response = await this._cleanRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -652,6 +603,55 @@ export class LayerAPI extends runtime.BaseAPI {
      */
     async discardSprite(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._discardSpriteRaw({ handleRequest: handleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for flush without sending the request
+     */
+    protected async _flushRequestOpts(requestParameters: ApiLayerAPIFlushRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['groupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling flush().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.flush`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
+        };
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     */
+    protected async _flushRaw(requestParameters: ApiLayerAPIFlushRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupFlushResult>> {
+        const requestOptions = await this._flushRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => GroupFlushResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     */
+    async flush(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupFlushResult> {
+        const response = await this._flushRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 

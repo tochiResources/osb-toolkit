@@ -274,7 +274,7 @@ const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
   OptionalPointResult: { kind: 'point', property: 'point' },
   HelperResult: { kind: 'unknown', property: 'value' },
   LayerHandle: { kind: 'layer', property: 'layer' },
-  GroupCleanResult: { kind: 'int', property: 'removed' },
+  GroupFlushResult: { kind: 'int', property: 'removed' },
   GroupDiscardResult: { kind: 'int', property: 'layerCount' },
   ImportOsbResult: { kind: 'int', property: 'spriteCount' },
 };

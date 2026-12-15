@@ -17,7 +17,7 @@ import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.Vector2;
 import shared.Examples;
 
-/** Layer listings, depth/index controls, clean/discard and nested groups. */
+/** Layer listings, depth/index controls, flush/discard and nested groups. */
 public final class LayersAndGroups {
     private LayersAndGroups() {}
 
@@ -59,7 +59,7 @@ public final class LayersAndGroups {
             Group group = foreground.createGroup();
             group.addIndex(2.0);
             GroupIndexesResult groupIndexes = group.indexes();
-            int cleaned = foreground.clean();
+            int flushed = foreground.flush();
             Sprite discardTarget = foreground.createSprite("sb/extra.png", OsbOrigin.CENTRE);
             SpriteInfo discardTargetInfo = discardTarget.info();
             boolean discardedSprite = foreground.discardSprite(discardTargetInfo.getSprite());
@@ -75,7 +75,7 @@ public final class LayersAndGroups {
                             "samples", samples.getSamples().size(),
                             "indexesBefore", indexesBefore,
                             "groupIndexes", groupIndexes,
-                            "cleaned", cleaned,
+                            "flushed", flushed,
                             "discardedSprite", discardedSprite,
                             "groupChild", groupChildInfo.getTexturePath(),
                             "discardedLayerCount", discardedLayerCount));

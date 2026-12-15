@@ -374,9 +374,9 @@ func (l *Layer) MoveToBottom() (*Layer, error) {
 	return l, nil
 }
 
-// Clean removes zero-duration sprites (`Clean`).
-func (l *Layer) Clean() (map[string]any, error) {
-	return l.bridge(map[string]any{"op": "Layer.clean", "layer": l.handle})
+// Flush removes zero-duration sprites (`Flush`).
+func (l *Layer) Flush() (map[string]any, error) {
+	return l.bridge(map[string]any{"op": "Layer.flush", "layer": l.handle})
 }
 
 // Discard removes the layer or group (`Discard`).

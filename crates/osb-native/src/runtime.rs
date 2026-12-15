@@ -7,7 +7,7 @@
 use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BitmapInfo, BoolResult,
     CommandKindStats, ControlPoint, ControlPointsResult, FftResult, FrameIndexResult,
-    GeneratorContextInfo, GroupCleanResult, GroupDiscardResult, GroupIndexesResult, Handle,
+    GeneratorContextInfo, GroupDiscardResult, GroupFlushResult, GroupIndexesResult, Handle,
     HitObject, HitObjectsResult, ImportOsbResult, IntResult, LayerHandle, LoadBeatmapResult,
     OkResult, RandomResult, SampleHandle, SampleInfo, SamplesResult, ScalarResult, SeedResult,
     SpriteCommandStats, SpriteCommandsResult, SpriteCountResult, SpriteInfo, SpriteState,
@@ -134,7 +134,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Layer.changePosition" => group_change_position(runtime, &value),
         "Layer.moveToTop" => group_move_to_top(runtime, &value),
         "Layer.moveToBottom" => group_move_to_bottom(runtime, &value),
-        "Layer.clean" => group_clean(runtime, &value),
+        "Layer.flush" => group_flush(runtime, &value),
         "Layer.discard" => group_discard(runtime, &value),
         "Layer.discardSprite" => group_discard_sprite(runtime, &value),
         "Group.createSprite" => create_sprite(runtime, &value),
@@ -143,7 +143,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Group.createGroup" => create_group(runtime, &value),
         "Group.sprites" => layer_sprites(runtime, &value),
         "Group.samples" => layer_samples(runtime, &value),
-        "Group.clean" => group_clean(runtime, &value),
+        "Group.flush" => group_flush(runtime, &value),
         "Group.discard" => group_discard(runtime, &value),
         "Group.discardSprite" => group_discard_sprite(runtime, &value),
         "Group.reverseDepth" => group_reverse_depth(runtime, &value),
@@ -1065,12 +1065,12 @@ fn group_move_to_bottom(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&OkResult { ok: true })
 }
 
-fn group_clean(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_flush(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
-        return error_json("Layer.clean requires `layer`");
+        return error_json("Layer.flush requires `layer`");
     };
-    let removed = runtime.storyboard.clean(handle);
-    to_json(&GroupCleanResult { removed })
+    let removed = runtime.storyboard.flush(handle);
+    to_json(&GroupFlushResult { removed })
 }
 
 fn group_discard(runtime: &mut OsbTKRuntime, value: &Value) -> String {

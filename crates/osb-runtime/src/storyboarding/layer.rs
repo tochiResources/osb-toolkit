@@ -258,7 +258,7 @@ impl Layer {
 
     /// Removes zero-duration sprites (`end - start <= 2ms`), returning how many
     /// were dropped. Sprites on a "Delete Beatmap BG" layer are kept.
-    pub fn clean(&mut self) -> usize {
+    pub fn flush(&mut self) -> usize {
         if self.identifier.contains("Delete Beatmap BG") {
             return 0;
         }

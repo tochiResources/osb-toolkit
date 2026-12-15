@@ -7770,11 +7770,6 @@ public:
         runtime_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
     }
 
-    /// Remove zero-duration sprites from the group and return the removed count.
-    int clean() {
-        return static_cast<int>(runtime_->exec("Group.clean", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
-    }
-
     /// Remove all transform commands from the group and report whether any were cleared.
     bool clear_all_commands(const GroupClearOptions& options) {
         return runtime_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
@@ -7844,6 +7839,11 @@ public:
     /// Exclude a direct child sprite of the group from output and report whether it existed.
     bool discard_sprite(int sprite) {
         return runtime_->exec("Group.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+    }
+
+    /// Flush zero-duration sprites from the group and return the removed count.
+    int flush() {
+        return static_cast<int>(runtime_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
     }
 
     /// Check whether the group's sampled bounds intersect the screen at a time.
@@ -7922,11 +7922,6 @@ public:
         runtime_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
     }
 
-    /// Remove zero-duration sprites from the layer or group and return the removed count.
-    int clean() {
-        return static_cast<int>(runtime_->exec("Layer.clean", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
-    }
-
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     Animation create_animation(const CreateAnimationOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
@@ -7984,6 +7979,11 @@ public:
     /// Exclude a sprite from storyboard output and report whether it existed.
     bool discard_sprite(int sprite) {
         return runtime_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+    }
+
+    /// Flush zero-duration sprites from the layer or group and return the removed count.
+    int flush() {
+        return static_cast<int>(runtime_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
     }
 
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.

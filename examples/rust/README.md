@@ -21,7 +21,7 @@ file. Shared fixtures and host helpers live in
 | [`beatmaps.rs`](./runtime/beatmaps.rs)                                   | Beatmap loading, mapset context queries and the Beatmap/ControlPoint models.    |
 | [`sprites.rs`](./runtime/sprites.rs)                                     | Sprite commands, loop/trigger groups, state queries and sprite info.            |
 | [`animations_and_samples.rs`](./runtime/animations_and_samples.rs)       | Animation and sample handles, frame queries, metadata and OSB line export.      |
-| [`layers_and_groups.rs`](./runtime/layers_and_groups.rs)                 | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`layers_and_groups.rs`](./runtime/layers_and_groups.rs)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.rs`](./runtime/transactions.rs)                           | Runtime transaction rollback/commit behavior and the `Transaction` guard.       |
 | [`value_clients_2d.rs`](./runtime/value_clients_2d.rs)                   | 2D scene value clients: sprite, triangle, line, mesh, node and baking.          |
 | [`value_clients_3d.rs`](./runtime/value_clients_3d.rs)                   | 3D scene value clients: group/sprite nodes, camera context and baking.          |

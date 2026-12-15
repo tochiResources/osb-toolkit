@@ -1,4 +1,4 @@
-// Layer listings, depth/index controls, clean/discard and nested groups.
+// Layer listings, depth/index controls, flush/discard and nested groups.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/layers-and-groups.ts
@@ -36,7 +36,7 @@ async function main(): Promise<void> {
     const group = await foreground.createGroup();
     await group.addIndex(2);
     const groupIndexes = await group.indexes();
-    const cleaned = await foreground.clean();
+    const flushed = await foreground.flush();
     const discardTarget = await foreground.createSprite('sb/extra.png', OsbOrigin.Centre);
     const discardTargetInfo = await discardTarget.info();
     const discardedSprite = await foreground.discardSprite(discardTargetInfo.sprite);
@@ -51,7 +51,7 @@ async function main(): Promise<void> {
       samples: samples.samples.length,
       indexesBefore,
       groupIndexes,
-      cleaned,
+      flushed,
       discardedSprite,
       groupChild: groupChildInfo.texturePath,
       discardedLayerCount,

@@ -111,14 +111,6 @@ class Layer:
         options = args[0] if args and isinstance(args[0], GroupChangePositionOptions) else GroupChangePositionOptions(*args, **kwargs)
         self._api.change_position(GroupChangePositionRequest(layer=self._handle, **to_kwargs(options)))
 
-    def clean(self) -> int:
-        """Remove zero-duration sprites from the layer or group and return the removed count.
-
-        Returns:
-            The number of sprites removed
-        """
-        return self._api.clean(GroupRequest(layer=self._handle)).removed
-
     @overload
     def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> Animation:
         """Create an animation sprite on a layer or group and return its layer/sprite handle.
@@ -331,6 +323,14 @@ class Layer:
             Whether the sprite was discarded
         """
         return self._api.discard_sprite(HandleRequest(layer=self._handle, sprite=sprite)).value
+
+    def flush(self) -> int:
+        """Flush zero-duration sprites from the layer or group and return the removed count.
+
+        Returns:
+            The number of sprites removed
+        """
+        return self._api.flush(GroupRequest(layer=self._handle)).removed
 
     def indexes(self) -> GroupIndexesResult:
         """Return the layer or group's recorded depth indexes with their lowest and highest bounds.

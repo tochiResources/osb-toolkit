@@ -19,7 +19,7 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | [`Beatmaps.java`](./runtime/Beatmaps.java)                             | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`Sprites.java`](./runtime/Sprites.java)                               | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`AnimationsAndSamples.java`](./runtime/AnimationsAndSamples.java)     | Typed Animation and Sample handles, helpers, metadata and class guards.         |
-| [`LayersAndGroups.java`](./runtime/LayersAndGroups.java)               | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`LayersAndGroups.java`](./runtime/LayersAndGroups.java)               | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`Transactions.java`](./runtime/Transactions.java)                     | Runtime and generator transaction rollback/commit behavior.                     |
 | [`ValueClients2d.java`](./runtime/ValueClients2d.java)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`ValueClients3d.java`](./runtime/ValueClients3d.java)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

@@ -11,17 +11,17 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// GroupCleanResult : The result of cleaning a group.
+/// GroupFlushResult : The result of flushing a group.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
-pub struct GroupCleanResult {
+pub struct GroupFlushResult {
     /// The number of zero-duration sprites removed.
     #[serde(rename = "removed")]
     pub removed: i32,
 }
 
-impl GroupCleanResult {
-    /// The result of cleaning a group.
-    pub fn new(removed: i32) -> GroupCleanResult {
-        GroupCleanResult { removed }
+impl GroupFlushResult {
+    /// The result of flushing a group.
+    pub fn new(removed: i32) -> GroupFlushResult {
+        GroupFlushResult { removed }
     }
 }

@@ -1,4 +1,4 @@
-// Layer listings, depth/index controls, clean/discard and nested groups.
+// Layer listings, depth/index controls, flush/discard and nested groups.
 
 using tochiRes.osbTK.Model;
 
@@ -46,7 +46,7 @@ public static class LayersAndGroups
         Group group = foreground.CreateGroup();
         group.AddIndex(2);
         GroupIndexesResult groupIndexes = group.Indexes();
-        int cleaned = foreground.Clean();
+        int flushed = foreground.Flush();
         Sprite discardTarget = foreground.CreateSprite("sb/extra.png", OsbOrigin.Centre);
         SpriteInfo discardTargetInfo = discardTarget.Info();
         bool discardedSprite = foreground.DiscardSprite(discardTargetInfo.Sprite);
@@ -63,7 +63,7 @@ public static class LayersAndGroups
                 samples = samples.Samples.Count,
                 indexesBefore,
                 groupIndexes,
-                cleaned,
+                flushed,
                 discardedSprite,
                 groupChild = groupChildInfo.TexturePath,
                 discardedLayerCount,

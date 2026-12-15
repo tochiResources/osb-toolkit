@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Layer listings, depth/index controls, clean/discard and nested groups.
+// Layer listings, depth/index controls, flush/discard and nested groups.
 //
 // Run from examples/go:
 //   go run ./runtime/layers_and_groups.go
@@ -106,7 +106,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	cleaned, _, err := foreground.Clean(ctx)
+	flushed, _, err := foreground.Flush(ctx)
 	if err != nil {
 		panic(err)
 	}
@@ -146,7 +146,7 @@ func main() {
 		"samples":             len(samples.Samples),
 		"indexesBefore":       indexesBefore,
 		"groupIndexes":        groupIndexes,
-		"cleaned":             cleaned,
+		"flushed":             flushed,
 		"discardedSprite":     discardedSprite,
 		"groupChild":          groupChildInfo.TexturePath,
 		"discardedLayerCount": discardedLayerCount,

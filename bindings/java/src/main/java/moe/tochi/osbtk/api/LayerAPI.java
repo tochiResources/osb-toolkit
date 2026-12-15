@@ -33,8 +33,8 @@ import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
 import moe.tochi.osbtk.model.GroupAddIndexRequest;
 import moe.tochi.osbtk.model.GroupChangePositionRequest;
-import moe.tochi.osbtk.model.GroupCleanResult;
 import moe.tochi.osbtk.model.GroupDiscardResult;
+import moe.tochi.osbtk.model.GroupFlushResult;
 import moe.tochi.osbtk.model.GroupIndexesResult;
 import moe.tochi.osbtk.model.GroupRequest;
 import moe.tochi.osbtk.model.GroupReverseDepthRequest;
@@ -340,133 +340,6 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = changePositionValidateBeforeCall(groupChangePositionRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for clean
-     * @param groupRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call cleanCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = groupRequest;
-
-        // create path and map variables
-        String localVarPath = "/runtime/Layer.clean";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call cleanValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'groupRequest' is set
-        if (groupRequest == null) {
-            throw new ApiException("Missing the required parameter 'groupRequest' when calling clean(Async)");
-        }
-
-        return cleanCall(groupRequest, _callback);
-
-    }
-
-    /**
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * @param groupRequest  (required)
-     * @return GroupCleanResult
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
-     </table>
-     */
-    public GroupCleanResult clean(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
-        ApiResponse<GroupCleanResult> localVarResp = _cleanWithHttpInfo(groupRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * @param groupRequest  (required)
-     * @return ApiResponse&lt;GroupCleanResult&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<GroupCleanResult> _cleanWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
-        okhttp3.Call localVarCall = cleanValidateBeforeCall(groupRequest, null);
-        Type localVarReturnType = new TypeToken<GroupCleanResult>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Remove zero-duration sprites from the layer or group and return the removed count. (asynchronously)
-     * Remove zero-duration sprites from the layer or group and return the removed count.
-     * @param groupRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call cleanAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<GroupCleanResult> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = cleanValidateBeforeCall(groupRequest, _callback);
-        Type localVarReturnType = new TypeToken<GroupCleanResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1229,6 +1102,133 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = discardSpriteValidateBeforeCall(handleRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for flush
+     * @param groupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flushCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = groupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.flush";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call flushValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling flush(Async)");
+        }
+
+        return flushCall(groupRequest, _callback);
+
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
+     * @return GroupFlushResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public GroupFlushResult flush(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<GroupFlushResult> localVarResp = _flushWithHttpInfo(groupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
+     * @return ApiResponse&lt;GroupFlushResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<GroupFlushResult> _flushWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = flushValidateBeforeCall(groupRequest, null);
+        Type localVarReturnType = new TypeToken<GroupFlushResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Flush zero-duration sprites from the layer or group and return the removed count. (asynchronously)
+     * Flush zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call flushAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<GroupFlushResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = flushValidateBeforeCall(groupRequest, _callback);
+        Type localVarReturnType = new TypeToken<GroupFlushResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

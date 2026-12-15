@@ -57,20 +57,6 @@ func (c *Layer) ChangePosition(ctx context.Context, options osbClient.GroupChang
 	return resp, err
 }
 
-// Clean: Remove zero-duration sprites from the layer or group and return the removed count.
-//
-// ctx: The request context.
-//
-// returns: The number of sprites removed
-func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
-	body := osbtk.NewGroupRequest(c.handle)
-	value, resp, err := c.api.Clean(ctx).GroupRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Removed, resp, nil
-}
-
 // CreateAnimation: Create an animation sprite on a layer or group and return its layer/sprite handle.
 //
 // ctx: The request context.
@@ -175,6 +161,20 @@ func (c *Layer) DiscardSprite(ctx context.Context, sprite int32) (bool, *http.Re
 		return false, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// Flush: Flush zero-duration sprites from the layer or group and return the removed count.
+//
+// ctx: The request context.
+//
+// returns: The number of sprites removed
+func (c *Layer) Flush(ctx context.Context) (int32, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Flush(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Removed, resp, nil
 }
 
 // Indexes: Return the layer or group's recorded depth indexes with their lowest and highest bounds.

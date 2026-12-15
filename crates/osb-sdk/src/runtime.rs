@@ -5,7 +5,7 @@ use crate::client::parse;
 use crate::error::Error;
 use crate::models::{
     AudioDurationResult, Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult,
-    GroupCleanResult, GroupDiscardResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle,
+    GroupDiscardResult, GroupFlushResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle,
     LoadBeatmapResult, OkResult, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult,
     SpriteCountResult, SpriteInfo, SpriteState, Vector2,
 };
@@ -616,9 +616,9 @@ impl Runtime {
         self.call(json!({ "op": "Group.moveToBottom", "layer": group.layer }))
     }
 
-    /// Removes zero-duration sprites from a group (`Clean`).
-    pub fn group_clean(&mut self, group: &LayerHandle) -> Result<GroupCleanResult, Error> {
-        self.call(json!({ "op": "Group.clean", "layer": group.layer }))
+    /// Flushes zero-duration sprites from a group (`Flush`).
+    pub fn group_flush(&mut self, group: &LayerHandle) -> Result<GroupFlushResult, Error> {
+        self.call(json!({ "op": "Group.flush", "layer": group.layer }))
     }
 
     /// Removes a group (`Discard`).
@@ -864,9 +864,9 @@ impl<'a> Group<'a> {
         self.runtime.group_move_to_bottom(&self.handle)
     }
 
-    /// Removes zero-duration sprites (`Clean`).
-    pub fn clean(&mut self) -> Result<GroupCleanResult, Error> {
-        self.runtime.group_clean(&self.handle)
+    /// Flushes zero-duration sprites (`Flush`).
+    pub fn flush(&mut self) -> Result<GroupFlushResult, Error> {
+        self.runtime.group_flush(&self.handle)
     }
 
     /// Removes this group (`Discard`).

@@ -120,9 +120,9 @@ class Layer:
         self._bridge({"op": "Layer.moveToBottom", "layer": self.handle})
         return self
 
-    def clean(self) -> Any:
-        """``Clean``."""
-        return self._bridge({"op": "Layer.clean", "layer": self.handle})
+    def flush(self) -> Any:
+        """``Flush``."""
+        return self._bridge({"op": "Layer.flush", "layer": self.handle})
 
     def discard(self) -> Any:
         """``Discard``."""

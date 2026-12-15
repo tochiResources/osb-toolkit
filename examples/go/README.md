@@ -26,7 +26,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`beatmaps.go`](./runtime/beatmaps.go)                                   | `go run ./runtime/beatmaps.go`                  | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`sprites.go`](./runtime/sprites.go)                                     | `go run ./runtime/sprites.go`                   | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`animations_and_samples.go`](./runtime/animations_and_samples.go)       | `go run ./runtime/animations_and_samples.go`    | Typed Animation and Sample handles, helpers, metadata and class guards.         |
-| [`layers_and_groups.go`](./runtime/layers_and_groups.go)                 | `go run ./runtime/layers_and_groups.go`         | Layer listings, depth/index controls, clean/discard and nested groups.          |
+| [`layers_and_groups.go`](./runtime/layers_and_groups.go)                 | `go run ./runtime/layers_and_groups.go`         | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.go`](./runtime/transactions.go)                           | `go run ./runtime/transactions.go`              | Runtime and generator transaction rollback/commit behavior.                     |
 | [`value_clients_2d.go`](./runtime/value_clients_2d.go)                   | `go run ./runtime/value_clients_2d.go`          | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value_clients_3d.go`](./runtime/value_clients_3d.go)                   | `go run ./runtime/value_clients_3d.go`          | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

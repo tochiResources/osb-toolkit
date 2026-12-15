@@ -108,15 +108,6 @@ export class Group {
     }
 
     /**
-     * Remove zero-duration sprites from the group and return the removed count.
-     *
-     * @returns The number of sprites removed
-     */
-    async clean(): Promise<number> {
-        return (await this.api.clean({ layer: this.handle })).removed;
-    }
-
-    /**
      * Remove all transform commands from the group and report whether any were cleared.
      *
      * @returns Whether any commands were cleared
@@ -553,6 +544,15 @@ export class Group {
      */
     async discardSprite(sprite: number): Promise<boolean> {
         return (await this.api.discardSprite({ layer: this.handle, sprite })).value;
+    }
+
+    /**
+     * Flush zero-duration sprites from the group and return the removed count.
+     *
+     * @returns The number of sprites removed
+     */
+    async flush(): Promise<number> {
+        return (await this.api.flush({ layer: this.handle })).removed;
     }
 
     /**

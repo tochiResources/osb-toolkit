@@ -319,8 +319,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.addIndex", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(())';
     case 'Layer.changePosition':
       return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;\n        Ok(())';
-    case 'Layer.clean':
-      return 'let result: models::GroupCleanResult = self.runtime.exec(json!({ "op": "Layer.clean", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
+    case 'Layer.flush':
+      return 'let result: models::GroupFlushResult = self.runtime.exec(json!({ "op": "Layer.flush", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
     case 'Layer.createAnimation':
       return [
         'let handle: models::Handle = self.runtime.exec(json!({',
@@ -397,8 +397,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         'let result: models::BoolResult = self.runtime.exec(request)?;',
         'Ok(result.value)',
       ].join('\n');
-    case 'Group.clean':
-      return 'let result: models::GroupCleanResult = self.runtime.exec(json!({ "op": "Group.clean", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
+    case 'Group.flush':
+      return 'let result: models::GroupFlushResult = self.runtime.exec(json!({ "op": "Group.flush", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
     case 'Group.command':
       return [
         'let mut request = json!({',

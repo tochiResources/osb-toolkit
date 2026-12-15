@@ -29,21 +29,21 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The result of cleaning a group.
+    /// The result of flushing a group.
     /// </summary>
-    [DataContract(Name = "GroupCleanResult")]
-    public partial class GroupCleanResult : IValidatableObject
+    [DataContract(Name = "GroupFlushResult")]
+    public partial class GroupFlushResult : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCleanResult" /> class.
+        /// Initializes a new instance of the <see cref="GroupFlushResult" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected GroupCleanResult() { }
+        protected GroupFlushResult() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="GroupCleanResult" /> class.
+        /// Initializes a new instance of the <see cref="GroupFlushResult" /> class.
         /// </summary>
         /// <param name="removed">The number of zero-duration sprites removed. (required).</param>
-        public GroupCleanResult(int removed = default)
+        public GroupFlushResult(int removed = default)
         {
             this.Removed = removed;
         }
@@ -62,7 +62,7 @@ namespace tochiRes.osbTK.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class GroupCleanResult {\n");
+            sb.Append("class GroupFlushResult {\n");
             sb.Append("  Removed: ").Append(Removed).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

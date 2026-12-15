@@ -109,11 +109,11 @@
 - [GroupAddIndexRequest](./GroupAddIndexRequest.md)
 - [GroupBoundsRequest](./GroupBoundsRequest.md)
 - [GroupChangePositionRequest](./GroupChangePositionRequest.md)
-- [GroupCleanResult](./GroupCleanResult.md)
 - [GroupClearCommandsRequest](./GroupClearCommandsRequest.md)
 - [GroupClearRequest](./GroupClearRequest.md)
 - [GroupCommandRequest](./GroupCommandRequest.md)
 - [GroupDiscardResult](./GroupDiscardResult.md)
+- [GroupFlushResult](./GroupFlushResult.md)
 - [GroupIndexesResult](./GroupIndexesResult.md)
 - [GroupInitialStateRequest](./GroupInitialStateRequest.md)
 - [GroupRequest](./GroupRequest.md)
@@ -490,7 +490,7 @@ the raw models stay available on the generated API clients.
 | [`AudioDurationResult`](./AudioDurationResult.md) | `number` |
 | [`SpriteCountResult`](./SpriteCountResult.md) | `number` |
 | [`ImportOsbResult`](./ImportOsbResult.md) | `number` |
-| [`GroupCleanResult`](./GroupCleanResult.md) | `number` |
+| [`GroupFlushResult`](./GroupFlushResult.md) | `number` |
 | [`GroupDiscardResult`](./GroupDiscardResult.md) | `number` |
 | [`VersionResult`](./VersionResult.md) | `string` |
 | [`OptionalPointResult`](./OptionalPointResult.md) | `Vector2 | null` |

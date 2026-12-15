@@ -143,10 +143,10 @@ pub struct GroupIndexesResult {
     pub highest: f64,
 }
 
-/// The result of cleaning a group.
+/// The result of flushing a group.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct GroupCleanResult {
+pub struct GroupFlushResult {
     /// The number of zero-duration sprites removed.
     pub removed: usize,
 }

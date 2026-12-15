@@ -15,7 +15,7 @@ const unwrappedResults: Record<string, string> = {
   AudioDurationResult: '`number`',
   SpriteCountResult: '`number`',
   ImportOsbResult: '`number`',
-  GroupCleanResult: '`number`',
+  GroupFlushResult: '`number`',
   GroupDiscardResult: '`number`',
   VersionResult: '`string`',
   OptionalPointResult: '`Vector2 | null`',

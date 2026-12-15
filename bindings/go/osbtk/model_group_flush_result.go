@@ -16,37 +16,37 @@ import (
 	"fmt"
 )
 
-// checks if the GroupCleanResult type satisfies the MappedNullable interface at compile time
-var _ MappedNullable = &GroupCleanResult{}
+// checks if the GroupFlushResult type satisfies the MappedNullable interface at compile time
+var _ MappedNullable = &GroupFlushResult{}
 
-// GroupCleanResult The result of cleaning a group.
-type GroupCleanResult struct {
+// GroupFlushResult The result of flushing a group.
+type GroupFlushResult struct {
 	// The number of zero-duration sprites removed.
 	Removed int32 `json:"removed"`
 }
 
-type _GroupCleanResult GroupCleanResult
+type _GroupFlushResult GroupFlushResult
 
-// NewGroupCleanResult instantiates a new GroupCleanResult object
+// NewGroupFlushResult instantiates a new GroupFlushResult object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGroupCleanResult(removed int32) *GroupCleanResult {
-	this := GroupCleanResult{}
+func NewGroupFlushResult(removed int32) *GroupFlushResult {
+	this := GroupFlushResult{}
 	this.Removed = removed
 	return &this
 }
 
-// NewGroupCleanResultWithDefaults instantiates a new GroupCleanResult object
+// NewGroupFlushResultWithDefaults instantiates a new GroupFlushResult object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewGroupCleanResultWithDefaults() *GroupCleanResult {
-	this := GroupCleanResult{}
+func NewGroupFlushResultWithDefaults() *GroupFlushResult {
+	this := GroupFlushResult{}
 	return &this
 }
 
 // GetRemoved returns the Removed field value
-func (o *GroupCleanResult) GetRemoved() int32 {
+func (o *GroupFlushResult) GetRemoved() int32 {
 	if o == nil {
 		var ret int32
 		return ret
@@ -57,7 +57,7 @@ func (o *GroupCleanResult) GetRemoved() int32 {
 
 // GetRemovedOk returns a tuple with the Removed field value
 // and a boolean to check if the value has been set.
-func (o *GroupCleanResult) GetRemovedOk() (*int32, bool) {
+func (o *GroupFlushResult) GetRemovedOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,11 +65,11 @@ func (o *GroupCleanResult) GetRemovedOk() (*int32, bool) {
 }
 
 // SetRemoved sets field value
-func (o *GroupCleanResult) SetRemoved(v int32) {
+func (o *GroupFlushResult) SetRemoved(v int32) {
 	o.Removed = v
 }
 
-func (o GroupCleanResult) MarshalJSON() ([]byte, error) {
+func (o GroupFlushResult) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
 		return []byte{}, err
@@ -77,13 +77,13 @@ func (o GroupCleanResult) MarshalJSON() ([]byte, error) {
 	return json.Marshal(toSerialize)
 }
 
-func (o GroupCleanResult) ToMap() (map[string]interface{}, error) {
+func (o GroupFlushResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["removed"] = o.Removed
 	return toSerialize, nil
 }
 
-func (o *GroupCleanResult) UnmarshalJSON(data []byte) (err error) {
+func (o *GroupFlushResult) UnmarshalJSON(data []byte) (err error) {
 	// This validates that all required properties are included in the JSON object
 	// by unmarshalling the object into a generic map with string keys and checking
 	// that every required field exists as a key in the generic map.
@@ -105,53 +105,53 @@ func (o *GroupCleanResult) UnmarshalJSON(data []byte) (err error) {
 		}
 	}
 
-	varGroupCleanResult := _GroupCleanResult{}
+	varGroupFlushResult := _GroupFlushResult{}
 
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varGroupCleanResult)
+	err = decoder.Decode(&varGroupFlushResult)
 
 	if err != nil {
 		return err
 	}
 
-	*o = GroupCleanResult(varGroupCleanResult)
+	*o = GroupFlushResult(varGroupFlushResult)
 
 	return err
 }
 
-type NullableGroupCleanResult struct {
-	value *GroupCleanResult
+type NullableGroupFlushResult struct {
+	value *GroupFlushResult
 	isSet bool
 }
 
-func (v NullableGroupCleanResult) Get() *GroupCleanResult {
+func (v NullableGroupFlushResult) Get() *GroupFlushResult {
 	return v.value
 }
 
-func (v *NullableGroupCleanResult) Set(val *GroupCleanResult) {
+func (v *NullableGroupFlushResult) Set(val *GroupFlushResult) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableGroupCleanResult) IsSet() bool {
+func (v NullableGroupFlushResult) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableGroupCleanResult) Unset() {
+func (v *NullableGroupFlushResult) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableGroupCleanResult(val *GroupCleanResult) *NullableGroupCleanResult {
-	return &NullableGroupCleanResult{value: val, isSet: true}
+func NewNullableGroupFlushResult(val *GroupFlushResult) *NullableGroupFlushResult {
+	return &NullableGroupFlushResult{value: val, isSet: true}
 }
 
-func (v NullableGroupCleanResult) MarshalJSON() ([]byte, error) {
+func (v NullableGroupFlushResult) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableGroupCleanResult) UnmarshalJSON(src []byte) error {
+func (v *NullableGroupFlushResult) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
