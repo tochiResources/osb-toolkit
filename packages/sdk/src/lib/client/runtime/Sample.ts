@@ -125,11 +125,11 @@ export class Sample {
     /**
      * The sample's `.osb` line
      *
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(_export: ExportSettingsInput | null): Promise<string>;
+    async writeOsb(exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * The sample's `.osb` line
      *
@@ -145,10 +145,10 @@ export class Sample {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(optionsOrExport?: SampleWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
-        const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExport)
-            ? optionsOrExport
-            : ({ export: optionsOrExport } as SampleWriteOsbOptions);
+    async writeOsb(optionsOrExportSettings?: SampleWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+        const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExportSettings)
+            ? optionsOrExportSettings
+            : ({ exportSettings: optionsOrExportSettings } as SampleWriteOsbOptions);
         return (await this.api.writeOsb({ layer: this.layer, sample: this.sample, ...options })).value;
     }
 }

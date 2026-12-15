@@ -30,8 +30,8 @@ func IsOptimize(value any) bool {
 // returns: The exported `.osb` text
 func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions) (string, *http.Response, error) {
 	body := osbtk.NewExportOsbRequest(options.Text)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	value, resp, err := c.api.ExportOsb(ctx).ExportOsbRequest(*body).Execute()
 	if err != nil {
@@ -48,8 +48,8 @@ func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions
 // returns: The exported `.osb` text
 func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportStoryboardOptions) (string, *http.Response, error) {
 	body := osbtk.NewExportStoryboardRequest(options.Storyboard)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	value, resp, err := c.api.ExportStoryboard(ctx).ExportStoryboardRequest(*body).Execute()
 	if err != nil {
@@ -66,8 +66,8 @@ func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportSto
 // returns: The optimized `.osb` text and stats
 func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeRequest(options.Options, options.Text)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	return c.api.OptimizeOsb(ctx).OptimizeRequest(*body).Execute()
 }
@@ -91,8 +91,8 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOpt
 // returns: The optimized `.osb` text and stats
 func (c *Optimize) OptimizeStoryboard(ctx context.Context, options clean.OptimizeStoryboardOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeStoryboardRequest(options.Options, options.Storyboard)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	return c.api.OptimizeStoryboard(ctx).OptimizeStoryboardRequest(*body).Execute()
 }

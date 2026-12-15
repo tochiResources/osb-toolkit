@@ -29,10 +29,10 @@ class SampleWriteOsbRequest(BaseModel):
     """
     Write one sample to its `.osb` text line with writer settings.
     """ # noqa: E501
-    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.")
+    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     sample: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sample handle.")
-    __properties: ClassVar[List[str]] = ["export", "layer", "sample"]
+    __properties: ClassVar[List[str]] = ["exportSettings", "layer", "sample"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,13 +73,13 @@ class SampleWriteOsbRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of export
-        if self.export:
-            _dict['export'] = self.export.to_dict()
-        # set to None if export (nullable) is None
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings:
+            _dict['exportSettings'] = self.export_settings.to_dict()
+        # set to None if export_settings (nullable) is None
         # and model_fields_set contains the field
-        if self.export is None and "export" in self.model_fields_set:
-            _dict['export'] = None
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
 
         return _dict
 
@@ -93,7 +93,7 @@ class SampleWriteOsbRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
+            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "layer": obj.get("layer"),
             "sample": obj.get("sample")
         })

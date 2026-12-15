@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **export** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings for the optimized &#x60;.osb&#x60; text. | [optional] [default to null] |
+| **exportSettings** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings for the optimized &#x60;.osb&#x60; text. | [optional] [default to null] |
 | **options** | [**OptimizeOptionsInput**](OptimizeOptionsInput.md) | The optimization options. | [default to null] |
 | **text** | **String** | The &#x60;.osb&#x60; storyboard text. | [default to null] |
 

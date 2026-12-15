@@ -9,16 +9,16 @@ import java.util.List;
  */
 public final class ExportStoryboardOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    public final ExportSettingsInput export;
+    public final ExportSettingsInput exportSettings;
     /**
      * The storyboard model to export.
      */
     public final Storyboard storyboard;
 
     private ExportStoryboardOptions(Builder builder) {
-        this.export = builder.export;
+        this.exportSettings = builder.exportSettings;
         this.storyboard = builder.storyboard;
     }
 
@@ -27,11 +27,11 @@ public final class ExportStoryboardOptions {
     }
 
     public static final class Builder {
-        private ExportSettingsInput export;
+        private ExportSettingsInput exportSettings;
         private Storyboard storyboard;
 
-        public Builder export(ExportSettingsInput value) {
-            this.export = value;
+        public Builder exportSettings(ExportSettingsInput value) {
+            this.exportSettings = value;
             return this;
         }
 

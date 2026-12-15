@@ -42,9 +42,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ExportOsbRequest" /> class.
         /// </summary>
-        /// <param name="export">Optional writer/export settings..</param>
+        /// <param name="exportSettings">Optional writer/export settings..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text to re-export. (required).</param>
-        public ExportOsbRequest(ExportSettingsInput export = default, string text = default)
+        public ExportOsbRequest(ExportSettingsInput exportSettings = default, string text = default)
         {
             // to ensure "text" is required (not null)
             if (text == null)
@@ -52,15 +52,15 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("text is a required property for ExportOsbRequest and cannot be null");
             }
             this.Text = text;
-            this.Export = export;
+            this.ExportSettings = exportSettings;
         }
 
         /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>
-        [DataMember(Name = "export", EmitDefaultValue = true)]
-        public ExportSettingsInput Export { get; set; }
+        [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
+        public ExportSettingsInput ExportSettings { get; set; }
 
         /// <summary>
         /// The &#x60;.osb&#x60; storyboard text to re-export.
@@ -77,7 +77,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExportOsbRequest {\n");
-            sb.Append("  Export: ").Append(Export).Append("\n");
+            sb.Append("  ExportSettings: ").Append(ExportSettings).Append("\n");
             sb.Append("  Text: ").Append(Text).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

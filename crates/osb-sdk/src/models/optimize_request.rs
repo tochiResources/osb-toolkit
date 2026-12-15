@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct OptimizeRequest {
     /// Optional writer/export settings for the optimized `.osb` text.
     #[serde(
-        rename = "export",
+        rename = "exportSettings",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The optimization options.
     #[serde(rename = "options")]
     pub options: Box<models::OptimizeOptionsInput>,
@@ -34,7 +34,7 @@ impl OptimizeRequest {
     /// An `.osb` optimization request.
     pub fn new(options: models::OptimizeOptionsInput, text: String) -> OptimizeRequest {
         OptimizeRequest {
-            export: None,
+            export_settings: None,
             options: Box::new(options),
             text,
         }

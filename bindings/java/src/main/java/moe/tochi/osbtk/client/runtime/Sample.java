@@ -118,12 +118,12 @@ public final class Sample {
     /**
      * The sample's `.osb` line
      *
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The sample's `.osb` line
      */
-    public String writeOsb(ExportSettingsInput export) throws ApiException {
-        return writeOsb(SampleWriteOsbOptions.builder().export(export).build());
+    public String writeOsb(ExportSettingsInput exportSettings) throws ApiException {
+        return writeOsb(SampleWriteOsbOptions.builder().exportSettings(exportSettings).build());
     }
 
     /**
@@ -135,7 +135,7 @@ public final class Sample {
      */
     public String writeOsb(SampleWriteOsbOptions options) throws ApiException {
         return api.writeOsb(new SampleWriteOsbRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .layer(this.handle)
             .sample(this.handle)).getValue();
     }

@@ -37,7 +37,7 @@ export interface OptimizeRequest {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -73,7 +73,7 @@ export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'options': OptimizeOptionsInputFromJSON(json['options']),
         'text': json['text'],
     };
@@ -96,7 +96,7 @@ export function OptimizeRequestToJSONTyped(value?: OptimizeRequest | null, ignor
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'options': OptimizeOptionsInputToJSON(value['options']),
         'text': value['text'],
     };

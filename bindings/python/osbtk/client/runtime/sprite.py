@@ -914,11 +914,11 @@ class Sprite:
         ...
 
     @overload
-    def write_osb(self, export: Optional[ExportSettingsInput]) -> str:
+    def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
         """The sprite's `.osb` text
 
         Args:
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The sprite's `.osb` text

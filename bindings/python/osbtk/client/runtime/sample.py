@@ -136,11 +136,11 @@ class Sample:
         ...
 
     @overload
-    def write_osb(self, export: Optional[ExportSettingsInput]) -> str:
+    def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
         """The sample's `.osb` line
 
         Args:
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The sample's `.osb` line

@@ -28,9 +28,9 @@ class ExportOsbRequest(BaseModel):
     """
     A direct `.osb` export request from raw text.
     """ # noqa: E501
-    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.")
+    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     text: StrictStr = Field(description="The `.osb` storyboard text to re-export.")
-    __properties: ClassVar[List[str]] = ["export", "text"]
+    __properties: ClassVar[List[str]] = ["exportSettings", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,13 +71,13 @@ class ExportOsbRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of export
-        if self.export:
-            _dict['export'] = self.export.to_dict()
-        # set to None if export (nullable) is None
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings:
+            _dict['exportSettings'] = self.export_settings.to_dict()
+        # set to None if export_settings (nullable) is None
         # and model_fields_set contains the field
-        if self.export is None and "export" in self.model_fields_set:
-            _dict['export'] = None
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
 
         return _dict
 
@@ -91,7 +91,7 @@ class ExportOsbRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
+            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "text": obj.get("text")
         })
         return _obj

@@ -44,7 +44,7 @@ export interface OptimizeStoryboardRequest {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -80,7 +80,7 @@ export function OptimizeStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'options': OptimizeOptionsInputFromJSON(json['options']),
         'storyboard': StoryboardFromJSON(json['storyboard']),
     };
@@ -103,7 +103,7 @@ export function OptimizeStoryboardRequestToJSONTyped(value?: OptimizeStoryboardR
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'options': OptimizeOptionsInputToJSON(value['options']),
         'storyboard': StoryboardToJSON(value['storyboard']),
     };

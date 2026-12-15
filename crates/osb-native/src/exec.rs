@@ -790,7 +790,7 @@ fn optimize_osb_op(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let export = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -808,7 +808,7 @@ fn optimize_storyboard_op(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let export = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -825,7 +825,7 @@ fn export_osb_op(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let export = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -842,7 +842,7 @@ fn export_storyboard_model_op(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let export = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -1721,7 +1721,7 @@ mod tests {
         let request = serde_json::json!({
             "op": "Optimize.exportOsb",
             "text": text,
-            "export": {
+            "exportSettings": {
                 "useFloatForMove": false,
                 "useFloatForTime": false,
                 "numberPrecision": 1
@@ -1740,7 +1740,7 @@ mod tests {
             "op": "Optimize.optimizeOsb",
             "text": text,
             "options": { "deduplicate": true },
-            "export": { "numberFormat": "F2", "useFloatForTime": false }
+            "exportSettings": { "numberFormat": "F2", "useFloatForTime": false }
         })
         .to_string();
         let value: Value = serde_json::from_str(&exec(&optimized)).unwrap();

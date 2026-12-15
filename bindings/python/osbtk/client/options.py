@@ -488,8 +488,8 @@ class ExportOsbOptions:
     """A direct `.osb` export request from raw text."""
     # The `.osb` storyboard text to re-export.
     text: str
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class ExportOsuOptions:
@@ -502,8 +502,8 @@ class ExportStoryboardOptions:
     """A direct `.osb` export request from a storyboard model."""
     # The storyboard model to export.
     storyboard: Storyboard
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class ExtractAudioOptions:
@@ -956,8 +956,8 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class OptimizeStoryboardOptions:
@@ -966,8 +966,8 @@ class OptimizeStoryboardOptions:
     options: OptimizeOptionsInput
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class OrientationResolveOptions:
@@ -1082,8 +1082,8 @@ class SampleExcludeOptions:
 @dataclass
 class SampleWriteOsbOptions:
     """Write one sample to its `.osb` text line with writer settings."""
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class Scene2dAddChildOptions:
@@ -1302,8 +1302,8 @@ class SpriteTimeOptions:
 @dataclass
 class SpriteWriteOsbOptions:
     """Write one sprite to its `.osb` text form with writer settings."""
-    # The `export` value.
-    export: Optional[ExportSettingsInput] = None
+    # The `exportSettings` value.
+    exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
 class StartLoopGroupOptions:

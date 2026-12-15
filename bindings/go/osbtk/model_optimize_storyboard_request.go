@@ -22,7 +22,7 @@ var _ MappedNullable = &OptimizeStoryboardRequest{}
 // OptimizeStoryboardRequest A live-model optimization/export request.
 type OptimizeStoryboardRequest struct {
 	// Optional writer/export settings for the optimized `.osb` text.
-	Export NullableExportSettingsInput `json:"export,omitempty"`
+	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
 	// The optimization options.
 	Options OptimizeOptionsInput `json:"options"`
 	// The storyboard model (`Generator.storyboard` shape).
@@ -50,47 +50,47 @@ func NewOptimizeStoryboardRequestWithDefaults() *OptimizeStoryboardRequest {
 	return &this
 }
 
-// GetExport returns the Export field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OptimizeStoryboardRequest) GetExport() ExportSettingsInput {
-	if o == nil || IsNil(o.Export.Get()) {
+// GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *OptimizeStoryboardRequest) GetExportSettings() ExportSettingsInput {
+	if o == nil || IsNil(o.ExportSettings.Get()) {
 		var ret ExportSettingsInput
 		return ret
 	}
-	return *o.Export.Get()
+	return *o.ExportSettings.Get()
 }
 
-// GetExportOk returns a tuple with the Export field value if set, nil otherwise
+// GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OptimizeStoryboardRequest) GetExportOk() (*ExportSettingsInput, bool) {
+func (o *OptimizeStoryboardRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Export.Get(), o.Export.IsSet()
+	return o.ExportSettings.Get(), o.ExportSettings.IsSet()
 }
 
-// HasExport returns a boolean if a field has been set.
-func (o *OptimizeStoryboardRequest) HasExport() bool {
-	if o != nil && o.Export.IsSet() {
+// HasExportSettings returns a boolean if a field has been set.
+func (o *OptimizeStoryboardRequest) HasExportSettings() bool {
+	if o != nil && o.ExportSettings.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExport gets a reference to the given NullableExportSettingsInput and assigns it to the Export field.
-func (o *OptimizeStoryboardRequest) SetExport(v ExportSettingsInput) {
-	o.Export.Set(&v)
+// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
+func (o *OptimizeStoryboardRequest) SetExportSettings(v ExportSettingsInput) {
+	o.ExportSettings.Set(&v)
 }
 
-// SetExportNil sets the value for Export to be an explicit nil
-func (o *OptimizeStoryboardRequest) SetExportNil() {
-	o.Export.Set(nil)
+// SetExportSettingsNil sets the value for ExportSettings to be an explicit nil
+func (o *OptimizeStoryboardRequest) SetExportSettingsNil() {
+	o.ExportSettings.Set(nil)
 }
 
-// UnsetExport ensures that no value is present for Export, not even an explicit nil
-func (o *OptimizeStoryboardRequest) UnsetExport() {
-	o.Export.Unset()
+// UnsetExportSettings ensures that no value is present for ExportSettings, not even an explicit nil
+func (o *OptimizeStoryboardRequest) UnsetExportSettings() {
+	o.ExportSettings.Unset()
 }
 
 // GetOptions returns the Options field value
@@ -151,8 +151,8 @@ func (o OptimizeStoryboardRequest) MarshalJSON() ([]byte, error) {
 
 func (o OptimizeStoryboardRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Export.IsSet() {
-		toSerialize["export"] = o.Export.Get()
+	if o.ExportSettings.IsSet() {
+		toSerialize["exportSettings"] = o.ExportSettings.Get()
 	}
 	toSerialize["options"] = o.Options
 	toSerialize["storyboard"] = o.Storyboard

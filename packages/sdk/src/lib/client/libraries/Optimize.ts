@@ -35,11 +35,11 @@ export class Optimize {
      * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(text: string, _export: ExportSettingsInput | null): Promise<string>;
+    async exportOsb(text: string, exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * The exported `.osb` text
      *
@@ -55,10 +55,10 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(optionsOrText?: ExportOsbOptions | string, _export?: ExportSettingsInput | null): Promise<string> {
+    async exportOsb(optionsOrText?: ExportOsbOptions | string, exportSettings?: ExportSettingsInput | null): Promise<string> {
         const options: ExportOsbOptions = isExportOsbOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText, export: _export } as ExportOsbOptions);
+            : ({ text: optionsOrText, exportSettings: exportSettings } as ExportOsbOptions);
         return (await this.api.exportOsb(options)).value;
     }
 
@@ -74,11 +74,11 @@ export class Optimize {
      * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(storyboard: Storyboard, _export: ExportSettingsInput | null): Promise<string>;
+    async exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * The exported `.osb` text
      *
@@ -94,10 +94,10 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, _export?: ExportSettingsInput | null): Promise<string> {
+    async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, exportSettings?: ExportSettingsInput | null): Promise<string> {
         const options: ExportStoryboardOptions = isExportStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
-            : ({ storyboard: optionsOrStoryboard, export: _export } as ExportStoryboardOptions);
+            : ({ storyboard: optionsOrStoryboard, exportSettings: exportSettings } as ExportStoryboardOptions);
         return (await this.api.exportStoryboard(options)).value;
     }
 
@@ -115,11 +115,11 @@ export class Optimize {
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(options: OptimizeOptionsInput, text: string, _export: ExportSettingsInput | null): Promise<OptimizeResult>;
+    async optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
      * The optimized `.osb` text and stats
      *
@@ -135,10 +135,10 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, _export?: ExportSettingsInput | null): Promise<OptimizeResult> {
+    async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeOptions = isOptimizeOptions(optionsOrOptions)
             ? optionsOrOptions
-            : ({ options: optionsOrOptions, text: text, export: _export } as OptimizeOptions);
+            : ({ options: optionsOrOptions, text: text, exportSettings: exportSettings } as OptimizeOptions);
         return this.api.optimizeOsb(options);
     }
 
@@ -186,11 +186,11 @@ export class Optimize {
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, _export: ExportSettingsInput | null): Promise<OptimizeResult>;
+    async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
      * The optimized `.osb` text and stats
      *
@@ -206,10 +206,10 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, _export?: ExportSettingsInput | null): Promise<OptimizeResult> {
+    async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
             ? optionsOrOptions
-            : ({ options: optionsOrOptions, storyboard: storyboard, export: _export } as OptimizeStoryboardOptions);
+            : ({ options: optionsOrOptions, storyboard: storyboard, exportSettings: exportSettings } as OptimizeStoryboardOptions);
         return this.api.optimizeStoryboard(options);
     }
 }

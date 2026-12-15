@@ -10,9 +10,9 @@ import java.util.List;
  */
 public final class OptimizeStoryboardOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    public final ExportSettingsInput export;
+    public final ExportSettingsInput exportSettings;
     /**
      * The optimization options.
      */
@@ -23,7 +23,7 @@ public final class OptimizeStoryboardOptions {
     public final Storyboard storyboard;
 
     private OptimizeStoryboardOptions(Builder builder) {
-        this.export = builder.export;
+        this.exportSettings = builder.exportSettings;
         this.options = builder.options;
         this.storyboard = builder.storyboard;
     }
@@ -33,12 +33,12 @@ public final class OptimizeStoryboardOptions {
     }
 
     public static final class Builder {
-        private ExportSettingsInput export;
+        private ExportSettingsInput exportSettings;
         private OptimizeOptionsInput options;
         private Storyboard storyboard;
 
-        public Builder export(ExportSettingsInput value) {
-            this.export = value;
+        public Builder exportSettings(ExportSettingsInput value) {
+            this.exportSettings = value;
             return this;
         }
 

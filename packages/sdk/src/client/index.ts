@@ -15,6 +15,8 @@ import {
   Object2dAPI,
   Object3dAPI,
   OptimizeAPI,
+  OrientationAPI,
+  LoopAPI,
   ProceduralAPI,
   Scene2dAPI,
   Scene3dAPI,
@@ -34,6 +36,8 @@ import {
   Object2d,
   Object3d,
   Optimize,
+  Orientation,
+  Loop,
   Procedural,
   Scene2d,
   Scene3d,
@@ -57,6 +61,8 @@ export {
   Media,
   Mesh2d,
   Optimize,
+  Orientation,
+  Loop,
   Scene2d,
   Scene3d,
   Triangle2d,
@@ -109,6 +115,10 @@ export interface Client {
   diagnostics: Diagnostics;
   /** The optimization library: storyboard optimization and `.osb` round-trip. */
   optimize: Optimize;
+  /** The 3D sprite orientation resolver. */
+  orientation: Orientation;
+  /** The signal loop detector. */
+  loop: Loop;
   /** The image library: decode/encode and processing. */
   image: Image;
   /** The image-generation library: draw primitive shapes. */
@@ -152,6 +162,8 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     audio: new Audio(new AudioAPI(configuration)),
     diagnostics: new Diagnostics(new DiagnosticsAPI(configuration)),
     optimize: new Optimize(new OptimizeAPI(configuration)),
+    orientation: new Orientation(new OrientationAPI(configuration)),
+    loop: new Loop(new LoopAPI(configuration)),
     image: new Image(new ImageAPI(configuration)),
     imageGen: new ImageGen(new ImageGenAPI(configuration)),
     media: new Media(new MediaAPI(configuration)),

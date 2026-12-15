@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **export** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings. | [optional] [default to null] |
+| **exportSettings** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings. | [optional] [default to null] |
 | **text** | **String** | The &#x60;.osb&#x60; storyboard text to re-export. | [default to null] |
 
 

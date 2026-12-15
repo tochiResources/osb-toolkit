@@ -601,17 +601,17 @@ public class Sprite
     /// <summary>
     /// The sprite's `.osb` text
     /// </summary>
-    /// <param name="Export">The `export` value.</param>
+    /// <param name="ExportSettings">The `exportSettings` value.</param>
     /// <returns>The sprite's `.osb` text</returns>
-    public string WriteOsb(Model.ExportSettingsInput Export) =>
-        this.WriteOsb(new SpriteWriteOsbOptions { Export = Export });
+    public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
+        this.WriteOsb(new SpriteWriteOsbOptions { ExportSettings = ExportSettings });
 
     /// <summary>
     /// The sprite's `.osb` text
     /// </summary>
     /// <param name="options">Write one sprite to its `.osb` text form with writer settings.</param>
     /// <returns>The sprite's `.osb` text</returns>
-    public string WriteOsb(SpriteWriteOsbOptions options) => api.WriteOsb(new Model.SpriteWriteOsbRequest(options.Export, this.layer, this.sprite)).Value;
+    public string WriteOsb(SpriteWriteOsbOptions options) => api.WriteOsb(new Model.SpriteWriteOsbRequest(options.ExportSettings, this.layer, this.sprite)).Value;
 
     /// <summary>
     /// Adds a `moveX` command with scalar start/end values.

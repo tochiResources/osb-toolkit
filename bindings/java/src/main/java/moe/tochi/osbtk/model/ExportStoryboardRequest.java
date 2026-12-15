@@ -54,10 +54,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ExportStoryboardRequest {
-  public static final String SERIALIZED_NAME_EXPORT = "export";
-  @SerializedName(SERIALIZED_NAME_EXPORT)
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput export;
+  private ExportSettingsInput exportSettings;
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
@@ -67,22 +67,22 @@ public class ExportStoryboardRequest {
   public ExportStoryboardRequest() {
   }
 
-  public ExportStoryboardRequest export(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public ExportStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
     return this;
   }
 
   /**
    * Optional writer/export settings.
-   * @return export
+   * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExport() {
-    return export;
+  public ExportSettingsInput getExportSettings() {
+    return exportSettings;
   }
 
-  public void setExport(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
   }
 
 
@@ -115,7 +115,7 @@ public class ExportStoryboardRequest {
       return false;
     }
     ExportStoryboardRequest exportStoryboardRequest = (ExportStoryboardRequest) o;
-    return Objects.equals(this.export, exportStoryboardRequest.export) &&
+    return Objects.equals(this.exportSettings, exportStoryboardRequest.exportSettings) &&
         Objects.equals(this.storyboard, exportStoryboardRequest.storyboard);
   }
 
@@ -125,7 +125,7 @@ public class ExportStoryboardRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(export, storyboard);
+    return Objects.hash(exportSettings, storyboard);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -139,7 +139,7 @@ public class ExportStoryboardRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExportStoryboardRequest {\n");
-    sb.append("    export: ").append(toIndentedString(export)).append("\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -159,7 +159,7 @@ public class ExportStoryboardRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("export", "storyboard"));
+    openapiFields = new HashSet<String>(Arrays.asList("exportSettings", "storyboard"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("storyboard"));
@@ -193,9 +193,9 @@ public class ExportStoryboardRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `export`
-      if (jsonObj.get("export") != null && !jsonObj.get("export").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("export"));
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
       }
       // validate the required field `storyboard`
       Storyboard.validateJsonElement(jsonObj.get("storyboard"));

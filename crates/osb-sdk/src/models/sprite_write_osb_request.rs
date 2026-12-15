@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct SpriteWriteOsbRequest {
     /// Optional writer/export settings.
     #[serde(
-        rename = "export",
+        rename = "exportSettings",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The layer handle.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -34,7 +34,7 @@ impl SpriteWriteOsbRequest {
     /// Write one sprite to its `.osb` text form with writer settings.
     pub fn new(layer: i32, sprite: i32) -> SpriteWriteOsbRequest {
         SpriteWriteOsbRequest {
-            export: None,
+            export_settings: None,
             layer,
             sprite,
         }

@@ -55,10 +55,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class OptimizeStoryboardRequest {
-  public static final String SERIALIZED_NAME_EXPORT = "export";
-  @SerializedName(SERIALIZED_NAME_EXPORT)
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput export;
+  private ExportSettingsInput exportSettings;
 
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
@@ -73,22 +73,22 @@ public class OptimizeStoryboardRequest {
   public OptimizeStoryboardRequest() {
   }
 
-  public OptimizeStoryboardRequest export(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public OptimizeStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
     return this;
   }
 
   /**
    * Optional writer/export settings for the optimized &#x60;.osb&#x60; text.
-   * @return export
+   * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExport() {
-    return export;
+  public ExportSettingsInput getExportSettings() {
+    return exportSettings;
   }
 
-  public void setExport(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
   }
 
 
@@ -140,7 +140,7 @@ public class OptimizeStoryboardRequest {
       return false;
     }
     OptimizeStoryboardRequest optimizeStoryboardRequest = (OptimizeStoryboardRequest) o;
-    return Objects.equals(this.export, optimizeStoryboardRequest.export) &&
+    return Objects.equals(this.exportSettings, optimizeStoryboardRequest.exportSettings) &&
         Objects.equals(this.options, optimizeStoryboardRequest.options) &&
         Objects.equals(this.storyboard, optimizeStoryboardRequest.storyboard);
   }
@@ -151,7 +151,7 @@ public class OptimizeStoryboardRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(export, options, storyboard);
+    return Objects.hash(exportSettings, options, storyboard);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -165,7 +165,7 @@ public class OptimizeStoryboardRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class OptimizeStoryboardRequest {\n");
-    sb.append("    export: ").append(toIndentedString(export)).append("\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    options: ").append(toIndentedString(options)).append("\n");
     sb.append("    storyboard: ").append(toIndentedString(storyboard)).append("\n");
     sb.append("}");
@@ -186,7 +186,7 @@ public class OptimizeStoryboardRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("export", "options", "storyboard"));
+    openapiFields = new HashSet<String>(Arrays.asList("exportSettings", "options", "storyboard"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("options", "storyboard"));
@@ -220,9 +220,9 @@ public class OptimizeStoryboardRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `export`
-      if (jsonObj.get("export") != null && !jsonObj.get("export").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("export"));
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
       }
       // validate the required field `options`
       OptimizeOptionsInput.validateJsonElement(jsonObj.get("options"));

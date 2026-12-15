@@ -1011,9 +1011,9 @@ export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOption
  */
 export interface ExportOsbOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The `.osb` storyboard text to re-export.
      */
@@ -1045,9 +1045,9 @@ export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
  */
 export interface ExportStoryboardOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The storyboard model to export.
      */
@@ -2055,9 +2055,9 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -2078,9 +2078,9 @@ export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
  */
 export interface OptimizeStoryboardOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The optimization options.
      */
@@ -2357,14 +2357,14 @@ export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOp
  */
 export interface SampleWriteOsbOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
 }
 
 /** Type guard for {@link SampleWriteOsbOptions}. */
 export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsbOptions {
-    return typeof value === 'object' && value !== null && ('export' in value);
+    return typeof value === 'object' && value !== null && ('exportSettings' in value);
 }
 
 /**
@@ -2872,14 +2872,14 @@ export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions 
  */
 export interface SpriteWriteOsbOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
 }
 
 /** Type guard for {@link SpriteWriteOsbOptions}. */
 export function isSpriteWriteOsbOptions(value: unknown): value is SpriteWriteOsbOptions {
-    return typeof value === 'object' && value !== null && ('export' in value);
+    return typeof value === 'object' && value !== null && ('exportSettings' in value);
 }
 
 /**

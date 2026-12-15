@@ -8,16 +8,16 @@ import java.util.List;
  */
 public final class ExportOsbOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    public final ExportSettingsInput export;
+    public final ExportSettingsInput exportSettings;
     /**
      * The `.osb` storyboard text to re-export.
      */
     public final String text;
 
     private ExportOsbOptions(Builder builder) {
-        this.export = builder.export;
+        this.exportSettings = builder.exportSettings;
         this.text = builder.text;
     }
 
@@ -26,11 +26,11 @@ public final class ExportOsbOptions {
     }
 
     public static final class Builder {
-        private ExportSettingsInput export;
+        private ExportSettingsInput exportSettings;
         private String text;
 
-        public Builder export(ExportSettingsInput value) {
-            this.export = value;
+        public Builder exportSettings(ExportSettingsInput value) {
+            this.exportSettings = value;
             return this;
         }
 

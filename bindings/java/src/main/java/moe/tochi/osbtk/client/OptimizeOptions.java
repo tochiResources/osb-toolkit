@@ -9,9 +9,9 @@ import java.util.List;
  */
 public final class OptimizeOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    public final ExportSettingsInput export;
+    public final ExportSettingsInput exportSettings;
     /**
      * The optimization options.
      */
@@ -22,7 +22,7 @@ public final class OptimizeOptions {
     public final String text;
 
     private OptimizeOptions(Builder builder) {
-        this.export = builder.export;
+        this.exportSettings = builder.exportSettings;
         this.options = builder.options;
         this.text = builder.text;
     }
@@ -32,12 +32,12 @@ public final class OptimizeOptions {
     }
 
     public static final class Builder {
-        private ExportSettingsInput export;
+        private ExportSettingsInput exportSettings;
         private OptimizeOptionsInput options;
         private String text;
 
-        public Builder export(ExportSettingsInput value) {
-            this.export = value;
+        public Builder exportSettings(ExportSettingsInput value) {
+            this.exportSettings = value;
             return this;
         }
 

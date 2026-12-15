@@ -834,12 +834,12 @@ public final class Sprite {
     /**
      * The sprite's `.osb` text
      *
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The sprite's `.osb` text
      */
-    public String writeOsb(ExportSettingsInput export) throws ApiException {
-        return writeOsb(SpriteWriteOsbOptions.builder().export(export).build());
+    public String writeOsb(ExportSettingsInput exportSettings) throws ApiException {
+        return writeOsb(SpriteWriteOsbOptions.builder().exportSettings(exportSettings).build());
     }
 
     /**
@@ -851,7 +851,7 @@ public final class Sprite {
      */
     public String writeOsb(SpriteWriteOsbOptions options) throws ApiException {
         return api.writeOsb(new SpriteWriteOsbRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .layer(this.layer)
             .sprite(this.sprite)).getValue();
     }

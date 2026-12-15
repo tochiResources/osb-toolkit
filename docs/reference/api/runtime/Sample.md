@@ -59,7 +59,7 @@ The sample's `.osb` line
 
 ```ts
 writeOsb(): string
-writeOsb(export: ExportSettingsInput | null): string
+writeOsb(exportSettings: ExportSettingsInput | null): string
 writeOsb(options: SampleWriteOsbOptions): string
 ```
 
@@ -69,4 +69,4 @@ Write one sample to its `.osb` text line with writer settings.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `export` | `ExportSettingsInput | null` | no | The `export` value. |
+| `exportSettings` | `ExportSettingsInput | null` | no | The `exportSettings` value. |

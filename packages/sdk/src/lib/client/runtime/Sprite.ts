@@ -771,11 +771,11 @@ export class Sprite {
     /**
      * The sprite's `.osb` text
      *
-     * @param _export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(_export: ExportSettingsInput | null): Promise<string>;
+    async writeOsb(exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * The sprite's `.osb` text
      *
@@ -791,10 +791,10 @@ export class Sprite {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(optionsOrExport?: SpriteWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
-        const options: SpriteWriteOsbOptions = isSpriteWriteOsbOptions(optionsOrExport)
-            ? optionsOrExport
-            : ({ export: optionsOrExport } as SpriteWriteOsbOptions);
+    async writeOsb(optionsOrExportSettings?: SpriteWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+        const options: SpriteWriteOsbOptions = isSpriteWriteOsbOptions(optionsOrExportSettings)
+            ? optionsOrExportSettings
+            : ({ exportSettings: optionsOrExportSettings } as SpriteWriteOsbOptions);
         return (await this.api.writeOsb({ layer: this.layer, sprite: this.sprite, ...options })).value;
     }
 

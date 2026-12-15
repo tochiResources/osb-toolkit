@@ -103,15 +103,15 @@ public sealed class Sample
     /// <summary>
     /// The sample's `.osb` line
     /// </summary>
-    /// <param name="Export">The `export` value.</param>
+    /// <param name="ExportSettings">The `exportSettings` value.</param>
     /// <returns>The sample's `.osb` line</returns>
-    public string WriteOsb(Model.ExportSettingsInput Export) =>
-        this.WriteOsb(new SampleWriteOsbOptions { Export = Export });
+    public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
+        this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = ExportSettings });
 
     /// <summary>
     /// The sample's `.osb` line
     /// </summary>
     /// <param name="options">Write one sample to its `.osb` text line with writer settings.</param>
     /// <returns>The sample's `.osb` line</returns>
-    public string WriteOsb(SampleWriteOsbOptions options) => api.WriteOsb(new Model.SampleWriteOsbRequest(options.Export, this.layer, this.sample)).Value;
+    public string WriteOsb(SampleWriteOsbOptions options) => api.WriteOsb(new Model.SampleWriteOsbRequest(options.ExportSettings, this.layer, this.sample)).Value;
 }

@@ -441,8 +441,8 @@ type EncodeVideoOptions struct {
 
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 	// The `.osb` storyboard text to re-export.
 	Text string
 }
@@ -455,8 +455,8 @@ type ExportOsuOptions struct {
 
 // A direct `.osb` export request from a storyboard model.
 type ExportStoryboardOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 	// The storyboard model to export.
 	Storyboard osbtk.Storyboard
 }
@@ -907,8 +907,8 @@ type OptimizeOsuOptions struct {
 
 // An `.osb` optimization request.
 type OptimizeOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
 	// The `.osb` storyboard text.
@@ -917,8 +917,8 @@ type OptimizeOptions struct {
 
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
 	// The storyboard model (`Generator.storyboard` shape).
@@ -1037,8 +1037,8 @@ type SampleExcludeOptions struct {
 
 // Write one sample to its `.osb` text line with writer settings.
 type SampleWriteOsbOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 }
 
 // A `Scene2d.addChild` request: append a node to a scene's root.
@@ -1257,8 +1257,8 @@ type SpriteTimeOptions struct {
 
 // Write one sprite to its `.osb` text form with writer settings.
 type SpriteWriteOsbOptions struct {
-	// The `export` value.
-	Export *osbtk.ExportSettingsInput
+	// The `exportSettings` value.
+	ExportSettings *osbtk.ExportSettingsInput
 }
 
 // Start a loop group.

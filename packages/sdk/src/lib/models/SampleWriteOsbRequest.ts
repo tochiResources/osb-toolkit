@@ -30,7 +30,7 @@ export interface SampleWriteOsbRequest {
     /**
      * Optional writer/export settings.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The layer handle.
      */
@@ -66,7 +66,7 @@ export function SampleWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'layer': json['layer'],
         'sample': json['sample'],
     };
@@ -89,7 +89,7 @@ export function SampleWriteOsbRequestToJSONTyped(value?: SampleWriteOsbRequest |
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'layer': value['layer'],
         'sample': value['sample'],
     };

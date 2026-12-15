@@ -29,10 +29,10 @@ class SpriteWriteOsbRequest(BaseModel):
     """
     Write one sprite to its `.osb` text form with writer settings.
     """ # noqa: E501
-    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.")
+    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite handle.")
-    __properties: ClassVar[List[str]] = ["export", "layer", "sprite"]
+    __properties: ClassVar[List[str]] = ["exportSettings", "layer", "sprite"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,13 +73,13 @@ class SpriteWriteOsbRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of export
-        if self.export:
-            _dict['export'] = self.export.to_dict()
-        # set to None if export (nullable) is None
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings:
+            _dict['exportSettings'] = self.export_settings.to_dict()
+        # set to None if export_settings (nullable) is None
         # and model_fields_set contains the field
-        if self.export is None and "export" in self.model_fields_set:
-            _dict['export'] = None
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
 
         return _dict
 
@@ -93,7 +93,7 @@ class SpriteWriteOsbRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
+            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "layer": obj.get("layer"),
             "sprite": obj.get("sprite")
         })

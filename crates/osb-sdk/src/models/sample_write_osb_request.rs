@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct SampleWriteOsbRequest {
     /// Optional writer/export settings.
     #[serde(
-        rename = "export",
+        rename = "exportSettings",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The layer handle.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -34,7 +34,7 @@ impl SampleWriteOsbRequest {
     /// Write one sample to its `.osb` text line with writer settings.
     pub fn new(layer: i32, sample: i32) -> SampleWriteOsbRequest {
         SampleWriteOsbRequest {
-            export: None,
+            export_settings: None,
             layer,
             sample,
         }

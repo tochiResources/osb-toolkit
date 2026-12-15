@@ -30,7 +30,7 @@ export interface ExportOsbRequest {
     /**
      * Optional writer/export settings.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The `.osb` storyboard text to re-export.
      */
@@ -61,7 +61,7 @@ export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'text': json['text'],
     };
 }
@@ -83,7 +83,7 @@ export function ExportOsbRequestToJSONTyped(value?: ExportOsbRequest | null, ign
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'text': value['text'],
     };
 }

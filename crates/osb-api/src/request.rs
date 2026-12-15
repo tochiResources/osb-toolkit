@@ -222,7 +222,7 @@ pub struct SpriteWriteOsbRequest {
     pub sprite: usize,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<crate::optimize::ExportSettingsInput>,
+    pub export_settings: Option<crate::optimize::ExportSettingsInput>,
 }
 
 /// Set a sprite's excluded flag.
@@ -463,7 +463,7 @@ pub struct SampleWriteOsbRequest {
     pub sample: usize,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<crate::optimize::ExportSettingsInput>,
+    pub export_settings: Option<crate::optimize::ExportSettingsInput>,
 }
 
 /// Set a sample's excluded flag.

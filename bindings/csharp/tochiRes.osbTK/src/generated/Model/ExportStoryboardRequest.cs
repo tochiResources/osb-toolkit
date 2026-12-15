@@ -42,9 +42,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="ExportStoryboardRequest" /> class.
         /// </summary>
-        /// <param name="export">Optional writer/export settings..</param>
+        /// <param name="exportSettings">Optional writer/export settings..</param>
         /// <param name="storyboard">The storyboard model to export. (required).</param>
-        public ExportStoryboardRequest(ExportSettingsInput export = default, Storyboard storyboard = default)
+        public ExportStoryboardRequest(ExportSettingsInput exportSettings = default, Storyboard storyboard = default)
         {
             // to ensure "storyboard" is required (not null)
             if (storyboard == null)
@@ -52,15 +52,15 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("storyboard is a required property for ExportStoryboardRequest and cannot be null");
             }
             this.Storyboard = storyboard;
-            this.Export = export;
+            this.ExportSettings = exportSettings;
         }
 
         /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>
-        [DataMember(Name = "export", EmitDefaultValue = true)]
-        public ExportSettingsInput Export { get; set; }
+        [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
+        public ExportSettingsInput ExportSettings { get; set; }
 
         /// <summary>
         /// The storyboard model to export.
@@ -77,7 +77,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class ExportStoryboardRequest {\n");
-            sb.Append("  Export: ").Append(Export).Append("\n");
+            sb.Append("  ExportSettings: ").Append(ExportSettings).Append("\n");
             sb.Append("  Storyboard: ").Append(Storyboard).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

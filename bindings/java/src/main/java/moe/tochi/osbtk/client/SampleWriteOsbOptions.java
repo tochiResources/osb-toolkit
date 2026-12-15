@@ -8,12 +8,12 @@ import java.util.List;
  */
 public final class SampleWriteOsbOptions {
     /**
-     * The `export` value.
+     * The `exportSettings` value.
      */
-    public final ExportSettingsInput export;
+    public final ExportSettingsInput exportSettings;
 
     private SampleWriteOsbOptions(Builder builder) {
-        this.export = builder.export;
+        this.exportSettings = builder.exportSettings;
     }
 
     public static Builder builder() {
@@ -21,10 +21,10 @@ public final class SampleWriteOsbOptions {
     }
 
     public static final class Builder {
-        private ExportSettingsInput export;
+        private ExportSettingsInput exportSettings;
 
-        public Builder export(ExportSettingsInput value) {
-            this.export = value;
+        public Builder exportSettings(ExportSettingsInput value) {
+            this.exportSettings = value;
             return this;
         }
 

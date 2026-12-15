@@ -70,8 +70,8 @@ func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOpti
 // returns: The sample's `.osb` line
 func (c *Sample) WriteOsb(ctx context.Context, options clean.SampleWriteOsbOptions) (string, *http.Response, error) {
 	body := osbtk.NewSampleWriteOsbRequest(c.handle, c.handle)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	value, resp, err := c.api.WriteOsb(ctx).SampleWriteOsbRequest(*body).Execute()
 	if err != nil {

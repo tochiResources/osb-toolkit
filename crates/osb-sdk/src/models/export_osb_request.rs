@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct ExportOsbRequest {
     /// Optional writer/export settings.
     #[serde(
-        rename = "export",
+        rename = "exportSettings",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The `.osb` storyboard text to re-export.
     #[serde(rename = "text")]
     pub text: String,
@@ -30,6 +30,9 @@ pub struct ExportOsbRequest {
 impl ExportOsbRequest {
     /// A direct `.osb` export request from raw text.
     pub fn new(text: String) -> ExportOsbRequest {
-        ExportOsbRequest { export: None, text }
+        ExportOsbRequest {
+            export_settings: None,
+            text,
+        }
     }
 }

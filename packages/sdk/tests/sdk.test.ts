@@ -9,7 +9,9 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 
 import {
   Animation,
+  BeatmapClient,
   BooleanOperation,
+  Camera3d,
   Core,
   CoreColor,
   CoreCommand,
@@ -22,8 +24,11 @@ import {
   Easing,
   Generator,
   Layer as CleanLayer,
+  Line3d,
+  Object3d,
   OsbLoopType,
   OsbOrigin,
+  nativeConfiguration,
   osb,
   Parsing,
   ResponseError,
@@ -34,6 +39,7 @@ import {
   type Timeline,
   type TimelineClip,
 } from '../src/index';
+import { BeatmapAPI, Camera3dAPI, Line3dAPI, Object3dAPI } from '../src/lib';
 
 const OSU =
   'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n[TimingPoints]\n0,500,4,2,1,100,1,0\n[HitObjects]\n256,192,1000,1,0\n';
@@ -1486,5 +1492,201 @@ describe('@tochii/osb-sdk-js', () => {
       osb.io.removeFile(path);
     }
     expect(osb.io.exists(path)).toBe(false);
+  });
+
+  it('resolves orientation and detects loops', async () => {
+    expect(typeof Parsing.parseOsuFile).toBe('function');
+    const identity = { m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] };
+    const orientation = await osb.orientation.resolve({
+      orientation: { mode: 'legacy', axis: 'unitX' },
+      context: {
+        wvp: identity,
+        camera: {
+          viewProjection: identity,
+          aspectRatio: 1,
+          focusDistance: 1,
+          resolutionScale: 1,
+          nearClip: 0,
+          nearFade: 0,
+          farFade: 100,
+          farClip: 100,
+          dofFocus: 0,
+          dofRange: 0,
+          dofMaxBlur: 0,
+        },
+        spriteScale: { x: 1, y: 1 },
+        worldScale: { x: 1, y: 1, z: 1 },
+        rotationXyz: { x: 0, y: 0, z: 0 },
+        w: 1,
+      },
+    });
+    expect(Number.isFinite(orientation.rotation)).toBe(true);
+    expect(orientation.scale.x).toBeCloseTo(1, 6);
+
+    const detected = await osb.loop.detect({
+      samples: [
+        { time: 0, value: 0 },
+        { time: 10, value: 0 },
+        { time: 20, value: 0 },
+        { time: 30, value: 0 },
+      ],
+      minPeriod: 10,
+      maxPeriod: 40,
+      tolerance: 0.001,
+    });
+    expect(detected.detection?.period).toBe(10);
+  });
+
+  it('queries beatmap metadata, timing views and mapset context', async () => {
+    const rich =
+      'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n' +
+      '[Editor]\nBookmarks: 1000,2500\n' +
+      '[Metadata]\nTitle:Test\nArtist:Artist\nCreator:Creator\nVersion:Hard\nBeatmapID:42\nBeatmapSetID:7\n' +
+      '[Difficulty]\nHPDrainRate:5\nCircleSize:4\nOverallDifficulty:6\nApproachRate:7\nSliderMultiplier:1.4\nSliderTickRate:1\n' +
+      '[Events]\n0,0,"bg.jpg",0,0\n2,1000,2500\n' +
+      '[TimingPoints]\n0,500,4,2,1,100,1,0\n5000,-50,4,2,1,100,0,0\n' +
+      '[HitObjects]\n100,100,1000,1,0\n';
+    const beatmap = await Parsing.parseOsu({ text: rich });
+    expect(beatmap.id).toBe(42);
+    expect(beatmap.hpDrainRate).toBe(5);
+    expect(beatmap.bookmarks).toEqual([1000, 2500]);
+    expect(beatmap.breaks).toHaveLength(1);
+    expect(beatmap.timingPoints[0]?.volume).toBe(100);
+
+    const client = new BeatmapClient(new BeatmapAPI(nativeConfiguration()));
+    expect(await client.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
+      6,
+      6
+    );
+    expect(await client.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
+    expect(await client.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
+    expect((await client.info({ beatmap })).title).toBe('Test');
+    expect((await client.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
+    expect((await client.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
+    expect((await client.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
+    expect(
+      (await client.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
+        .length
+    ).toBeGreaterThanOrEqual(5);
+
+    const runtime = new Runtime();
+    try {
+      const loaded = await runtime.generator.loadBeatmap({ text: rich });
+      expect(loaded.hitObjects).toBe(1);
+      expect(await runtime.generator.beatmapCount()).toBe(1);
+      expect((await runtime.generator.beatmaps()).count).toBe(1);
+      expect((await runtime.generator.getBeatmap('Hard')).id).toBe(42);
+      expect((await runtime.generator.hitObjects()).hitObjects).toHaveLength(1);
+      expect((await runtime.generator.controlPoints()).controlPoints).toHaveLength(2);
+      expect((await runtime.generator.timingPoints()).timingPoints).toHaveLength(1);
+      expect(
+        (await runtime.generator.timingTicks({ startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
+          .length
+      ).toBeGreaterThanOrEqual(5);
+      expect(await runtime.generator.selectBeatmap('Hard')).toBe(true);
+      expect(await runtime.generator.selectBeatmap('Insane')).toBe(false);
+    } finally {
+      runtime.free();
+    }
+  });
+
+  it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
+    const camera = new Camera3d(new Camera3dAPI(nativeConfiguration()));
+    const state = await camera.stateAt({
+      camera: {
+        position: [{ time: 0, value: [0, 0, 5] }],
+        nearClip: [{ time: 0, value: 1 }],
+        farClip: [{ time: 0, value: 10 }],
+      },
+      time: 0,
+    });
+    const projected = await camera.toScreenSpace({
+      camera: state,
+      transform: state.viewProjection,
+      point: { x: 0, y: 0, z: 0 },
+    });
+    expect(projected.x).toBeCloseTo(427, 0);
+    expect(projected.y).toBeCloseTo(240, 0);
+    const expectedLinear = (2 * 1) / (10 + 1 - 0.5 * (10 - 1));
+    expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
+    expect(await camera.opacityAt({ camera: state, distance: 5 })).toBeCloseTo(1, 6);
+
+    const line = new Line3d(new Line3dAPI(nativeConfiguration()));
+    const extended = await line.createEx({
+      texturePath: 'sb/body.png',
+      edgeSprite: 'sb/edge.png',
+      capSprite: 'sb/cap.png',
+      startThickness: 1,
+      endThickness: 3,
+      orientedCaps: true,
+    });
+    expect(extended.kind).toBe('lineEx');
+    expect(extended.edgeSprite).toBe('sb/edge.png');
+    expect(extended.endThickness?.[0]?.value).toBe(3);
+
+    const object3d = new Object3d(new Object3dAPI(nativeConfiguration()));
+    const objectState = await object3d.stateAt({
+      node: {
+        sprite: 'sb/dot.png',
+        rotationX: [
+          { time: 0, value: 0 },
+          { time: 1000, value: 1 },
+        ],
+        rotationQuaternion: [{ time: 0, value: [0, 0, 0, 1] }],
+        sorter: 'byIndex',
+        drawBelowParent: true,
+      },
+      time: 500,
+    });
+    expect(objectState.time).toBe(500);
+    expect(objectState.rotationXyz.x).toBeCloseTo(0.5, 6);
+    expect(objectState.rotationBefore.x).toBeCloseTo(0.4667, 3);
+    const flipped = await object3d.rotationFlip({ state: objectState, flip: true });
+    expect(flipped.rotationXyz.x).toBeCloseTo(-0.5, 6);
+  });
+
+  it('supports writer/export settings, command-count splitting and writeOsb', async () => {
+    const runtime = new Runtime();
+    try {
+      const layer = await runtime.layer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+        x: 10.26,
+        y: 40.74,
+      });
+      await sprite.move(Easing.None, 0.7, 100.2, { x: 10.55, y: 20.45 }, { x: 30.25, y: 40.75 });
+      const written = await sprite.writeOsb({
+        exportSettings: {
+          useFloatForMove: false,
+          useFloatForTime: false,
+          numberPrecision: 1,
+        },
+      });
+      expect(written).toContain('Sprite,Foreground,Centre,"sb/dot.png",10.3,40.7');
+      expect(written).toContain('M,0,0,100,11,20,30,41');
+
+      const sample = await layer.createSample('audio/hit.wav', 50.8, 80.6);
+      const sampleText = await sample.writeOsb({ exportSettings: { useFloatForTime: false } });
+      expect(sampleText.trim()).toBe('Sample,50,Foreground,"audio/hit.wav",80.6');
+
+      const split = await layer.createSprite('sb/split.png', OsbOrigin.Centre);
+      await split.setInitialState({ commandSplitThreshold: 2 });
+      for (let index = 0; index < 5; index += 1) {
+        await split.fade(Easing.None, index * 100, (index + 1) * 100, 0, 1);
+      }
+      const splitText = await split.writeOsb();
+      expect(splitText.match(/^Sprite,/gm)).toHaveLength(3);
+
+      const exported = await osb.optimize.exportOsb({
+        text: 'osu file format v14\n\n[Events]\nSprite,Foreground,Centre,"sb/dot.png",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n',
+        exportSettings: {
+          useFloatForMove: false,
+          useFloatForTime: false,
+          numberPrecision: 1,
+        },
+      });
+      expect(exported).toContain('M,0,0,100,11,20,30,41');
+    } finally {
+      runtime.free();
+    }
   });
 });

@@ -306,8 +306,8 @@ func (c *Sprite) TimeRange(ctx context.Context) (*osbtk.TimeRangeResult, *http.R
 // returns: The sprite's `.osb` text
 func (c *Sprite) WriteOsb(ctx context.Context, options clean.SpriteWriteOsbOptions) (string, *http.Response, error) {
 	body := osbtk.NewSpriteWriteOsbRequest(c.layer, c.sprite)
-	if options.Export != nil {
-		body.SetExport(*options.Export)
+	if options.ExportSettings != nil {
+		body.SetExportSettings(*options.ExportSettings)
 	}
 	value, resp, err := c.api.WriteOsb(ctx).SpriteWriteOsbRequest(*body).Execute()
 	if err != nil {

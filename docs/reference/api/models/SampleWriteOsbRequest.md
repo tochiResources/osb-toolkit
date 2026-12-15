@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **export** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings. | [optional] [default to null] |
+| **exportSettings** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings. | [optional] [default to null] |
 | **layer** | **Integer** | The layer handle. | [default to null] |
 | **sample** | **Integer** | The sample handle. | [default to null] |
 

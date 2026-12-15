@@ -965,9 +965,9 @@ public sealed class EncodeVideoOptions
 public sealed class ExportOsbOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 
     /// <summary>
     /// The `.osb` storyboard text to re-export.
@@ -992,9 +992,9 @@ public sealed class ExportOsuOptions
 public sealed class ExportStoryboardOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 
     /// <summary>
     /// The storyboard model to export.
@@ -1975,9 +1975,9 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 
     /// <summary>
     /// The optimization options.
@@ -1996,9 +1996,9 @@ public sealed class OptimizeOptions
 public sealed class OptimizeStoryboardOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 
     /// <summary>
     /// The optimization options.
@@ -2244,9 +2244,9 @@ public sealed class SampleExcludeOptions
 public sealed class SampleWriteOsbOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 }
 
 /// <summary>
@@ -2694,9 +2694,9 @@ public sealed class SpriteTimeOptions
 public sealed class SpriteWriteOsbOptions
 {
     /// <summary>
-    /// The `export` value.
+    /// The `exportSettings` value.
     /// </summary>
-    public ExportSettingsInput Export { get; set; }
+    public ExportSettingsInput ExportSettings { get; set; }
 }
 
 /// <summary>

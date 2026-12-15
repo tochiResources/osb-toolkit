@@ -29,9 +29,9 @@ class ExportStoryboardRequest(BaseModel):
     """
     A direct `.osb` export request from a storyboard model.
     """ # noqa: E501
-    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.")
+    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     storyboard: Storyboard = Field(description="The storyboard model to export.")
-    __properties: ClassVar[List[str]] = ["export", "storyboard"]
+    __properties: ClassVar[List[str]] = ["exportSettings", "storyboard"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,16 +72,16 @@ class ExportStoryboardRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of export
-        if self.export:
-            _dict['export'] = self.export.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings:
+            _dict['exportSettings'] = self.export_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of storyboard
         if self.storyboard:
             _dict['storyboard'] = self.storyboard.to_dict()
-        # set to None if export (nullable) is None
+        # set to None if export_settings (nullable) is None
         # and model_fields_set contains the field
-        if self.export is None and "export" in self.model_fields_set:
-            _dict['export'] = None
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
 
         return _dict
 
@@ -95,7 +95,7 @@ class ExportStoryboardRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
+            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })
         return _obj

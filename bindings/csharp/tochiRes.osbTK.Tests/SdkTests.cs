@@ -1001,6 +1001,250 @@ public class SdkTests
         }
     }
 
+
+    private const string RichOsu =
+        "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
+        + "[Editor]\nBookmarks: 1000,2500\n"
+        + "[Metadata]\nTitle:Test\nArtist:Artist\nCreator:Creator\nVersion:Hard\nBeatmapID:42\nBeatmapSetID:7\n"
+        + "[Difficulty]\nHPDrainRate:5\nCircleSize:4\nOverallDifficulty:6\nApproachRate:7\nSliderMultiplier:1.4\nSliderTickRate:1\n"
+        + "[Events]\n0,0,\"bg.jpg\",0,0\n2,1000,2500\n"
+        + "[TimingPoints]\n0,500,4,2,1,100,1,0\n5000,-50,4,2,1,100,0,0\n"
+        + "[HitObjects]\n100,100,1000,1,0\n";
+
+    [Fact]
+    public void ParsesOsuFilesAndResolvesOrientationAndLoops()
+    {
+        string path = Path.Combine(Path.GetTempPath(), $"osbtk-cs-{Guid.NewGuid():N}.osu");
+        File.WriteAllText(path, RichOsu);
+        try
+        {
+            Beatmap beatmap = Entry.Parsing.ParseOsuFile(path);
+            Assert.Equal(42, beatmap.Id);
+            Assert.Equal(5, beatmap.HpDrainRate);
+            Assert.Equal(new List<double> { 1000, 2500 }, beatmap.Bookmarks);
+            Assert.Single(beatmap.Breaks);
+            Assert.Equal(100, beatmap.TimingPoints[0].Volume);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
+
+        var identity = new Matrix4(
+            new List<double> { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 }
+        );
+        var camera = new Camera3dState(
+            aspectRatio: 1,
+            dofFocus: 0,
+            dofMaxBlur: 0,
+            dofRange: 0,
+            farClip: 100,
+            farFade: 100,
+            focusDistance: 1,
+            nearClip: 0,
+            nearFade: 0,
+            resolutionScale: 1,
+            viewProjection: identity
+        );
+        var context = new ProjectionContextInput(
+            camera: camera,
+            rotationXyz: new Vector3(),
+            spriteScale: new Vector2 { X = 1, Y = 1 },
+            w: 1,
+            worldScale: new Vector3 { X = 1, Y = 1, Z = 1 },
+            wvp: identity
+        );
+        var orientation = new SpriteOrientationInput(
+            new SpriteOrientationInputOneOf(
+                axis: LegacyAxisInput.UnitX,
+                mode: SpriteOrientationInputOneOf.ModeEnum.Legacy
+            )
+        );
+        ResolvedSpriteOutput resolved = Entry.Orientation.Resolve(context, orientation);
+        Assert.True(double.IsFinite(resolved.Rotation));
+        Assert.Equal(1, resolved.Scale.X, 6);
+
+        LoopDetectResult loop = Entry.Loop.Detect(
+            new LoopDetectOptions
+            {
+                Samples = new List<LoopSampleInput>
+                {
+                    new(0, 0),
+                    new(10, 0),
+                    new(20, 0),
+                    new(30, 0),
+                },
+                MinPeriod = 10,
+                MaxPeriod = 40,
+                Tolerance = 0.001,
+            }
+        );
+        Assert.NotNull(loop.Detection);
+        Assert.Equal(10, loop.Detection.Period, 6);
+    }
+
+    [Fact]
+    public void QueriesBeatmapViewsAndMapsetContext()
+    {
+        Beatmap beatmap = Entry.Parsing.ParseOsu(RichOsu);
+        Assert.Equal(6.0, Entry.BeatmapClient.DifficultyRange(5, 10, 6, 4), 6);
+        Assert.Equal(120.0, Entry.BeatmapClient.BpmAt(beatmap, 100), 6);
+        Assert.Equal(500.0, Entry.BeatmapClient.BeatDurationAt(beatmap, 100), 6);
+        Assert.Equal("Test", Entry.BeatmapClient.Info(beatmap).Title);
+        Assert.Single(Entry.BeatmapClient.HitObjects(beatmap).HitObjects);
+        Assert.Equal(2, Entry.BeatmapClient.ControlPoints(beatmap).ControlPoints.Count);
+        Assert.Single(Entry.BeatmapClient.TimingPoints(beatmap).TimingPoints);
+        Assert.True(Entry.BeatmapClient.TimingTicks(beatmap, 1000, 4, 0).Ticks.Count >= 5);
+
+        string dir = Path.Combine(Path.GetTempPath(), $"osbtk-mapset-{Guid.NewGuid():N}");
+        using Entry.Storyboarding.Runtime runtime = new();
+        try
+        {
+            LoadBeatmapResult loaded = runtime.Generator.LoadBeatmap(RichOsu);
+            Assert.Equal(1, loaded.HitObjects);
+            Assert.Equal(1, runtime.Generator.BeatmapCount());
+            Assert.Equal(1, runtime.Generator.Beatmaps().Count);
+            Assert.Equal(42, runtime.Generator.GetBeatmap("Hard").Id);
+            Assert.Single(runtime.Generator.HitObjects().HitObjects);
+            Assert.Equal(2, runtime.Generator.ControlPoints().ControlPoints.Count);
+            Assert.Single(runtime.Generator.TimingPoints().TimingPoints);
+            Assert.True(runtime.Generator.TimingTicks(1000, 4, 0).Ticks.Count >= 5);
+
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "easy.osu"), RichOsu.Replace("Version:Hard", "Version:Easy"));
+            File.WriteAllText(Path.Combine(dir, "hard.osu"), RichOsu);
+            BeatmapsResult mapset = runtime.Generator.LoadMapset(dir);
+            Assert.Equal(2, mapset.Count);
+            Assert.True(runtime.Generator.SelectBeatmap("Hard"));
+            Assert.Equal("Hard", runtime.Beatmap!.VarVersion);
+            Assert.False(runtime.Generator.SelectBeatmap("Insane"));
+        }
+        finally
+        {
+            if (Directory.Exists(dir))
+            {
+                Directory.Delete(dir, recursive: true);
+            }
+        }
+    }
+
+    [Fact]
+    public void Supports3dRotationLine3dExAndCameraHelpers()
+    {
+        var cameraInput = new Camera3dInput(
+            farClip: new List<Keyframe1> { new(0, 10) },
+            nearClip: new List<Keyframe1> { new(0, 1) },
+            position: new List<Keyframe3> { new(0, new List<double> { 0, 0, 5 }) }
+        );
+        Camera3dState state = Entry.Camera3d.StateAt(cameraInput, 0);
+        Vector4 projected = Entry.Camera3d.ToScreenSpace(
+            new Camera3dToScreenSpaceOptions
+            {
+                Camera = state,
+                Point = new Vector3(),
+                Transform = state.ViewProjection,
+            }
+        );
+        Assert.Equal(427.0, projected.X, 0);
+        Assert.Equal(240.0, projected.Y, 0);
+        double expected = (2 * 1.0) / (10 + 1 - 0.5 * (10 - 1));
+        Assert.Equal(expected, Entry.Camera3d.LinearizeZ(state, 0.5), 6);
+        Assert.Equal(1.0, Entry.Camera3d.OpacityAt(state, 5), 6);
+
+        Node3dInput extended = Entry.Line3d.CreateEx(
+            new Line3dExCreateOptions
+            {
+                TexturePath = "sb/body.png",
+                EdgeSprite = "sb/edge.png",
+                CapSprite = "sb/cap.png",
+                StartThickness = 1,
+                EndThickness = 3,
+                OrientedCaps = true,
+            }
+        );
+        Assert.Equal(Node3dKind.LineEx, extended.Kind);
+        Assert.Equal("sb/edge.png", extended.EdgeSprite);
+        Assert.Equal(3, extended.EndThickness[0].Value);
+
+        var node = new Node3dInput(
+            drawBelowParent: true,
+            rotationQuaternion: new List<Keyframe4>
+            {
+                new(0, new List<double> { 0, 0, 0, 1 }),
+            },
+            rotationX: new List<Keyframe1> { new(0, 0), new(1000, 1) },
+            sorter: SorterType.ByIndex,
+            sprite: "sb/dot.png"
+        );
+        Object3dState objectState = Entry.Object3d.StateAt(node, 500);
+        Assert.Equal(500, objectState.Time);
+        Assert.Equal(0.5, objectState.RotationXyz.X, 6);
+        Assert.Equal(0.4667, objectState.RotationBefore.X, 3);
+        Object3dState flipped = Entry.Object3d.RotationFlip(objectState, true);
+        Assert.Equal(-0.5, flipped.RotationXyz.X, 6);
+    }
+
+    [Fact]
+    public void SupportsWriterSettingsSplittingAndWriteOsb()
+    {
+        using Entry.Storyboarding.Runtime runtime = new();
+        Layer layer = runtime.Layer("Foreground");
+        Sprite sprite = layer.CreateSprite(
+            "sb/dot.png",
+            OsbOrigin.Centre,
+            new Vector2 { X = 10.26, Y = 40.74 }
+        );
+        sprite.Move(
+            Easing.None,
+            0.7,
+            100.2,
+            new Vector2 { X = 10.55, Y = 20.45 },
+            new Vector2 { X = 30.25, Y = 40.75 }
+        );
+        var settings = new ExportSettingsInput(
+            numberPrecision: 1,
+            useFloatForMove: false,
+            useFloatForTime: false
+        );
+        string written = sprite.WriteOsb(new ExportSettingsInput(
+            numberPrecision: 1,
+            useFloatForMove: false,
+            useFloatForTime: false
+        ));
+        Assert.Contains("Sprite,Foreground,Centre,\"sb/dot.png\",10.3,40.7", written);
+        Assert.Contains("M,0,0,100,11,20,30,41", written);
+
+        Client.Runtime.Sample sample = layer.CreateSample("audio/hit.wav", 50.8, 80.6);
+        string sampleText = sample.WriteOsb(
+            new SampleWriteOsbOptions
+            {
+                ExportSettings = new ExportSettingsInput(useFloatForTime: false),
+            }
+        );
+        Assert.Equal("Sample,50,Foreground,\"audio/hit.wav\",80.6\n", sampleText);
+
+        Sprite split = layer.CreateSprite("sb/split.png", OsbOrigin.Centre);
+        split.SetInitialState(new SpriteInitialStateOptions { CommandSplitThreshold = 2 });
+        for (int index = 0; index < 5; index++)
+        {
+            split.Fade(Easing.None, index * 100, (index + 1) * 100, 0, 1);
+        }
+        string splitText = split.WriteOsb();
+        Assert.Equal(
+            3,
+            splitText.Split('\n').Count(line => line.StartsWith("Sprite,"))
+        );
+
+        string exported = Entry.Optimize.ExportOsb(
+            new ExportOsbOptions
+            {
+                Text = "osu file format v14\n\n[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n",
+                ExportSettings = settings,
+            }
+        );
+        Assert.Contains("M,0,0,100,11,20,30,41", exported);
+    }
+
     private static string GoldenPath(params string[] parts)
     {
         string? directory = AppContext.BaseDirectory;

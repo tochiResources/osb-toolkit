@@ -899,7 +899,7 @@ fn sprite_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
         .osb_layer()
         .name();
     let settings = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -925,7 +925,7 @@ fn sample_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
         .osb_layer()
         .name();
     let settings = request
-        .export
+        .export_settings
         .as_ref()
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
@@ -2597,7 +2597,7 @@ mod transaction_tests {
                 "op": "Sprite.writeOsb",
                 "layer": layer,
                 "sprite": 0,
-                "export": {
+                "exportSettings": {
                     "useFloatForTime": false,
                     "numberPrecision": 1
                 }
@@ -2617,7 +2617,7 @@ mod transaction_tests {
                 "op": "Sample.writeOsb",
                 "layer": layer,
                 "sample": 0,
-                "export": { "useFloatForTime": false }
+                "exportSettings": { "useFloatForTime": false }
             }),
         );
         assert_eq!(

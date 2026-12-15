@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct ExportStoryboardRequest {
     /// Optional writer/export settings.
     #[serde(
-        rename = "export",
+        rename = "exportSettings",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
     /// The storyboard model to export.
     #[serde(rename = "storyboard")]
     pub storyboard: Box<models::Storyboard>,
@@ -31,7 +31,7 @@ impl ExportStoryboardRequest {
     /// A direct `.osb` export request from a storyboard model.
     pub fn new(storyboard: models::Storyboard) -> ExportStoryboardRequest {
         ExportStoryboardRequest {
-            export: None,
+            export_settings: None,
             storyboard: Box::new(storyboard),
         }
     }

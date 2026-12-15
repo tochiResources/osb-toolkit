@@ -39,12 +39,12 @@ class Optimize:
         ...
 
     @overload
-    def export_osb(self, text: str, export: Optional[ExportSettingsInput]) -> str:
+    def export_osb(self, text: str, exportSettings: Optional[ExportSettingsInput]) -> str:
         """The exported `.osb` text
 
         Args:
             text: The `.osb` storyboard text to re-export.
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The exported `.osb` text
@@ -85,12 +85,12 @@ class Optimize:
         ...
 
     @overload
-    def export_storyboard(self, storyboard: Storyboard, export: Optional[ExportSettingsInput]) -> str:
+    def export_storyboard(self, storyboard: Storyboard, exportSettings: Optional[ExportSettingsInput]) -> str:
         """The exported `.osb` text
 
         Args:
             storyboard: The storyboard model to export.
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The exported `.osb` text
@@ -132,13 +132,13 @@ class Optimize:
         ...
 
     @overload
-    def optimize_osb(self, options: OptimizeOptionsInput, text: str, export: Optional[ExportSettingsInput]) -> OptimizeResult:
+    def optimize_osb(self, options: OptimizeOptionsInput, text: str, exportSettings: Optional[ExportSettingsInput]) -> OptimizeResult:
         """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
             text: The `.osb` storyboard text.
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The optimized `.osb` text and stats
@@ -213,13 +213,13 @@ class Optimize:
         ...
 
     @overload
-    def optimize_storyboard(self, options: OptimizeOptionsInput, storyboard: Storyboard, export: Optional[ExportSettingsInput]) -> OptimizeResult:
+    def optimize_storyboard(self, options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: Optional[ExportSettingsInput]) -> OptimizeResult:
         """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
             storyboard: The storyboard model (`Generator.storyboard` shape).
-            export: The `export` value.
+            exportSettings: The `exportSettings` value.
 
         Returns:
             The optimized `.osb` text and stats

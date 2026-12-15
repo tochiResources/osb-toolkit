@@ -53,10 +53,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class ExportOsbRequest {
-  public static final String SERIALIZED_NAME_EXPORT = "export";
-  @SerializedName(SERIALIZED_NAME_EXPORT)
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput export;
+  private ExportSettingsInput exportSettings;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -66,22 +66,22 @@ public class ExportOsbRequest {
   public ExportOsbRequest() {
   }
 
-  public ExportOsbRequest export(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public ExportOsbRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
     return this;
   }
 
   /**
    * Optional writer/export settings.
-   * @return export
+   * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExport() {
-    return export;
+  public ExportSettingsInput getExportSettings() {
+    return exportSettings;
   }
 
-  public void setExport(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
   }
 
 
@@ -114,7 +114,7 @@ public class ExportOsbRequest {
       return false;
     }
     ExportOsbRequest exportOsbRequest = (ExportOsbRequest) o;
-    return Objects.equals(this.export, exportOsbRequest.export) &&
+    return Objects.equals(this.exportSettings, exportOsbRequest.exportSettings) &&
         Objects.equals(this.text, exportOsbRequest.text);
   }
 
@@ -124,7 +124,7 @@ public class ExportOsbRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(export, text);
+    return Objects.hash(exportSettings, text);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -138,7 +138,7 @@ public class ExportOsbRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class ExportOsbRequest {\n");
-    sb.append("    export: ").append(toIndentedString(export)).append("\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    text: ").append(toIndentedString(text)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -158,7 +158,7 @@ public class ExportOsbRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("export", "text"));
+    openapiFields = new HashSet<String>(Arrays.asList("exportSettings", "text"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("text"));
@@ -192,9 +192,9 @@ public class ExportOsbRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `export`
-      if (jsonObj.get("export") != null && !jsonObj.get("export").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("export"));
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
       }
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));

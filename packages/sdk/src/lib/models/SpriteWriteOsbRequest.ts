@@ -30,7 +30,7 @@ export interface SpriteWriteOsbRequest {
     /**
      * Optional writer/export settings.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The layer handle.
      */
@@ -66,7 +66,7 @@ export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'layer': json['layer'],
         'sprite': json['sprite'],
     };
@@ -89,7 +89,7 @@ export function SpriteWriteOsbRequestToJSONTyped(value?: SpriteWriteOsbRequest |
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'layer': value['layer'],
         'sprite': value['sprite'],
     };

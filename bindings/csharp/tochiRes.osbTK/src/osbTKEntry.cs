@@ -52,6 +52,14 @@ public static partial class osb
     public static Client.Libraries.Optimize Optimize { get; } =
         new(new OptimizeAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
+    /// <summary>The 3D sprite orientation resolver.</summary>
+    public static Client.Libraries.Orientation Orientation { get; } =
+        new(new OrientationAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
+    /// <summary>The signal loop detector.</summary>
+    public static Client.Libraries.Loop Loop { get; } =
+        new(new LoopAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
+
     /// <summary>The image library: decode/encode and processing.</summary>
     public static Client.Libraries.Image Image { get; } =
         new(new ImageAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));

@@ -42,22 +42,22 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteWriteOsbRequest" /> class.
         /// </summary>
-        /// <param name="export">Optional writer/export settings..</param>
+        /// <param name="exportSettings">Optional writer/export settings..</param>
         /// <param name="layer">The layer handle. (required).</param>
         /// <param name="sprite">The sprite handle. (required).</param>
-        public SpriteWriteOsbRequest(ExportSettingsInput export = default, int layer = default, int sprite = default)
+        public SpriteWriteOsbRequest(ExportSettingsInput exportSettings = default, int layer = default, int sprite = default)
         {
             this.Layer = layer;
             this.Sprite = sprite;
-            this.Export = export;
+            this.ExportSettings = exportSettings;
         }
 
         /// <summary>
         /// Optional writer/export settings.
         /// </summary>
         /// <value>Optional writer/export settings.</value>
-        [DataMember(Name = "export", EmitDefaultValue = true)]
-        public ExportSettingsInput Export { get; set; }
+        [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
+        public ExportSettingsInput ExportSettings { get; set; }
 
         /// <summary>
         /// The layer handle.
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SpriteWriteOsbRequest {\n");
-            sb.Append("  Export: ").Append(Export).Append("\n");
+            sb.Append("  ExportSettings: ").Append(ExportSettings).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("}\n");

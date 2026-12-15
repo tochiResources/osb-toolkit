@@ -12602,7 +12602,7 @@
           "text"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -12612,7 +12612,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "text": {
             "type": "string",
@@ -12696,7 +12696,7 @@
           "storyboard"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -12706,7 +12706,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "storyboard": {
             "$ref": "#/components/schemas/Storyboard",
@@ -16425,7 +16425,7 @@
           "options"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -16435,7 +16435,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -16541,7 +16541,7 @@
           "options"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -16551,7 +16551,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -17363,7 +17363,7 @@
           "sample"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -17373,7 +17373,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "layer": {
             "type": "integer",
@@ -19314,7 +19314,7 @@
           "sprite"
         ],
         "properties": {
-          "export": {
+          "exportSettings": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/ExportSettingsInput",
@@ -19324,7 +19324,7 @@
                 "type": "null"
               }
             ],
-            "description": "The `export` value."
+            "description": "The `exportSettings` value."
           },
           "layer": {
             "type": "integer",

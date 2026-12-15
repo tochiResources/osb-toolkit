@@ -37,7 +37,7 @@ export interface ExportStoryboardRequest {
     /**
      * Optional writer/export settings.
      */
-    _export?: ExportSettingsInput | null;
+    exportSettings?: ExportSettingsInput | null;
     /**
      * The storyboard model to export.
      */
@@ -68,7 +68,7 @@ export function ExportStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        '_export': json['export'] === undefined ? undefined : json['export'] === null ? null : ExportSettingsInputFromJSON(json['export']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
         'storyboard': StoryboardFromJSON(json['storyboard']),
     };
 }
@@ -90,7 +90,7 @@ export function ExportStoryboardRequestToJSONTyped(value?: ExportStoryboardReque
 
     return {
         
-        'export': ExportSettingsInputToJSON(value['_export']),
+        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
         'storyboard': StoryboardToJSON(value['storyboard']),
     };
 }

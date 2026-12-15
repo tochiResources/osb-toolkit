@@ -53,10 +53,10 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SampleWriteOsbRequest {
-  public static final String SERIALIZED_NAME_EXPORT = "export";
-  @SerializedName(SERIALIZED_NAME_EXPORT)
+  public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
+  @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput export;
+  private ExportSettingsInput exportSettings;
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
@@ -71,22 +71,22 @@ public class SampleWriteOsbRequest {
   public SampleWriteOsbRequest() {
   }
 
-  public SampleWriteOsbRequest export(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public SampleWriteOsbRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
     return this;
   }
 
   /**
    * Optional writer/export settings.
-   * @return export
+   * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExport() {
-    return export;
+  public ExportSettingsInput getExportSettings() {
+    return exportSettings;
   }
 
-  public void setExport(@javax.annotation.Nullable ExportSettingsInput export) {
-    this.export = export;
+  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+    this.exportSettings = exportSettings;
   }
 
 
@@ -140,7 +140,7 @@ public class SampleWriteOsbRequest {
       return false;
     }
     SampleWriteOsbRequest sampleWriteOsbRequest = (SampleWriteOsbRequest) o;
-    return Objects.equals(this.export, sampleWriteOsbRequest.export) &&
+    return Objects.equals(this.exportSettings, sampleWriteOsbRequest.exportSettings) &&
         Objects.equals(this.layer, sampleWriteOsbRequest.layer) &&
         Objects.equals(this.sample, sampleWriteOsbRequest.sample);
   }
@@ -151,7 +151,7 @@ public class SampleWriteOsbRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(export, layer, sample);
+    return Objects.hash(exportSettings, layer, sample);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -165,7 +165,7 @@ public class SampleWriteOsbRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SampleWriteOsbRequest {\n");
-    sb.append("    export: ").append(toIndentedString(export)).append("\n");
+    sb.append("    exportSettings: ").append(toIndentedString(exportSettings)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    sample: ").append(toIndentedString(sample)).append("\n");
     sb.append("}");
@@ -186,7 +186,7 @@ public class SampleWriteOsbRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("export", "layer", "sample"));
+    openapiFields = new HashSet<String>(Arrays.asList("exportSettings", "layer", "sample"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("layer", "sample"));
@@ -220,9 +220,9 @@ public class SampleWriteOsbRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `export`
-      if (jsonObj.get("export") != null && !jsonObj.get("export").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("export"));
+      // validate the optional field `exportSettings`
+      if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
+        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
       }
   }
 

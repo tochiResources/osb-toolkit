@@ -22,7 +22,7 @@ var _ MappedNullable = &SpriteWriteOsbRequest{}
 // SpriteWriteOsbRequest Write one sprite to its `.osb` text form with writer settings.
 type SpriteWriteOsbRequest struct {
 	// Optional writer/export settings.
-	Export NullableExportSettingsInput `json:"export,omitempty"`
+	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
 	// The layer handle.
 	Layer int32 `json:"layer"`
 	// The sprite handle.
@@ -50,47 +50,47 @@ func NewSpriteWriteOsbRequestWithDefaults() *SpriteWriteOsbRequest {
 	return &this
 }
 
-// GetExport returns the Export field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SpriteWriteOsbRequest) GetExport() ExportSettingsInput {
-	if o == nil || IsNil(o.Export.Get()) {
+// GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SpriteWriteOsbRequest) GetExportSettings() ExportSettingsInput {
+	if o == nil || IsNil(o.ExportSettings.Get()) {
 		var ret ExportSettingsInput
 		return ret
 	}
-	return *o.Export.Get()
+	return *o.ExportSettings.Get()
 }
 
-// GetExportOk returns a tuple with the Export field value if set, nil otherwise
+// GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SpriteWriteOsbRequest) GetExportOk() (*ExportSettingsInput, bool) {
+func (o *SpriteWriteOsbRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Export.Get(), o.Export.IsSet()
+	return o.ExportSettings.Get(), o.ExportSettings.IsSet()
 }
 
-// HasExport returns a boolean if a field has been set.
-func (o *SpriteWriteOsbRequest) HasExport() bool {
-	if o != nil && o.Export.IsSet() {
+// HasExportSettings returns a boolean if a field has been set.
+func (o *SpriteWriteOsbRequest) HasExportSettings() bool {
+	if o != nil && o.ExportSettings.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetExport gets a reference to the given NullableExportSettingsInput and assigns it to the Export field.
-func (o *SpriteWriteOsbRequest) SetExport(v ExportSettingsInput) {
-	o.Export.Set(&v)
+// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
+func (o *SpriteWriteOsbRequest) SetExportSettings(v ExportSettingsInput) {
+	o.ExportSettings.Set(&v)
 }
 
-// SetExportNil sets the value for Export to be an explicit nil
-func (o *SpriteWriteOsbRequest) SetExportNil() {
-	o.Export.Set(nil)
+// SetExportSettingsNil sets the value for ExportSettings to be an explicit nil
+func (o *SpriteWriteOsbRequest) SetExportSettingsNil() {
+	o.ExportSettings.Set(nil)
 }
 
-// UnsetExport ensures that no value is present for Export, not even an explicit nil
-func (o *SpriteWriteOsbRequest) UnsetExport() {
-	o.Export.Unset()
+// UnsetExportSettings ensures that no value is present for ExportSettings, not even an explicit nil
+func (o *SpriteWriteOsbRequest) UnsetExportSettings() {
+	o.ExportSettings.Unset()
 }
 
 // GetLayer returns the Layer field value
@@ -151,8 +151,8 @@ func (o SpriteWriteOsbRequest) MarshalJSON() ([]byte, error) {
 
 func (o SpriteWriteOsbRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Export.IsSet() {
-		toSerialize["export"] = o.Export.Get()
+	if o.ExportSettings.IsSet() {
+		toSerialize["exportSettings"] = o.ExportSettings.Get()
 	}
 	toSerialize["layer"] = o.Layer
 	toSerialize["sprite"] = o.Sprite

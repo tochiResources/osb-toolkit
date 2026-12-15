@@ -48,12 +48,12 @@ public final class Optimize {
      * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The exported `.osb` text
      */
-    public String exportOsb(String text, ExportSettingsInput export) throws ApiException {
-        return exportOsb(ExportOsbOptions.builder().text(text).export(export).build());
+    public String exportOsb(String text, ExportSettingsInput exportSettings) throws ApiException {
+        return exportOsb(ExportOsbOptions.builder().text(text).exportSettings(exportSettings).build());
     }
 
     /**
@@ -65,7 +65,7 @@ public final class Optimize {
      */
     public String exportOsb(ExportOsbOptions options) throws ApiException {
         return api.exportOsb(new ExportOsbRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .text(options.text)).getValue();
     }
 
@@ -84,12 +84,12 @@ public final class Optimize {
      * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The exported `.osb` text
      */
-    public String exportStoryboard(Storyboard storyboard, ExportSettingsInput export) throws ApiException {
-        return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).export(export).build());
+    public String exportStoryboard(Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
+        return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).exportSettings(exportSettings).build());
     }
 
     /**
@@ -101,7 +101,7 @@ public final class Optimize {
      */
     public String exportStoryboard(ExportStoryboardOptions options) throws ApiException {
         return api.exportStoryboard(new ExportStoryboardRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .storyboard(options.storyboard)).getValue();
     }
 
@@ -122,12 +122,12 @@ public final class Optimize {
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text, ExportSettingsInput export) throws ApiException {
-        return optimizeOsb(OptimizeOptions.builder().options(options).text(text).export(export).build());
+    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text, ExportSettingsInput exportSettings) throws ApiException {
+        return optimizeOsb(OptimizeOptions.builder().options(options).text(text).exportSettings(exportSettings).build());
     }
 
     /**
@@ -139,7 +139,7 @@ public final class Optimize {
      */
     public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options) throws ApiException {
         return api.optimizeOsb(new OptimizeRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .options(options.options)
             .text(options.text));
     }
@@ -184,12 +184,12 @@ public final class Optimize {
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param export The `export` value.
+     * @param exportSettings The `exportSettings` value.
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard, ExportSettingsInput export) throws ApiException {
-        return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).export(export).build());
+    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
+        return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).exportSettings(exportSettings).build());
     }
 
     /**
@@ -201,7 +201,7 @@ public final class Optimize {
      */
     public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
         return api.optimizeStoryboard(new OptimizeStoryboardRequest()
-            .export(options.export)
+            .exportSettings(options.exportSettings)
             .options(options.options)
             .storyboard(options.storyboard));
     }

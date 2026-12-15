@@ -47,6 +47,7 @@ impl ExportSettingsInput {
 
 /// An `.osb` optimization request.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct OptimizeRequest {
     /// The `.osb` storyboard text.
     pub text: String,
@@ -54,11 +55,12 @@ pub struct OptimizeRequest {
     pub options: OptimizeOptionsInput,
     /// Optional writer/export settings for the optimized `.osb` text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettingsInput>,
 }
 
 /// A live-model optimization/export request.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct OptimizeStoryboardRequest {
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: Storyboard,
@@ -66,27 +68,29 @@ pub struct OptimizeStoryboardRequest {
     pub options: OptimizeOptionsInput,
     /// Optional writer/export settings for the optimized `.osb` text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettingsInput>,
 }
 
 /// A direct `.osb` export request from raw text.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct ExportOsbRequest {
     /// The `.osb` storyboard text to re-export.
     pub text: String,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettingsInput>,
 }
 
 /// A direct `.osb` export request from a storyboard model.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct ExportStoryboardRequest {
     /// The storyboard model to export.
     pub storyboard: Storyboard,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettingsInput>,
 }
 
 /// The knobs controlling an optimization pass (all default to `false`/none).

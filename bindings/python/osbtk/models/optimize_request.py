@@ -29,10 +29,10 @@ class OptimizeRequest(BaseModel):
     """
     An `.osb` optimization request.
     """ # noqa: E501
-    export: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings for the optimized `.osb` text.")
+    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings for the optimized `.osb` text.", alias="exportSettings")
     options: OptimizeOptionsInput = Field(description="The optimization options.")
     text: StrictStr = Field(description="The `.osb` storyboard text.")
-    __properties: ClassVar[List[str]] = ["export", "options", "text"]
+    __properties: ClassVar[List[str]] = ["exportSettings", "options", "text"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -73,16 +73,16 @@ class OptimizeRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of export
-        if self.export:
-            _dict['export'] = self.export.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of export_settings
+        if self.export_settings:
+            _dict['exportSettings'] = self.export_settings.to_dict()
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:
             _dict['options'] = self.options.to_dict()
-        # set to None if export (nullable) is None
+        # set to None if export_settings (nullable) is None
         # and model_fields_set contains the field
-        if self.export is None and "export" in self.model_fields_set:
-            _dict['export'] = None
+        if self.export_settings is None and "export_settings" in self.model_fields_set:
+            _dict['exportSettings'] = None
 
         return _dict
 
@@ -96,7 +96,7 @@ class OptimizeRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "export": ExportSettingsInput.from_dict(obj["export"]) if obj.get("export") is not None else None,
+            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "options": OptimizeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "text": obj.get("text")
         })
