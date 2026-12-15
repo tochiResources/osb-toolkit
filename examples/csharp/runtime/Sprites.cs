@@ -17,9 +17,9 @@ public static class Sprites
     {
         Storyboarding.CreateStoryboard(
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
-            runtime =>
+            sb =>
             {
-                tochiRes.osbTK.Client.Runtime.Layer foreground = runtime.Layer("Foreground");
+                tochiRes.osbTK.Client.Runtime.Layer foreground = sb.Layer("Foreground");
                 Sprite sprite = foreground.CreateSprite(
                     "sb/dot.png",
                     OsbOrigin.Centre,

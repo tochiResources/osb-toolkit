@@ -3,18 +3,18 @@
 //! A [`Generator`] exposes the
 //! API effect scripts use (`GetLayer`, `CreateSprite`, `CreateAnimation`,
 //! `CreateSample`, `GetBeatmap`, `GetFft`, timing/control points, `Random`) over
-//! the [`Runtime`], and [`Generate`] is the effect entry point.
+//! the [`OsbRuntime`], and [`Generate`] is the effect entry point.
 
 use crate::error::Error;
 use crate::models::{
     Beatmap, ControlPoint, FftResult, Handle, LayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
     Vector2,
 };
-use crate::runtime::Runtime;
+use crate::runtime::OsbRuntime;
 
 /// An effect-script storyboard generator.
 pub struct Generator {
-    runtime: Runtime,
+    sb: OsbRuntime,
     width: f64,
     height: f64,
 }
@@ -23,7 +23,7 @@ impl Generator {
     /// Creates a generator for a storyboard of the given resolution.
     pub fn new(width: f64, height: f64) -> Self {
         Generator {
-            runtime: Runtime::new(width as f32, height as f32),
+            sb: OsbRuntime::new(width as f32, height as f32),
             width,
             height,
         }
@@ -41,7 +41,7 @@ impl Generator {
 
     /// `GetLayer`: a layer handle by name (created on first use).
     pub fn get_layer(&mut self, name: &str) -> Result<LayerHandle, Error> {
-        self.runtime.layer_handle(name)
+        self.sb.layer_handle(name)
     }
 
     /// `GetLayer` with an optional osu! layer assignment for first-use creation.
@@ -50,7 +50,7 @@ impl Generator {
         name: &str,
         osb_layer: Option<OsbLayer>,
     ) -> Result<LayerHandle, Error> {
-        self.runtime.layer_handle_with_osb_layer(name, osb_layer)
+        self.sb.layer_handle_with_osb_layer(name, osb_layer)
     }
 
     /// Creates a named layer assigned to an osu! layer, failing on duplicates.
@@ -59,7 +59,7 @@ impl Generator {
         name: &str,
         osb_layer: Option<OsbLayer>,
     ) -> Result<LayerHandle, Error> {
-        self.runtime.create_layer(name, osb_layer)
+        self.sb.create_layer(name, osb_layer)
     }
 
     /// `CreateSprite`.
@@ -69,7 +69,7 @@ impl Generator {
         path: &str,
         origin: OsbOrigin,
     ) -> Result<Handle, Error> {
-        self.runtime.create_sprite(layer, path, origin)
+        self.sb.create_sprite(layer, path, origin)
     }
 
     /// `CreateSprite` with an initial position.
@@ -80,7 +80,7 @@ impl Generator {
         origin: OsbOrigin,
         position: Vector2,
     ) -> Result<Handle, Error> {
-        self.runtime.create_sprite_at(layer, path, origin, position)
+        self.sb.create_sprite_at(layer, path, origin, position)
     }
 
     /// `CreateAnimation`.
@@ -95,7 +95,7 @@ impl Generator {
         origin: OsbOrigin,
         position: Vector2,
     ) -> Result<Handle, Error> {
-        self.runtime.create_animation(
+        self.sb.create_animation(
             layer,
             path,
             frames,
@@ -114,80 +114,80 @@ impl Generator {
         time: f64,
         volume: f64,
     ) -> Result<(), Error> {
-        self.runtime.create_sample(layer, path, time, volume)?;
+        self.sb.create_sample(layer, path, time, volume)?;
         Ok(())
     }
 
     /// `GetBeatmap`.
     pub fn get_beatmap(&mut self) -> Result<Option<Beatmap>, Error> {
-        self.runtime.beatmap()
+        self.sb.beatmap()
     }
 
     /// `GetFft`.
     pub fn get_fft(&mut self, time: f64, magnitudes: usize) -> Result<FftResult, Error> {
-        self.runtime.get_fft(time, magnitudes)
+        self.sb.get_fft(time, magnitudes)
     }
 
     /// `GetTimingPointAt`.
     pub fn get_timing_point_at(&mut self, time: f64) -> Result<ControlPoint, Error> {
-        self.runtime.timing_point_at(time)
+        self.sb.timing_point_at(time)
     }
 
     /// `GetControlPointAt`.
     pub fn get_control_point_at(&mut self, time: f64) -> Result<Option<ControlPoint>, Error> {
-        self.runtime.control_point_at(time)
+        self.sb.control_point_at(time)
     }
 
     /// `Random`.
     pub fn random(&mut self, min: f64, max: f64) -> Result<f64, Error> {
-        self.runtime.random(min, max)
+        self.sb.random(min, max)
     }
 
     /// The number of sprites on the storyboard.
     pub fn sprite_count(&mut self) -> Result<i32, Error> {
-        self.runtime.sprite_count()
+        self.sb.sprite_count()
     }
 
     /// The built storyboard model (`storyboard`), so `generate()`'s result can
     /// be read back like the runtime `Effect::generate` return value.
     pub fn storyboard(&mut self) -> Result<crate::models::Storyboard, Error> {
-        self.runtime.storyboard()
+        self.sb.storyboard()
     }
 
     /// Imports a `.osb` storyboard (`ImportOsb`).
     pub fn import_osb(&mut self, text: &str) -> Result<(), Error> {
-        self.runtime.import_osb(text)?;
+        self.sb.import_osb(text)?;
         Ok(())
     }
 
     /// `PositionAt`.
     pub fn position_at(&mut self, handle: &Handle, time: f64) -> Result<Vector2, Error> {
-        Ok(*self.runtime.sprite_state_at(handle, time)?.position)
+        Ok(*self.sb.sprite_state_at(handle, time)?.position)
     }
 
     /// `ScaleAt`.
     pub fn scale_at(&mut self, handle: &Handle, time: f64) -> Result<Vector2, Error> {
-        Ok(*self.runtime.sprite_state_at(handle, time)?.scale)
+        Ok(*self.sb.sprite_state_at(handle, time)?.scale)
     }
 
     /// `RotationAt`.
     pub fn rotation_at(&mut self, handle: &Handle, time: f64) -> Result<f64, Error> {
-        Ok(self.runtime.sprite_state_at(handle, time)?.rotation)
+        Ok(self.sb.sprite_state_at(handle, time)?.rotation)
     }
 
     /// `OpacityAt`.
     pub fn opacity_at(&mut self, handle: &Handle, time: f64) -> Result<f64, Error> {
-        Ok(self.runtime.sprite_state_at(handle, time)?.opacity)
+        Ok(self.sb.sprite_state_at(handle, time)?.opacity)
     }
 
     /// `AnchorAt`: the sprite's sampled origin offset.
     pub fn anchor_at(&mut self, handle: &Handle, time: f64) -> Result<Vector2, Error> {
-        self.runtime.anchor_at(handle, time)
+        self.sb.anchor_at(handle, time)
     }
 
-    /// The underlying [`Runtime`], for command authoring.
-    pub fn runtime(&mut self) -> &mut Runtime {
-        &mut self.runtime
+    /// The underlying [`OsbRuntime`], for command authoring.
+    pub fn sb(&mut self) -> &mut OsbRuntime {
+        &mut self.sb
     }
 
     /// `OsbSprite.GetOriginVector`.
@@ -231,7 +231,7 @@ mod tests {
         fn generate(&mut self, generator: &mut Generator) -> Result<(), Error> {
             let handle = generator.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
             generator
-                .runtime()
+                .sb()
                 .fade(&handle, 0.0, 100.0, 0.0, 1.0, Easing::None)?;
             Ok(())
         }
@@ -264,7 +264,7 @@ mod tests {
             .create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)
             .unwrap();
         generator
-            .runtime()
+            .sb()
             .anchor(
                 &handle,
                 0.0,

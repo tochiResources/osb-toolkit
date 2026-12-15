@@ -37,30 +37,30 @@ public final class Beatmaps {
 
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                    runtime -> {
-                        LoadBeatmapResult loaded = runtime.generator().loadBeatmap(Examples.OSU);
+                    sb -> {
+                        LoadBeatmapResult loaded = sb.generator().loadBeatmap(Examples.OSU);
                         Object loadedFile =
                                 Examples.attempt(
                                         "Generator.loadBeatmapFile",
-                                        () -> runtime.generator().loadBeatmapFile(osuPath.toString()));
-                        double beatmapCount = runtime.generator().beatmapCount();
-                        BeatmapsResult beatmaps = runtime.generator().beatmaps();
-                        boolean selected = runtime.generator().selectBeatmap("Normal");
-                        Beatmap beatmap = runtime.generator().getBeatmap("Normal");
-                        Beatmap activeBeatmap = runtime.generator().beatmap();
-                        HitObjectsResult hitObjects = runtime.generator().hitObjects();
-                        ControlPointsResult controlPoints = runtime.generator().controlPoints();
-                        TimingPointsResult timingPoints = runtime.generator().timingPoints();
+                                        () -> sb.generator().loadBeatmapFile(osuPath.toString()));
+                        double beatmapCount = sb.generator().beatmapCount();
+                        BeatmapsResult beatmaps = sb.generator().beatmaps();
+                        boolean selected = sb.generator().selectBeatmap("Normal");
+                        Beatmap beatmap = sb.generator().getBeatmap("Normal");
+                        Beatmap activeBeatmap = sb.generator().beatmap();
+                        HitObjectsResult hitObjects = sb.generator().hitObjects();
+                        ControlPointsResult controlPoints = sb.generator().controlPoints();
+                        TimingPointsResult timingPoints = sb.generator().timingPoints();
                         TimingTicksResult timingTicks =
-                                runtime.generator()
+                                sb.generator()
                                         .timingTicks(
                                                 TimingTickSpanOptions.builder()
                                                         .startTime(0.0)
                                                         .endTime(2000.0)
                                                         .snapDivisor(4)
                                                         .build());
-                        ControlPoint timingPointAt = runtime.generator().timingPointAt(1000.0);
-                        ControlPoint controlPointAt = runtime.generator().controlPointAt(1000.0);
+                        ControlPoint timingPointAt = sb.generator().timingPointAt(1000.0);
+                        ControlPoint controlPointAt = sb.generator().controlPointAt(1000.0);
 
                         ApiClient client = Examples.statelessClient();
                         var beatmapClient =

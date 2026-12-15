@@ -24,7 +24,7 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
 		client, err := clientkit.New()
 		if err != nil {
@@ -37,7 +37,7 @@ func main() {
 			}
 		}
 
-		background, err := rt.Layer("Background")
+		background, err := sb.Layer("Background")
 		if err != nil {
 			panic(err)
 		}
@@ -65,7 +65,7 @@ func main() {
 			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
 
-		foreground, err := rt.Layer("Foreground")
+		foreground, err := sb.Layer("Foreground")
 		if err != nil {
 			panic(err)
 		}
@@ -144,7 +144,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		particleRuntime := rt.Sprite(particleInfo.Layer, particleInfo.Sprite)
+		particleRuntime := sb.Sprite(particleInfo.Layer, particleInfo.Sprite)
 		command(particleRuntime, options.CommandOptions{
 			Kind: "move", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_OUT_EXPO,
 			StartValue: shared.Ptr(shared.VectorCommandValue(160, 320)),
@@ -166,7 +166,7 @@ func main() {
 			panic(err)
 		}
 
-		group, err := rt.Layer("Group")
+		group, err := sb.Layer("Group")
 		if err != nil {
 			panic(err)
 		}
@@ -208,11 +208,11 @@ func main() {
 			CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 		})
 
-		storyboard, _, err := rt.Generator.Storyboard(ctx)
+		storyboard, _, err := sb.Generator.Storyboard(ctx)
 		if err != nil {
 			panic(err)
 		}
-		spriteCount, _, err := rt.Generator.SpriteCount(ctx)
+		spriteCount, _, err := sb.Generator.SpriteCount(ctx)
 		if err != nil {
 			panic(err)
 		}
@@ -243,11 +243,11 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		loaded, _, err := rt.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}
-		beatmapCount, _, err := rt.Generator.BeatmapCount(ctx)
+		beatmapCount, _, err := sb.Generator.BeatmapCount(ctx)
 		if err != nil {
 			panic(err)
 		}

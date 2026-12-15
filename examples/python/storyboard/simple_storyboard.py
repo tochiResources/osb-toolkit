@@ -15,9 +15,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, create_temp_root, remove_tree, runtime_layer, write_text
+from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
 
-from osbtk import Runtime, StoryboardOptions, create_storyboard, osb
+from osbtk import OsbRuntime, StoryboardOptions, create_storyboard, osb
 from osbtk.client.options import (
     CommandOptions,
     CreateAnimationOptions,
@@ -32,8 +32,8 @@ from osbtk.client.options import (
 from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
 
 
-def author(runtime: Runtime) -> None:
-    background = runtime_layer(runtime, "Background")
+def author(sb: OsbRuntime) -> None:
+    background = sb_layer(sb, "Background")
     backdrop = background.create_sprite(
         CreateSpriteOptions(
             path="sb/bg.png",
@@ -51,7 +51,7 @@ def author(runtime: Runtime) -> None:
         {"x": 320, "y": 235},
     )
 
-    foreground = runtime_layer(runtime, "Foreground")
+    foreground = sb_layer(sb, "Foreground")
     title = foreground.create_sprite(
         CreateSpriteOptions(
             path="sb/title.png",
@@ -99,7 +99,7 @@ def author(runtime: Runtime) -> None:
     )
 
     # A nested group with a transform, reversed depth and custom indices.
-    group = runtime_layer(runtime, "Group")
+    group = sb_layer(sb, "Group")
     child = group.create_group()
     child.rotate(Easing.NONE, 0, 1500, 0.0, 0.35)
     child.fade(Easing.OUTQUAD, 0, 1500, 1.0, 0.8)
@@ -130,12 +130,12 @@ def main() -> None:
     root = create_temp_root("simple-storyboard")
     try:
 
-        def run(runtime: Runtime) -> None:
-            author(runtime)
+        def run(sb: OsbRuntime) -> None:
+            author(sb)
 
             # Inspect the live model and handles.
-            storyboard = runtime.generator.storyboard()
-            sprite_count = runtime.generator.sprite_count()
+            storyboard = sb.generator.storyboard()
+            sprite_count = sb.generator.sprite_count()
             report = osb.diagnostics.diagnose_storyboard(
                 DiagnoseStoryboardOptions(storyboard=storyboard)
             )
@@ -155,8 +155,8 @@ def main() -> None:
             # Round-trip `.osu` text through the parser/exporter, and load it
             # into the live generator context.
             beatmap = osb.parsing.parse_osu(TextOptions(text=OSU))
-            loaded = runtime.generator.load_beatmap(TextOptions(text=OSU))
-            beatmap_count = runtime.generator.beatmap_count()
+            loaded = sb.generator.load_beatmap(TextOptions(text=OSU))
+            beatmap_count = sb.generator.beatmap_count()
 
             # Write the generated `.osb` with the standard library (the Python
             # SDK does not expose an IO facade).

@@ -59,7 +59,7 @@ from osbtk.facade import Group, Layer, Sprite
 
 __all__ = [
     "osb",
-    "Runtime",
+    "OsbRuntime",
     "StoryboardOptions",
     "create_storyboard",
     "Generator",
@@ -107,14 +107,14 @@ class _Osb:
 osb = _Osb()
 
 
-class Runtime:
+class OsbRuntime:
     """A live storyboard runtime bound to a native handle."""
 
     def __init__(self, width: float = 640, height: float = 480) -> None:
-        from osbtk._native import Runtime as _NativeRuntime
+        from osbtk._native import OsbRuntime as _NativeOsbRuntime
 
         self._closed = False
-        self._native = _NativeRuntime(width, height)
+        self._native = _NativeOsbRuntime(width, height)
         self.bridge = lambda request: self._native.exec(json.dumps(request))
         client = ApiClient()
         client.rest_client = BridgeRestClient(self._native.exec)
@@ -155,7 +155,7 @@ class Runtime:
             raise RuntimeError(response["error"])
         return response
 
-    def __enter__(self) -> "Runtime":
+    def __enter__(self) -> "OsbRuntime":
         return self
 
     def __exit__(self, *_: object) -> None:
@@ -174,8 +174,8 @@ class StoryboardOptions:
 
 
 def create_storyboard(
-    callback_or_options: Callable[[Runtime], Any] | StoryboardOptions,
-    callback: Callable[[Runtime], Any] | None = None,
+    callback_or_options: Callable[[OsbRuntime], Any] | StoryboardOptions,
+    callback: Callable[[OsbRuntime], Any] | None = None,
 ) -> Any:
     """Creates a runtime, runs a callback with it and always closes it.
 
@@ -195,11 +195,11 @@ def create_storyboard(
     if not callable(body):
         raise TypeError("create_storyboard requires a callback function")
 
-    runtime = Runtime(options.width, options.height)
+    sb = OsbRuntime(options.width, options.height)
     try:
-        result = body(runtime)
+        result = body(sb)
     except BaseException:
-        runtime.close()
+        sb.close()
         raise
     if inspect.isawaitable(result):
 
@@ -207,10 +207,10 @@ def create_storyboard(
             try:
                 return await result
             finally:
-                runtime.close()
+                sb.close()
 
         return await_result()
-    runtime.close()
+    sb.close()
     return result
 
 
@@ -219,10 +219,10 @@ class Generator:
     Subclass it and override ``generate()``."""
 
     def __init__(self, width: float = 640.0, height: float = 480.0) -> None:
-        self.runtime = Runtime(width, height)
+        self.sb = OsbRuntime(width, height)
 
     def create_sprite(self, layer: str, path: str, origin: str = "Centre") -> Any:
-        return self.runtime.layer.create_sprite(
+        return self.sb.layer.create_sprite(
             CreateSpriteRequest(layer=layer, path=path, origin=origin)
         )
 
@@ -233,10 +233,10 @@ class Generator:
         layer. Existing layers keep their current assignment.
         """
         if osb_layer is None:
-            handle = self.runtime.generator.layer_handle(name)
+            handle = self.sb.generator.layer_handle(name)
         else:
-            handle = self.runtime.generator.layer_handle(name, osb_layer)
-        return Layer(self.runtime.bridge, name, handle)
+            handle = self.sb.generator.layer_handle(name, osb_layer)
+        return Layer(self.sb.bridge, name, handle)
 
     def create_layer(self, name: str, osb_layer: Any = None) -> Layer:
         """Creates a new layer assigned to an osu! layer.
@@ -244,44 +244,44 @@ class Generator:
         Raises when a layer with the same name already exists.
         """
         if osb_layer is None:
-            handle = self.runtime.generator.create_layer(name)
+            handle = self.sb.generator.create_layer(name)
         else:
-            handle = self.runtime.generator.create_layer(name, osb_layer)
-        return Layer(self.runtime.bridge, name, handle)
+            handle = self.sb.generator.create_layer(name, osb_layer)
+        return Layer(self.sb.bridge, name, handle)
 
     def create_group(self, parent: int) -> Group:
         """Creates an anonymous group nested in the given parent handle."""
-        response = self.runtime.bridge(
+        response = self.sb.bridge(
             {"op": "Generator.createGroup", "parent": {"layer": parent}}
         )
-        return Group(self.runtime.bridge, "", response["layer"])
+        return Group(self.sb.bridge, "", response["layer"])
 
     def create_animation(self, request: Any) -> Any:
-        return self.runtime.layer.create_animation(request)
+        return self.sb.layer.create_animation(request)
 
     def create_sample(self, layer: str, path: str, time: float, volume: float) -> Any:
-        return self.runtime.layer.create_sample(
+        return self.sb.layer.create_sample(
             CreateSampleRequest(layer=layer, path=path, time=time, volume=volume)
         )
 
     def get_beatmap(self) -> Any:
-        return self.runtime.generator.beatmap()
+        return self.sb.generator.beatmap()
 
     def get_fft(self, time: float, magnitudes: int) -> Any:
-        return self.runtime.audio.get_fft(time, magnitudes)
+        return self.sb.audio.get_fft(time, magnitudes)
 
     def get_timing_point_at(self, time: float) -> Any:
-        return self.runtime.generator.timing_point_at(time)
+        return self.sb.generator.timing_point_at(time)
 
     def sprite_count(self) -> int:
-        return self.runtime.generator.sprite_count()
+        return self.sb.generator.sprite_count()
 
     def storyboard(self) -> Any:
         """The built storyboard model, so ``generate()``'s result can be read back."""
-        return self.runtime.generator.storyboard()
+        return self.sb.generator.storyboard()
 
     def close(self) -> None:
-        self.runtime.close()
+        self.sb.close()
 
     def generate(self) -> None:
         raise NotImplementedError

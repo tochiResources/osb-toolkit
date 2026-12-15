@@ -18,9 +18,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
-		foreground, err := rt.Layer("Foreground")
+		foreground, err := sb.Layer("Foreground")
 		if err != nil {
 			panic(err)
 		}
@@ -51,7 +51,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		animationSprite := rt.Sprite(animationInfo.Layer, animationInfo.Sprite)
+		animationSprite := sb.Sprite(animationInfo.Layer, animationInfo.Sprite)
 		if _, err := animationSprite.Command(ctx, options.CommandOptions{
 			Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_NONE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),

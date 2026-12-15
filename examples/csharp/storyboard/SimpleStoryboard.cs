@@ -25,13 +25,13 @@ public static class SimpleStoryboard
     {
         Storyboarding.CreateStoryboard(
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
-            runtime =>
+            sb =>
             {
-                SimpleEffect.Generate(runtime);
+                SimpleEffect.Generate(sb);
 
                 // Inspect the live model and helper-created handles.
-                StoryboardModel storyboard = runtime.Storyboard;
-                int spriteCount = runtime.SpriteCount;
+                StoryboardModel storyboard = sb.Storyboard;
+                int spriteCount = sb.SpriteCount;
                 DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
 
                 // Lossless `.osb` export from the live model.
@@ -51,8 +51,8 @@ public static class SimpleStoryboard
                 // Round-trip `.osu` text through the parser/exporter, and load it
                 // into the live generator context.
                 Beatmap beatmap = Parsing.ParseOsu(ExampleHelpers.Osu);
-                LoadBeatmapResult loaded = runtime.Generator.LoadBeatmap(ExampleHelpers.Osu);
-                double beatmapCount = runtime.Generator.BeatmapCount();
+                LoadBeatmapResult loaded = sb.Generator.LoadBeatmap(ExampleHelpers.Osu);
+                double beatmapCount = sb.Generator.BeatmapCount();
 
                 // Write the generated `.osb` with the host filesystem.
                 string outputPath = Path.Combine(
@@ -86,9 +86,9 @@ public static class SimpleStoryboard
 
     private static class SimpleEffect
     {
-        public static void Generate(Storyboarding.Runtime runtime)
+        public static void Generate(Storyboarding.OsbRuntime sb)
         {
-            Layer background = runtime.Layer("Background");
+            Layer background = sb.Layer("Background");
             Sprite backdrop = background.CreateSprite(
                 "sb/bg.png",
                 OsbOrigin.Centre,
@@ -104,7 +104,7 @@ public static class SimpleStoryboard
                 new Vector2(320, 235)
             );
 
-            Layer foreground = runtime.Layer("Foreground");
+            Layer foreground = sb.Layer("Foreground");
             Sprite title = foreground.CreateSprite(
                 "sb/title.png",
                 OsbOrigin.Centre,
@@ -152,7 +152,7 @@ public static class SimpleStoryboard
             foreground.CreateSample("audio/hit.wav", 2500, 80);
 
             // A nested group with a transform, reversed depth and custom indices.
-            Layer group = runtime.Layer("Group");
+            Layer group = sb.Layer("Group");
             Group child = group.CreateGroup();
             child.Rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
             child.Fade(Easing.OutQuad, 0, 1500, 1, 0.8);

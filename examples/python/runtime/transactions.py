@@ -11,34 +11,34 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import runtime_layer
+from shared.helpers import sb_layer
 
-from osbtk import Runtime, StoryboardOptions, create_storyboard
+from osbtk import OsbRuntime, StoryboardOptions, create_storyboard
 from osbtk.client.options import CreateSpriteOptions
 from osbtk.models import OsbOrigin
 
 
 def main() -> None:
 
-    def author(runtime: Runtime) -> None:
-        foreground = runtime_layer(runtime, "Foreground")
+    def author(sb: OsbRuntime) -> None:
+        foreground = sb_layer(sb, "Foreground")
 
-        runtime.begin_transaction()
+        sb.begin_transaction()
         foreground.create_sprite(
             CreateSpriteOptions(path="sb/temporary.png", origin=OsbOrigin.CENTRE)
         )
-        rolled_back = runtime.rollback_transaction()
+        rolled_back = sb.rollback_transaction()
 
-        runtime.begin_transaction()
+        sb.begin_transaction()
         foreground.create_sprite(
             CreateSpriteOptions(path="sb/committed.png", origin=OsbOrigin.CENTRE)
         )
-        committed = runtime.commit_transaction()
+        committed = sb.commit_transaction()
 
-        runtime.generator.begin_transaction()
-        generator_rolled_back = runtime.generator.rollback_transaction()
-        runtime.generator.begin_transaction()
-        generator_committed = runtime.generator.commit_transaction()
+        sb.generator.begin_transaction()
+        generator_rolled_back = sb.generator.rollback_transaction()
+        sb.generator.begin_transaction()
+        generator_committed = sb.generator.commit_transaction()
 
         print(
             {

@@ -15,11 +15,11 @@ use osb_sdk::models::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
         let layer_id;
         let animation_id;
         {
-            let mut layer = runtime.layer("Foreground")?;
+            let mut layer = sb.layer("Foreground")?;
             layer_id = layer.handle().layer;
             let animation = layer.create_animation(
                 "sb/frame.png",
@@ -32,64 +32,64 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             animation_id = animation.sprite;
         }
 
-        let animation_info: SpriteInfo = runtime.exec(json!({
+        let animation_info: SpriteInfo = sb.exec(json!({
             "op": "Animation.info",
             "layer": layer_id,
             "sprite": animation_id,
         }))?;
-        let animation_end: ScalarResult = runtime.exec(json!({
+        let animation_end: ScalarResult = sb.exec(json!({
             "op": "Animation.endTime",
             "layer": layer_id,
             "sprite": animation_id,
         }))?;
-        let animation_frame: FrameIndexResult = runtime.exec(json!({
+        let animation_frame: FrameIndexResult = sb.exec(json!({
             "op": "Animation.frameAt",
             "layer": layer_id,
             "sprite": animation_id,
             "time": 100.0,
         }))?;
-        let loop_duration: ScalarResult = runtime.exec(json!({
+        let loop_duration: ScalarResult = sb.exec(json!({
             "op": "Animation.loopDuration",
             "layer": layer_id,
             "sprite": animation_id,
         }))?;
-        let texture_path: StringResult = runtime.exec(json!({
+        let texture_path: StringResult = sb.exec(json!({
             "op": "Animation.texturePathAt",
             "layer": layer_id,
             "sprite": animation_id,
             "time": 100.0,
         }))?;
 
-        let _sample: SampleHandle = runtime.exec(json!({
+        let _sample: SampleHandle = sb.exec(json!({
             "op": "Layer.createSample",
             "layer": "Foreground",
             "path": "audio/hit.wav",
             "time": 500.0,
             "volume": 80.0,
         }))?;
-        let samples: SamplesResult = runtime.exec(json!({
+        let samples: SamplesResult = sb.exec(json!({
             "op": "Layer.samples",
             "layer": layer_id,
         }))?;
         let first_sample = samples.samples.first().ok_or("layer has no samples")?;
-        let sample_info: SampleInfo = runtime.exec(json!({
+        let sample_info: SampleInfo = sb.exec(json!({
             "op": "Sample.info",
             "layer": first_sample.layer,
             "sample": first_sample.sample,
         }))?;
-        let _: OkResult = runtime.exec(json!({
+        let _: OkResult = sb.exec(json!({
             "op": "Sample.setExclude",
             "layer": first_sample.layer,
             "sample": first_sample.sample,
             "exclude": false,
         }))?;
-        let sample_line: StringResult = runtime.exec(json!({
+        let sample_line: StringResult = sb.exec(json!({
             "op": "Sample.writeOsb",
             "layer": first_sample.layer,
             "sample": first_sample.sample,
             "exportSettings": { "numberPrecision": 2 },
         }))?;
-        let _second_sample: SampleHandle = runtime.exec(json!({
+        let _second_sample: SampleHandle = sb.exec(json!({
             "op": "Layer.createSample",
             "layer": "Foreground",
             "path": "audio/hit.wav",

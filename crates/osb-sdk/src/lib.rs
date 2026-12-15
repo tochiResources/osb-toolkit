@@ -1,7 +1,7 @@
 //! Generated Rust SDK over the osbTK native bridge ().
 //!
 //! The models in [`models`] are generated from the OpenAPI contract in
-//! `crates/osb-api`; [`Client`] and [`Runtime`] drive them through the one
+//! `crates/osb-api`; [`Client`] and [`OsbRuntime`] drive them through the one
 //! canonical engine (`crates/osb-native`), so a Rust consumer gets the same typed
 //! surface as the C#, TypeScript, Python, C++, Go and Java SDKs. This crate is a
 //! consumer of the runtime, distinct from the `osb-runtime`/`osb-native`
@@ -29,7 +29,7 @@ pub use libraries::{
     storyboarding3d,
 };
 pub use runtime::{
-    create_storyboard, create_storyboard_with, Group, Runtime, StoryboardOptions, Transaction,
+    create_storyboard, create_storyboard_with, Group, OsbRuntime, StoryboardOptions, Transaction,
 };
 
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks

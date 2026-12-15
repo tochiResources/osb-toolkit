@@ -602,7 +602,7 @@ function emitGoClientkit(contract: Contract): void {
 // bridge. The root osbtk package cannot import its own client subpackages (they
 // import the generated models from the root), so this subpackage is the
 // composed OsbClient surface: one Client for the stateless libraries and one
-// Runtime that resolves handle-bound Layer/Sprite values.
+// OsbRuntime that resolves handle-bound Layer/Sprite values.
 package clientkit
 
 import (
@@ -631,14 +631,14 @@ type StoryboardOptions = osbtk.StoryboardOptions
 
 // CreateStoryboard creates a runtime, runs callback with it and always closes
 // the runtime afterwards, including when callback returns an error or panics.
-func CreateStoryboard(callback func(*Runtime) error) error {
+func CreateStoryboard(callback func(*OsbRuntime) error) error {
 	return CreateStoryboardWithOptions(StoryboardOptions{Width: 640, Height: 480}, callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
 // with it and always closes the runtime afterwards, including when callback
 // returns an error or panics.
-func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runtime) error) error {
+func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRuntime) error) error {
 	if callback == nil {
 		return errors.New("osbtk: createStoryboard requires a callback")
 	}
@@ -650,7 +650,7 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runti
 	if height == 0 {
 		height = 480
 	}
-	instance, err := NewRuntime(width, height)
+	instance, err := NewOsbRuntime(width, height)
 	if err != nil {
 		return err
 	}
@@ -658,11 +658,11 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runti
 	return callback(instance)
 }
 
-// Runtime is a live storyboard runtime with the OsbClient generator/audio clients
+// OsbRuntime is a live storyboard runtime with the OsbClient generator/audio clients
 // and helpers that bind Layer/Sprite handles.
-type Runtime struct {
-	// Runtime is the underlying native runtime.
-	*osbtk.Runtime
+type OsbRuntime struct {
+	// OsbRuntime is the underlying native runtime.
+	*osbtk.OsbRuntime
 
 ${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} OsbClient.\n\t${tag} *osbClientRuntime.${tag}`).join('\n')}
 
@@ -673,14 +673,14 @@ ${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} OsbClient.\n\t${tag} 
 	samples    *osbtk.SampleService
 }
 
-// NewRuntime creates a runtime of the given storyboard resolution.
-func NewRuntime(width, height float64) (*Runtime, error) {
-	instance, err := osbtk.NewRuntime(width, height)
+// NewOsbRuntime creates a runtime of the given storyboard resolution.
+func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
+	instance, err := osbtk.NewOsbRuntime(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return &Runtime{
-		Runtime: instance,
+	return &OsbRuntime{
+		OsbRuntime: instance,
 ${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).join('\n')}
 		layers:     instance.Layer(),
 		groups:     instance.Group(),
@@ -691,19 +691,19 @@ ${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).
 }
 
 // Layer resolves (creating on first use) a layer by name and binds its handle.
-func (r *Runtime) Layer(name string) (*osbClientRuntime.Layer, error) {
+func (r *OsbRuntime) Layer(name string) (*osbClientRuntime.Layer, error) {
 	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name})
 }
 
 // LayerWithOsbLayer resolves (creating on first use) a layer by name with an
 // osu! layer assignment applied when the layer is created.
-func (r *Runtime) LayerWithOsbLayer(name string, osbLayer osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
+func (r *OsbRuntime) LayerWithOsbLayer(name string, osbLayer osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
 	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name, OsbLayer: &osbLayer})
 }
 
 // CreateLayer creates a new named layer assigned to an osu! layer, failing on
 // duplicate layer names.
-func (r *Runtime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
+func (r *OsbRuntime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
 	if name == "" {
 		return nil, errors.New("osbtk: layer name is required")
 	}
@@ -717,7 +717,7 @@ func (r *Runtime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClient
 	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
 }
 
-func (r *Runtime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbClientRuntime.Layer, error) {
+func (r *OsbRuntime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbClientRuntime.Layer, error) {
 	if options.Name == "" {
 		return nil, errors.New("osbtk: layer name is required")
 	}
@@ -729,12 +729,12 @@ func (r *Runtime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbCl
 }
 
 // Group binds an existing group handle.
-func (r *Runtime) Group(handle int32) *osbClientRuntime.Group {
+func (r *OsbRuntime) Group(handle int32) *osbClientRuntime.Group {
 	return osbClientRuntime.NewGroupWithServices(r.groups, r.sprites, handle, r.animations, r.samples)
 }
 
 // Sprite binds an existing layer/sprite handle pair.
-func (r *Runtime) Sprite(layer, sprite int32) *osbClientRuntime.Sprite {
+func (r *OsbRuntime) Sprite(layer, sprite int32) *osbClientRuntime.Sprite {
 	return osbClientRuntime.NewSprite(r.sprites, layer, sprite)
 }
 `;

@@ -53,7 +53,7 @@ import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
 // The runtime SDK: the osbClient generated clients plus the conveniences OpenAPI
-// cannot express (the effect `Generator`/`Runtime` lifetime scope, the typed
+// cannot express (the effect `Generator`/`OsbRuntime` lifetime scope, the typed
 // helper namespaces and the file-operations bridge). The osbClient clients are the
 // primary surface; the `interceptor` remains the only transport seam.
 export {
@@ -101,7 +101,7 @@ export type { FetchAPI } from '../lib/runtime';
 export {
   createStoryboard,
   Generator,
-  Runtime,
+  OsbRuntime,
   run,
   type StoryboardCallback,
   type StoryboardOptions,

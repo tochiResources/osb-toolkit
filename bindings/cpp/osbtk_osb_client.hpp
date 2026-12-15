@@ -4,7 +4,7 @@
 
 // osb_client high-level C++ clients: one class per contract tag with `<X>Options`
 // inputs, mirroring the generated osb_client clients in the other SDKs. The runtime
-// classes are bound to a live `Runtime`; the stateless classes wrap
+// classes are bound to a live `OsbRuntime`; the stateless classes wrap
 // `osbtk_sdk.hpp`.
 
 #include <optional>
@@ -57,11 +57,11 @@ inline Json call_library(const Library* library, const std::string& op, const st
     return call(*library, op, body);
 }
 
-inline Json call_runtime(sdk::Runtime* runtime, const std::string& op, const std::string& body) {
-    if (runtime == nullptr) {
+inline Json call_runtime(sdk::OsbRuntime* sb, const std::string& op, const std::string& body) {
+    if (sb == nullptr) {
         throw std::runtime_error("osbtk: this operation needs a runtime");
     }
-    return runtime->exec(op, body);
+    return sb->exec(op, body);
 }
 
 inline std::string merge_json(const std::string& base, const std::string& extra) {
@@ -9639,14 +9639,14 @@ public:
     /// Binds the client to a stateless library.
     explicit Audio(const Library& library) : library_(&library) {}
     /// Binds the client to a stateless library and a live runtime.
-    Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}
+    Audio(const Library& library, sdk::OsbRuntime& sb) : library_(&library), sb_(&sb) {}
 
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration() const {
-        if (runtime_ == nullptr) {
+        if (sb_ == nullptr) {
             throw std::runtime_error("osbtk: Audio.audioDuration needs a runtime");
         }
-        return runtime_->exec("Audio.audioDuration", "{}").at("audioDuration").number();
+        return sb_->exec("Audio.audioDuration", "{}").at("audioDuration").number();
     }
 
     /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
@@ -9659,24 +9659,24 @@ public:
 
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
     Json get_fft(const GetFftOptions& options) const {
-        if (runtime_ == nullptr) {
+        if (sb_ == nullptr) {
             throw std::runtime_error("osbtk: Audio.getFft needs a runtime");
         }
         std::string body = "{\"time\":" + sdk::detail::number(options.time)
             + ",\"magnitudes\":" + std::to_string(options.magnitudes)
             + ",\"cutoff\":" + sdk::detail::number(options.cutoff)
             + ",\"easing\":" + sdk::detail::quote(options.easing) + "}";
-        return runtime_->exec("Audio.getFft", body);
+        return sb_->exec("Audio.getFft", body);
     }
 
     /// Return the dominant or custom FFT frequency in hertz.
     double get_fft_frequency(const FftFrequencyOptions& options) const {
-        return detail::call_runtime(runtime_, "Audio.getFftFrequency", request_json(options)).at("value").number();
+        return detail::call_runtime(sb_, "Audio.getFftFrequency", request_json(options)).at("value").number();
     }
 
 private:
     const Library* library_;
-    sdk::Runtime* runtime_ = nullptr;
+    sdk::OsbRuntime* sb_ = nullptr;
 };
 
 /// The osb_client `Beatmap` client.
@@ -10532,95 +10532,95 @@ private:
 class Generator {
 public:
     /// Binds the generator client to a stateless library and a live runtime.
-    explicit Generator(const Library& library, sdk::Runtime& runtime)
-        : library_(&library), runtime_(&runtime) {}
+    explicit Generator(const Library& library, sdk::OsbRuntime& sb)
+        : library_(&library), sb_(&sb) {}
 
     /// Binds the generator client to a live runtime only.
-    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}
+    explicit Generator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}
 
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
     Json active_context(const GeneratorTimelineInfoOptions& options) {
-        return runtime_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
     }
 
     /// Select the active timeline at a time: the active-command timeline with the largest index.
     Json active_timeline(const GeneratorTimelineInfoOptions& options) {
-        return runtime_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
     }
 
     /// Register a project-relative path as a generator dependency for host watching.
     void add_dependency(const PathOptions& options) {
-        runtime_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
+        sb_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
     }
 
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
     Json assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
-        return runtime_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
     }
 
     /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
     Json assign_mapset(const GeneratorAssignMapsetOptions& options) {
-        return runtime_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration() {
-        return runtime_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
+        return sb_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
     }
 
     /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
     double beat_duration_at(const TimeOptions& options) {
-        return runtime_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
+        return sb_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
     }
 
     /// Return the currently selected beatmap, or null when none is loaded.
     sdk::Beatmap beatmap() {
-        return sdk::parse_beatmap_json(runtime_->exec("Generator.beatmap", "{}"));
+        return sdk::parse_beatmap_json(sb_->exec("Generator.beatmap", "{}"));
     }
 
     /// Return the number of beatmaps loaded into the generator context.
     double beatmap_count() {
-        return runtime_->exec("Generator.beatmapCount", "{}").at("value").number();
+        return sb_->exec("Generator.beatmapCount", "{}").at("value").number();
     }
 
     /// Return every beatmap loaded into the generator context.
     Json beatmaps() {
-        return runtime_->exec("Generator.beatmaps", "{}");
+        return sb_->exec("Generator.beatmaps", "{}");
     }
 
     /// Snapshot the current storyboard so later changes can be rolled back.
     void begin_transaction() {
-        runtime_->exec("Generator.beginTransaction", "{}");
+        sb_->exec("Generator.beginTransaction", "{}");
     }
 
     /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
     double bpm_at(const TimeOptions& options) {
-        return runtime_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
+        return sb_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
     }
 
     /// Accept the most recent transaction snapshot and keep its changes.
     bool commit_transaction() {
-        return runtime_->exec("Generator.commitTransaction", "{}").at("value").boolean();
+        return sb_->exec("Generator.commitTransaction", "{}").at("value").boolean();
     }
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     Json configure_context(const GeneratorContextOptions& options) {
-        return runtime_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the generator context metadata, log and tracked dependencies.
     Json context_info() {
-        return runtime_->exec("Generator.contextInfo", "{}");
+        return sb_->exec("Generator.contextInfo", "{}");
     }
 
     /// Return the control point active in the loaded beatmap at a time.
     Json control_point_at(const TimeOptions& options) {
-        return runtime_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
+        return sb_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
     /// Return all control points from the loaded beatmap.
     Json control_points() {
-        return runtime_->exec("Generator.controlPoints", "{}");
+        return sb_->exec("Generator.controlPoints", "{}");
     }
 
     /// Create a 2D or 3D camera reference value for use in a scene.
@@ -10630,12 +10630,12 @@ public:
 
     /// Create an anonymous nested child group beneath the specified parent layer or group.
     int create_group(const GeneratorGroupOptions& options) {
-        return static_cast<int>(runtime_->exec("Generator.createGroup", detail::merge_json("{}", request_json(options))).at("layer").number());
+        return static_cast<int>(sb_->exec("Generator.createGroup", detail::merge_json("{}", request_json(options))).at("layer").number());
     }
 
     /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     int create_layer(const LayerHandleOptions& options) {
-        return static_cast<int>(runtime_->exec("Generator.createLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
+        return static_cast<int>(sb_->exec("Generator.createLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
     }
 
     /// Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -10665,7 +10665,7 @@ public:
 
     /// Create a timeline context and append it to the runtime's world when one exists.
     Json create_timeline(const GeneratorTimelineCreateOptions& options) {
-        return runtime_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
     }
 
     /// Create a 3D triangle node referencing a triangle texture.
@@ -10680,7 +10680,7 @@ public:
 
     /// Build and return the storyboard model authored through the generator runtime.
     Json generate() {
-        return runtime_->exec("Generator.generate", "{}");
+        return sb_->exec("Generator.generate", "{}");
     }
 
     /// Bake a 2D or 3D scene into a storyboard model.
@@ -10690,52 +10690,52 @@ public:
 
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
     sdk::Beatmap get_beatmap(const BeatmapNameOptions& options) {
-        return sdk::parse_beatmap_json(runtime_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
+        return sdk::parse_beatmap_json(sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
     }
 
     /// Read image dimensions and metadata from an arbitrary file path.
     Json get_bitmap(const PathOptions& options) {
-        return runtime_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
     }
 
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     Json get_fft(const GetFftOptions& options) {
-        return runtime_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the dominant or custom FFT frequency for the loaded audio.
     double get_fft_frequency(const FftFrequencyOptions& options) {
-        return runtime_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
+        return sb_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
     }
 
     /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     int get_layer(const LayerHandleOptions& options) {
-        return static_cast<int>(runtime_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
+        return static_cast<int>(sb_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
     }
 
     /// Read image dimensions from a path relative to the mapset root.
     Json get_mapset_bitmap(const PathOptions& options) {
-        return runtime_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
     }
 
     /// Read image dimensions from a path relative to the project root.
     Json get_project_bitmap(const PathOptions& options) {
-        return runtime_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the hit objects from the loaded beatmap.
     Json hit_objects() {
-        return runtime_->exec("Generator.hitObjects", "{}");
+        return sb_->exec("Generator.hitObjects", "{}");
     }
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
     int import_osb(const TextOptions& options) {
-        return static_cast<int>(runtime_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
+        return static_cast<int>(sb_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
     }
 
     /// Return whether a path is registered as a generator dependency.
     bool is_watched(const PathOptions& options) {
-        return runtime_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
+        return sb_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
@@ -10743,145 +10743,145 @@ public:
         std::string body = "{\"name\":" + sdk::detail::quote(options.name);
         if (options.osb_layer) body += ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(*options.osb_layer));
         body += "}";
-        return static_cast<int>(runtime_->exec("Generator.layerHandle", body).at("layer").number());
+        return static_cast<int>(sb_->exec("Generator.layerHandle", body).at("layer").number());
     }
 
     /// Load a WAV audio file into the generator context and return its duration.
     double load_audio(const PathOptions& options) {
-        return runtime_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
+        return sb_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
     }
 
     /// Parse .osu text and make it the active beatmap.
     Json load_beatmap(const TextOptions& options) {
-        return runtime_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
+        return sb_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
     }
 
     /// Parse a .osu file and make it the active beatmap.
     Json load_beatmap_file(const PathOptions& options) {
-        return runtime_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
     }
 
     /// Load every .osu file from a mapset directory into the context.
     Json load_mapset(const PathOptions& options) {
-        return runtime_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
     }
 
     /// Append a line to the generator log.
     void log(const TextOptions& options) {
-        runtime_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
+        sb_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the accumulated generator log text.
     std::string log_text() {
-        return runtime_->exec("Generator.logText", "{}").at("value").string();
+        return sb_->exec("Generator.logText", "{}").at("value").string();
     }
 
     /// Return a deterministic random number in the requested range.
     double random(const RandomOptions& options) {
-        return runtime_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
+        return sb_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
     }
 
     /// Return a deterministic random 64-bit integer in the requested range.
     Json random_int(const RandomIntOptions& options) {
-        return runtime_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the current deterministic RNG seed.
     Json random_seed() {
-        return runtime_->exec("Generator.randomSeed", "{}");
+        return sb_->exec("Generator.randomSeed", "{}");
     }
 
     /// Read a text file relative to the mapset root.
     std::string read_mapset_file(const PathOptions& options) {
-        return runtime_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
+        return sb_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
     }
 
     /// Read a text file relative to the project root.
     std::string read_project_file(const PathOptions& options) {
-        return runtime_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
+        return sb_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
     }
 
     /// Restore the storyboard to the most recent transaction snapshot.
     bool rollback_transaction() {
-        return runtime_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
+        return sb_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
     }
 
     /// Return the scenes created in the runtime and their count.
     Json scenes() {
-        return runtime_->exec("Generator.scenes", "{}");
+        return sb_->exec("Generator.scenes", "{}");
     }
 
     /// Set the generator's deterministic RNG seed and return it.
     Json seed(const RandomSeedOptions& options) {
-        return runtime_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
     }
 
     /// Select a loaded beatmap by difficulty name and report whether it exists.
     bool select_beatmap(const BeatmapNameOptions& options) {
-        return runtime_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
+        return sb_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Switch the active .osu difficulty of a runtime timeline context by name.
     bool select_difficulty(const GeneratorSelectDifficultyOptions& options) {
-        return runtime_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
+        return sb_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Switch the active mapset of a runtime timeline context by name.
     bool select_mapset(const GeneratorSelectMapsetOptions& options) {
-        return runtime_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
+        return sb_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Select the active timeline context by index or name for generator context queries.
     bool select_timeline(const GeneratorTimelineSelectOptions& options) {
-        return runtime_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
+        return sb_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Replace the generator log text.
     void set_log(const TextOptions& options) {
-        runtime_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
+        sb_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the number of sprites in the generated storyboard.
     int sprite_count() {
-        return static_cast<int>(runtime_->exec("Generator.spriteCount", "{}").at("spriteCount").number());
+        return static_cast<int>(sb_->exec("Generator.spriteCount", "{}").at("spriteCount").number());
     }
 
     /// Return the current storyboard model built by the generator.
     Json storyboard() {
-        return runtime_->exec("Generator.storyboard", "{}");
+        return sb_->exec("Generator.storyboard", "{}");
     }
 
     /// Return the red timing point active in the loaded beatmap at a time.
     Json timing_point_at(const TimeOptions& options) {
-        return runtime_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
+        return sb_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
     /// Return the red timing points from the loaded beatmap.
     Json timing_points() {
-        return runtime_->exec("Generator.timingPoints", "{}");
+        return sb_->exec("Generator.timingPoints", "{}");
     }
 
     /// Generate timing ticks over a span using the loaded beatmap.
     Json timing_ticks(const TimingTickSpanOptions& options) {
-        return runtime_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
+        return sb_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
     }
 
     /// Return the runtime's single world, or null when no world has been created yet.
     Json world() {
-        return runtime_->exec("Generator.world", "{}");
+        return sb_->exec("Generator.world", "{}");
     }
 
 private:
     const Library* library_ = nullptr;
-    sdk::Runtime* runtime_;
+    sdk::OsbRuntime* sb_;
 };
 
 /// The osb_client `Sprite` client bound to a live runtime.
 class Sprite {
 public:
     /// Binds the sprite client to a runtime and a layer/sprite handle pair.
-    Sprite(sdk::Runtime& runtime, int layer, int sprite)
-        : runtime_(&runtime), layer_(layer), sprite_(sprite) {}
+    Sprite(sdk::OsbRuntime& sb, int layer, int sprite)
+        : sb_(&sb), layer_(layer), sprite_(sprite) {}
 
     /// The layer handle index.
     int layer() const { return layer_; }
@@ -10890,12 +10890,12 @@ public:
 
     /// Remove all commands from the sprite and report whether any were cleared.
     bool clear_all_commands(const SpriteClearOptions& options) {
-        return runtime_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Clear sprite commands matching a kind, time range or selector.
     bool clear_commands(const SpriteClearCommandsOptions& options) {
-        return runtime_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
@@ -10911,81 +10911,81 @@ public:
         if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
         if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
         body += "}";
-        runtime_->exec("Sprite.command", body);
+        sb_->exec("Sprite.command", body);
     }
 
     /// Return command counts, costs, bounds and diagnostics for the sprite.
     Json command_stats() {
-        return runtime_->exec("Sprite.commandStats", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        return sb_->exec("Sprite.commandStats", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Return the sprite's top-level commands, loop groups and trigger groups.
     Json commands() {
-        return runtime_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        return sb_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Close the most recent loop or trigger command group on the sprite.
     void end_group() {
-        runtime_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Check whether the sprite's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const SpriteBoundsOptions& options) {
-        return runtime_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Return the sprite's identifier, texture, origin and initial state.
     Json info() {
-        return runtime_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        return sb_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Return whether any sprite command is active at the requested time.
     bool is_active(const SpriteTimeOptions& options) {
-        return runtime_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Set whether the sprite is excluded from storyboard output.
     void set_exclude(const SpriteExcludeOptions& options) {
-        runtime_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+        sb_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
     }
 
     /// Update the sprite's initial texture, origin, position, transform or flags.
     Json set_initial_state(const SpriteInitialStateOptions& options) {
-        return runtime_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+        return sb_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
     }
 
     /// Set the sprite's display name.
     void set_name(const SpriteNameOptions& options) {
-        runtime_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+        sb_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
     }
 
     /// Start a loop command group on the sprite with a count and start time.
     void start_loop_group(const StartLoopGroupOptions& options) {
-        runtime_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
+        sb_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
     }
 
     /// Start a trigger command group on the sprite with a name, time span and group id.
     void start_trigger_group(const StartTriggerGroupOptions& options) {
-        runtime_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
+        sb_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
     }
 
     /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
     sdk::SpriteState state_at(const SpriteTimeOptions& options) {
-        return sdk::parse_state(runtime_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
+        return sdk::parse_state(sb_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
     }
 
     /// Return the sprite's effective command time span.
     Json time_range() {
-        return runtime_->exec("Sprite.timeRange", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        return sb_->exec("Sprite.timeRange", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Write the sprite as .osb text using optional writer settings.
     std::string write_osb(const SpriteWriteOsbOptions& options) {
-        return runtime_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+        return sb_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
     }
 
 protected:
-    sdk::Runtime* runtime_;
+    sdk::OsbRuntime* sb_;
     int layer_;
     int sprite_;
 };
@@ -10998,27 +10998,27 @@ public:
 
     /// Return the effective end time of the animation sprite in milliseconds.
     double end_time() {
-        return runtime_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+        return sb_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
     }
 
     /// Return the frame index active at the requested time.
     Json frame_at(const SpriteTimeOptions& options) {
-        return runtime_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+        return sb_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
     }
 
     /// Return the animation sprite's initial state and frame metadata.
     Json info() {
-        return runtime_->exec("Animation.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        return sb_->exec("Animation.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
     /// Return the duration of one complete animation loop in milliseconds.
     double loop_duration() {
-        return runtime_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+        return sb_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
     }
 
     /// Return the frame-numbered texture path active at the requested time.
     std::string texture_path_at(const SpriteTimeOptions& options) {
-        return runtime_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+        return sb_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
     }
 };
 
@@ -11026,8 +11026,8 @@ public:
 class Sample {
 public:
     /// Binds the sample client to a runtime and a layer/sample handle pair.
-    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)
-        : runtime_(&runtime), layer_(layer), sample_(sample) {}
+    Sample(sdk::OsbRuntime& sb, int layer = 0, int sample = 0)
+        : sb_(&sb), layer_(layer), sample_(sample) {}
 
     /// The layer handle index.
     int layer() const { return layer_; }
@@ -11036,28 +11036,28 @@ public:
 
     /// Create a sound sample on a target layer and return its handle.
     Sample create(const CreateSampleOptions& options) {
-        sdk::Json handle = runtime_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
-        return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
+        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
                       static_cast<int>(handle.at("sample").number()));
     }
 
     /// Return a sample's path, time, volume and exclusion state.
     Json info() {
-        return runtime_->exec("Sample.info", "{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}");
+        return sb_->exec("Sample.info", "{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}");
     }
 
     /// Set whether a sample is excluded from storyboard output.
     void set_exclude(const SampleExcludeOptions& options) {
-        runtime_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
+        sb_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
     }
 
     /// Write a sample as its .osb line with optional export settings.
     std::string write_osb(const SampleWriteOsbOptions& options) {
-        return runtime_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
+        return sb_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
     }
 
 private:
-    sdk::Runtime* runtime_;
+    sdk::OsbRuntime* sb_;
     int layer_;
     int sample_;
 };
@@ -11066,26 +11066,26 @@ private:
 class Group {
 public:
     /// Binds the group client to a runtime and a group handle.
-    Group(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}
+    Group(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}
 
     /// Record a depth index on the group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options) {
-        runtime_->exec("Group.addIndex", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+        sb_->exec("Group.addIndex", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
     }
 
     /// Move the group to a different standard osu! layer.
     void change_position(const GroupChangePositionOptions& options) {
-        runtime_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+        sb_->exec("Group.changePosition", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
     }
 
     /// Remove all transform commands from the group and report whether any were cleared.
     bool clear_all_commands(const GroupClearOptions& options) {
-        return runtime_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Group.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Clear group transform commands matching a kind or time range.
     bool clear_commands(const GroupClearCommandsOptions& options) {
-        return runtime_->exec("Group.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Group.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
@@ -11100,118 +11100,118 @@ public:
         if (!options.end_json.empty()) body += ",\"end\":" + options.end_json;
         if (!options.parameter.empty()) body += ",\"parameter\":" + sdk::detail::quote(options.parameter);
         body += "}";
-        runtime_->exec("Group.command", body);
+        sb_->exec("Group.command", body);
     }
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
     Json command_stats() {
-        return runtime_->exec("Group.commandStats", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.commandStats", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Return the group's transform commands, loops and triggers.
     Json commands() {
-        return runtime_->exec("Group.commands", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.commands", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Create an animation sprite inside this group and return its layer/sprite handle.
     Animation create_animation(const CreateAnimationOptions& options) {
-        sdk::Json handle = runtime_->exec("Group.createAnimation", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Group.createAnimation", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+        return Animation(*sb_, static_cast<int>(handle.at("layer").number()),
                          static_cast<int>(handle.at("sprite").number()));
     }
 
     /// Create a nested child group inside this group and return its handle.
     Group create_group() {
-        sdk::Json handle = runtime_->exec("Group.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
-        return Group(*runtime_, static_cast<int>(handle.at("layer").number()));
+        sdk::Json handle = sb_->exec("Group.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
+        return Group(*sb_, static_cast<int>(handle.at("layer").number()));
     }
 
     /// Create a sound sample inside this group and return its layer/sample handle.
     Sample create_sample(const CreateSampleOptions& options) {
-        sdk::Json handle = runtime_->exec("Group.createSample", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Group.createSample", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
                       static_cast<int>(handle.at("sample").number()));
     }
 
     /// Create a sprite inside this group and return its layer/sprite handle.
     Sprite create_sprite(const CreateSpriteOptions& options) {
-        sdk::Json handle = runtime_->exec("Group.createSprite", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
-        return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Group.createSprite", detail::merge_json("{\"layerHandle\":" + std::to_string(handle_) + "}", request_json(options)));
+        return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),
                       static_cast<int>(handle.at("sprite").number()));
     }
 
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
     int discard() {
-        return static_cast<int>(runtime_->exec("Group.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
+        return static_cast<int>(sb_->exec("Group.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
     }
 
     /// Exclude a direct child sprite of the group from output and report whether it existed.
     bool discard_sprite(int sprite) {
-        return runtime_->exec("Group.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+        return sb_->exec("Group.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
     }
 
     /// Flush zero-duration sprites from the group and return the removed count.
     int flush() {
-        return static_cast<int>(runtime_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
+        return static_cast<int>(sb_->exec("Group.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
     }
 
     /// Check whether the group's sampled bounds intersect the screen at a time.
     bool in_screen_bounds(const GroupBoundsOptions& options) {
-        return runtime_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Group.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Return the group's recorded depth indexes with their lowest and highest bounds.
     Json indexes() {
-        return runtime_->exec("Group.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Return whether any group transform command is active at the requested time.
     bool is_active(const GroupTimeOptions& options) {
-        return runtime_->exec("Group.isActive", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
+        return sb_->exec("Group.isActive", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))).at("value").boolean();
     }
 
     /// Move the group first among its siblings so it draws below them.
     void move_to_bottom() {
-        runtime_->exec("Group.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Group.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Move the group last among its siblings so it draws above them.
     void move_to_top() {
-        runtime_->exec("Group.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Group.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Set whether the group's children are emitted in reverse depth order.
     void reverse_depth(const GroupReverseDepthOptions& options) {
-        runtime_->exec("Group.reverseDepth", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+        sb_->exec("Group.reverseDepth", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
     }
 
     /// Return the sound samples directly attached to this group.
     Json samples() {
-        return runtime_->exec("Group.samples", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.samples", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
     sdk::SpriteState set_initial_state(const GroupInitialStateOptions& options) {
-        return sdk::parse_state(runtime_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
+        return sdk::parse_state(sb_->exec("Group.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
     }
 
     /// Return the sprites directly attached to this group.
     Json sprites() {
-        return runtime_->exec("Group.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Sample the group's transform state at a time.
     sdk::SpriteState state_at(const GroupTimeOptions& options) {
-        return sdk::parse_state(runtime_->exec("Group.stateAt", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
+        return sdk::parse_state(sb_->exec("Group.stateAt", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options))));
     }
 
     /// Return the group's transform command time span.
     Json time_range() {
-        return runtime_->exec("Group.timeRange", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Group.timeRange", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
 private:
-    sdk::Runtime* runtime_;
+    sdk::OsbRuntime* sb_;
     int handle_;
 };
 
@@ -11219,16 +11219,16 @@ private:
 class Layer {
 public:
     /// Binds the layer client to a runtime and a layer handle.
-    Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}
+    Layer(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}
 
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     void add_index(const GroupAddIndexOptions& options) {
-        runtime_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
+        sb_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
     }
 
     /// Move the layer or group to a different standard osu! layer.
     void change_position(const GroupChangePositionOptions& options) {
-        runtime_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
+        sb_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
     }
 
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
@@ -11242,16 +11242,16 @@ public:
             + ",\"position\":" + detail::vec(options.position);
         if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
         body += "}";
-        sdk::Json handle = runtime_->exec("Layer.createAnimation", body);
-        return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Layer.createAnimation", body);
+        return Animation(*sb_, static_cast<int>(handle.at("layer").number()),
                          static_cast<int>(handle.at("sprite").number()));
     }
 
     /// Create a nested child group under this layer or group and return its handle.
     Group create_group() {
-        sdk::Json handle = runtime_->exec("Layer.createGroup",
+        sdk::Json handle = sb_->exec("Layer.createGroup",
             "{\"layer\":" + std::to_string(handle_) + "}");
-        return Group(*runtime_, static_cast<int>(handle.at("layer").number()));
+        return Group(*sb_, static_cast<int>(handle.at("layer").number()));
     }
 
     /// Create a sound sample on a layer or group and return its layer/sample handle.
@@ -11262,8 +11262,8 @@ public:
             + ",\"volume\":" + sdk::detail::number(options.volume);
         if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
         body += "}";
-        sdk::Json handle = runtime_->exec("Layer.createSample", body);
-        return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Layer.createSample", body);
+        return Sample(*sb_, static_cast<int>(handle.at("layer").number()),
                       static_cast<int>(handle.at("sample").number()));
     }
 
@@ -11275,66 +11275,66 @@ public:
         if (options.position) body += ",\"position\":" + detail::vec(*options.position);
         if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
         body += "}";
-        sdk::Json handle = runtime_->exec("Layer.createSprite", body);
-        return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),
+        sdk::Json handle = sb_->exec("Layer.createSprite", body);
+        return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),
                       static_cast<int>(handle.at("sprite").number()));
     }
 
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     int discard() {
-        return static_cast<int>(runtime_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
+        return static_cast<int>(sb_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
     }
 
     /// Exclude a sprite from storyboard output and report whether it existed.
     bool discard_sprite(int sprite) {
-        return runtime_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
+        return sb_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
     }
 
     /// Flush zero-duration sprites from the layer or group and return the removed count.
     int flush() {
-        return static_cast<int>(runtime_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
+        return static_cast<int>(sb_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
     }
 
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
     Json indexes() {
-        return runtime_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Move the layer or group first among its siblings so it draws below them.
     void move_to_bottom() {
-        runtime_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Move the layer or group last among its siblings so it draws above them.
     void move_to_top() {
-        runtime_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Set whether the layer or group emits its children in reverse depth order.
     void reverse_depth(const GroupReverseDepthOptions& options) {
-        runtime_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
+        sb_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
     }
 
     /// Return the sound samples attached to the layer or group.
     Json samples() {
-        return runtime_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
     /// Return the sprites attached to the layer or group.
     Json sprites() {
-        return runtime_->exec("Layer.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
+        return sb_->exec("Layer.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
 private:
-    sdk::Runtime* runtime_;
+    sdk::OsbRuntime* sb_;
     int handle_;
 };
 
 /// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class Runtime {
+class OsbRuntime {
 public:
     /// Creates a live runtime with the given storyboard resolution.
-    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
+    explicit OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
@@ -11383,11 +11383,11 @@ public:
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     /// The underlying hand-written runtime.
-    sdk::Runtime& native() { return native_; }
+    sdk::OsbRuntime& native() { return native_; }
 
 private:
     const Library* library_;
-    sdk::Runtime native_;
+    sdk::OsbRuntime native_;
 };
 
 /// Creates a runtime with `options`, runs `callback` with it and destroys the
@@ -11395,16 +11395,16 @@ private:
 /// result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
-    Runtime runtime(library, options.width, options.height);
-    return callback(runtime);
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    OsbRuntime sb(library, options.width, options.height);
+    return callback(sb);
 }
 
 /// Creates a runtime, runs `callback` with it and destroys the runtime
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

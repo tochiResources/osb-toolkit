@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { bake3d, parseOsb, parseOsu, Runtime, version } from '../src/index.js';
+import { bake3d, parseOsb, parseOsu, OsbRuntime, version } from '../src/index.js';
 
 /** The corpus is also exercised by the Rust, TS, C#, C++ and Python bindings. */
 const corpusPath = fileURLToPath(
@@ -57,9 +57,9 @@ describe('@tochii/osb-toolkit-native (wasm)', () => {
   });
 
   it('drives the storyboard runtime', () => {
-    const runtime = new Runtime();
-    const handle = runtime.createSprite('Foreground', 'sb/dot.png');
-    runtime.exec({
+    const sb = new OsbRuntime();
+    const handle = sb.createSprite('Foreground', 'sb/dot.png');
+    sb.exec({
       op: 'Sprite.command',
       kind: 'move',
       layer: handle.layer,
@@ -69,13 +69,13 @@ describe('@tochii/osb-toolkit-native (wasm)', () => {
       start: { x: 0, y: 0 },
       end: { x: 100, y: 0 },
     });
-    const state = runtime.exec({
+    const state = sb.exec({
       op: 'Sprite.stateAt',
       layer: handle.layer,
       sprite: handle.sprite,
       time: 500,
     }) as { position: { x: number } };
     expect(state.position.x).toBe(50);
-    runtime.dispose();
+    sb.dispose();
   });
 });

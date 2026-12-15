@@ -14,15 +14,15 @@ import {
   OsbLoopType,
   OsbOrigin,
   Parsing,
-  type Runtime,
+  type OsbRuntime,
   createStoryboard,
   osb,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
 
-async function author(runtime: Runtime): Promise<void> {
-  const background = await runtime.layer('Background');
+async function author(sb: OsbRuntime): Promise<void> {
+  const background = await sb.layer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
@@ -31,7 +31,7 @@ async function author(runtime: Runtime): Promise<void> {
   await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
   await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
 
-  const foreground = await runtime.layer('Foreground');
+  const foreground = await sb.layer('Foreground');
   const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
     x: 320,
     y: 220,
@@ -66,7 +66,7 @@ async function author(runtime: Runtime): Promise<void> {
   await foreground.createSample('audio/hit.wav', 2500, 80);
 
   // A nested group with a transform, reversed depth and custom indices.
-  const group = await runtime.layer('Group');
+  const group = await sb.layer('Group');
   const child = await group.createGroup();
   await child.reverseDepth(true);
   await child.addIndex(3);
@@ -89,12 +89,12 @@ async function author(runtime: Runtime): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await createStoryboard(async runtime => {
-    await author(runtime);
+  await createStoryboard(async sb => {
+    await author(sb);
 
     // Inspect the live model and helper-created handles.
-    const storyboard = await runtime.generator.storyboard();
-    const spriteCount = await runtime.generator.spriteCount();
+    const storyboard = await sb.generator.storyboard();
+    const spriteCount = await sb.generator.spriteCount();
     const report = await osb.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
@@ -108,8 +108,8 @@ async function main(): Promise<void> {
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
     const beatmap = await Parsing.parseOsu({ text: OSU });
-    const loaded = await runtime.generator.loadBeatmap({ text: OSU });
-    const beatmapCount = await runtime.generator.beatmapCount();
+    const loaded = await sb.generator.loadBeatmap({ text: OSU });
+    const beatmapCount = await sb.generator.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');

@@ -367,13 +367,13 @@ fn bakes_a_typed_2d_scene() {
 
 #[test]
 fn drives_the_osb_client_runtime_clients() {
-    let mut runtime = Runtime::new(640.0, 480.0);
+    let mut sb = OsbRuntime::new(640.0, 480.0);
     {
-        let mut generator = runtime.generator();
+        let mut generator = sb.generator();
         assert_eq!(generator.sprite_count().unwrap(), 0);
     }
     {
-        let mut layer = runtime.layer("Foreground").unwrap();
+        let mut layer = sb.layer("Foreground").unwrap();
         let layer_index = layer.handle().layer;
         let sprite_index = {
             let mut sprite = layer
@@ -408,7 +408,7 @@ fn drives_the_osb_client_runtime_clients() {
         assert!(layer.discard_sprite(sprite_index).unwrap());
     }
     {
-        let mut layer = runtime.layer("Foreground").unwrap();
+        let mut layer = sb.layer("Foreground").unwrap();
         let _animation = layer
             .create_animation(CreateAnimationOptions {
                 path: "sb/anim.png".to_string(),
@@ -430,16 +430,16 @@ fn drives_the_osb_client_runtime_clients() {
             })
             .unwrap();
     }
-    let mut generator = runtime.generator();
+    let mut generator = sb.generator();
     assert_eq!(generator.sprite_count().unwrap(), 2);
     assert!(!generator.storyboard().unwrap().layers.is_empty());
 }
 
 #[test]
 fn creates_layers_with_osb_layer_and_rejects_duplicates() {
-    let mut runtime = Runtime::new(640.0, 480.0);
+    let mut sb = OsbRuntime::new(640.0, 480.0);
     let created = {
-        let mut generator = runtime.generator();
+        let mut generator = sb.generator();
         let created = generator
             .create_layer(LayerHandleOptions {
                 name: "Lyrics".to_string(),
@@ -476,11 +476,11 @@ fn creates_layers_with_osb_layer_and_rejects_duplicates() {
         created
     };
 
-    let _custom = runtime
+    let _custom = sb
         .create_layer("Custom", Some(models::OsbLayer::Background))
         .unwrap();
 
-    let storyboard = runtime.generator().storyboard().unwrap();
+    let storyboard = sb.generator().storyboard().unwrap();
     let lyrics = storyboard
         .layers
         .iter()

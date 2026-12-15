@@ -8,7 +8,7 @@ using Newtonsoft.Json.Linq;
 using tochiRes.osbTK.Client;
 
 using NativeFacade = global::tochiRes.osbTK.Native.osb;
-using NativeRuntime = global::tochiRes.osbTK.Native.Runtime;
+using NativeOsbRuntime = global::tochiRes.osbTK.Native.OsbRuntime;
 
 namespace tochiRes.osbTK;
 
@@ -21,11 +21,11 @@ namespace tochiRes.osbTK;
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
 {
-    private readonly NativeRuntime? _runtime;
+    private readonly NativeOsbRuntime? _sb;
 
-    internal osbTKTransport(NativeRuntime? runtime = null)
+    internal osbTKTransport(NativeOsbRuntime? sb = null)
     {
-        _runtime = runtime;
+        _sb = sb;
     }
 
     public ApiResponse<T> Post<T>(
@@ -130,7 +130,7 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
         string requestJson = request.ToString(Formatting.None);
 
         string responseJson =
-            _runtime is null ? NativeFacade.Exec(requestJson) : _runtime.Exec(requestJson);
+            _sb is null ? NativeFacade.Exec(requestJson) : _sb.Exec(requestJson);
 
         JToken token = JToken.Parse(responseJson);
         if (token is JObject error && error.TryGetValue("error", out JToken? message))

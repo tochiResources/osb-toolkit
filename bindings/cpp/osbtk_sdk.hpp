@@ -1642,9 +1642,9 @@ public:
 };
 
 /// A live storyboard runtime bound to a native handle.
-class Runtime {
+class OsbRuntime {
 public:
-    Runtime(const Library& library, double width = 640.0, double height = 480.0)
+    OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
         : native_(library, width, height) {}
 
     Handle create_sprite(const std::string& layer, const std::string& path, OsbOrigin origin = OsbOrigin::Centre) {
@@ -1705,7 +1705,7 @@ public:
     bool rollback_transaction() { return call("Generator.rollbackTransaction", "{}").at("value").boolean(); }
 
 private:
-    osbtk::Runtime native_;
+    osbtk::OsbRuntime native_;
 
     static std::string vec(Vector2 value) {
         return "{\"x\":" + detail::number(value.x) + ",\"y\":" + detail::number(value.y) + "}";
@@ -1742,26 +1742,26 @@ struct StoryboardOptions {
 /// result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
-    Runtime runtime(library, options.width, options.height);
-    return callback(runtime);
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    OsbRuntime sb(library, options.width, options.height);
+    return callback(sb);
 }
 
 /// Creates a runtime, runs `callback` with it and destroys the runtime
 /// afterwards, including when `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
     return create_storyboard(library, StoryboardOptions{}, std::forward<Callback>(callback));
 }
 
 /// A storyboard sprite (`OsbSprite`).
 class Sprite {
 public:
-    Sprite(Runtime& runtime, int layer, int sprite) : runtime_(&runtime), layer_(layer), sprite_(sprite) {}
+    Sprite(OsbRuntime& sb, int layer, int sprite) : sb_(&sb), layer_(layer), sprite_(sprite) {}
 
     /// The sprite's initial state and metadata.
-    Json info() { return runtime_->exec("Sprite.info", handle_json()); }
+    Json info() { return sb_->exec("Sprite.info", handle_json()); }
 
     /// `Move`.
     Sprite& move(double start_time, double end_time, Vector2 start, Vector2 end, const std::string& easing = "None") {
@@ -2006,7 +2006,7 @@ public:
                            + ",\"startTime\":" + detail::number(start_time) + ",\"endTime\":" + detail::number(end_time)
                            + ",\"easing\":" + detail::quote(easing) + ",\"start\":1,\"end\":1,\"parameter\":"
                            + detail::quote(parameter) + "}";
-        runtime_->exec("Sprite.command", body);
+        sb_->exec("Sprite.command", body);
         return *this;
     }
 
@@ -2069,14 +2069,14 @@ public:
 
     /// `StartLoopGroup`.
     Sprite& start_loop_group(double start_time, double count) {
-        runtime_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_)
+        sb_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_)
                                              + ",\"startTime\":" + detail::number(start_time) + ",\"count\":" + detail::number(count) + "}");
         return *this;
     }
 
     /// `EndGroup`.
     Sprite& end_group() {
-        runtime_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+        sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
         return *this;
     }
 
@@ -2095,13 +2095,13 @@ private:
     }
 
     Json state_at(double time) {
-        return runtime_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_)
+        return sb_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_)
                                                    + ",\"time\":" + detail::number(time) + "}");
     }
 
     Sprite& add(const std::string& kind, double start_time, double end_time, const std::string& easing,
                 const std::string& start, const std::string& end) {
-        runtime_->exec("Sprite.command", "{\"kind\":" + detail::quote(kind) + ",\"layer\":" + std::to_string(layer_)
+        sb_->exec("Sprite.command", "{\"kind\":" + detail::quote(kind) + ",\"layer\":" + std::to_string(layer_)
                                      + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + detail::number(start_time)
                                      + ",\"endTime\":" + detail::number(end_time) + ",\"easing\":" + detail::quote(easing)
                                      + ",\"start\":" + start + ",\"end\":" + end + "}");
@@ -2121,7 +2121,7 @@ private:
             + cubic_bezier_json(easing) + ",\"start\":" + start + ",\"end\":" + end;
         if (!parameter.empty()) body += ",\"parameter\":" + detail::quote(parameter);
         body += "}";
-        runtime_->exec("Sprite.command", body);
+        sb_->exec("Sprite.command", body);
         return *this;
     }
 
@@ -2134,7 +2134,7 @@ private:
                + ",\"b\":" + detail::number(value.b) + ",\"a\":" + detail::number(value.a) + "}";
     }
 
-    Runtime* runtime_;
+    OsbRuntime* sb_;
     int layer_;
     int sprite_;
 };
@@ -2142,78 +2142,78 @@ private:
 /// A storyboard layer or group container. The handle is implicit.
 class Layer {
 public:
-    Layer(Runtime& runtime, std::string name, int handle)
-        : runtime_(&runtime), name_(std::move(name)), handle_(handle) {}
+    Layer(OsbRuntime& sb, std::string name, int handle)
+        : sb_(&sb), name_(std::move(name)), handle_(handle) {}
 
     /// `CreateSprite`.
     Sprite create_sprite(const std::string& path, OsbOrigin origin = OsbOrigin::Centre) {
-        Json handle = runtime_->exec("Layer.createSprite", "{\"layerHandle\":" + std::to_string(handle_) + ",\"path\":" + detail::quote(path)
+        Json handle = sb_->exec("Layer.createSprite", "{\"layerHandle\":" + std::to_string(handle_) + ",\"path\":" + detail::quote(path)
                                                         + ",\"origin\":" + detail::quote(to_string(origin)) + "}");
-        return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
+        return Sprite(*sb_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
     }
 
     /// `CreateSample`.
     Layer& create_sample(const std::string& path, double time, double volume = 100.0) {
-        runtime_->exec("Layer.createSample", "{\"layerHandle\":" + std::to_string(handle_) + ",\"path\":" + detail::quote(path)
+        sb_->exec("Layer.createSample", "{\"layerHandle\":" + std::to_string(handle_) + ",\"path\":" + detail::quote(path)
                                           + ",\"time\":" + detail::number(time) + ",\"volume\":" + detail::number(volume) + "}");
         return *this;
     }
 
     /// `CreateGroup`: a group nested in this layer or group.
     Layer create_group() {
-        Json handle = runtime_->exec("Layer.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
-        return Layer(*runtime_, std::string(), static_cast<int>(handle.at("layer").number()));
+        Json handle = sb_->exec("Layer.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
+        return Layer(*sb_, std::string(), static_cast<int>(handle.at("layer").number()));
     }
 
     /// `ReverseDepth`.
     Layer& set_reverse_depth(bool value) {
-        runtime_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (value ? "true" : "false") + "}");
+        sb_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (value ? "true" : "false") + "}");
         return *this;
     }
 
     /// `AddIndex`.
     Layer& add_index(double index) {
-        runtime_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + detail::number(index) + "}");
+        sb_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + detail::number(index) + "}");
         return *this;
     }
 
     /// `Indexes`/`LowestIndex`/`HighestIndex`.
-    Json indexes() { return runtime_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}"); }
+    Json indexes() { return sb_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}"); }
 
     /// `ChangePosition`.
     Layer& change_position(OsbLayer layer) {
-        runtime_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + detail::quote(to_string(layer)) + "}");
+        sb_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + detail::quote(to_string(layer)) + "}");
         return *this;
     }
 
     /// `MoveToTop`.
     Layer& move_to_top() {
-        runtime_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
         return *this;
     }
 
     /// `MoveToBottom`.
     Layer& move_to_bottom() {
-        runtime_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
+        sb_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
         return *this;
     }
 
     /// `Flush`.
-    Json flush() { return runtime_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}"); }
+    Json flush() { return sb_->exec("Layer.flush", "{\"layer\":" + std::to_string(handle_) + "}"); }
 
     /// `Discard`.
-    Json discard() { return runtime_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}"); }
+    Json discard() { return sb_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}"); }
 
     /// `DiscardSprite`.
     Layer& discard_sprite(const Sprite& sprite) {
-        runtime_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite.sprite()) + "}");
+        sb_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite.sprite()) + "}");
         return *this;
     }
 
     const std::string& name() const { return name_; }
 
 private:
-    Runtime* runtime_;
+    OsbRuntime* sb_;
     std::string name_;
     int handle_;
 };
@@ -2223,11 +2223,11 @@ private:
 class Generator {
 public:
     explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
-        : runtime_(library, width, height) {}
+        : sb_(library, width, height) {}
 
     /// `CreateSprite`.
     Handle create_sprite(const std::string& layer, const std::string& path, OsbOrigin origin = OsbOrigin::Centre) {
-        return runtime_.create_sprite(layer, path, origin);
+        return sb_.create_sprite(layer, path, origin);
     }
 
     /// `GetLayer`: a layer that creates sprites/animations/samples.
@@ -2237,8 +2237,8 @@ public:
             body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
         }
         body += "}";
-        Json handle = runtime_.exec("Generator.layerHandle", body);
-        return Layer(runtime_, name, static_cast<int>(handle.at("layer").number()));
+        Json handle = sb_.exec("Generator.layerHandle", body);
+        return Layer(sb_, name, static_cast<int>(handle.at("layer").number()));
     }
 
     /// Creates a new layer assigned to an osu! layer, failing on duplicate names.
@@ -2248,23 +2248,23 @@ public:
             body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
         }
         body += "}";
-        Json handle = runtime_.exec("Generator.createLayer", body);
-        return Layer(runtime_, name, static_cast<int>(handle.at("layer").number()));
+        Json handle = sb_.exec("Generator.createLayer", body);
+        return Layer(sb_, name, static_cast<int>(handle.at("layer").number()));
     }
 
     /// `CreateSample`.
     void create_sample(const std::string& layer, const std::string& path, double time, double volume) {
-        runtime_.create_sample(layer, path, time, volume);
+        sb_.create_sample(layer, path, time, volume);
     }
 
     /// The number of sprites on the storyboard.
-    int sprite_count() { return runtime_.sprite_count(); }
+    int sprite_count() { return sb_.sprite_count(); }
 
     /// The built storyboard model (`storyboard`).
-    Json storyboard() { return runtime_.storyboard(); }
+    Json storyboard() { return sb_.storyboard(); }
 
     /// The underlying runtime (for command authoring).
-    Runtime& runtime() { return runtime_; }
+    OsbRuntime& sb() { return sb_; }
 
     /// `Generate`: build the storyboard.
     virtual void generate() = 0;
@@ -2272,7 +2272,7 @@ public:
     virtual ~Generator() = default;
 
 private:
-    Runtime runtime_;
+    OsbRuntime sb_;
 };
 
 }  // namespace osbtk::sdk

@@ -14,22 +14,22 @@ public static class Transactions
     {
         Storyboarding.CreateStoryboard(
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
-            runtime =>
+            sb =>
             {
-                tochiRes.osbTK.Client.Runtime.Layer foreground = runtime.Layer("Foreground");
+                tochiRes.osbTK.Client.Runtime.Layer foreground = sb.Layer("Foreground");
 
-                runtime.BeginTransaction();
+                sb.BeginTransaction();
                 foreground.CreateSprite("sb/temporary.png", OsbOrigin.Centre);
-                bool rolledBack = runtime.RollbackTransaction();
+                bool rolledBack = sb.RollbackTransaction();
 
-                runtime.BeginTransaction();
+                sb.BeginTransaction();
                 foreground.CreateSprite("sb/committed.png", OsbOrigin.Centre);
-                bool committed = runtime.CommitTransaction();
+                bool committed = sb.CommitTransaction();
 
-                runtime.Generator.BeginTransaction();
-                bool generatorRolledBack = runtime.Generator.RollbackTransaction();
-                runtime.Generator.BeginTransaction();
-                bool generatorCommitted = runtime.Generator.CommitTransaction();
+                sb.Generator.BeginTransaction();
+                bool generatorRolledBack = sb.Generator.RollbackTransaction();
+                sb.Generator.BeginTransaction();
+                bool generatorCommitted = sb.Generator.CommitTransaction();
 
                 ExampleHelpers.Print(
                     new { rolledBack, committed, generatorRolledBack, generatorCommitted }

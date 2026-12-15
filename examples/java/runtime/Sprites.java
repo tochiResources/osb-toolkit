@@ -34,12 +34,12 @@ public final class Sprites {
     public static void main(String[] args) throws Exception {
         osb.Storyboarding.createStoryboard(
                 StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                runtime -> {
+                sb -> {
                     Layer foreground =
                             new Layer(
-                                    runtime.layer(),
-                                    runtime.sprite(),
-                                    runtime.generator().layerHandle("Foreground"));
+                                    sb.layer(),
+                                    sb.sprite(),
+                                    sb.generator().layerHandle("Foreground"));
                     Sprite sprite =
                             foreground.createSprite(
                                     "sb/dot.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
@@ -91,7 +91,7 @@ public final class Sprites {
                     sprite.startLoopGroup(1000.0, 2.0);
                     sprite.fade(0.0, 1.0);
                     sprite.endGroup();
-                    runtime.sprite()
+                    sb.sprite()
                             .startTriggerGroup(
                                     new StartTriggerGroupRequest()
                                             .name("Passing")

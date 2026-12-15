@@ -26,64 +26,64 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
 		client, err := clientkit.New()
 		if err != nil {
 			panic(err)
 		}
 
-		loaded, _, err := rt.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}
 		loadedFile := shared.Attempt("Generator.loadBeatmapFile", func() (*osbtk.LoadBeatmapResult, error) {
-			value, _, err := rt.Generator.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
+			value, _, err := sb.Generator.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
 			return value, err
 		})
-		beatmapCount, _, err := rt.Generator.BeatmapCount(ctx)
+		beatmapCount, _, err := sb.Generator.BeatmapCount(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmaps, _, err := rt.Generator.Beatmaps(ctx)
+		beatmaps, _, err := sb.Generator.Beatmaps(ctx)
 		if err != nil {
 			panic(err)
 		}
-		selected, _, err := rt.Generator.SelectBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
+		selected, _, err := sb.Generator.SelectBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
 		if err != nil {
 			panic(err)
 		}
-		beatmap, _, err := rt.Generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
+		beatmap, _, err := sb.Generator.GetBeatmap(ctx, options.BeatmapNameOptions{Name: "Normal"})
 		if err != nil {
 			panic(err)
 		}
-		activeBeatmap, _, err := rt.Generator.Beatmap(ctx)
+		activeBeatmap, _, err := sb.Generator.Beatmap(ctx)
 		if err != nil {
 			panic(err)
 		}
-		hitObjects, _, err := rt.Generator.HitObjects(ctx)
+		hitObjects, _, err := sb.Generator.HitObjects(ctx)
 		if err != nil {
 			panic(err)
 		}
-		controlPoints, _, err := rt.Generator.ControlPoints(ctx)
+		controlPoints, _, err := sb.Generator.ControlPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		timingPoints, _, err := rt.Generator.TimingPoints(ctx)
+		timingPoints, _, err := sb.Generator.TimingPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		timingTicks, _, err := rt.Generator.TimingTicks(ctx, options.TimingTickSpanOptions{
+		timingTicks, _, err := sb.Generator.TimingTicks(ctx, options.TimingTickSpanOptions{
 			StartTime: 0, EndTime: 2000, SnapDivisor: 4,
 		})
 		if err != nil {
 			panic(err)
 		}
-		timingPointAt, _, err := rt.Generator.TimingPointAt(ctx, options.TimeOptions{Time: 1000})
+		timingPointAt, _, err := sb.Generator.TimingPointAt(ctx, options.TimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		controlPointAt, _, err := rt.Generator.ControlPointAt(ctx, options.TimeOptions{Time: 1000})
+		controlPointAt, _, err := sb.Generator.ControlPointAt(ctx, options.TimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}

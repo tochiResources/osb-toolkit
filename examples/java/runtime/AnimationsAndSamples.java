@@ -25,12 +25,12 @@ public final class AnimationsAndSamples {
     public static void main(String[] args) throws Exception {
         osb.Storyboarding.createStoryboard(
                 StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                runtime -> {
+                sb -> {
                     Layer foreground =
                             new Layer(
-                                    runtime.layer(),
-                                    runtime.sprite(),
-                                    runtime.generator().layerHandle("Foreground"));
+                                    sb.layer(),
+                                    sb.sprite(),
+                                    sb.generator().layerHandle("Foreground"));
 
                     Animation animation =
                             foreground.createAnimation(

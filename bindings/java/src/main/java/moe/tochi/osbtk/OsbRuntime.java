@@ -15,7 +15,7 @@ import okhttp3.OkHttpClient;
  * through the bridge transport; {@link #close()} releases the native runtime (a
  * {@link Cleaner} frees it as a fallback if you forget).
  */
-public final class Runtime implements AutoCloseable {
+public final class OsbRuntime implements AutoCloseable {
     private static final Cleaner CLEANER = Cleaner.create();
 
     private final Cleaner.Cleanable cleanable;
@@ -26,11 +26,11 @@ public final class Runtime implements AutoCloseable {
     private final moe.tochi.osbtk.client.runtime.Audio audio;
     private volatile boolean closed;
 
-    public Runtime() {
+    public OsbRuntime() {
         this(640, 480);
     }
 
-    public Runtime(double width, double height) {
+    public OsbRuntime(double width, double height) {
         MemorySegment handle = NativeBridge.runtimeNew(width, height);
         this.handle = handle;
         this.cleanable = CLEANER.register(this, new NativeState(handle));

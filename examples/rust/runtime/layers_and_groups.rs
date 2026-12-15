@@ -13,16 +13,16 @@ use osb_sdk::models::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-        let foreground_id = runtime.layer_handle("Foreground")?.layer;
+    let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+        let foreground_id = sb.layer_handle("Foreground")?.layer;
         let sprite_info;
         let animation_info;
 
         {
-            let mut foreground = runtime.layer("Foreground")?;
+            let mut foreground = sb.layer("Foreground")?;
             let sprite =
                 foreground.create_sprite_at("sb/dot.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
-            sprite_info = foreground.runtime().sprite_info(&sprite)?;
+            sprite_info = foreground.sb().sprite_info(&sprite)?;
             let animation = foreground.create_animation(
                 "sb/frame.png",
                 4,
@@ -32,12 +32,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 v2(100.0, 100.0),
             )?;
             foreground
-                .runtime()
+                .sb()
                 .fade(&animation, 0.0, 1000.0, 0.0, 1.0, Easing::None)?;
-            animation_info = foreground.runtime().sprite_info(&animation)?;
+            animation_info = foreground.sb().sprite_info(&animation)?;
         }
 
-        let _: SampleHandle = runtime.exec(json!({
+        let _: SampleHandle = sb.exec(json!({
             "op": "Layer.createSample",
             "layer": "Foreground",
             "path": "audio/hit.wav",
@@ -45,11 +45,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "volume": 80.0,
         }))?;
 
-        let sprites: SpritesResult = runtime.exec(json!({
+        let sprites: SpritesResult = sb.exec(json!({
             "op": "Layer.sprites",
             "layer": foreground_id,
         }))?;
-        let samples: SamplesResult = runtime.exec(json!({
+        let samples: SamplesResult = sb.exec(json!({
             "op": "Layer.samples",
             "layer": foreground_id,
         }))?;
@@ -62,7 +62,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let discarded_layer_count;
 
         {
-            let mut foreground = runtime.layer("Foreground")?;
+            let mut foreground = sb.layer("Foreground")?;
             indexes_before = foreground.indexes()?;
             foreground.move_to_top()?;
             foreground.move_to_bottom()?;
@@ -70,7 +70,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             foreground.change_position(OsbLayer::Foreground)?;
             flushed = foreground.flush()?.removed;
             let discard_target = foreground.create_sprite("sb/extra.png", OsbOrigin::Centre)?;
-            let discard_target_info = foreground.runtime().sprite_info(&discard_target)?;
+            let discard_target_info = foreground.sb().sprite_info(&discard_target)?;
             let _ = discard_target_info.texture_path;
             discarded_sprite = foreground.discard_sprite(&discard_target)?.value;
             {
@@ -86,7 +86,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 )?;
                 group_indexes = group.indexes()?;
                 let group_child = group.create_sprite("sb/group.png", OsbOrigin::Centre)?;
-                group_child_info = group.runtime().sprite_info(&group_child)?;
+                group_child_info = group.sb().sprite_info(&group_child)?;
                 discarded_layer_count = group.discard()?.layer_count;
             }
         }

@@ -13,8 +13,8 @@ import {
 } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  await createStoryboard({ width: 640, height: 480 }, async runtime => {
-    const foreground = await runtime.layer('Foreground');
+  await createStoryboard({ width: 640, height: 480 }, async sb => {
+    const foreground = await sb.layer('Foreground');
 
     const animation = await foreground.createAnimation({
       path: 'sb/frame.png',

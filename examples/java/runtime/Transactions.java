@@ -13,25 +13,25 @@ public final class Transactions {
     public static void main(String[] args) throws Exception {
         osb.Storyboarding.createStoryboard(
                 StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                runtime -> {
+                sb -> {
                     Layer foreground =
                             new Layer(
-                                    runtime.layer(),
-                                    runtime.sprite(),
-                                    runtime.generator().layerHandle("Foreground"));
+                                    sb.layer(),
+                                    sb.sprite(),
+                                    sb.generator().layerHandle("Foreground"));
 
-                    runtime.beginTransaction();
+                    sb.beginTransaction();
                     foreground.createSprite("sb/temporary.png", OsbOrigin.CENTRE);
-                    boolean rolledBack = runtime.rollbackTransaction();
+                    boolean rolledBack = sb.rollbackTransaction();
 
-                    runtime.beginTransaction();
+                    sb.beginTransaction();
                     foreground.createSprite("sb/committed.png", OsbOrigin.CENTRE);
-                    boolean committed = runtime.commitTransaction();
+                    boolean committed = sb.commitTransaction();
 
-                    runtime.generator().beginTransaction();
-                    boolean generatorRolledBack = runtime.generator().rollbackTransaction();
-                    runtime.generator().beginTransaction();
-                    boolean generatorCommitted = runtime.generator().commitTransaction();
+                    sb.generator().beginTransaction();
+                    boolean generatorRolledBack = sb.generator().rollbackTransaction();
+                    sb.generator().beginTransaction();
+                    boolean generatorCommitted = sb.generator().commitTransaction();
 
                     System.out.println(
                             Examples.map(

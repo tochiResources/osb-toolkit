@@ -62,8 +62,8 @@ int main() {
         return fail("easing: " + std::to_string(eased));
     }
 
-    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& runtime) {
-        return runtime.create_sprite("Foreground", "sb/dot.png").sprite;
+    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::OsbRuntime& sb) {
+        return sb.create_sprite("Foreground", "sb/dot.png").sprite;
     });
     if (created < 0) {
         return fail("create_storyboard result");
@@ -71,16 +71,16 @@ int main() {
     osbtk::sdk::StoryboardOptions options;
     options.width = 800.0;
     options.height = 600.0;
-    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::Runtime& runtime) {
-        return runtime.sprite_count();
+    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::OsbRuntime& sb) {
+        return sb.sprite_count();
     });
     if (custom != 0) {
         return fail("create_storyboard options");
     }
     bool callback_threw = false;
     try {
-        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& runtime) {
-            runtime.create_sprite("Foreground", "sb/throw.png");
+        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::OsbRuntime& sb) {
+            sb.create_sprite("Foreground", "sb/throw.png");
             throw std::runtime_error("callback failure");
         });
     } catch (const std::runtime_error&) {
@@ -293,10 +293,10 @@ int main() {
         return fail("in screen bounds");
     }
 
-    osbtk::sdk::Runtime runtime(lib);
-    osbtk::sdk::Handle handle = runtime.create_sprite("Foreground", "sb/dot.png");
-    runtime.move(handle, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0});
-    osbtk::sdk::SpriteState state = runtime.sprite_state_at(handle, 500.0);
+    osbtk::sdk::OsbRuntime sb(lib);
+    osbtk::sdk::Handle handle = sb.create_sprite("Foreground", "sb/dot.png");
+    sb.move(handle, 0.0, 1000.0, {0.0, 0.0}, {100.0, 0.0});
+    osbtk::sdk::SpriteState state = sb.sprite_state_at(handle, 500.0);
     if (state.position.x < 49.9 || state.position.x > 50.1) {
         return fail("runtime state x: " + std::to_string(state.position.x));
     }

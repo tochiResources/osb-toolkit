@@ -71,14 +71,14 @@ public class BindingTests
     [Fact]
     public void DrivesTheStoryboardRuntime()
     {
-        using Runtime runtime = new();
+        using OsbRuntime sb = new();
         using JsonDocument handle = JsonDocument.Parse(
-            runtime.Exec(JsonSerializer.Serialize(new { op = "Layer.createSprite", layer = "Foreground", path = "sb/dot.png" }))
+            sb.Exec(JsonSerializer.Serialize(new { op = "Layer.createSprite", layer = "Foreground", path = "sb/dot.png" }))
         );
         long layer = handle.RootElement.GetProperty("layer").GetInt64();
         long sprite = handle.RootElement.GetProperty("sprite").GetInt64();
 
-        runtime.Exec(
+        sb.Exec(
             JsonSerializer.Serialize(
                 new
                 {
@@ -95,7 +95,7 @@ public class BindingTests
         );
 
         using JsonDocument state = JsonDocument.Parse(
-            runtime.Exec(JsonSerializer.Serialize(new { op = "Sprite.stateAt", layer, sprite, time = 500 }))
+            sb.Exec(JsonSerializer.Serialize(new { op = "Sprite.stateAt", layer, sprite, time = 500 }))
         );
         Assert.Equal(50.0, state.RootElement.GetProperty("position").GetProperty("x").GetDouble());
     }

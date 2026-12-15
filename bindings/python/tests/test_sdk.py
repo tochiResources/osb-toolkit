@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from osbtk import Generator, Runtime, StoryboardOptions, create_storyboard, osb
+from osbtk import Generator, OsbRuntime, StoryboardOptions, create_storyboard, osb
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
@@ -90,12 +90,12 @@ class SdkTests(unittest.TestCase):
         self.assertAlmostEqual(osb.core.apply_easing("InQuad", 0.5), 0.25, places=6)
 
     def test_drives_the_storyboard_through_the_generated_client(self) -> None:
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            handle = runtime.layer.create_sprite(
+            handle = sb.layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
             )
-            runtime.sprite.command(
+            sb.sprite.command(
                 CommandRequest(
                     kind="move",
                     layer=handle.layer,
@@ -107,48 +107,48 @@ class SdkTests(unittest.TestCase):
                     end={"x": 100, "y": 0},
                 )
             )
-            state = runtime.sprite.state_at(
+            state = sb.sprite.state_at(
                 SpriteTimeRequest(layer=handle.layer, sprite=handle.sprite, time=500)
             )
             self.assertAlmostEqual(state.position.x, 50.0, places=4)
         finally:
-            runtime.close()
+            sb.close()
 
     def test_create_storyboard_scopes_and_closes_the_runtime(self) -> None:
-        captured: dict[str, Runtime] = {}
+        captured: dict[str, OsbRuntime] = {}
 
-        def author(runtime: Runtime) -> Any:
-            captured["sync"] = runtime
-            runtime.layer.create_sprite(
+        def author(sb: OsbRuntime) -> Any:
+            captured["sync"] = sb
+            sb.layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
             )
-            return runtime.generator.storyboard()
+            return sb.generator.storyboard()
 
         storyboard = create_storyboard(author)
         foreground = next(layer for layer in storyboard.layers if layer.identifier == "Foreground")
         self.assertEqual(len(foreground.sprites), 1)
         self.assertTrue(captured["sync"].closed)
 
-        def author_with_options(runtime: Runtime) -> None:
-            captured["options"] = runtime
-            runtime.layer.create_sprite(
+        def author_with_options(sb: OsbRuntime) -> None:
+            captured["options"] = sb
+            sb.layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/custom.png", origin="Centre")
             )
-            runtime.close()
-            self.assertTrue(runtime.closed)
+            sb.close()
+            self.assertTrue(sb.closed)
 
         create_storyboard(StoryboardOptions(width=800, height=600), author_with_options)
 
-        def fail(runtime: Runtime) -> None:
-            captured["throw"] = runtime
+        def fail(sb: OsbRuntime) -> None:
+            captured["throw"] = sb
             raise ValueError("callback failure")
 
         with self.assertRaisesRegex(ValueError, "callback failure"):
             create_storyboard(fail)
         self.assertTrue(captured["throw"].closed)
 
-        async def reject(runtime: Runtime) -> None:
-            captured["reject"] = runtime
+        async def reject(sb: OsbRuntime) -> None:
+            captured["reject"] = sb
             raise RuntimeError("async failure")
 
         with self.assertRaisesRegex(RuntimeError, "async failure"):
@@ -156,30 +156,30 @@ class SdkTests(unittest.TestCase):
         self.assertTrue(captured["reject"].closed)
 
     def test_rolls_back_and_commits_transactions(self) -> None:
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            runtime.begin_transaction()
-            runtime.layer.create_sprite(
+            sb.begin_transaction()
+            sb.layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/temporary.png", origin="Centre")
             )
-            self.assertEqual(runtime.generator.sprite_count(), 1)
-            self.assertTrue(runtime.rollback_transaction())
-            self.assertEqual(runtime.generator.sprite_count(), 0)
+            self.assertEqual(sb.generator.sprite_count(), 1)
+            self.assertTrue(sb.rollback_transaction())
+            self.assertEqual(sb.generator.sprite_count(), 0)
 
-            runtime.begin_transaction()
-            runtime.layer.create_sprite(
+            sb.begin_transaction()
+            sb.layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
             )
-            self.assertTrue(runtime.commit_transaction())
-            self.assertEqual(runtime.generator.sprite_count(), 1)
+            self.assertTrue(sb.commit_transaction())
+            self.assertEqual(sb.generator.sprite_count(), 1)
         finally:
-            runtime.close()
+            sb.close()
 
     def test_drives_the_handle_bound_osb_client(self) -> None:
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            handle = runtime.generator.layer_handle("Foreground")
-            layer = OsbClientLayer(runtime.layer, runtime.sprite, handle)
+            handle = sb.generator.layer_handle("Foreground")
+            layer = OsbClientLayer(sb.layer, sb.sprite, handle)
             self.assertTrue(OsbClientLayer.instance_of(layer))
 
             sprite = layer.create_sprite(
@@ -212,51 +212,51 @@ class SdkTests(unittest.TestCase):
             self.assertAlmostEqual(zero.position.x, 50.0, places=4)
             self.assertAlmostEqual(zero.position.y, 240.0, places=4)
         finally:
-            runtime.close()
+            sb.close()
 
     def test_creates_layers_with_osb_layer_and_rejects_duplicates(self) -> None:
         from osbtk.client.options import LayerHandleOptions
         from osbtk.models import OsbLayer
 
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            created = runtime.generator.create_layer(
+            created = sb.generator.create_layer(
                 LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
             )
             self.assertGreaterEqual(created, 0)
-            storyboard = runtime.generator.storyboard()
+            storyboard = sb.generator.storyboard()
             lyrics = next(
                 layer for layer in storyboard.layers if layer.identifier == "Lyrics"
             )
             self.assertEqual(lyrics.osb_layer, OsbLayer.OVERLAY)
 
             with self.assertRaises(ApiException):
-                runtime.generator.create_layer(
+                sb.generator.create_layer(
                     LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.PASS)
                 )
             with self.assertRaises(ApiException):
-                runtime.generator.create_layer(LayerHandleOptions(name="Foreground"))
+                sb.generator.create_layer(LayerHandleOptions(name="Foreground"))
 
-            hud = runtime.generator.layer_handle(
+            hud = sb.generator.layer_handle(
                 LayerHandleOptions(name="Hud", osbLayer=OsbLayer.PASS)
             )
-            hud_again = runtime.generator.get_layer(
+            hud_again = sb.generator.get_layer(
                 LayerHandleOptions(name="Hud", osbLayer=OsbLayer.FAIL)
             )
             self.assertEqual(hud, hud_again)
-            storyboard = runtime.generator.storyboard()
+            storyboard = sb.generator.storyboard()
             hud_layer = next(
                 layer for layer in storyboard.layers if layer.identifier == "Hud"
             )
             self.assertEqual(hud_layer.osb_layer, OsbLayer.PASS)
         finally:
-            runtime.close()
+            sb.close()
 
     def test_drives_typed_animation_and_sample_handles(self) -> None:
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            handle = runtime.generator.layer_handle("Foreground")
-            layer = OsbClientLayer(runtime.layer, runtime.sprite, handle)
+            handle = sb.generator.layer_handle("Foreground")
+            layer = OsbClientLayer(sb.layer, sb.sprite, handle)
             animation = layer.create_animation(
                 CreateAnimationOptions(
                     path="sb/anim.png",
@@ -309,7 +309,7 @@ class SdkTests(unittest.TestCase):
             self.assertEqual(len(sprites.sprites), 1)
             self.assertEqual(sprites.sprites[0].texture_path, "sb/anim.png")
         finally:
-            runtime.close()
+            sb.close()
 
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
         options = EasingStretchEasingOptions(
@@ -323,9 +323,9 @@ class SdkTests(unittest.TestCase):
         from osbtk.models import CubicBezierEasing
 
         self.assertEqual(CubicBezierEasing(0.42, 0.0, 0.58, 1.0).x2, 0.58)
-        runtime = Runtime()
+        sb = OsbRuntime()
         try:
-            layer = OsbClientLayer(runtime.layer, runtime.sprite, runtime.generator.layer_handle("Foreground"))
+            layer = OsbClientLayer(sb.layer, sb.sprite, sb.generator.layer_handle("Foreground"))
             sprite = layer.create_sprite(CreateSpriteOptions(path="sb/dot.png", origin="Centre"))
             sprite.fade(CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0), 0, 1000, 0, 1)
             sprite.move_x([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1)
@@ -334,7 +334,7 @@ class SdkTests(unittest.TestCase):
             self.assertLess(early.opacity, 0.05)
             self.assertAlmostEqual(early.position.x, 0.1291619, places=3)
         finally:
-            runtime.close()
+            sb.close()
 
     def test_surfaces_native_errors(self) -> None:
         with self.assertRaises(ApiException):
@@ -868,14 +868,14 @@ class SdkTests(unittest.TestCase):
             self.assertGreater(flat.stats.loops_flattened, 0)
             self.assertGreater(flat.stats.triggers_flattened, 0)
 
-            runtime = Runtime()
+            sb = OsbRuntime()
             try:
-                runtime._native.import_osb(result.osb)
-                reimported = runtime.generator.storyboard()
+                sb._native.import_osb(result.osb)
+                reimported = sb.generator.storyboard()
                 again = osb.optimize.optimize_storyboard(OptimizeOptionsInput(), reimported)
                 self.assertEqual(again.osb, result.osb)
             finally:
-                runtime.close()
+                sb.close()
         finally:
             effect.close()
 

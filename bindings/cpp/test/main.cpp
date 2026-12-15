@@ -63,15 +63,15 @@ int main() {
         return fail("parseOsu: " + beatmap);
     }
 
-    osbtk::Runtime runtime(lib);
-    std::string created = runtime.exec(R"({"op":"Layer.createSprite","layer":"Foreground","path":"sb/dot.png"})");
+    osbtk::OsbRuntime sb(lib);
+    std::string created = sb.exec(R"({"op":"Layer.createSprite","layer":"Foreground","path":"sb/dot.png"})");
     int layer = json_int(created, "layer");
     int sprite = json_int(created, "sprite");
-    runtime.exec(
+    sb.exec(
         "{\"op\":\"Sprite.command\",\"kind\":\"move\",\"layer\":" + std::to_string(layer)
         + ",\"sprite\":" + std::to_string(sprite)
         + ",\"startTime\":0,\"endTime\":1000,\"start\":{\"x\":0,\"y\":0},\"end\":{\"x\":100,\"y\":0}}");
-    std::string state = runtime.exec(
+    std::string state = sb.exec(
         "{\"op\":\"Sprite.stateAt\",\"layer\":" + std::to_string(layer)
         + ",\"sprite\":" + std::to_string(sprite) + ",\"time\":500}");
     if (state.find("\"x\":50") == std::string::npos) {

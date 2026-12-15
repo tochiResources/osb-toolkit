@@ -20,11 +20,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let osu_path = root.join("map.osu");
     io::write_string(&osu_path, OSU)?;
     let osu_text_path = osu_path.to_string_lossy().to_string();
-    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
 
-        let loaded = runtime.load_beatmap(OSU)?;
+        let loaded = sb.load_beatmap(OSU)?;
         let loaded_file = attempt("Generator.loadBeatmapFile", || {
-            runtime
+            sb
                 .exec::<LoadBeatmapResult>(json!({
                     "op": "Generator.loadBeatmapFile",
                     "path": osu_text_path,
@@ -32,31 +32,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map(|result| result.hit_objects)
                 .map_err(|error| error.to_string())
         });
-        let beatmap_count = runtime
+        let beatmap_count = sb
             .exec::<ScalarResult>(json!({ "op": "Generator.beatmapCount" }))?
             .value as i32;
-        let beatmaps: BeatmapsResult = runtime.exec(json!({ "op": "Generator.beatmaps" }))?;
-        let selected = runtime
+        let beatmaps: BeatmapsResult = sb.exec(json!({ "op": "Generator.beatmaps" }))?;
+        let selected = sb
             .exec::<BoolResult>(json!({ "op": "Generator.selectBeatmap", "name": "Normal" }))?
             .value;
         let beatmap: Beatmap =
-            runtime.exec(json!({ "op": "Generator.getBeatmap", "name": "Normal" }))?;
-        let active: Beatmap = runtime
+            sb.exec(json!({ "op": "Generator.getBeatmap", "name": "Normal" }))?;
+        let active: Beatmap = sb
             .beatmap()?
             .ok_or("no active beatmap after loading")?;
-        let hit_objects: HitObjectsResult = runtime.exec(json!({ "op": "Generator.hitObjects" }))?;
+        let hit_objects: HitObjectsResult = sb.exec(json!({ "op": "Generator.hitObjects" }))?;
         let control_points: ControlPointsResult =
-            runtime.exec(json!({ "op": "Generator.controlPoints" }))?;
+            sb.exec(json!({ "op": "Generator.controlPoints" }))?;
         let timing_points: TimingPointsResult =
-            runtime.exec(json!({ "op": "Generator.timingPoints" }))?;
-        let timing_ticks: TimingTicksResult = runtime.exec(json!({
+            sb.exec(json!({ "op": "Generator.timingPoints" }))?;
+        let timing_ticks: TimingTicksResult = sb.exec(json!({
             "op": "Generator.timingTicks",
             "startTime": 0.0,
             "endTime": 2000.0,
             "snapDivisor": 4,
         }))?;
-        let timing_point_at = runtime.timing_point_at(1000.0)?;
-        let control_point_at: Option<ControlPoint> = runtime.control_point_at(1000.0)?;
+        let timing_point_at = sb.timing_point_at(1000.0)?;
+        let control_point_at: Option<ControlPoint> = sb.control_point_at(1000.0)?;
 
         let control_point = beatmap
             .timing_points

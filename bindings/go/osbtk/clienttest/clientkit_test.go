@@ -132,13 +132,13 @@ func TestComposedHelpersAcceptStructuredInput(t *testing.T) {
 }
 
 func TestComposedRuntimeBindsLayers(t *testing.T) {
-	runtime, err := clientkit.NewRuntime(640, 480)
+	sb, err := clientkit.NewOsbRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer runtime.Close()
+	defer sb.Close()
 
-	layer, err := runtime.Layer("Foreground")
+	layer, err := sb.Layer("Foreground")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -118,42 +118,42 @@ class OsbTKSdkTest {
 
     @Test
     void createStoryboardScopesAndClosesTheRuntime() throws Exception {
-        Runtime[] captured = new Runtime[1];
+        OsbRuntime[] captured = new OsbRuntime[1];
         Storyboard storyboard =
                 osb.Storyboarding.createStoryboard(
-                        runtime -> {
-                            captured[0] = runtime;
+                        sb -> {
+                            captured[0] = sb;
                             new Layer(
-                                            runtime.layer(),
-                                            runtime.sprite(),
-                                            runtime.generator().layerHandle("Foreground"))
+                                            sb.layer(),
+                                            sb.sprite(),
+                                            sb.generator().layerHandle("Foreground"))
                                     .createSprite("sb/dot.png", OsbOrigin.CENTRE);
                         });
         assertTrue(storyboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
         assertTrue(captured[0].isClosed());
 
-        Runtime[] custom = new Runtime[1];
+        OsbRuntime[] custom = new OsbRuntime[1];
         Storyboard customStoryboard =
                 osb.Storyboarding.createStoryboard(
                         StoryboardOptions.builder().width(800).height(600).build(),
-                        runtime -> {
-                            custom[0] = runtime;
+                        sb -> {
+                            custom[0] = sb;
                             new Layer(
-                                            runtime.layer(),
-                                            runtime.sprite(),
-                                            runtime.generator().layerHandle("Foreground"))
+                                            sb.layer(),
+                                            sb.sprite(),
+                                            sb.generator().layerHandle("Foreground"))
                                     .createSprite("sb/custom.png", OsbOrigin.CENTRE);
                         });
         assertTrue(customStoryboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
         assertTrue(custom[0].isClosed());
 
-        Runtime[] throwing = new Runtime[1];
+        OsbRuntime[] throwing = new OsbRuntime[1];
         assertThrows(
                 IllegalStateException.class,
                 () ->
                         osb.Storyboarding.createStoryboard(
-                                runtime -> {
-                                    throwing[0] = runtime;
+                                sb -> {
+                                    throwing[0] = sb;
                                     throw new IllegalStateException("callback failure");
                                 }));
         assertTrue(throwing[0].isClosed());
@@ -161,8 +161,8 @@ class OsbTKSdkTest {
 
     @Test
     void createsLayersWithOsbLayerAndRejectsDuplicates() throws Exception {
-        try (Runtime runtime = new Runtime()) {
-            int created = runtime
+        try (OsbRuntime sb = new OsbRuntime()) {
+            int created = sb
                     .generator()
                     .createLayer(
                             LayerHandleOptions.builder()
@@ -170,7 +170,7 @@ class OsbTKSdkTest {
                                     .osbLayer(OsbLayer.OVERLAY)
                                     .build());
             assertTrue(created >= 0);
-            Storyboard storyboard = runtime.generator().storyboard();
+            Storyboard storyboard = sb.generator().storyboard();
             StoryboardLayer lyrics = storyboard.getLayers().stream()
                     .filter(layer -> layer.getIdentifier().equals("Lyrics"))
                     .findFirst()
@@ -179,13 +179,13 @@ class OsbTKSdkTest {
 
             assertThrows(
                     ApiException.class,
-                    () -> runtime.generator().createLayer("Lyrics", OsbLayer.PASS));
+                    () -> sb.generator().createLayer("Lyrics", OsbLayer.PASS));
             assertThrows(
                     ApiException.class,
-                    () -> runtime.generator().createLayer("Foreground"));
+                    () -> sb.generator().createLayer("Foreground"));
             assertThrows(
                     ApiException.class,
-                    () -> runtime
+                    () -> sb
                             .generator()
                             .createLayer(
                                     LayerHandleOptions.builder()
@@ -193,10 +193,10 @@ class OsbTKSdkTest {
                                             .osbLayer(OsbLayer.PASS)
                                             .build()));
 
-            int hud = runtime.generator().layerHandle("Hud", OsbLayer.PASS);
-            int hudAgain = runtime.generator().getLayer("Hud", OsbLayer.FAIL);
+            int hud = sb.generator().layerHandle("Hud", OsbLayer.PASS);
+            int hudAgain = sb.generator().getLayer("Hud", OsbLayer.FAIL);
             assertEquals(hud, hudAgain);
-            StoryboardLayer hudLayer = runtime.generator().storyboard().getLayers().stream()
+            StoryboardLayer hudLayer = sb.generator().storyboard().getLayers().stream()
                     .filter(layer -> layer.getIdentifier().equals("Hud"))
                     .findFirst()
                     .orElseThrow();
@@ -206,15 +206,15 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTheStoryboardThroughTheGeneratedClient() throws Exception {
-        try (Runtime runtime = new Runtime()) {
+        try (OsbRuntime sb = new OsbRuntime()) {
             Handle handle =
-                    runtime.layer()
+                    sb.layer()
                             .createSprite(
                                     new CreateSpriteRequest()
                                             .layer("Foreground")
                                             .path("sb/dot.png")
                                             .origin(OsbOrigin.CENTRE));
-            runtime.sprite()
+            sb.sprite()
                     .command(
                             new CommandRequest()
                                     .kind("move")
@@ -225,7 +225,7 @@ class OsbTKSdkTest {
                                     .easing(Easing.NONE)
                                     .start(Map.of("x", 0.0, "y", 0.0))
                                     .end(Map.of("x", 100.0, "y", 0.0)));
-                    runtime.sprite()
+                    sb.sprite()
                             .command(
                                     new CommandRequest()
                                             .kind("flipH")
@@ -236,7 +236,7 @@ class OsbTKSdkTest {
                                             .easing(Easing.NONE)
                                             .start(1.0)
                                             .end(1.0));
-                    runtime.sprite()
+                    sb.sprite()
                             .command(
                                     new CommandRequest()
                                             .kind("flipV")
@@ -248,7 +248,7 @@ class OsbTKSdkTest {
                                             .start(1.0)
                                             .end(1.0));
             SpriteState state =
-                    runtime.sprite()
+                    sb.sprite()
                             .stateAt(
                                     new SpriteTimeRequest()
                                             .layer(handle.getLayer())
@@ -262,9 +262,9 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTheHandleBoundOsbClient() throws Exception {
-        try (Runtime runtime = new Runtime()) {
-            int handle = runtime.generator().layerHandle("Foreground");
-            Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
+        try (OsbRuntime sb = new OsbRuntime()) {
+            int handle = sb.generator().layerHandle("Foreground");
+            Layer layer = new Layer(sb.layer(), sb.sprite(), handle);
             assertTrue(Layer.instanceOf(layer));
 
             Sprite sprite =
@@ -291,9 +291,9 @@ class OsbTKSdkTest {
 
     @Test
     void acceptsInlineAndAmplifiedCubicBezierCommandEasings() throws Exception {
-        try (Runtime runtime = new Runtime()) {
-            int handle = runtime.generator().layerHandle("Foreground");
-            Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
+        try (OsbRuntime sb = new OsbRuntime()) {
+            int handle = sb.generator().layerHandle("Foreground");
+            Layer layer = new Layer(sb.layer(), sb.sprite(), handle);
             Sprite sprite =
                     layer.createSprite(
                             CreateSpriteOptions.builder()
@@ -316,9 +316,9 @@ class OsbTKSdkTest {
 
     @Test
     void drivesTypedAnimationAndSampleHandles() throws Exception {
-        try (Runtime runtime = new Runtime()) {
-            int handle = runtime.generator().layerHandle("Foreground");
-            Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
+        try (OsbRuntime sb = new OsbRuntime()) {
+            int handle = sb.generator().layerHandle("Foreground");
+            Layer layer = new Layer(sb.layer(), sb.sprite(), handle);
 
             Animation animation =
                     layer.createAnimation(
@@ -362,13 +362,13 @@ class OsbTKSdkTest {
 
     @Test
     void handlesInt64FieldsAndReservedOperationNames() throws Exception {
-        try (Runtime runtime = new Runtime()) {
+        try (OsbRuntime sb = new OsbRuntime()) {
             long seed = 1234567890123L;
-            assertEquals(seed, runtime.generator().seed(seed).getSeed());
-            assertEquals(seed, runtime.generator().randomSeed().getSeed().longValue());
+            assertEquals(seed, sb.generator().seed(seed).getSeed());
+            assertEquals(seed, sb.generator().randomSeed().getSeed().longValue());
             long minimum = 1L << 40;
             IntResult random =
-                    runtime.generator()
+                    sb.generator()
                             .randomInt(
                                     RandomIntOptions.builder()
                                             .min(minimum)

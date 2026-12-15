@@ -57,7 +57,7 @@ func TestApplyEasing(t *testing.T) {
 }
 
 func TestRuntime(t *testing.T) {
-	instance, err := NewRuntime(640, 480)
+	instance, err := NewOsbRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -122,8 +122,8 @@ func TestRuntime(t *testing.T) {
 }
 
 func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
-	var captured *Runtime
-	err := CreateStoryboard(func(instance *Runtime) error {
+	var captured *OsbRuntime
+	err := CreateStoryboard(func(instance *OsbRuntime) error {
 		captured = instance
 		request := CreateSpriteRequest{Path: "sb/dot.png", Origin: OSBORIGIN_CENTRE}
 		request.SetLayer("Foreground")
@@ -151,8 +151,8 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after createStoryboard")
 	}
 
-	var withOptions *Runtime
-	err = CreateStoryboardWithOptions(StoryboardOptions{Width: 800, Height: 600}, func(instance *Runtime) error {
+	var withOptions *OsbRuntime
+	err = CreateStoryboardWithOptions(StoryboardOptions{Width: 800, Height: 600}, func(instance *OsbRuntime) error {
 		withOptions = instance
 		return nil
 	})
@@ -163,9 +163,9 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
 	}
 
-	var thrown *Runtime
+	var thrown *OsbRuntime
 	sentinel := fmt.Errorf("callback failure")
-	err = CreateStoryboard(func(instance *Runtime) error {
+	err = CreateStoryboard(func(instance *OsbRuntime) error {
 		thrown = instance
 		return sentinel
 	})
@@ -176,7 +176,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after callback error")
 	}
 
-	var panicked *Runtime
+	var panicked *OsbRuntime
 	recovered := false
 	func() {
 		defer func() {
@@ -184,7 +184,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 				recovered = true
 			}
 		}()
-		_ = CreateStoryboard(func(instance *Runtime) error {
+		_ = CreateStoryboard(func(instance *OsbRuntime) error {
 			panicked = instance
 			panic("callback panic")
 		})

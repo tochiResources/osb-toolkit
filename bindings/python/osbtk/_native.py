@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-__all__ = ["version", "bake3d", "exec", "parse_osu", "parse_osb", "fft", "Runtime"]
+__all__ = ["version", "bake3d", "exec", "parse_osu", "parse_osb", "fft", "OsbRuntime"]
 
 
 def _library_names() -> list[str]:
@@ -98,7 +98,7 @@ def fft(path: str, time: float = 0.0, magnitudes: int = 64) -> list[float]:
     ]
 
 
-class Runtime:
+class OsbRuntime:
     """A live osb runtime (storyboard + context) - the storyboard API."""
 
     def __init__(self, width: float = 640, height: float = 480) -> None:

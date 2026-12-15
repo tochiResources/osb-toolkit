@@ -11,12 +11,12 @@ use osb_sdk::models::{Color4, Easing, OsbOrigin, ParameterType};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-        let mut foreground = runtime.layer("Foreground")?;
+    let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+        let mut foreground = sb.layer("Foreground")?;
         let sprite = foreground.create_sprite_at("sb/dot.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
-        let runtime = foreground.runtime();
+        let sb = foreground.sb();
 
-        runtime.move_(
+        sb.move_(
             &sprite,
             0.0,
             1000.0,
@@ -24,7 +24,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             v2(100.0, 0.0),
             Easing::OutQuad,
         )?;
-        runtime.move_(
+        sb.move_(
             &sprite,
             0.0,
             1000.0,
@@ -32,10 +32,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             v2(200.0, 0.0),
             Easing::OutQuad,
         )?;
-        runtime.move_x(&sprite, 0.0, 1000.0, 0.0, 10.0, Easing::None)?;
-        runtime.move_y(&sprite, 0.0, 1000.0, 0.0, 20.0, Easing::None)?;
-        runtime.scale(&sprite, 0.0, 1000.0, 1.0, 1.2, Easing::None)?;
-        runtime.scale_vec(
+        sb.move_x(&sprite, 0.0, 1000.0, 0.0, 10.0, Easing::None)?;
+        sb.move_y(&sprite, 0.0, 1000.0, 0.0, 20.0, Easing::None)?;
+        sb.scale(&sprite, 0.0, 1000.0, 1.0, 1.2, Easing::None)?;
+        sb.scale_vec(
             &sprite,
             0.0,
             1000.0,
@@ -43,9 +43,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             v2(2.0, 2.0),
             Easing::None,
         )?;
-        runtime.rotate(&sprite, 0.0, 1000.0, 0.0, 0.5, Easing::None)?;
-        runtime.fade(&sprite, 0.0, 1000.0, 0.0, 1.0, Easing::None)?;
-        runtime.color(
+        sb.rotate(&sprite, 0.0, 1000.0, 0.0, 0.5, Easing::None)?;
+        sb.fade(&sprite, 0.0, 1000.0, 0.0, 1.0, Easing::None)?;
+        sb.color(
             &sprite,
             0.0,
             1000.0,
@@ -58,7 +58,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             RGB,
             Easing::None,
         )?;
-        runtime.color_hsb(
+        sb.color_hsb(
             &sprite,
             0.0,
             1000.0,
@@ -71,7 +71,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             },
             Easing::None,
         )?;
-        runtime.anchor(
+        sb.anchor(
             &sprite,
             0.0,
             1000.0,
@@ -79,10 +79,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             v2(10.0, 10.0),
             Easing::None,
         )?;
-        runtime.additive(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
-        runtime.flip_h(&sprite, 0.0, 500.0)?;
-        runtime.flip_v(&sprite, 0.0, 500.0)?;
-        runtime.parameter(
+        sb.additive(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.flip_h(&sprite, 0.0, 500.0)?;
+        sb.flip_v(&sprite, 0.0, 500.0)?;
+        sb.parameter(
             &sprite,
             0.0,
             500.0,
@@ -92,17 +92,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             Easing::None,
         )?;
 
-        runtime.start_loop_group(&sprite, 1000.0, 2.0)?;
-        runtime.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
-        runtime.end_group(&sprite)?;
+        sb.start_loop_group(&sprite, 1000.0, 2.0)?;
+        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.end_group(&sprite)?;
 
-        runtime.start_trigger_group(&sprite, "Passing", 1000.0, 2000.0)?;
-        runtime.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
-        runtime.end_group(&sprite)?;
+        sb.start_trigger_group(&sprite, "Passing", 1000.0, 2000.0)?;
+        sb.fade(&sprite, 0.0, 500.0, 0.0, 1.0, Easing::None)?;
+        sb.end_group(&sprite)?;
 
-        let state = runtime.sprite_state_at(&sprite, 500.0)?;
-        let info = runtime.sprite_info(&sprite)?;
-        let anchor_at = runtime.anchor_at(&sprite, 0.0)?;
+        let state = sb.sprite_state_at(&sprite, 500.0)?;
+        let info = sb.sprite_info(&sprite)?;
+        let anchor_at = sb.anchor_at(&sprite, 0.0)?;
 
         let summary = json!({
             "state": {

@@ -21,26 +21,26 @@ async function main(): Promise<void> {
   const osuPath = join(root, 'map.osu');
   osb.io.writeText(osuPath, OSU);
   try {
-    await createStoryboard({ width: 640, height: 480 }, async runtime => {
-      const loaded = await runtime.generator.loadBeatmap({ text: OSU });
+    await createStoryboard({ width: 640, height: 480 }, async sb => {
+      const loaded = await sb.generator.loadBeatmap({ text: OSU });
       const loadedFile = await attempt('Generator.loadBeatmapFile', () =>
-        runtime.generator.loadBeatmapFile(osuPath)
+        sb.generator.loadBeatmapFile(osuPath)
       );
-      const beatmapCount = await runtime.generator.beatmapCount();
-      const beatmaps = await runtime.generator.beatmaps();
-      const selected = await runtime.generator.selectBeatmap('Normal');
-      const beatmap = await runtime.generator.getBeatmap('Normal');
-      const activeBeatmap = await runtime.generator.beatmap();
-      const hitObjects = await runtime.generator.hitObjects();
-      const controlPoints = await runtime.generator.controlPoints();
-      const timingPoints = await runtime.generator.timingPoints();
-      const timingTicks = await runtime.generator.timingTicks({
+      const beatmapCount = await sb.generator.beatmapCount();
+      const beatmaps = await sb.generator.beatmaps();
+      const selected = await sb.generator.selectBeatmap('Normal');
+      const beatmap = await sb.generator.getBeatmap('Normal');
+      const activeBeatmap = await sb.generator.beatmap();
+      const hitObjects = await sb.generator.hitObjects();
+      const controlPoints = await sb.generator.controlPoints();
+      const timingPoints = await sb.generator.timingPoints();
+      const timingTicks = await sb.generator.timingTicks({
         startTime: 0,
         endTime: 2000,
         snapDivisor: 4,
       });
-      const timingPointAt = await runtime.generator.timingPointAt(1000);
-      const controlPointAt = await runtime.generator.controlPointAt(1000);
+      const timingPointAt = await sb.generator.timingPointAt(1000);
+      const controlPointAt = await sb.generator.controlPointAt(1000);
 
       const configuration = nativeConfiguration();
       const beatmapClient = new BeatmapClient(new BeatmapAPI(configuration));

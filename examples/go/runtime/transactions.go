@@ -18,14 +18,14 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
-		foreground, err := rt.Layer("Foreground")
+		foreground, err := sb.Layer("Foreground")
 		if err != nil {
 			panic(err)
 		}
 
-		if err := rt.BeginTransaction(); err != nil {
+		if err := sb.BeginTransaction(); err != nil {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
@@ -33,12 +33,12 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		rolledBack, err := rt.RollbackTransaction()
+		rolledBack, err := sb.RollbackTransaction()
 		if err != nil {
 			panic(err)
 		}
 
-		if err := rt.BeginTransaction(); err != nil {
+		if err := sb.BeginTransaction(); err != nil {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
@@ -46,22 +46,22 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		committed, err := rt.CommitTransaction()
+		committed, err := sb.CommitTransaction()
 		if err != nil {
 			panic(err)
 		}
 
-		if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
+		if _, err := sb.Generator.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
-		generatorRolledBack, _, err := rt.Generator.RollbackTransaction(ctx)
+		generatorRolledBack, _, err := sb.Generator.RollbackTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}
-		if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
+		if _, err := sb.Generator.BeginTransaction(ctx); err != nil {
 			panic(err)
 		}
-		generatorCommitted, _, err := rt.Generator.CommitTransaction(ctx)
+		generatorCommitted, _, err := sb.Generator.CommitTransaction(ctx)
 		if err != nil {
 			panic(err)
 		}

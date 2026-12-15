@@ -7,7 +7,7 @@
 use crate::context::Context;
 use crate::mapset::{HitObject, HitObjectKind};
 use crate::math::Vec2;
-use crate::storyboarding::{OsbLayer, OsbOrigin, Runtime, SpriteHandle, Storyboard};
+use crate::storyboarding::{OsbLayer, OsbOrigin, OsbRuntime, SpriteHandle, Storyboard};
 
 /// The osu! ruleset to preview.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -137,8 +137,8 @@ const FADE_OUT: f64 = 150.0;
 const CENTRE: Vec2 = Vec2 { x: 256.0, y: 192.0 };
 
 /// Builds hit-object sprites for the current beatmap into `runtime`'s storyboard.
-pub fn build_preview(runtime: &mut Runtime, options: &OsuPreviewOptions) -> PreviewStats {
-    let Some(beatmap) = runtime.context.beatmap() else {
+pub fn build_preview(sb: &mut OsbRuntime, options: &OsuPreviewOptions) -> PreviewStats {
+    let Some(beatmap) = sb.context.beatmap() else {
         return PreviewStats::default();
     };
     let objects: Vec<HitObject> = beatmap.hit_objects.clone();
@@ -151,7 +151,7 @@ pub fn build_preview(runtime: &mut Runtime, options: &OsuPreviewOptions) -> Prev
     };
     for object in &objects {
         build_object(
-            &mut *runtime.storyboard,
+            &mut *sb.storyboard,
             object,
             options,
             approach,
@@ -402,8 +402,8 @@ impl crate::storyboarding::Effect for OsuPreviewEffect {
     fn generate(&mut self, context: &mut Context) -> Storyboard {
         let mut storyboard = Storyboard::new();
         {
-            let mut runtime = Runtime::new(&mut storyboard, context);
-            build_preview(&mut runtime, &self.options);
+            let mut sb = OsbRuntime::new(&mut storyboard, context);
+            build_preview(&mut sb, &self.options);
         }
         storyboard
     }
@@ -522,8 +522,8 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Circle,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
-        let stats = build_preview(&mut runtime, &OsuPreviewOptions::default());
+        let mut sb = OsbRuntime::new(&mut storyboard, &mut context);
+        let stats = build_preview(&mut sb, &OsuPreviewOptions::default());
         assert_eq!(stats.hit_objects, 1);
         assert_eq!(stats.sprites_created, 2);
         assert_eq!(storyboard.layer(OsbLayer::Foreground).len(), 2);
@@ -542,7 +542,7 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Circle,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
+        let mut sb = OsbRuntime::new(&mut storyboard, &mut context);
         let options = OsuPreviewOptions {
             elements: ElementToggles {
                 approach_circle: false,
@@ -550,7 +550,7 @@ mod tests {
             },
             ..OsuPreviewOptions::default()
         };
-        let stats = build_preview(&mut runtime, &options);
+        let stats = build_preview(&mut sb, &options);
         assert_eq!(stats.sprites_created, 1);
     }
 
@@ -564,8 +564,8 @@ mod tests {
             Vec2::new(256.0, 192.0),
             HitObjectKind::Spinner,
         )]));
-        let mut runtime = Runtime::new(&mut storyboard, &mut context);
-        let stats = build_preview(&mut runtime, &OsuPreviewOptions::default());
+        let mut sb = OsbRuntime::new(&mut storyboard, &mut context);
+        let stats = build_preview(&mut sb, &OsuPreviewOptions::default());
         assert_eq!(stats.sprites_created, 1);
     }
 }

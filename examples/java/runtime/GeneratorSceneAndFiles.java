@@ -36,29 +36,29 @@ public final class GeneratorSceneAndFiles {
 
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                    runtime -> {
-                        Storyboard generated = runtime.generator().generate();
-                        int layerHandle = runtime.generator().layerHandle("Foreground");
+                    sb -> {
+                        Storyboard generated = sb.generator().generate();
+                        int layerHandle = sb.generator().layerHandle("Foreground");
                         int groupHandle =
-                                runtime.generator()
+                                sb.generator()
                                         .createGroup(
                                                 GeneratorGroupOptions.builder()
                                                         .parent(new LayerHandle().layer(layerHandle))
                                                         .build());
-                        int createdLayer = runtime.generator().createLayer("Lyrics", OsbLayer.OVERLAY);
-                        int gotLayer = runtime.generator().getLayer("Lyrics");
+                        int createdLayer = sb.generator().createLayer("Lyrics", OsbLayer.OVERLAY);
+                        int gotLayer = sb.generator().getLayer("Lyrics");
                         int imported =
-                                runtime.generator()
+                                sb.generator()
                                         .importOsb(
                                                 "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n");
-                        Storyboard storyboard = runtime.generator().storyboard();
-                        int spriteCount = runtime.generator().spriteCount();
-                        double audioDuration = runtime.generator().audioDuration();
-                        double generatorFftFrequency = runtime.generator().getFftFrequency(1000.0);
+                        Storyboard storyboard = sb.generator().storyboard();
+                        int spriteCount = sb.generator().spriteCount();
+                        double audioDuration = sb.generator().audioDuration();
+                        double generatorFftFrequency = sb.generator().getFftFrequency(1000.0);
                         Object mapset =
                                 Examples.attempt(
                                         "Generator.loadMapset",
-                                        () -> runtime.generator().loadMapset(root.toString()));
+                                        () -> sb.generator().loadMapset(root.toString()));
                         Object mapsetSummary =
                                 mapset instanceof BeatmapsResult result
                                         ? Examples.map("count", result.getCount())
@@ -66,25 +66,25 @@ public final class GeneratorSceneAndFiles {
                         Object mapsetFile =
                                 Examples.attempt(
                                         "Generator.readMapsetFile",
-                                        () -> runtime.generator().readMapsetFile("map.osu"));
+                                        () -> sb.generator().readMapsetFile("map.osu"));
                         Object mapsetBitmap =
                                 bitmapSummary(
                                         Examples.attempt(
                                                 "Generator.getMapsetBitmap",
-                                                () -> runtime.generator().getMapsetBitmap("bg.png")));
+                                                () -> sb.generator().getMapsetBitmap("bg.png")));
                         Object projectBitmap =
                                 bitmapSummary(
                                         Examples.attempt(
                                                 "Generator.getProjectBitmap",
                                                 () ->
-                                                        runtime.generator()
+                                                        sb.generator()
                                                                 .getProjectBitmap(projectFile.toString())));
                         Object anyBitmap =
                                 bitmapSummary(
                                         Examples.attempt(
                                                 "Generator.getBitmap",
                                                 () ->
-                                                        runtime.generator()
+                                                        sb.generator()
                                                                 .getBitmap(projectFile.toString())));
 
                         System.out.println(

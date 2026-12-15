@@ -32,9 +32,9 @@ public final class GeneratorContext {
 
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                    runtime -> {
+                    sb -> {
                         GeneratorContextInfo context =
-                                runtime.generator()
+                                sb.generator()
                                         .configureContext(
                                                 GeneratorContextOptions.builder()
                                                         .name("ExampleEffect")
@@ -45,33 +45,33 @@ public final class GeneratorContext {
                                                         .projectPath(root.toString())
                                                         .mapsetPath(root.toString())
                                                         .build());
-                        GeneratorContextInfo info = runtime.generator().contextInfo();
-                        runtime.generator().log("runtime example");
-                        runtime.generator().log(TextOptions.builder().text("second line").build());
-                        String logText = runtime.generator().logText();
-                        runtime.generator().setLog("reset");
-                        runtime.generator().addDependency("dep.txt");
-                        boolean watched = runtime.generator().isWatched("dep.txt");
-                        SeedResult seeded = runtime.generator().seed(123L);
-                        SeedResult seed = runtime.generator().randomSeed();
+                        GeneratorContextInfo info = sb.generator().contextInfo();
+                        sb.generator().log("runtime example");
+                        sb.generator().log(TextOptions.builder().text("second line").build());
+                        String logText = sb.generator().logText();
+                        sb.generator().setLog("reset");
+                        sb.generator().addDependency("dep.txt");
+                        boolean watched = sb.generator().isWatched("dep.txt");
+                        SeedResult seeded = sb.generator().seed(123L);
+                        SeedResult seed = sb.generator().randomSeed();
                         double random =
-                                runtime.generator()
+                                sb.generator()
                                         .random(RandomOptions.builder().max(10.0).min(0.0).build());
                         IntResult randomInt =
-                                runtime.generator()
+                                sb.generator()
                                         .randomInt(RandomIntOptions.builder().max(10L).min(0L).build());
                         Object audioDuration =
                                 Examples.attempt(
                                         "Generator.loadAudio",
-                                        () -> runtime.generator().loadAudio(wavPath.toString()));
+                                        () -> sb.generator().loadAudio(wavPath.toString()));
                         FftResult fft =
-                                runtime.generator()
+                                sb.generator()
                                         .getFft(GetFftOptions.builder().time(0.0).magnitudes(4).build());
                         Object fftFrequency =
                                 Examples.attempt(
                                         "Generator.getFftFrequency",
                                         () ->
-                                                runtime.generator()
+                                                sb.generator()
                                                         .getFftFrequency(
                                                                 FftFrequencyOptions.builder()
                                                                         .customFrequency(800.0)
@@ -79,7 +79,7 @@ public final class GeneratorContext {
                         Object projectText =
                                 Examples.attempt(
                                         "Generator.readProjectFile",
-                                        () -> runtime.generator().readProjectFile(projectFile.toString()));
+                                        () -> sb.generator().readProjectFile(projectFile.toString()));
 
                         System.out.println(
                                 Examples.map(

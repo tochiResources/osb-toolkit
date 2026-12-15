@@ -662,9 +662,9 @@ public final class osb {
                 StoryboardOptions options, StoryboardAction action) throws Exception {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(action, "action");
-            try (Runtime runtime = new Runtime(options.width, options.height)) {
-                action.accept(runtime);
-                return runtime.generator().storyboard();
+            try (OsbRuntime sb = new OsbRuntime(options.width, options.height)) {
+                action.accept(sb);
+                return sb.generator().storyboard();
             }
         }
 
@@ -1468,77 +1468,77 @@ public final class osb {
      */
     public abstract static class Generator {
         /** The live storyboard runtime. */
-        public final Runtime runtime;
+        public final OsbRuntime sb;
 
         protected Generator() {
             this(640.0, 480.0);
         }
 
         protected Generator(double width, double height) {
-            this.runtime = new Runtime(width, height);
+            this.sb = new OsbRuntime(width, height);
         }
 
         /** {@code CreateSprite}. */
         public Handle createSprite(String layer, String path, OsbOrigin origin) throws ApiException {
-            return runtime.layer()
+            return sb.layer()
                     .createSprite(new CreateSpriteRequest().layer(layer).path(path).origin(origin));
         }
 
         /** {@code CreateSample}. */
         public void createSample(String layer, String path, double time, double volume)
                 throws ApiException {
-            runtime.layer()
+            sb.layer()
                     .createSample(
                             new CreateSampleRequest().layer(layer).path(path).time(time).volume(volume));
         }
 
         /** {@code GetBeatmap}. */
         public Beatmap getBeatmap() throws ApiException {
-            return runtime.generator().beatmap();
+            return sb.generator().beatmap();
         }
 
         /** {@code GetFft}. */
         public FftResult getFft(double time, int magnitudes) throws ApiException {
-            return runtime.audio().getFft(time, magnitudes);
+            return sb.audio().getFft(time, magnitudes);
         }
 
         /** {@code GetTimingPointAt}. */
         public ControlPoint getTimingPointAt(double time) throws ApiException {
-            return runtime.generator().timingPointAt(time);
+            return sb.generator().timingPointAt(time);
         }
 
         /** The number of sprites on the storyboard. */
         public int spriteCount() throws ApiException {
-            return runtime.generator().spriteCount();
+            return sb.generator().spriteCount();
         }
 
         /** The built storyboard model, so {@code generate()}'s result can be read back. */
         public moe.tochi.osbtk.model.Storyboard storyboard() throws ApiException {
-            return runtime.generator().storyboard();
+            return sb.generator().storyboard();
         }
 
 
         /** Frees the underlying runtime. */
         public void close() {
-            runtime.close();
+            sb.close();
         }
 
         /** {@code GetLayer}: a layer that creates sprites/animations/samples. */
         public Layer getLayer(String name) throws ApiException {
-            int handle = runtime.generator().layerHandle(name);
-            return new Layer(runtime.layer(), runtime.sprite(), name, handle);
+            int handle = sb.generator().layerHandle(name);
+            return new Layer(sb.layer(), sb.sprite(), name, handle);
         }
 
         /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
         public Layer getLayer(String name, OsbLayer osbLayer) throws ApiException {
-            int handle = runtime.generator().layerHandle(name, osbLayer);
-            return new Layer(runtime.layer(), runtime.sprite(), name, handle);
+            int handle = sb.generator().layerHandle(name, osbLayer);
+            return new Layer(sb.layer(), sb.sprite(), name, handle);
         }
 
         /** Creates a new layer assigned to the given osu! layer, failing on duplicate names. */
         public Layer createLayer(String name, OsbLayer osbLayer) throws ApiException {
-            int handle = runtime.generator().createLayer(name, osbLayer);
-            return new Layer(runtime.layer(), runtime.sprite(), name, handle);
+            int handle = sb.generator().createLayer(name, osbLayer);
+            return new Layer(sb.layer(), sb.sprite(), name, handle);
         }
 
         /** {@code Generate}: build the storyboard. */

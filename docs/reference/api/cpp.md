@@ -6,7 +6,7 @@
 - Stateless clients (`Core`, `Audio`, `Diagnostics`, `Optimize`, `Image`,
   `ImageGen`, `Media`, `Scene3d`, `Helpers`) are members of
   `osbtk::osb_client::Client`.
-- `osbtk::osb_client::Runtime` owns an `sdk::Runtime` and exposes `generator()`,
+- `osbtk::osb_client::OsbRuntime` owns an `sdk::OsbRuntime` and exposes `generator()`,
   `audio()`, `layer(name)` and `sprite(layer, sprite)`.
 - Complex request options are typed structs (`ImageOptions`, `Shape`,
   `RgbaColor`, `ExtractFramesOptions`, ...). Only the contract's free-form
@@ -18,8 +18,8 @@
 
 ```cpp
 osbtk::Library library(path);
-osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Runtime& runtime) {
-    osbtk::osb_client::Layer layer = runtime.layer("Foreground");
+osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::OsbRuntime& sb) {
+    osbtk::osb_client::Layer layer = sb.layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
     sprite.command(

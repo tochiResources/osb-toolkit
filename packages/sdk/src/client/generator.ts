@@ -31,8 +31,8 @@ import {
  * through the bridge transport; `dispose()` releases the native runtime (called
  * automatically by the `FinalizationRegistry` if you forget).
  */
-export class Runtime {
-  private readonly handle: native.Runtime;
+export class OsbRuntime {
+  private readonly handle: native.OsbRuntime;
   private disposed = false;
 
   /** The osbClient generator client bound to this runtime. */
@@ -47,7 +47,7 @@ export class Runtime {
   private readonly sampleApi: SampleAPI;
 
   constructor(width = 640, height = 480) {
-    this.handle = new native.Runtime(width, height);
+    this.handle = new native.OsbRuntime(width, height);
     const configuration = new Configuration({
       fetchApi: bridgeFetch(request => this.handle.exec(request)),
     });
@@ -57,7 +57,7 @@ export class Runtime {
     this.spriteApi = new SpriteAPI(configuration);
     this.animationApi = new AnimationAPI(configuration);
     this.sampleApi = new SampleAPI(configuration);
-    runtimeFinalizer.register(this, this.handle, this);
+    sbFinalizer.register(this, this.handle, this);
   }
 
   /** The loaded audio duration in milliseconds. */
@@ -127,13 +127,13 @@ export class Runtime {
       return;
     }
     this.disposed = true;
-    runtimeFinalizer.unregister(this);
+    sbFinalizer.unregister(this);
     this.handle.dispose();
   }
 }
 
 /** Releases a runtime's native handle if `dispose()` was never called. */
-const runtimeFinalizer = new FinalizationRegistry<native.Runtime>(handle => handle.dispose());
+const sbFinalizer = new FinalizationRegistry<native.OsbRuntime>(handle => handle.dispose());
 
 /** Global options for the runtime initialized by {@link createStoryboard}. */
 export interface StoryboardOptions {
@@ -144,7 +144,7 @@ export interface StoryboardOptions {
 }
 
 /** A callback that authors against a live runtime before it is disposed. */
-export type StoryboardCallback<T> = (runtime: Runtime) => T | Promise<T>;
+export type StoryboardCallback<T> = (sb: OsbRuntime) => T | Promise<T>;
 
 /**
  * Creates a runtime, runs `callback` with it and always disposes the runtime
@@ -167,11 +167,11 @@ export async function createStoryboard<T>(
     throw new TypeError('createStoryboard requires a callback function');
   }
   const options = typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
-  const runtime = new Runtime(options.width, options.height);
+  const sb = new OsbRuntime(options.width, options.height);
   try {
-    return await callback(runtime);
+    return await callback(sb);
   } finally {
-    runtime.dispose();
+    sb.dispose();
   }
 }
 
@@ -182,11 +182,11 @@ export async function createStoryboard<T>(
  */
 export abstract class Generator {
   /** The live storyboard runtime. */
-  readonly runtime: Runtime;
+  readonly sb: OsbRuntime;
 
   /** Creates a generator for a storyboard of the given resolution. */
   constructor(width = 640, height = 480) {
-    this.runtime = new Runtime(width, height);
+    this.sb = new OsbRuntime(width, height);
   }
 
   /** Creates a sprite on a layer. */
@@ -196,12 +196,12 @@ export abstract class Generator {
 
   /** Returns a layer that creates sprites/animations/samples. */
   getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    return this.runtime.layer(name, osbLayer);
+    return this.sb.layer(name, osbLayer);
   }
 
   /** Creates a new layer with an optional osu! layer assignment. */
   createLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    return this.runtime.createLayer(name, osbLayer);
+    return this.sb.createLayer(name, osbLayer);
   }
 
   /** Creates an animation sprite on a layer. */
@@ -216,22 +216,22 @@ export abstract class Generator {
 
   /** The loaded beatmap. */
   getBeatmap(): Promise<Beatmap> {
-    return this.runtime.generator.beatmap();
+    return this.sb.generator.beatmap();
   }
 
   /** The FFT magnitudes of the loaded audio. */
   getFft(time: number, magnitudes: number): Promise<FftResult> {
-    return this.runtime.audio.getFft(time, magnitudes);
+    return this.sb.audio.getFft(time, magnitudes);
   }
 
   /** The active timing point at a time. */
   getTimingPointAt(time: number): Promise<ControlPoint> {
-    return this.runtime.generator.timingPointAt(time);
+    return this.sb.generator.timingPointAt(time);
   }
 
   /** The number of sprites on the storyboard. */
   spriteCount(): Promise<number> {
-    return this.runtime.generator.spriteCount();
+    return this.sb.generator.spriteCount();
   }
 
   /**
@@ -239,12 +239,12 @@ export abstract class Generator {
    * the runtime `Effect::generate` return value.
    */
   storyboard(): Promise<Storyboard> {
-    return this.runtime.generator.storyboard();
+    return this.sb.generator.storyboard();
   }
 
   /** Releases the underlying runtime. */
   dispose(): void {
-    this.runtime.dispose();
+    this.sb.dispose();
   }
 
   /** Builds the storyboard (the effect entry point). */

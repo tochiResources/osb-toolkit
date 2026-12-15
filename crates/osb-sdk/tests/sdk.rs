@@ -2,7 +2,7 @@
 //! native bridge, with the shared golden corpus for parity.
 
 use osb_sdk::models::{Easing, HitObjectKind, OsbLayer, OsbOrigin, Vector2};
-use osb_sdk::{Client, Runtime};
+use osb_sdk::{Client, OsbRuntime};
 
 const OSU: &str = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
 [TimingPoints]\n0,500,4,2,1,100,1,0\n\
@@ -44,34 +44,33 @@ fn storyboarding3d_reuses_the_storyboarding_surface() {
 
 #[test]
 fn drives_the_storyboard_through_the_bridge() {
-    let mut runtime = Runtime::new(640.0, 480.0);
-    let handle = runtime
+    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let handle = sb
         .create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)
         .unwrap();
-    runtime
-        .move_(
-            &handle,
-            0.0,
-            1000.0,
-            Vector2::new(0.0, 0.0),
-            Vector2::new(100.0, 0.0),
-            Easing::None,
-        )
-        .unwrap();
-    runtime.flip_h(&handle, 0.0, 1000.0).unwrap();
-    runtime.flip_v(&handle, 0.0, 1000.0).unwrap();
-    let state = runtime.sprite_state_at(&handle, 500.0).unwrap();
+    sb.move_(
+        &handle,
+        0.0,
+        1000.0,
+        Vector2::new(0.0, 0.0),
+        Vector2::new(100.0, 0.0),
+        Easing::None,
+    )
+    .unwrap();
+    sb.flip_h(&handle, 0.0, 1000.0).unwrap();
+    sb.flip_v(&handle, 0.0, 1000.0).unwrap();
+    let state = sb.sprite_state_at(&handle, 500.0).unwrap();
     assert!((state.position.x - 50.0).abs() < 0.1);
     assert!(state.flip_h);
     assert!(state.flip_v);
-    assert_eq!(runtime.sprite_count().unwrap(), 1);
+    assert_eq!(sb.sprite_count().unwrap(), 1);
 }
 
 #[test]
 fn create_storyboard_scopes_the_runtime() {
-    let storyboard = osb_sdk::create_storyboard(|runtime| {
-        let handle = runtime.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
-        runtime.move_(
+    let storyboard = osb_sdk::create_storyboard(|sb| {
+        let handle = sb.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
+        sb.move_(
             &handle,
             0.0,
             1000.0,
@@ -79,7 +78,7 @@ fn create_storyboard_scopes_the_runtime() {
             Vector2::new(100.0, 0.0),
             Easing::None,
         )?;
-        runtime.storyboard()
+        sb.storyboard()
     })
     .unwrap();
     let foreground = storyboard
@@ -95,15 +94,13 @@ fn create_storyboard_scopes_the_runtime() {
             width: 800.0,
             height: 600.0,
         },
-        |runtime| runtime.storyboard(),
+        |sb| sb.storyboard(),
     )
     .unwrap();
     assert!(custom.layers.iter().all(|layer| layer.sprites.is_empty()));
 
-    let failed: Result<osb_sdk::models::Storyboard, _> = osb_sdk::create_storyboard(|runtime| {
-        runtime
-            .create_layer("Foreground", None)
-            .map(|_| unreachable!())
+    let failed: Result<osb_sdk::models::Storyboard, _> = osb_sdk::create_storyboard(|sb| {
+        sb.create_layer("Foreground", None).map(|_| unreachable!())
     });
     assert!(failed.is_err());
 
@@ -117,14 +114,11 @@ fn create_storyboard_scopes_the_runtime() {
 
 #[test]
 fn creates_layers_with_osb_layer_and_rejects_duplicates() {
-    let mut runtime = Runtime::new(640.0, 480.0);
-    let lyrics = runtime
-        .create_layer("Lyrics", Some(OsbLayer::Overlay))
+    let mut sb = OsbRuntime::new(640.0, 480.0);
+    let lyrics = sb.create_layer("Lyrics", Some(OsbLayer::Overlay)).unwrap();
+    sb.create_sprite("Lyrics", "sb/lyrics.png", OsbOrigin::Centre)
         .unwrap();
-    runtime
-        .create_sprite("Lyrics", "sb/lyrics.png", OsbOrigin::Centre)
-        .unwrap();
-    let storyboard = runtime.storyboard().unwrap();
+    let storyboard = sb.storyboard().unwrap();
     let created = storyboard
         .layers
         .iter()
@@ -133,34 +127,31 @@ fn creates_layers_with_osb_layer_and_rejects_duplicates() {
     assert_eq!(created.osb_layer, OsbLayer::Overlay);
     assert_eq!(created.sprites.len(), 1);
 
-    let duplicate = runtime
-        .create_layer("Lyrics", Some(OsbLayer::Pass))
-        .unwrap_err();
+    let duplicate = sb.create_layer("Lyrics", Some(OsbLayer::Pass)).unwrap_err();
     assert!(duplicate.to_string().contains("already exists"));
-    assert!(runtime.create_layer("Foreground", None).is_err());
+    assert!(sb.create_layer("Foreground", None).is_err());
     assert!(lyrics.layer >= 0);
 
-    runtime
-        .layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
+    sb.layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
         .unwrap();
-    let handles = runtime
+    let handles = sb
         .layer_handle_with_osb_layer("Hud", Some(OsbLayer::Fail))
         .unwrap();
-    let storyboard = runtime.storyboard().unwrap();
+    let storyboard = sb.storyboard().unwrap();
     let hud = storyboard
         .layers
         .iter()
         .find(|layer| layer.identifier == "Hud")
         .expect("hud layer");
     assert_eq!(hud.osb_layer, OsbLayer::Pass);
-    assert_eq!(handles.layer, runtime.layer_handle("Hud").unwrap().layer);
+    assert_eq!(handles.layer, sb.layer_handle("Hud").unwrap().layer);
 }
 
 #[test]
 fn nests_groups_through_the_object_facade() {
-    let mut runtime = Runtime::new(640.0, 480.0);
+    let mut sb = OsbRuntime::new(640.0, 480.0);
     {
-        let mut group = runtime.layer("Group").unwrap();
+        let mut group = sb.layer("Group").unwrap();
         group
             .create_sprite("sb/group.png", OsbOrigin::Centre)
             .unwrap();
@@ -175,21 +166,21 @@ fn nests_groups_through_the_object_facade() {
         assert_eq!(indexes.highest, 3.0);
         assert_eq!(indexes.lowest, -1.0);
     }
-    assert_eq!(runtime.sprite_count().unwrap(), 2);
+    assert_eq!(sb.sprite_count().unwrap(), 2);
 
     {
-        let group = runtime.layer("Group").unwrap();
+        let group = sb.layer("Group").unwrap();
         let child = group.handle();
-        runtime.group_discard(&child).unwrap();
+        sb.group_discard(&child).unwrap();
     }
-    assert_eq!(runtime.sprite_count().unwrap(), 1);
+    assert_eq!(sb.sprite_count().unwrap(), 1);
 }
 
 #[test]
 fn group_transforms_reach_descendant_sprites() {
-    let mut runtime = Runtime::new(640.0, 480.0);
+    let mut sb = OsbRuntime::new(640.0, 480.0);
     let (handle, group_rotation) = {
-        let mut foreground = runtime.layer("Foreground").unwrap();
+        let mut foreground = sb.layer("Foreground").unwrap();
         let mut group = foreground.create_group().unwrap();
         group
             .command(
@@ -208,7 +199,7 @@ fn group_transforms_reach_descendant_sprites() {
         (sprite, state.rotation)
     };
     assert!((group_rotation - std::f64::consts::FRAC_PI_4).abs() < 1e-6);
-    let state = runtime.sprite_state_at(&handle, 500.0).unwrap();
+    let state = sb.sprite_state_at(&handle, 500.0).unwrap();
     assert!((state.position.x - 10.0 * std::f64::consts::FRAC_PI_4.cos()).abs() < 1e-6);
     assert!((state.position.y - 10.0 * std::f64::consts::FRAC_PI_4.sin()).abs() < 1e-6);
 }
@@ -808,24 +799,24 @@ fn exports_osu_and_osz_archives() {
 
 #[test]
 fn transactions_rollback_and_commit_through_the_guard() {
-    let mut runtime = Runtime::new(640.0, 480.0);
+    let mut sb = OsbRuntime::new(640.0, 480.0);
     {
-        let mut transaction = runtime.transaction().unwrap();
+        let mut transaction = sb.transaction().unwrap();
         transaction
             .create_sprite("Foreground", "sb/temporary.png", OsbOrigin::Centre)
             .unwrap();
         assert_eq!(transaction.sprite_count().unwrap(), 1);
     }
-    assert_eq!(runtime.sprite_count().unwrap(), 0);
+    assert_eq!(sb.sprite_count().unwrap(), 0);
 
     {
-        let mut transaction = runtime.transaction().unwrap();
+        let mut transaction = sb.transaction().unwrap();
         transaction
             .create_sprite("Foreground", "sb/kept.png", OsbOrigin::Centre)
             .unwrap();
         transaction.commit().unwrap();
     }
-    assert_eq!(runtime.sprite_count().unwrap(), 1);
+    assert_eq!(sb.sprite_count().unwrap(), 1);
 }
 
 #[test]

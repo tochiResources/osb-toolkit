@@ -29,9 +29,9 @@ func main() {
 		panic(err)
 	}
 
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
-		configured, _, err := rt.Generator.ConfigureContext(ctx, options.GeneratorContextOptions{
+		configured, _, err := sb.Generator.ConfigureContext(ctx, options.GeneratorContextOptions{
 			Name:             shared.Ptr("ExampleEffect"),
 			BaseName:         shared.Ptr("map"),
 			StoryboardFolder: shared.Ptr("sb"),
@@ -43,62 +43,62 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		info, _, err := rt.Generator.ContextInfo(ctx)
+		info, _, err := sb.Generator.ContextInfo(ctx)
 		if err != nil {
 			panic(err)
 		}
-		if _, err := rt.Generator.Log(ctx, options.TextOptions{Text: "runtime example"}); err != nil {
+		if _, err := sb.Generator.Log(ctx, options.TextOptions{Text: "runtime example"}); err != nil {
 			panic(err)
 		}
-		if _, err := rt.Generator.Log(ctx, options.TextOptions{Text: "second line"}); err != nil {
+		if _, err := sb.Generator.Log(ctx, options.TextOptions{Text: "second line"}); err != nil {
 			panic(err)
 		}
-		logText, _, err := rt.Generator.LogText(ctx)
+		logText, _, err := sb.Generator.LogText(ctx)
 		if err != nil {
 			panic(err)
 		}
-		if _, err := rt.Generator.SetLog(ctx, options.TextOptions{Text: "reset"}); err != nil {
+		if _, err := sb.Generator.SetLog(ctx, options.TextOptions{Text: "reset"}); err != nil {
 			panic(err)
 		}
-		if _, err := rt.Generator.AddDependency(ctx, options.PathOptions{Path: "dep.txt"}); err != nil {
+		if _, err := sb.Generator.AddDependency(ctx, options.PathOptions{Path: "dep.txt"}); err != nil {
 			panic(err)
 		}
-		watched, _, err := rt.Generator.IsWatched(ctx, options.PathOptions{Path: "dep.txt"})
+		watched, _, err := sb.Generator.IsWatched(ctx, options.PathOptions{Path: "dep.txt"})
 		if err != nil {
 			panic(err)
 		}
-		seeded, _, err := rt.Generator.Seed(ctx, options.RandomSeedOptions{Seed: 123})
+		seeded, _, err := sb.Generator.Seed(ctx, options.RandomSeedOptions{Seed: 123})
 		if err != nil {
 			panic(err)
 		}
-		seed, _, err := rt.Generator.RandomSeed(ctx)
+		seed, _, err := sb.Generator.RandomSeed(ctx)
 		if err != nil {
 			panic(err)
 		}
-		random, _, err := rt.Generator.Random(ctx, options.RandomOptions{Max: 10, Min: 0})
+		random, _, err := sb.Generator.Random(ctx, options.RandomOptions{Max: 10, Min: 0})
 		if err != nil {
 			panic(err)
 		}
-		randomInt, _, err := rt.Generator.RandomInt(ctx, options.RandomIntOptions{Max: 10, Min: 0})
+		randomInt, _, err := sb.Generator.RandomInt(ctx, options.RandomIntOptions{Max: 10, Min: 0})
 		if err != nil {
 			panic(err)
 		}
 		audioDuration := shared.Attempt("Generator.loadAudio", func() (float64, error) {
-			value, _, err := rt.Generator.LoadAudio(ctx, options.PathOptions{Path: wavPath})
+			value, _, err := sb.Generator.LoadAudio(ctx, options.PathOptions{Path: wavPath})
 			return value, err
 		})
-		fft, _, err := rt.Generator.GetFft(ctx, options.GetFftOptions{Time: 0, Magnitudes: 4})
+		fft, _, err := sb.Generator.GetFft(ctx, options.GetFftOptions{Time: 0, Magnitudes: 4})
 		if err != nil {
 			panic(err)
 		}
-		fftFrequency, _, err := rt.Generator.GetFftFrequency(ctx, options.FftFrequencyOptions{
+		fftFrequency, _, err := sb.Generator.GetFftFrequency(ctx, options.FftFrequencyOptions{
 			CustomFrequency: shared.Ptr(800.0),
 		})
 		if err != nil {
 			panic(err)
 		}
 		projectText := shared.Attempt("Generator.readProjectFile", func() (string, error) {
-			value, _, err := rt.Generator.ReadProjectFile(ctx, options.PathOptions{Path: projectFile})
+			value, _, err := sb.Generator.ReadProjectFile(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
 

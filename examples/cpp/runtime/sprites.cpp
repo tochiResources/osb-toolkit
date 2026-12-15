@@ -76,8 +76,8 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& runtime) {
-                auto foreground = runtime.layer("Foreground");
+            [&](osbtk::osb_client::OsbRuntime& sb) {
+                auto foreground = sb.layer("Foreground");
                 osbtk::osb_client::CreateSpriteOptions sprite_options;
                 sprite_options.path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
@@ -86,7 +86,7 @@ int main() {
 
                 vector_command(sprite, "move", 0.0, 1000.0, "OutQuad", {0.0, 0.0}, {100.0, 0.0});
                 // Custom cubic-bezier fade via the raw runtime request.
-                runtime.native().exec(
+                sb.native().exec(
                     "Sprite.command",
                     "{\"kind\":\"fade\",\"layer\":" + std::to_string(sprite.layer()) +
                         ",\"sprite\":" + std::to_string(sprite.sprite()) +
@@ -164,7 +164,7 @@ int main() {
 
                 const osbtk::sdk::SpriteState zero =
                     sprite.state_at(osbtk::osb_client::SpriteTimeOptions{0.0});
-                const osbtk::sdk::Json zero_json = runtime.native().exec(
+                const osbtk::sdk::Json zero_json = sb.native().exec(
                     "Sprite.stateAt", "{\"layer\":" + std::to_string(sprite.layer()) +
                                           ",\"sprite\":" + std::to_string(sprite.sprite()) +
                                           ",\"time\":0}");

@@ -8,7 +8,7 @@ namespace tochiRes.osbTK;
 /// <summary>
 /// The osb SDK entry point. The OsbClient generated clients are the primary surface;
 /// the hand-written pieces are only the domain conveniences the contract cannot
-/// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.Runtime"/>,
+/// express: <see cref="Storyboarding"/> (the effect <see cref="Storyboarding.OsbRuntime"/>,
 /// its parsing helpers and the 2D command helpers), <see cref="Storyboarding3d"/>
 /// (the 3D keyframe helpers), <see cref="Scene3d"/> (3D scene generation) and
 /// <see cref="Helpers"/> (the shared motion-graphics helpers).

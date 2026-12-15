@@ -7,8 +7,8 @@ struct per request and one client per tag.
   `ImageGen`, `Media`, `Optimize`, `Scene3d`) are fields on
   `osb_client::Client`.
 - The handle-bound `Generator`, `Layer`, `Group` and `Sprite` clients live behind
-  `osb_client::Runtime`, which owns the hand-written `Runtime`.
-- `Audio::fft` works without a runtime; `Runtime::audio()` binds the same
+  `osb_client::OsbRuntime`, which owns the hand-written `OsbRuntime`.
+- `Audio::fft` works without a runtime; `OsbRuntime::audio()` binds the same
   client to a runtime for `get_fft` and `audio_duration`.
 - `osb_client::create_storyboard` / `create_storyboard_with` run a callback with
   a live runtime and drop it afterwards, including on errors and panics.
@@ -17,8 +17,8 @@ struct per request and one client per tag.
 use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
-let storyboard = osb_sdk::osb_client::create_storyboard(|runtime| {
-    let mut layer = runtime.layer("Foreground")?;
+let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
+    let mut layer = sb.layer("Foreground")?;
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/dot.png".to_string(),
         origin: models::OsbOrigin::Centre,
@@ -36,6 +36,6 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|runtime| {
     })?;
     drop(sprite);
     drop(layer);
-    runtime.generator().storyboard()
+    sb.generator().storyboard()
 })?;
 ```

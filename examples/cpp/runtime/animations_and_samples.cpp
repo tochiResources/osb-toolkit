@@ -7,8 +7,8 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& runtime) {
-                auto foreground = runtime.layer("Foreground");
+            [&](osbtk::osb_client::OsbRuntime& sb) {
+                auto foreground = sb.layer("Foreground");
 
                 osbtk::osb_client::CreateAnimationOptions animation_options;
                 animation_options.path = "sb/frame.png";

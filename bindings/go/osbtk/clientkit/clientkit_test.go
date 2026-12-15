@@ -26,8 +26,8 @@ func newClient(t *testing.T) *clientkit.Client {
 
 func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	ctx := context.Background()
-	var captured *clientkit.Runtime
-	err := clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+	var captured *clientkit.OsbRuntime
+	err := clientkit.CreateStoryboard(func(instance *clientkit.OsbRuntime) error {
 		captured = instance
 		layer, err := instance.Layer("Foreground")
 		if err != nil {
@@ -46,10 +46,10 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after clientkit.CreateStoryboard")
 	}
 
-	var custom *clientkit.Runtime
+	var custom *clientkit.OsbRuntime
 	err = clientkit.CreateStoryboardWithOptions(
 		clientkit.StoryboardOptions{Width: 800, Height: 600},
-		func(instance *clientkit.Runtime) error {
+		func(instance *clientkit.OsbRuntime) error {
 			custom = instance
 			return nil
 		},
@@ -61,9 +61,9 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
 	}
 
-	var throwing *clientkit.Runtime
+	var throwing *clientkit.OsbRuntime
 	sentinel := errors.New("callback failure")
-	err = clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+	err = clientkit.CreateStoryboard(func(instance *clientkit.OsbRuntime) error {
 		throwing = instance
 		return sentinel
 	})
@@ -374,14 +374,14 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 
 func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	ctx := context.Background()
-	runtime, err := clientkit.NewRuntime(640, 480)
+	sb, err := clientkit.NewOsbRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer runtime.Close()
+	defer sb.Close()
 
 	overlay := osbtk.OSBLAYER_OVERLAY
-	layer, err := runtime.CreateLayer("Lyrics", &overlay)
+	layer, err := sb.CreateLayer("Lyrics", &overlay)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -391,7 +391,7 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	); err != nil {
 		t.Fatal(err)
 	}
-	storyboard, _, err := runtime.Generator.Storyboard(ctx)
+	storyboard, _, err := sb.Generator.Storyboard(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -407,23 +407,23 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	}
 
 	pass := osbtk.OSBLAYER_PASS
-	if _, _, err := runtime.Generator.CreateLayer(
+	if _, _, err := sb.Generator.CreateLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: "Lyrics", OsbLayer: &pass},
 	); err == nil {
 		t.Fatal("expected duplicate layer error")
 	}
-	if _, _, err := runtime.Generator.CreateLayer(
+	if _, _, err := sb.Generator.CreateLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: "Foreground"},
 	); err == nil {
 		t.Fatal("expected duplicate standard layer error")
 	}
-	if _, err := runtime.CreateLayer("Lyrics", nil); err == nil {
+	if _, err := sb.CreateLayer("Lyrics", nil); err == nil {
 		t.Fatal("expected duplicate runtime layer error")
 	}
 
-	hud, _, err := runtime.Generator.LayerHandle(
+	hud, _, err := sb.Generator.LayerHandle(
 		ctx,
 		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &pass},
 	)
@@ -431,7 +431,7 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 		t.Fatal(err)
 	}
 	fail := osbtk.OSBLAYER_FAIL
-	hudAgain, _, err := runtime.Generator.GetLayer(
+	hudAgain, _, err := sb.Generator.GetLayer(
 		ctx,
 		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &fail},
 	)
@@ -441,7 +441,7 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	if hud != hudAgain {
 		t.Fatalf("layer handles: %d vs %d", hud, hudAgain)
 	}
-	storyboard, _, err = runtime.Generator.Storyboard(ctx)
+	storyboard, _, err = sb.Generator.Storyboard(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -459,13 +459,13 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 
 func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	ctx := context.Background()
-	runtime, err := clientkit.NewRuntime(640, 480)
+	sb, err := clientkit.NewOsbRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer runtime.Close()
+	defer sb.Close()
 
-	layer, err := runtime.Layer("Foreground")
+	layer, err := sb.Layer("Foreground")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -569,21 +569,21 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 
 func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	ctx := context.Background()
-	runtime, err := clientkit.NewRuntime(640, 480)
+	sb, err := clientkit.NewOsbRuntime(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer runtime.Close()
+	defer sb.Close()
 
 	const seed int64 = 1234567890123
-	applied, _, err := runtime.Generator.Seed(ctx, osbClient.RandomSeedOptions{Seed: seed})
+	applied, _, err := sb.Generator.Seed(ctx, osbClient.RandomSeedOptions{Seed: seed})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if applied.Seed != seed {
 		t.Fatalf("seed: %d", applied.Seed)
 	}
-	current, _, err := runtime.Generator.RandomSeed(ctx)
+	current, _, err := sb.Generator.RandomSeed(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -591,7 +591,7 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 		t.Fatalf("current seed: %d", current.Seed)
 	}
 	const minimum int64 = 1 << 40
-	random, _, err := runtime.Generator.RandomInt(
+	random, _, err := sb.Generator.RandomInt(
 		ctx,
 		osbClient.RandomIntOptions{Min: minimum, Max: minimum + 10},
 	)

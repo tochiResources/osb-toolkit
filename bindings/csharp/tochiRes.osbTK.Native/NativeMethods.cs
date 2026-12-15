@@ -37,10 +37,10 @@ internal static class NativeMethods
     private static extern IntPtr osbtk_runtime_new(double width, double height);
 
     [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern void osbtk_runtime_free(IntPtr runtime);
+    private static extern void osbtk_runtime_free(IntPtr sb);
 
     [DllImport(Library, CallingConvention = CallingConvention.Cdecl)]
-    private static extern IntPtr osbtk_runtime_exec(IntPtr runtime, IntPtr requestJson);
+    private static extern IntPtr osbtk_runtime_exec(IntPtr sb, IntPtr requestJson);
 
     public static string Version() => Take(osbtk_version());
 
@@ -48,16 +48,16 @@ internal static class NativeMethods
 
     public static string Exec(string requestJson) => Call(osbtk_exec, requestJson);
 
-    public static IntPtr RuntimeNew(double width, double height) => osbtk_runtime_new(width, height);
+    public static IntPtr OsbRuntimeNew(double width, double height) => osbtk_runtime_new(width, height);
 
-    public static void RuntimeFree(IntPtr runtime) => osbtk_runtime_free(runtime);
+    public static void OsbRuntimeFree(IntPtr sb) => osbtk_runtime_free(sb);
 
-    public static string RuntimeExec(IntPtr runtime, string requestJson)
+    public static string OsbRuntimeExec(IntPtr sb, string requestJson)
     {
         IntPtr input = Marshal.StringToCoTaskMemUTF8(requestJson);
         try
         {
-            return Take(osbtk_runtime_exec(runtime, input));
+            return Take(osbtk_runtime_exec(sb, input));
         }
         finally
         {
@@ -102,23 +102,25 @@ internal static class NativeMethods
             return IntPtr.Zero;
         }
 
-        string? overridePath = Environment.GetEnvironmentVariable("OSBTK_NATIVE_LIB");
-        if (!string.IsNullOrEmpty(overridePath) && File.Exists(overridePath))
+        foreach (string fileName in FileNames)
         {
-            return NativeLibrary.Load(overridePath);
+            if (NativeLibrary.TryLoad(fileName, assembly, searchPath, out IntPtr handle))
+            {
+                return handle;
+            }
         }
 
         string? directory = AppContext.BaseDirectory;
         for (int depth = 0; depth < 8 && directory is not null; depth++)
         {
-            foreach (string fileName in FileNames)
+            foreach (string profile in Profiles)
             {
-                foreach (string profile in Profiles)
+                foreach (string fileName in FileNames)
                 {
                     string candidate = Path.Combine(directory, "target", profile, fileName);
-                    if (File.Exists(candidate))
+                    if (File.Exists(candidate) && NativeLibrary.TryLoad(candidate, out IntPtr handle))
                     {
-                        return NativeLibrary.Load(candidate);
+                        return handle;
                     }
                 }
             }

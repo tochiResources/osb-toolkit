@@ -11,8 +11,8 @@ int main() {
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
-            [&](osbtk::osb_client::Runtime& runtime) {
-                auto generator = runtime.generator();
+            [&](osbtk::osb_client::OsbRuntime& sb) {
+                auto generator = sb.generator();
                 osbtk::osb_client::Client client(lib);
 
                 osbtk::osb_client::TextOptions osu_text;

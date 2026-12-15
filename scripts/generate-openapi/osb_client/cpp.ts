@@ -72,7 +72,7 @@ const cppLegacyOsbClientTags = new Set([
   'Helpers',
 ]);
 
-/** The handle-bound runtime tags; their clients are bound to a `Runtime`. */
+/** The handle-bound runtime tags; their clients are bound to a `OsbRuntime`. */
 const cppRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
 
 /** The C++ member order inside each `<X>Options` struct. */
@@ -1172,21 +1172,21 @@ function cppBody(tag: string, op: Operation): string {
       ].join('\n');
     case 'Audio.getFft':
       return [
-        'if (runtime_ == nullptr) {',
+        'if (sb_ == nullptr) {',
         '    throw std::runtime_error("osbtk: Audio.getFft needs a runtime");',
         '}',
         'std::string body = "{\\"time\\":" + sdk::detail::number(options.time)',
         '    + ",\\"magnitudes\\":" + std::to_string(options.magnitudes)',
         '    + ",\\"cutoff\\":" + sdk::detail::number(options.cutoff)',
         '    + ",\\"easing\\":" + sdk::detail::quote(options.easing) + "}";',
-        'return runtime_->exec("Audio.getFft", body);',
+        'return sb_->exec("Audio.getFft", body);',
       ].join('\n');
     case 'Audio.audioDuration':
       return [
-        'if (runtime_ == nullptr) {',
+        'if (sb_ == nullptr) {',
         '    throw std::runtime_error("osbtk: Audio.audioDuration needs a runtime");',
         '}',
-        'return runtime_->exec("Audio.audioDuration", "{}").at("audioDuration").number();',
+        'return sb_->exec("Audio.audioDuration", "{}").at("audioDuration").number();',
       ].join('\n');
     case 'Diagnostics.diagnoseOsb':
       return 'return impl_.diagnose_osb(options.text);';
@@ -1266,35 +1266,35 @@ function cppRuntimeBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
     case 'Generator.beatmap':
-      return 'return sdk::parse_beatmap_json(runtime_->exec("Generator.beatmap", "{}"));';
+      return 'return sdk::parse_beatmap_json(sb_->exec("Generator.beatmap", "{}"));';
     case 'Generator.controlPointAt':
-      return 'return runtime_->exec("Generator.controlPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
+      return 'return sb_->exec("Generator.controlPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
     case 'Generator.importOsb':
-      return 'return static_cast<int>(runtime_->exec("Generator.importOsb", "{\\"text\\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());';
+      return 'return static_cast<int>(sb_->exec("Generator.importOsb", "{\\"text\\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());';
     case 'Generator.layerHandle':
       return [
         'std::string body = "{\\"name\\":" + sdk::detail::quote(options.name);',
         'if (options.osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*options.osb_layer));',
         'body += "}";',
-        'return static_cast<int>(runtime_->exec("Generator.layerHandle", body).at("layer").number());',
+        'return static_cast<int>(sb_->exec("Generator.layerHandle", body).at("layer").number());',
       ].join('\n');
     case 'Generator.loadBeatmap':
-      return 'return runtime_->exec("Generator.loadBeatmap", "{\\"text\\":" + sdk::detail::quote(options.text) + "}");';
+      return 'return sb_->exec("Generator.loadBeatmap", "{\\"text\\":" + sdk::detail::quote(options.text) + "}");';
     case 'Generator.random':
-      return 'return runtime_->exec("Generator.random", "{\\"max\\":" + sdk::detail::number(options.max) + ",\\"min\\":" + sdk::detail::number(options.min) + "}").at("value").number();';
+      return 'return sb_->exec("Generator.random", "{\\"max\\":" + sdk::detail::number(options.max) + ",\\"min\\":" + sdk::detail::number(options.min) + "}").at("value").number();';
     case 'Generator.spriteCount':
-      return 'return static_cast<int>(runtime_->exec("Generator.spriteCount", "{}").at("spriteCount").number());';
+      return 'return static_cast<int>(sb_->exec("Generator.spriteCount", "{}").at("spriteCount").number());';
     case 'Generator.storyboard':
-      return 'return runtime_->exec("Generator.storyboard", "{}");';
+      return 'return sb_->exec("Generator.storyboard", "{}");';
 
     case 'Generator.timingPointAt':
-      return 'return runtime_->exec("Generator.timingPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
+      return 'return sb_->exec("Generator.timingPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
     case 'Layer.addIndex':
-      return 'runtime_->exec("Layer.addIndex", "{\\"layer\\":" + std::to_string(handle_) + ",\\"index\\":" + sdk::detail::number(options.index) + "}");';
+      return 'sb_->exec("Layer.addIndex", "{\\"layer\\":" + std::to_string(handle_) + ",\\"index\\":" + sdk::detail::number(options.index) + "}");';
     case 'Layer.changePosition':
-      return 'runtime_->exec("Layer.changePosition", "{\\"layer\\":" + std::to_string(handle_) + ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");';
+      return 'sb_->exec("Layer.changePosition", "{\\"layer\\":" + std::to_string(handle_) + ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");';
     case 'Layer.flush':
-      return 'return static_cast<int>(runtime_->exec("Layer.flush", "{\\"layer\\":" + std::to_string(handle_) + "}").at("removed").number());';
+      return 'return static_cast<int>(sb_->exec("Layer.flush", "{\\"layer\\":" + std::to_string(handle_) + "}").at("removed").number());';
     case 'Layer.createAnimation':
       return [
         'std::string body = "{\\"layerHandle\\":" + std::to_string(handle_)',
@@ -1306,8 +1306,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         '    + ",\\"position\\":" + detail::vec(options.position);',
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
-        'sdk::Json handle = runtime_->exec("Layer.createAnimation", body);',
-        'return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),',
+        'sdk::Json handle = sb_->exec("Layer.createAnimation", body);',
+        'return Animation(*sb_, static_cast<int>(handle.at("layer").number()),',
         '                 static_cast<int>(handle.at("sprite").number()));',
       ].join('\n');
     case 'Layer.createSample':
@@ -1318,15 +1318,15 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         '    + ",\\"volume\\":" + sdk::detail::number(options.volume);',
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
-        'sdk::Json handle = runtime_->exec("Layer.createSample", body);',
-        'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
+        'sdk::Json handle = sb_->exec("Layer.createSample", body);',
+        'return Sample(*sb_, static_cast<int>(handle.at("layer").number()),',
         '              static_cast<int>(handle.at("sample").number()));',
       ].join('\n');
     case 'Layer.createGroup':
       return [
-        'sdk::Json handle = runtime_->exec("Layer.createGroup",',
+        'sdk::Json handle = sb_->exec("Layer.createGroup",',
         '    "{\\"layer\\":" + std::to_string(handle_) + "}");',
-        'return Group(*runtime_, static_cast<int>(handle.at("layer").number()));',
+        'return Group(*sb_, static_cast<int>(handle.at("layer").number()));',
       ].join('\n');
     case 'Layer.createSprite':
       return [
@@ -1336,22 +1336,22 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (options.position) body += ",\\"position\\":" + detail::vec(*options.position);',
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
-        'sdk::Json handle = runtime_->exec("Layer.createSprite", body);',
-        'return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),',
+        'sdk::Json handle = sb_->exec("Layer.createSprite", body);',
+        'return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),',
         '              static_cast<int>(handle.at("sprite").number()));',
       ].join('\n');
     case 'Layer.discard':
-      return 'return static_cast<int>(runtime_->exec("Layer.discard", "{\\"layer\\":" + std::to_string(handle_) + "}").at("layerCount").number());';
+      return 'return static_cast<int>(sb_->exec("Layer.discard", "{\\"layer\\":" + std::to_string(handle_) + "}").at("layerCount").number());';
     case 'Layer.discardSprite':
-      return 'return runtime_->exec("Layer.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
+      return 'return sb_->exec("Layer.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
     case 'Layer.indexes':
-      return 'return runtime_->exec("Layer.indexes", "{\\"layer\\":" + std::to_string(handle_) + "}");';
+      return 'return sb_->exec("Layer.indexes", "{\\"layer\\":" + std::to_string(handle_) + "}");';
     case 'Layer.moveToBottom':
-      return 'runtime_->exec("Layer.moveToBottom", "{\\"layer\\":" + std::to_string(handle_) + "}");';
+      return 'sb_->exec("Layer.moveToBottom", "{\\"layer\\":" + std::to_string(handle_) + "}");';
     case 'Layer.moveToTop':
-      return 'runtime_->exec("Layer.moveToTop", "{\\"layer\\":" + std::to_string(handle_) + "}");';
+      return 'sb_->exec("Layer.moveToTop", "{\\"layer\\":" + std::to_string(handle_) + "}");';
     case 'Layer.reverseDepth':
-      return 'runtime_->exec("Layer.reverseDepth", "{\\"layer\\":" + std::to_string(handle_) + ",\\"value\\":" + (options.value ? "true" : "false") + "}");';
+      return 'sb_->exec("Layer.reverseDepth", "{\\"layer\\":" + std::to_string(handle_) + ",\\"value\\":" + (options.value ? "true" : "false") + "}");';
     case 'Group.command':
       return [
         'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
@@ -1364,10 +1364,10 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
         'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
         'body += "}";',
-        'runtime_->exec("Group.command", body);',
+        'sb_->exec("Group.command", body);',
       ].join('\n');
     case 'Group.discardSprite':
-      return 'return runtime_->exec("Group.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
+      return 'return sb_->exec("Group.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
     case 'Sprite.command':
       return [
         'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
@@ -1381,18 +1381,18 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
         'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
         'body += "}";',
-        'runtime_->exec("Sprite.command", body);',
+        'sb_->exec("Sprite.command", body);',
       ].join('\n');
     case 'Sprite.endGroup':
-      return 'runtime_->exec("Sprite.endGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}");';
+      return 'sb_->exec("Sprite.endGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}");';
     case 'Sprite.info':
-      return 'return runtime_->exec("Sprite.info", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}");';
+      return 'return sb_->exec("Sprite.info", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}");';
     case 'Sprite.startLoopGroup':
-      return 'runtime_->exec("Sprite.startLoopGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"startTime\\":" + sdk::detail::number(options.start_time) + ",\\"count\\":" + sdk::detail::number(options.count) + "}");';
+      return 'sb_->exec("Sprite.startLoopGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"startTime\\":" + sdk::detail::number(options.start_time) + ",\\"count\\":" + sdk::detail::number(options.count) + "}");';
     case 'Sprite.startTriggerGroup':
-      return 'runtime_->exec("Sprite.startTriggerGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"name\\":" + sdk::detail::quote(options.name) + ",\\"startTime\\":" + sdk::detail::number(options.start_time) + ",\\"endTime\\":" + sdk::detail::number(options.end_time) + ",\\"group\\":" + std::to_string(options.group) + "}");';
+      return 'sb_->exec("Sprite.startTriggerGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"name\\":" + sdk::detail::quote(options.name) + ",\\"startTime\\":" + sdk::detail::number(options.start_time) + ",\\"endTime\\":" + sdk::detail::number(options.end_time) + ",\\"group\\":" + std::to_string(options.group) + "}");';
     case 'Sprite.stateAt':
-      return 'return sdk::parse_state(runtime_->exec("Sprite.stateAt", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"time\\":" + sdk::detail::number(options.time) + "}"));';
+      return 'return sdk::parse_state(sb_->exec("Sprite.stateAt", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + ",\\"time\\":" + sdk::detail::number(options.time) + "}"));';
     default:
       throw new Error(`osb_client (cpp): no runtime body for ${key}`);
   }
@@ -1407,7 +1407,7 @@ function cppConstructor(tag: string): string {
     case 'Audio':
       return [
         '    /// Binds the client to a stateless library.\n    explicit Audio(const Library& library) : library_(&library) {}',
-        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}',
+        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::OsbRuntime& sb) : library_(&library), sb_(&sb) {}',
       ].join('\n');
     case 'Helpers':
       return '    /// Binds the client to a stateless library.\n    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
@@ -1430,7 +1430,7 @@ function cppPrivateMembers(tag: string): string {
     case 'Parsing':
       return '    const Library* library_;\n    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
     case 'Audio':
-      return '    const Library* library_;\n    sdk::Runtime* runtime_ = nullptr;';
+      return '    const Library* library_;\n    sdk::OsbRuntime* sb_ = nullptr;';
     case 'Helpers':
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'ImageGen':
@@ -1489,7 +1489,7 @@ function genericOsbClientBody(tag: string, op: Operation, option: OptionModel | 
   const callExpression =
     tag === 'Audio' &&
     (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
-      ? `detail::call_runtime(runtime_, "${tag}.${op.name}", ${genericOptionBody(option)})`
+      ? `detail::call_runtime(sb_, "${tag}.${op.name}", ${genericOptionBody(option)})`
       : `detail::call(*library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
   return genericResult(tag, op, callExpression);
 }
@@ -1534,26 +1534,26 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
     (option?.properties.length ?? 0) > 0
       ? `detail::merge_json(${base}, request_json(options))`
       : base;
-  const callExpression = `runtime_->exec("${tag}.${op.name}", ${body})`;
+  const callExpression = `sb_->exec("${tag}.${op.name}", ${body})`;
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      'return Sprite(*sb_, static_cast<int>(handle.at("layer").number()),',
       '              static_cast<int>(handle.at("sprite").number()));',
     ].join('\n');
   }
   if (info.kind === 'animation') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      'return Animation(*sb_, static_cast<int>(handle.at("layer").number()),',
       '                 static_cast<int>(handle.at("sprite").number()));',
     ].join('\n');
   }
   if (info.kind === 'sample') {
     return [
       `sdk::Json handle = ${callExpression};`,
-      'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      'return Sample(*sb_, static_cast<int>(handle.at("layer").number()),',
       '              static_cast<int>(handle.at("sample").number()));',
     ].join('\n');
   }
@@ -1561,7 +1561,7 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
     const className = info.kind === 'groupObject' ? 'Group' : 'Layer';
     return [
       `sdk::Json handle = ${callExpression};`,
-      `return ${className}(*runtime_, static_cast<int>(handle.at("layer").number()));`,
+      `return ${className}(*sb_, static_cast<int>(handle.at("layer").number()));`,
     ].join('\n');
   }
   return genericResult(tag, op, callExpression);
@@ -1634,13 +1634,13 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
   switch (tag) {
     case 'Generator':
       constructor =
-        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::Runtime& runtime)\n        : library_(&library), runtime_(&runtime) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}';
-      members = '    const Library* library_ = nullptr;\n    sdk::Runtime* runtime_;';
+        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::OsbRuntime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}';
+      members = '    const Library* library_ = nullptr;\n    sdk::OsbRuntime* sb_;';
       break;
     case 'Sprite':
       constructor =
-        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::Runtime& runtime, int layer, int sprite)\n        : runtime_(&runtime), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
-      members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sprite_;';
+        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::OsbRuntime& sb, int layer, int sprite)\n        : sb_(&sb), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
+      members = '    sdk::OsbRuntime* sb_;\n    int layer_;\n    int sprite_;';
       access = 'protected:';
       break;
     case 'Animation':
@@ -1650,25 +1650,25 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
       break;
     case 'Sample':
       constructor =
-        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)\n        : runtime_(&runtime), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
-      members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sample_;';
+        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::OsbRuntime& sb, int layer = 0, int sample = 0)\n        : sb_(&sb), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
+      members = '    sdk::OsbRuntime* sb_;\n    int layer_;\n    int sample_;';
       break;
     case 'Layer':
       constructor =
-        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
-      members = '    sdk::Runtime* runtime_;\n    int handle_;';
+        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}';
+      members = '    sdk::OsbRuntime* sb_;\n    int handle_;';
       break;
     case 'Group':
       constructor =
-        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
-      members = '    sdk::Runtime* runtime_;\n    int handle_;';
+        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::OsbRuntime& sb, int handle) : sb_(&sb), handle_(handle) {}';
+      members = '    sdk::OsbRuntime* sb_;\n    int handle_;';
       break;
     default:
       constructor =
         '    /// Binds the client to a runtime.\n    explicit ' +
         tag +
-        '(sdk::Runtime& runtime) : runtime_(&runtime) {}';
-      members = '    sdk::Runtime* runtime_;';
+        '(sdk::OsbRuntime& sb) : sb_(&sb) {}';
+      members = '    sdk::OsbRuntime* sb_;';
       break;
   }
   const memberSection = members ? `\n\n${access}\n${members}` : '';
@@ -1677,10 +1677,10 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
 
 function emitRuntime(): string {
   return `/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-class Runtime {
+class OsbRuntime {
 public:
     /// Creates a live runtime with the given storyboard resolution.
-    explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
+    explicit OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
@@ -1729,11 +1729,11 @@ public:
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     /// The underlying hand-written runtime.
-    sdk::Runtime& native() { return native_; }
+    sdk::OsbRuntime& native() { return native_; }
 
 private:
     const Library* library_;
-    sdk::Runtime native_;
+    sdk::OsbRuntime native_;
 };`;
 }
 
@@ -1839,7 +1839,7 @@ export function emitCppOsbClient(): void {
 
 // osb_client high-level C++ clients: one class per contract tag with \`<X>Options\`
 // inputs, mirroring the generated osb_client clients in the other SDKs. The runtime
-// classes are bound to a live \`Runtime\`; the stateless classes wrap
+// classes are bound to a live \`OsbRuntime\`; the stateless classes wrap
 // \`osbtk_sdk.hpp\`.
 
 #include <optional>
@@ -1892,11 +1892,11 @@ inline Json call_library(const Library* library, const std::string& op, const st
     return call(*library, op, body);
 }
 
-inline Json call_runtime(sdk::Runtime* runtime, const std::string& op, const std::string& body) {
-    if (runtime == nullptr) {
+inline Json call_runtime(sdk::OsbRuntime* sb, const std::string& op, const std::string& body) {
+    if (sb == nullptr) {
         throw std::runtime_error("osbtk: this operation needs a runtime");
     }
-    return runtime->exec(op, body);
+    return sb->exec(op, body);
 }
 
 inline std::string merge_json(const std::string& base, const std::string& extra) {
@@ -1960,16 +1960,16 @@ ${emitRuntime()}
 /// result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
-    Runtime runtime(library, options.width, options.height);
-    return callback(runtime);
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
+    OsbRuntime sb(library, options.width, options.height);
+    return callback(sb);
 }
 
 /// Creates a runtime, runs \`callback\` with it and destroys the runtime
 /// afterwards, including when \`callback\` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
-    -> decltype(callback(std::declval<Runtime&>())) {
+    -> decltype(callback(std::declval<OsbRuntime&>())) {
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 

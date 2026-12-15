@@ -37,9 +37,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map_err(|error| error.to_string())
     });
 
-    let summary = osb_sdk::osb_client::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    let summary = osb_sdk::osb_client::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
         let audio_frequency = attempt("Audio.getFftFrequency", || {
-            runtime
+            sb
                 .audio()
                 .get_fft_frequency(FftFrequencyOptions {
                     custom_frequency: Some(800.0),

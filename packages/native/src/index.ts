@@ -188,12 +188,12 @@ export interface SpriteHandle {
 }
 
 /** A live runtime (storyboard + context) - the storyboard API. */
-export class Runtime {
-  private readonly inner: Wasm.Runtime;
+export class OsbRuntime {
+  private readonly inner: Wasm.OsbRuntime;
   private disposed = false;
 
   constructor(width = 640, height = 480) {
-    this.inner = new wasm.Runtime(width, height);
+    this.inner = new wasm.OsbRuntime(width, height);
   }
 
   /** Whether {@link dispose} has released the underlying native runtime. */

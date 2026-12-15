@@ -107,19 +107,19 @@ private:
 
 /// An RAII handle to a live runtime (storyboard + context). Drive the
 /// layer/sprite/command surface with JSON requests through `exec`.
-class Runtime {
+class OsbRuntime {
 public:
-    Runtime(const Library& library, double width = 640.0, double height = 480.0)
+    OsbRuntime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), handle_(library.runtime_new(width, height)) {}
 
-    ~Runtime() {
+    ~OsbRuntime() {
         if (handle_ != nullptr) {
             library_->runtime_free(handle_);
         }
     }
 
-    Runtime(const Runtime&) = delete;
-    Runtime& operator=(const Runtime&) = delete;
+    OsbRuntime(const OsbRuntime&) = delete;
+    OsbRuntime& operator=(const OsbRuntime&) = delete;
 
     std::string exec(const std::string& request) const { return library_->runtime_exec(handle_, request); }
 

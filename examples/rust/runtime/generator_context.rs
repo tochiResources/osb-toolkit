@@ -23,9 +23,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let root_text = root.to_string_lossy().to_string();
     let wav_text = wav_path.to_string_lossy().to_string();
-    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+    let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
 
-        let context: GeneratorContextInfo = runtime.exec(json!({
+        let context: GeneratorContextInfo = sb.exec(json!({
             "op": "Generator.configureContext",
             "name": "ExampleEffect",
             "baseName": "map",
@@ -35,23 +35,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "projectPath": root_text,
             "mapsetPath": root_text,
         }))?;
-        let info: GeneratorContextInfo = runtime.exec(json!({ "op": "Generator.contextInfo" }))?;
-        let _: OkResult = runtime.exec(json!({ "op": "Generator.log", "text": "runtime example" }))?;
-        let _: OkResult = runtime.exec(json!({ "op": "Generator.log", "text": "second line" }))?;
-        let log_text: StringResult = runtime.exec(json!({ "op": "Generator.logText" }))?;
-        let _: OkResult = runtime.exec(json!({ "op": "Generator.setLog", "text": "reset" }))?;
+        let info: GeneratorContextInfo = sb.exec(json!({ "op": "Generator.contextInfo" }))?;
+        let _: OkResult = sb.exec(json!({ "op": "Generator.log", "text": "runtime example" }))?;
+        let _: OkResult = sb.exec(json!({ "op": "Generator.log", "text": "second line" }))?;
+        let log_text: StringResult = sb.exec(json!({ "op": "Generator.logText" }))?;
+        let _: OkResult = sb.exec(json!({ "op": "Generator.setLog", "text": "reset" }))?;
         let _: OkResult =
-            runtime.exec(json!({ "op": "Generator.addDependency", "path": "dep.txt" }))?;
+            sb.exec(json!({ "op": "Generator.addDependency", "path": "dep.txt" }))?;
         let watched: BoolResult =
-            runtime.exec(json!({ "op": "Generator.isWatched", "path": "dep.txt" }))?;
-        let seeded: SeedResult = runtime.exec(json!({ "op": "Generator.seed", "seed": 123 }))?;
-        let seed: SeedResult = runtime.exec(json!({ "op": "Generator.randomSeed" }))?;
-        let random = runtime.random(0.0, 10.0)?;
+            sb.exec(json!({ "op": "Generator.isWatched", "path": "dep.txt" }))?;
+        let seeded: SeedResult = sb.exec(json!({ "op": "Generator.seed", "seed": 123 }))?;
+        let seed: SeedResult = sb.exec(json!({ "op": "Generator.randomSeed" }))?;
+        let random = sb.random(0.0, 10.0)?;
         let random_int: IntResult =
-            runtime.exec(json!({ "op": "Generator.randomInt", "min": 0, "max": 10 }))?;
+            sb.exec(json!({ "op": "Generator.randomInt", "min": 0, "max": 10 }))?;
 
         let audio_duration = attempt("Generator.loadAudio", || {
-            runtime
+            sb
                 .exec::<AudioDurationResult>(json!({
                     "op": "Generator.loadAudio",
                     "path": wav_text,
@@ -60,21 +60,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map_err(|error| error.to_string())
         });
         let audio_duration_summary = if audio_duration.is_ok() {
-            json!(runtime.audio_duration()?)
+            json!(sb.audio_duration()?)
         } else {
             json!(describe(&audio_duration))
         };
         let fft_bins = if audio_duration.is_ok() {
-            Some(runtime.get_fft(0.0, 4)?.magnitudes.len())
+            Some(sb.get_fft(0.0, 4)?.magnitudes.len())
         } else {
             None
         };
-        let fft_frequency: ScalarResult = runtime.exec(json!({
+        let fft_frequency: ScalarResult = sb.exec(json!({
             "op": "Audio.getFftFrequency",
             "customFrequency": 800.0,
         }))?;
         let project_text = attempt("Generator.readProjectFile", || {
-            runtime
+            sb
                 .exec::<StringResult>(json!({
                     "op": "Generator.readProjectFile",
                     "path": "project.txt",

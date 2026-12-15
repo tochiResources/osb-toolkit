@@ -19,9 +19,9 @@ public static class AnimationsAndSamples
     {
         Storyboarding.CreateStoryboard(
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
-            runtime =>
+            sb =>
             {
-                tochiRes.osbTK.Client.Runtime.Layer foreground = runtime.Layer(OsbLayer.Foreground);
+                tochiRes.osbTK.Client.Runtime.Layer foreground = sb.Layer(OsbLayer.Foreground);
 
                 Animation animation = foreground.CreateAnimation(
                     "sb/frame.png",

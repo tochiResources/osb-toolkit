@@ -18,9 +18,9 @@ import (
 
 func main() {
 	ctx := context.Background()
-	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
+	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
-		foreground, err := rt.Layer("Foreground")
+		foreground, err := sb.Layer("Foreground")
 		if err != nil {
 			panic(err)
 		}

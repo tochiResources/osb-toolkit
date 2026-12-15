@@ -1,5 +1,5 @@
 // A minimal, runnable storyboard authored through the hand-written Generator
-// and Runtime helpers plus the generated osb_client clients. No texture/audio
+// and OsbRuntime helpers plus the generated osb_client clients. No texture/audio
 // files are required to author the model: the storyboard is read back, exported
 // to `.osb` text, diagnosed, and round-tripped through the parser.
 //
@@ -20,16 +20,16 @@ struct SimpleStoryboard;
 
 impl Generate for SimpleStoryboard {
     fn generate(&mut self, generator: &mut Generator) -> Result<(), Error> {
-        let runtime = generator.runtime();
+        let sb = generator.sb();
 
         {
-            let mut background = runtime.layer("Background")?;
+            let mut background = sb.layer("Background")?;
             let backdrop =
                 background.create_sprite_at("sb/bg.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
-            let runtime = background.runtime();
-            runtime.fade(&backdrop, 0.0, 800.0, 0.0, 1.0, Easing::OutQuad)?;
-            runtime.scale(&backdrop, 0.0, 4000.0, 1.05, 1.0, Easing::OutSine)?;
-            runtime.move_(
+            let sb = background.sb();
+            sb.fade(&backdrop, 0.0, 800.0, 0.0, 1.0, Easing::OutQuad)?;
+            sb.scale(&backdrop, 0.0, 4000.0, 1.05, 1.0, Easing::OutSine)?;
+            sb.move_(
                 &backdrop,
                 0.0,
                 4000.0,
@@ -40,13 +40,13 @@ impl Generate for SimpleStoryboard {
         }
 
         {
-            let mut foreground = runtime.layer("Foreground")?;
+            let mut foreground = sb.layer("Foreground")?;
             let title =
                 foreground.create_sprite_at("sb/title.png", OsbOrigin::Centre, v2(320.0, 220.0))?;
-            let runtime = foreground.runtime();
-            runtime.fade(&title, 500.0, 1200.0, 0.0, 1.0, Easing::OutBack)?;
-            runtime.scale(&title, 0.0, 0.0, 0.8, 0.8, Easing::None)?;
-            runtime.anchor(
+            let sb = foreground.sb();
+            sb.fade(&title, 500.0, 1200.0, 0.0, 1.0, Easing::OutBack)?;
+            sb.scale(&title, 0.0, 0.0, 0.8, 0.8, Easing::None)?;
+            sb.anchor(
                 &title,
                 500.0,
                 1200.0,
@@ -56,15 +56,15 @@ impl Generate for SimpleStoryboard {
             )?;
 
             // A looping pulse, then a trigger-group flash.
-            runtime.start_loop_group(&title, 1500.0, 3.0)?;
-            runtime.fade(&title, 0.0, 250.0, 1.0, 0.35, Easing::OutQuad)?;
-            runtime.fade(&title, 250.0, 500.0, 0.35, 1.0, Easing::InQuad)?;
-            runtime.end_group(&title)?;
+            sb.start_loop_group(&title, 1500.0, 3.0)?;
+            sb.fade(&title, 0.0, 250.0, 1.0, 0.35, Easing::OutQuad)?;
+            sb.fade(&title, 250.0, 500.0, 0.35, 1.0, Easing::InQuad)?;
+            sb.end_group(&title)?;
 
-            runtime.start_trigger_group(&title, "Passing", 2500.0, 3200.0)?;
-            runtime.fade(&title, 0.0, 150.0, 1.0, 0.0, Easing::None)?;
-            runtime.fade(&title, 150.0, 300.0, 0.0, 1.0, Easing::None)?;
-            runtime.end_group(&title)?;
+            sb.start_trigger_group(&title, "Passing", 2500.0, 3200.0)?;
+            sb.fade(&title, 0.0, 150.0, 1.0, 0.0, Easing::None)?;
+            sb.fade(&title, 150.0, 300.0, 0.0, 1.0, Easing::None)?;
+            sb.end_group(&title)?;
 
             // A typed animation handle plus a sound sample.
             let particle = foreground.create_animation(
@@ -75,8 +75,8 @@ impl Generate for SimpleStoryboard {
                 OsbOrigin::Centre,
                 v2(160.0, 320.0),
             )?;
-            let runtime = foreground.runtime();
-            runtime.move_(
+            let sb = foreground.sb();
+            sb.move_(
                 &particle,
                 0.0,
                 3000.0,
@@ -84,9 +84,9 @@ impl Generate for SimpleStoryboard {
                 v2(500.0, 120.0),
                 Easing::OutExpo,
             )?;
-            runtime.scale(&particle, 0.0, 3000.0, 1.0, 0.0, Easing::InQuad)?;
-            runtime.additive(&particle, 0.0, 3000.0, 0.0, 1.0, Easing::None)?;
-            let _: SampleHandle = runtime.exec(serde_json::json!({
+            sb.scale(&particle, 0.0, 3000.0, 1.0, 0.0, Easing::InQuad)?;
+            sb.additive(&particle, 0.0, 3000.0, 0.0, 1.0, Easing::None)?;
+            let _: SampleHandle = sb.exec(serde_json::json!({
                 "op": "Layer.createSample",
                 "layer": "Foreground",
                 "path": "audio/hit.wav",
@@ -97,7 +97,7 @@ impl Generate for SimpleStoryboard {
 
         // A nested group with a transform, reversed depth and custom indices.
         {
-            let mut group = runtime.layer("Group")?;
+            let mut group = sb.layer("Group")?;
             let mut child = group.create_group()?;
             child.command(
                 "rotate",
@@ -112,7 +112,7 @@ impl Generate for SimpleStoryboard {
             child.add_index(-1.0)?;
             let accent =
                 child.create_sprite_at("sb/accent.png", OsbOrigin::Centre, v2(320.0, 360.0))?;
-            let _: osb_sdk::models::OkResult = child.runtime().exec(serde_json::json!({
+            let _: osb_sdk::models::OkResult = child.sb().exec(serde_json::json!({
                 "op": "Sprite.command",
                 "kind": "move",
                 "layer": accent.layer,
@@ -157,9 +157,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let beatmap = client.parsing.parse_osu(TextOptions {
         text: OSU.to_string(),
     })?;
-    let loaded = generator.runtime().load_beatmap(OSU)?;
+    let loaded = generator.sb().load_beatmap(OSU)?;
     let beatmap_count = generator
-        .runtime()
+        .sb()
         .exec::<ScalarResult>(serde_json::json!({ "op": "Generator.beatmapCount" }))?
         .value as i32;
 

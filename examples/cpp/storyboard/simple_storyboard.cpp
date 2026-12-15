@@ -87,12 +87,12 @@ public:
     using Generator::Generator;
 
     void generate() override {
-        osbtk::osb_client::Generator generator(runtime());
+        osbtk::osb_client::Generator generator(sb());
 
         auto layer_for = [&](const std::string& name) {
             osbtk::osb_client::LayerHandleOptions options;
             options.name = name;
-            return Layer(runtime(), generator.layer_handle(options));
+            return Layer(sb(), generator.layer_handle(options));
         };
 
         Layer background = layer_for("Background");
@@ -188,7 +188,7 @@ public:
         Sprite accent = child.create_sprite(accent_options);
         // `Sprite.command` has no cubic-bezier field; the raw runtime request
         // adds `cubicBezier` alongside the standard move command fields.
-        runtime().exec(
+        sb().exec(
             "Sprite.command",
             "{\"kind\":\"move\",\"layer\":" + std::to_string(accent.layer()) +
                 ",\"sprite\":" + std::to_string(accent.sprite()) +
@@ -227,7 +227,7 @@ int main() {
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = client.parsing.parse_osu(osu_text);
 
-        osbtk::osb_client::Generator generator(effect.runtime());
+        osbtk::osb_client::Generator generator(effect.sb());
         const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
         const double beatmap_count = generator.beatmap_count();
 

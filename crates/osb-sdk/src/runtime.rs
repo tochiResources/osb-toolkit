@@ -34,7 +34,7 @@ impl Default for StoryboardOptions {
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
     create_storyboard_with(StoryboardOptions::default(), callback)
 }
@@ -45,21 +45,21 @@ where
 pub fn create_storyboard_with<T, E, F>(options: StoryboardOptions, callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
-    let mut runtime = Runtime::new(options.width as f32, options.height as f32);
-    callback(&mut runtime)
+    let mut sb = OsbRuntime::new(options.width as f32, options.height as f32);
+    callback(&mut sb)
 }
 
 /// A live storyboard runtime bound to the native engine.
-pub struct Runtime {
+pub struct OsbRuntime {
     inner: osb_native::OsbTKRuntime,
 }
 
-impl Runtime {
+impl OsbRuntime {
     /// Creates a runtime of the given storyboard resolution.
     pub fn new(width: f32, height: f32) -> Self {
-        Runtime {
+        OsbRuntime {
             inner: osb_native::OsbTKRuntime::new(width, height),
         }
     }
@@ -155,10 +155,7 @@ impl Runtime {
     /// handle kept implicit behind the object.
     pub fn layer(&mut self, name: &str) -> Result<Group<'_>, Error> {
         let handle = self.layer_handle(name)?;
-        Ok(Group {
-            runtime: self,
-            handle,
-        })
+        Ok(Group { sb: self, handle })
     }
 
     /// Returns a [`Group`] view for a layer, assigning `osb_layer` when the
@@ -169,10 +166,7 @@ impl Runtime {
         osb_layer: Option<OsbLayer>,
     ) -> Result<Group<'_>, Error> {
         let handle = self.layer_handle_with_osb_layer(name, osb_layer)?;
-        Ok(Group {
-            runtime: self,
-            handle,
-        })
+        Ok(Group { sb: self, handle })
     }
 
     /// Creates a named layer view assigned to an osu! layer, failing when the
@@ -183,10 +177,7 @@ impl Runtime {
         osb_layer: Option<OsbLayer>,
     ) -> Result<Group<'_>, Error> {
         let handle = self.create_layer(name, osb_layer)?;
-        Ok(Group {
-            runtime: self,
-            handle,
-        })
+        Ok(Group { sb: self, handle })
     }
 
     /// A deterministic random value in `[min, max)`.
@@ -765,7 +756,7 @@ impl Runtime {
     pub fn transaction(&mut self) -> Result<Transaction<'_>, Error> {
         self.begin_transaction()?;
         Ok(Transaction {
-            runtime: self,
+            sb: self,
             committed: false,
         })
     }
@@ -773,46 +764,46 @@ impl Runtime {
 
 /// A transaction scope guard: reverts the runtime's storyboard unless committed.
 pub struct Transaction<'a> {
-    runtime: &'a mut Runtime,
+    sb: &'a mut OsbRuntime,
     committed: bool,
 }
 
 impl Transaction<'_> {
     /// Accepts the transaction's changes.
     pub fn commit(mut self) -> Result<(), Error> {
-        self.runtime.commit_transaction()?;
+        self.sb.commit_transaction()?;
         self.committed = true;
         Ok(())
     }
 }
 
 impl std::ops::Deref for Transaction<'_> {
-    type Target = Runtime;
+    type Target = OsbRuntime;
 
-    fn deref(&self) -> &Runtime {
-        self.runtime
+    fn deref(&self) -> &OsbRuntime {
+        self.sb
     }
 }
 
 impl std::ops::DerefMut for Transaction<'_> {
-    fn deref_mut(&mut self) -> &mut Runtime {
-        self.runtime
+    fn deref_mut(&mut self) -> &mut OsbRuntime {
+        self.sb
     }
 }
 
 impl Drop for Transaction<'_> {
     fn drop(&mut self) {
         if !self.committed {
-            let _ = self.runtime.rollback_transaction();
+            let _ = self.sb.rollback_transaction();
         }
     }
 }
 
 /// A storyboard group bound to a runtime: the `StoryboardGroup` surface with
-/// the handle implicit (the flat `*_on`/`group_*` methods on [`Runtime`] are the
+/// the handle implicit (the flat `*_on`/`group_*` methods on [`OsbRuntime`] are the
 /// handle-first equivalents).
 pub struct Group<'a> {
-    runtime: &'a mut Runtime,
+    sb: &'a mut OsbRuntime,
     handle: LayerHandle,
 }
 
@@ -824,16 +815,16 @@ impl<'a> Group<'a> {
 
     /// Creates an anonymous group nested in this one (`CreateGroup`).
     pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
-        let handle = self.runtime.create_group(&self.handle)?;
+        let handle = self.sb.create_group(&self.handle)?;
         Ok(Group {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
 
     /// Creates a sprite on this group.
     pub fn create_sprite(&mut self, path: &str, origin: OsbOrigin) -> Result<Handle, Error> {
-        self.runtime.create_sprite_on(&self.handle, path, origin)
+        self.sb.create_sprite_on(&self.handle, path, origin)
     }
 
     /// Creates a positioned sprite on this group.
@@ -843,7 +834,7 @@ impl<'a> Group<'a> {
         origin: OsbOrigin,
         position: Vector2,
     ) -> Result<Handle, Error> {
-        self.runtime
+        self.sb
             .create_sprite_at_on(&self.handle, path, origin, position)
     }
 
@@ -858,7 +849,7 @@ impl<'a> Group<'a> {
         origin: OsbOrigin,
         position: Vector2,
     ) -> Result<Handle, Error> {
-        self.runtime.create_animation_on(
+        self.sb.create_animation_on(
             &self.handle,
             path,
             frames,
@@ -871,53 +862,52 @@ impl<'a> Group<'a> {
 
     /// Adds a sound sample to this group.
     pub fn create_sample(&mut self, path: &str, time: f64, volume: f64) -> Result<OkResult, Error> {
-        self.runtime
-            .create_sample_on(&self.handle, path, time, volume)
+        self.sb.create_sample_on(&self.handle, path, time, volume)
     }
 
     /// Sets the reverse-depth flag (`ReverseDepth`).
     pub fn set_reverse_depth(&mut self, value: bool) -> Result<OkResult, Error> {
-        self.runtime.group_reverse_depth(&self.handle, value)
+        self.sb.group_reverse_depth(&self.handle, value)
     }
 
     /// Records a depth index (`AddIndex`).
     pub fn add_index(&mut self, index: f64) -> Result<OkResult, Error> {
-        self.runtime.group_add_index(&self.handle, index)
+        self.sb.group_add_index(&self.handle, index)
     }
 
     /// The depth indexes and bounds.
     pub fn indexes(&mut self) -> Result<GroupIndexesResult, Error> {
-        self.runtime.group_indexes(&self.handle)
+        self.sb.group_indexes(&self.handle)
     }
 
     /// Moves this group to another osu! layer (`ChangePosition`).
     pub fn change_position(&mut self, osb_layer: OsbLayer) -> Result<OkResult, Error> {
-        self.runtime.group_change_position(&self.handle, osb_layer)
+        self.sb.group_change_position(&self.handle, osb_layer)
     }
 
     /// Moves this group on top of its siblings (`MoveToTop`).
     pub fn move_to_top(&mut self) -> Result<OkResult, Error> {
-        self.runtime.group_move_to_top(&self.handle)
+        self.sb.group_move_to_top(&self.handle)
     }
 
     /// Moves this group below its siblings (`MoveToBottom`).
     pub fn move_to_bottom(&mut self) -> Result<OkResult, Error> {
-        self.runtime.group_move_to_bottom(&self.handle)
+        self.sb.group_move_to_bottom(&self.handle)
     }
 
     /// Flushes zero-duration sprites (`Flush`).
     pub fn flush(&mut self) -> Result<GroupFlushResult, Error> {
-        self.runtime.group_flush(&self.handle)
+        self.sb.group_flush(&self.handle)
     }
 
     /// Removes this group (`Discard`).
     pub fn discard(&mut self) -> Result<GroupDiscardResult, Error> {
-        self.runtime.group_discard(&self.handle)
+        self.sb.group_discard(&self.handle)
     }
 
     /// Removes a sprite from output (`DiscardSprite`).
     pub fn discard_sprite(&mut self, handle: &Handle) -> Result<BoolResult, Error> {
-        self.runtime.group_discard_sprite(handle)
+        self.sb.group_discard_sprite(handle)
     }
 
     /// Appends a transform command to the group.
@@ -930,7 +920,7 @@ impl<'a> Group<'a> {
         start: Value,
         end: Value,
     ) -> Result<(), Error> {
-        let _: OkResult = self.runtime.call(json!({
+        let _: OkResult = self.sb.call(json!({
             "op": "Group.command",
             "layer": self.handle.layer,
             "kind": kind,
@@ -945,7 +935,7 @@ impl<'a> Group<'a> {
 
     /// Samples the group's own transform state at a time.
     pub fn state_at(&mut self, time: f64) -> Result<SpriteState, Error> {
-        self.runtime.call(json!({
+        self.sb.call(json!({
             "op": "Group.stateAt",
             "layer": self.handle.layer,
             "time": time,
@@ -954,7 +944,7 @@ impl<'a> Group<'a> {
 
     /// Clears all transform commands on the group.
     pub fn clear_all_commands(&mut self) -> Result<bool, Error> {
-        let result: BoolResult = self.runtime.call(json!({
+        let result: BoolResult = self.sb.call(json!({
             "op": "Group.clearAllCommands",
             "layer": self.handle.layer,
         }))?;
@@ -962,7 +952,7 @@ impl<'a> Group<'a> {
     }
 
     /// Borrows the underlying runtime (for command authoring).
-    pub fn runtime(&mut self) -> &mut Runtime {
-        self.runtime
+    pub fn sb(&mut self) -> &mut OsbRuntime {
+        self.sb
     }
 }

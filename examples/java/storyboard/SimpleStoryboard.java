@@ -5,7 +5,7 @@ import java.nio.file.Path;
 import java.util.Map;
 
 import moe.tochi.osbtk.ApiException;
-import moe.tochi.osbtk.Runtime;
+import moe.tochi.osbtk.OsbRuntime;
 import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.api.DiagnosticsAPI;
 import moe.tochi.osbtk.api.OptimizeAPI;
@@ -36,13 +36,13 @@ import shared.Examples;
 
 /** A runnable minimal storyboard authored through the scoped Java runtime client. */
 final class SimpleStoryboard {
-    private static Layer boundLayer(Runtime runtime, String name) throws ApiException {
+    private static Layer boundLayer(OsbRuntime sb, String name) throws ApiException {
         return new Layer(
-                runtime.layer(), runtime.sprite(), runtime.generator().layerHandle(name));
+                sb.layer(), sb.sprite(), sb.generator().layerHandle(name));
     }
 
-    public static void generate(Runtime runtime) throws ApiException {
-        Layer background = boundLayer(runtime, "Background");
+    public static void generate(OsbRuntime sb) throws ApiException {
+        Layer background = boundLayer(sb, "Background");
         Sprite backdrop =
                 background.createSprite(
                         "sb/bg.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
@@ -55,7 +55,7 @@ final class SimpleStoryboard {
                 new Vector2().x(320.0).y(245.0),
                 new Vector2().x(320.0).y(235.0));
 
-        Layer foreground = boundLayer(runtime, "Foreground");
+        Layer foreground = boundLayer(sb, "Foreground");
         Sprite title =
                 foreground.createSprite(
                         "sb/title.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(220.0));
@@ -75,7 +75,7 @@ final class SimpleStoryboard {
         title.endGroup();
 
         SpriteInfo titleInfo = title.info();
-        runtime.sprite()
+        sb.sprite()
                 .startTriggerGroup(
                         new StartTriggerGroupRequest()
                                 .name("Passing")
@@ -101,7 +101,7 @@ final class SimpleStoryboard {
                                 .build());
         SpriteInfo particleInfo = particle.info();
         Sprite particleSprite =
-                new Sprite(runtime.sprite(), particleInfo.getLayer(), particleInfo.getSprite());
+                new Sprite(sb.sprite(), particleInfo.getLayer(), particleInfo.getSprite());
         particleSprite.move(
                 Easing.OUT_EXPO,
                 0.0,
@@ -114,7 +114,7 @@ final class SimpleStoryboard {
         sample.setExclude(false);
 
         // A nested group with a transform, reversed depth and custom indices.
-        Layer group = boundLayer(runtime, "Group");
+        Layer group = boundLayer(sb, "Group");
         Group child = group.createGroup();
         child.rotate(Easing.IN_OUT_SINE, 0.0, 1500.0, 0.0, 0.35);
         child.fade(Easing.OUT_QUAD, 0.0, 1500.0, 1.0, 0.8);
@@ -141,12 +141,12 @@ final class SimpleStoryboard {
         try {
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
-                    runtime -> {
-                        SimpleStoryboard.generate(runtime);
+                    sb -> {
+                        SimpleStoryboard.generate(sb);
 
                         // Inspect the live model and helper-created handles.
-                        Storyboard storyboard = runtime.generator().storyboard();
-                        int spriteCount = runtime.generator().spriteCount();
+                        Storyboard storyboard = sb.generator().storyboard();
+                        int spriteCount = sb.generator().spriteCount();
                         DiagnosticReport report =
                                 new moe.tochi.osbtk.client.libraries.Diagnostics(
                                                 new DiagnosticsAPI(Examples.statelessClient()))
@@ -171,8 +171,8 @@ final class SimpleStoryboard {
                         // into the live generator context.
                         var beatmap = osb.Parsing.parseOsu(Examples.OSU);
                         LoadBeatmapResult loaded =
-                                runtime.generator().loadBeatmap(Examples.OSU);
-                        double beatmapCount = runtime.generator().beatmapCount();
+                                sb.generator().loadBeatmap(Examples.OSU);
+                        double beatmapCount = sb.generator().beatmapCount();
 
                         // Write the generated `.osb` with the host filesystem.
                         Path outputPath = root.resolve("simple-storyboard.osb");

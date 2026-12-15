@@ -23,9 +23,9 @@ public static class GeneratorContext
         {
             Storyboarding.CreateStoryboard(
                 new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
-                runtime =>
+                sb =>
                 {
-                    GeneratorContextInfo context = runtime.Generator.ConfigureContext(
+                    GeneratorContextInfo context = sb.Generator.ConfigureContext(
                         new GeneratorContextOptions
                         {
                             Name = "ExampleEffect",
@@ -37,32 +37,32 @@ public static class GeneratorContext
                             MapsetPath = root,
                         }
                     );
-                    GeneratorContextInfo info = runtime.Generator.ContextInfo();
-                    runtime.Generator.Log("runtime example");
-                    runtime.Generator.Log(new TextOptions { Text = "second line" });
-                    string logText = runtime.Generator.LogText();
-                    runtime.Generator.SetLog(new TextOptions { Text = "reset" });
-                    runtime.Generator.AddDependency("dep.txt");
-                    bool watched = runtime.Generator.IsWatched("dep.txt");
-                    SeedResult seeded = runtime.Generator.Seed(123);
-                    SeedResult seed = runtime.Generator.RandomSeed();
-                    double random = runtime.Generator.Random(new RandomOptions { Max = 10, Min = 0 });
-                    IntResult randomInt = runtime.Generator.RandomInt(
+                    GeneratorContextInfo info = sb.Generator.ContextInfo();
+                    sb.Generator.Log("runtime example");
+                    sb.Generator.Log(new TextOptions { Text = "second line" });
+                    string logText = sb.Generator.LogText();
+                    sb.Generator.SetLog(new TextOptions { Text = "reset" });
+                    sb.Generator.AddDependency("dep.txt");
+                    bool watched = sb.Generator.IsWatched("dep.txt");
+                    SeedResult seeded = sb.Generator.Seed(123);
+                    SeedResult seed = sb.Generator.RandomSeed();
+                    double random = sb.Generator.Random(new RandomOptions { Max = 10, Min = 0 });
+                    IntResult randomInt = sb.Generator.RandomInt(
                         new RandomIntOptions { Max = 10, Min = 0 }
                     );
                     object audioDuration = ExampleHelpers.Attempt(
                         "Generator.loadAudio",
-                        () => runtime.Generator.LoadAudio(wavPath)
+                        () => sb.Generator.LoadAudio(wavPath)
                     );
-                    FftResult fft = runtime.Generator.GetFft(
+                    FftResult fft = sb.Generator.GetFft(
                         new GetFftOptions { Time = 0, Magnitudes = 4 }
                     );
-                    double fftFrequency = runtime.Generator.GetFftFrequency(
+                    double fftFrequency = sb.Generator.GetFftFrequency(
                         new FftFrequencyOptions { CustomFrequency = 800 }
                     );
                     object projectText = ExampleHelpers.Attempt(
                         "Generator.readProjectFile",
-                        () => runtime.Generator.ReadProjectFile(projectFile)
+                        () => sb.Generator.ReadProjectFile(projectFile)
                     );
 
                     ExampleHelpers.Print(

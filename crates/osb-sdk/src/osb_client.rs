@@ -1,8 +1,8 @@
 //! The osb_client high-level Rust clients: one class per contract tag with
 //! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
-//! The stateless classes wrap `crate::Client`; [`Runtime`] owns a live
-//! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
+//! The stateless classes wrap `crate::Client`; [`OsbRuntime`] owns a live
+//! [`crate::OsbRuntime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
 //! `Sprite` clients.
 
 use serde_json::{json, Value};
@@ -1257,17 +1257,17 @@ impl Mesh2d {
 /// The osb_client `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
-    runtime: Option<&'a mut crate::Runtime>,
+    sb: Option<&'a mut crate::OsbRuntime>,
 }
 
 impl<'a> Audio<'a> {
     /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
-        let runtime = self
-            .runtime
+        let sb = self
+            .sb
             .as_mut()
             .ok_or_else(|| Error::Bridge("Audio.audioDuration needs a runtime".to_string()))?;
-        let result: models::AudioDurationResult = runtime.exec(json!({
+        let result: models::AudioDurationResult = sb.exec(json!({
             "op": "Audio.audioDuration"
         }))?;
         Ok(result.audio_duration)
@@ -1284,8 +1284,8 @@ impl<'a> Audio<'a> {
 
     /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
     pub fn get_fft(&mut self, options: GetFftOptions) -> Result<models::FftResult, Error> {
-        let runtime = self
-            .runtime
+        let sb = self
+            .sb
             .as_mut()
             .ok_or_else(|| Error::Bridge("Audio.getFft needs a runtime".to_string()))?;
         let mut request = json!({
@@ -1299,13 +1299,13 @@ impl<'a> Audio<'a> {
         if let Some(easing) = options.easing {
             request["easing"] = json!(easing);
         }
-        runtime.exec(request)
+        sb.exec(request)
     }
 
     /// Return the dominant or custom FFT frequency in hertz.
     pub fn get_fft_frequency(&mut self, options: FftFrequencyOptions) -> Result<f64, Error> {
-        let runtime = self
-            .runtime
+        let sb = self
+            .sb
             .as_mut()
             .ok_or_else(|| Error::Bridge("Audio.getFftFrequency needs a runtime".to_string()))?;
         let mut request = json!({ "op": "Audio.getFftFrequency" });
@@ -1315,20 +1315,20 @@ impl<'a> Audio<'a> {
         if let Some(custom) = options.custom_frequency {
             request["customFrequency"] = json!(custom);
         }
-        let result: models::ScalarResult = runtime.exec(request)?;
+        let result: models::ScalarResult = sb.exec(request)?;
         Ok(result.value)
     }
 }
 
 /// The osb_client `Generator` client bound to a live runtime.
 pub struct Generator<'a> {
-    runtime: &'a mut crate::Runtime,
+    sb: &'a mut crate::OsbRuntime,
 }
 
 impl<'a> Generator<'a> {
     /// Return the currently selected beatmap, or null when none is loaded.
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
-        self.runtime.exec(json!({ "op": "Generator.beatmap" }))
+        self.sb.exec(json!({ "op": "Generator.beatmap" }))
     }
 
     /// Return the control point active in the loaded beatmap at a time.
@@ -1336,7 +1336,7 @@ impl<'a> Generator<'a> {
         &mut self,
         options: TimeOptions,
     ) -> Result<Option<models::ControlPoint>, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
@@ -1346,7 +1346,7 @@ impl<'a> Generator<'a> {
         if let Some(osb_layer) = options.osb_layer {
             request["osbLayer"] = json!(osb_layer);
         }
-        let result: models::LayerHandle = self.runtime.exec(request)?;
+        let result: models::LayerHandle = self.sb.exec(request)?;
         Ok(result.layer)
     }
 
@@ -1356,14 +1356,14 @@ impl<'a> Generator<'a> {
         if let Some(osb_layer) = options.osb_layer {
             request["osbLayer"] = json!(osb_layer);
         }
-        let result: models::LayerHandle = self.runtime.exec(request)?;
+        let result: models::LayerHandle = self.sb.exec(request)?;
         Ok(result.layer)
     }
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
     pub fn import_osb(&mut self, options: TextOptions) -> Result<i32, Error> {
         let result: models::ImportOsbResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;
         Ok(result.sprite_count)
     }
@@ -1374,7 +1374,7 @@ impl<'a> Generator<'a> {
         if let Some(osb_layer) = options.osb_layer {
             request["osbLayer"] = json!(osb_layer);
         }
-        let result: models::LayerHandle = self.runtime.exec(request)?;
+        let result: models::LayerHandle = self.sb.exec(request)?;
         Ok(result.layer)
     }
 
@@ -1383,41 +1383,40 @@ impl<'a> Generator<'a> {
         &mut self,
         options: TextOptions,
     ) -> Result<models::LoadBeatmapResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))
     }
 
     /// Return a deterministic random number in the requested range.
     pub fn random(&mut self, options: RandomOptions) -> Result<f64, Error> {
         let result: models::RandomResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Generator.random", "max": options.max, "min": options.min }))?;
         Ok(result.value)
     }
 
     /// Return the number of sprites in the generated storyboard.
     pub fn sprite_count(&mut self) -> Result<i32, Error> {
-        let result: models::SpriteCountResult = self
-            .runtime
-            .exec(json!({ "op": "Generator.spriteCount" }))?;
+        let result: models::SpriteCountResult =
+            self.sb.exec(json!({ "op": "Generator.spriteCount" }))?;
         Ok(result.sprite_count)
     }
 
     /// Return the current storyboard model built by the generator.
     pub fn storyboard(&mut self) -> Result<models::Storyboard, Error> {
-        self.runtime.exec(json!({ "op": "Generator.storyboard" }))
+        self.sb.exec(json!({ "op": "Generator.storyboard" }))
     }
 
     /// Return the red timing point active in the loaded beatmap at a time.
     pub fn timing_point_at(&mut self, options: TimeOptions) -> Result<models::ControlPoint, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Generator.timingPointAt", "time": options.time }))
     }
 }
 
 /// The osb_client `Layer` client bound to a live runtime.
 pub struct Layer<'a> {
-    runtime: &'a mut crate::Runtime,
+    sb: &'a mut crate::OsbRuntime,
     handle: models::LayerHandle,
 }
 
@@ -1429,7 +1428,7 @@ impl<'a> Layer<'a> {
 
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     pub fn add_index(&mut self, options: GroupAddIndexOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(
+        let _: models::OkResult = self.sb.exec(
             json!({ "op": "Layer.addIndex", "layer": self.handle.layer, "index": options.index }),
         )?;
         Ok(())
@@ -1437,7 +1436,7 @@ impl<'a> Layer<'a> {
 
     /// Move the layer or group to a different standard osu! layer.
     pub fn change_position(&mut self, options: GroupChangePositionOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
         Ok(())
     }
 
@@ -1446,7 +1445,7 @@ impl<'a> Layer<'a> {
         &mut self,
         options: CreateAnimationOptions,
     ) -> Result<Sprite<'_>, Error> {
-        let handle: models::Handle = self.runtime.exec(json!({
+        let handle: models::Handle = self.sb.exec(json!({
             "op": "Layer.createAnimation",
             "layerHandle": self.handle.layer,
             "path": options.path,
@@ -1457,7 +1456,7 @@ impl<'a> Layer<'a> {
             "position": options.position,
         }))?;
         Ok(Sprite {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
@@ -1465,10 +1464,10 @@ impl<'a> Layer<'a> {
     /// Create a nested child group under this layer or group and return its handle.
     pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
         let handle: models::LayerHandle = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Layer.createGroup", "layer": self.handle.layer }))?;
         Ok(Group {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
@@ -1485,7 +1484,7 @@ impl<'a> Layer<'a> {
         if let Some(layer) = options.layer {
             request["layer"] = json!(layer);
         }
-        let _handle: models::SampleHandle = self.runtime.exec(request)?;
+        let _handle: models::SampleHandle = self.sb.exec(request)?;
         Ok(())
     }
 
@@ -1503,9 +1502,9 @@ impl<'a> Layer<'a> {
         if let Some(layer) = options.layer {
             request["layer"] = json!(layer);
         }
-        let handle: models::Handle = self.runtime.exec(request)?;
+        let handle: models::Handle = self.sb.exec(request)?;
         Ok(Sprite {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
@@ -1513,14 +1512,14 @@ impl<'a> Layer<'a> {
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     pub fn discard(&mut self) -> Result<i32, Error> {
         let result: models::GroupDiscardResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Layer.discard", "layer": self.handle.layer }))?;
         Ok(result.layer_count)
     }
 
     /// Exclude a sprite from storyboard output and report whether it existed.
     pub fn discard_sprite(&mut self, sprite: i32) -> Result<bool, Error> {
-        let result: models::BoolResult = self.runtime.exec(
+        let result: models::BoolResult = self.sb.exec(
             json!({ "op": "Layer.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
         )?;
         Ok(result.value)
@@ -1529,21 +1528,21 @@ impl<'a> Layer<'a> {
     /// Flush zero-duration sprites from the layer or group and return the removed count.
     pub fn flush(&mut self) -> Result<i32, Error> {
         let result: models::GroupFlushResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Layer.flush", "layer": self.handle.layer }))?;
         Ok(result.removed)
     }
 
     /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
     pub fn indexes(&mut self) -> Result<models::GroupIndexesResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Layer.indexes", "layer": self.handle.layer }))
     }
 
     /// Move the layer or group first among its siblings so it draws below them.
     pub fn move_to_bottom(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Layer.moveToBottom", "layer": self.handle.layer }))?;
         Ok(())
     }
@@ -1551,21 +1550,21 @@ impl<'a> Layer<'a> {
     /// Move the layer or group last among its siblings so it draws above them.
     pub fn move_to_top(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Layer.moveToTop", "layer": self.handle.layer }))?;
         Ok(())
     }
 
     /// Set whether the layer or group emits its children in reverse depth order.
     pub fn reverse_depth(&mut self, options: GroupReverseDepthOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
     }
 }
 
 /// The osb_client `Group` client bound to a live runtime.
 pub struct Group<'a> {
-    runtime: &'a mut crate::Runtime,
+    sb: &'a mut crate::OsbRuntime,
     handle: models::LayerHandle,
 }
 
@@ -1577,7 +1576,7 @@ impl<'a> Group<'a> {
 
     /// Record a depth index on the group for ordering diagnostics and exports.
     pub fn add_index(&mut self, options: GroupAddIndexOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(
+        let _: models::OkResult = self.sb.exec(
             json!({ "op": "Group.addIndex", "layer": self.handle.layer, "index": options.index }),
         )?;
         Ok(())
@@ -1585,7 +1584,7 @@ impl<'a> Group<'a> {
 
     /// Move the group to a different standard osu! layer.
     pub fn change_position(&mut self, options: GroupChangePositionOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Group.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
         Ok(())
     }
 
@@ -1601,7 +1600,7 @@ impl<'a> Group<'a> {
         if let Some(clean_cut) = options.clean_cut {
             request["cleanCut"] = json!(clean_cut);
         }
-        let result: models::BoolResult = self.runtime.exec(request)?;
+        let result: models::BoolResult = self.sb.exec(request)?;
         Ok(result.value)
     }
 
@@ -1617,7 +1616,7 @@ impl<'a> Group<'a> {
         if let Some(clean_cut) = options.clean_cut {
             request["cleanCut"] = json!(clean_cut);
         }
-        let result: models::BoolResult = self.runtime.exec(request)?;
+        let result: models::BoolResult = self.sb.exec(request)?;
         Ok(result.value)
     }
 
@@ -1643,19 +1642,19 @@ impl<'a> Group<'a> {
         if let Some(cubic_bezier) = options.cubic_bezier {
             request["cubicBezier"] = json!(cubic_bezier);
         }
-        let _: models::OkResult = self.runtime.exec(request)?;
+        let _: models::OkResult = self.sb.exec(request)?;
         Ok(())
     }
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
     pub fn command_stats(&mut self) -> Result<models::SpriteCommandStats, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.commandStats", "layer": self.handle.layer }))
     }
 
     /// Return the group's transform commands, loops and triggers.
     pub fn commands(&mut self) -> Result<models::SpriteCommandsResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.commands", "layer": self.handle.layer }))
     }
 
@@ -1664,7 +1663,7 @@ impl<'a> Group<'a> {
         &mut self,
         options: CreateAnimationOptions,
     ) -> Result<Sprite<'_>, Error> {
-        let handle: models::Handle = self.runtime.exec(json!({
+        let handle: models::Handle = self.sb.exec(json!({
             "op": "Group.createAnimation",
             "layerHandle": self.handle.layer,
             "path": options.path,
@@ -1675,7 +1674,7 @@ impl<'a> Group<'a> {
             "position": options.position,
         }))?;
         Ok(Sprite {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
@@ -1683,17 +1682,17 @@ impl<'a> Group<'a> {
     /// Create a nested child group inside this group and return its handle.
     pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
         let handle: models::LayerHandle = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Group.createGroup", "layer": self.handle.layer }))?;
         Ok(Group {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
 
     /// Create a sound sample inside this group and return its layer/sample handle.
     pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
-        let handle: models::SampleHandle = self.runtime.exec(json!({
+        let handle: models::SampleHandle = self.sb.exec(json!({
             "op": "Group.createSample",
             "layerHandle": self.handle.layer,
             "path": options.path,
@@ -1715,9 +1714,9 @@ impl<'a> Group<'a> {
         if let Some(position) = options.position {
             request["position"] = json!(position);
         }
-        let handle: models::Handle = self.runtime.exec(request)?;
+        let handle: models::Handle = self.sb.exec(request)?;
         Ok(Sprite {
-            runtime: &mut *self.runtime,
+            sb: &mut *self.sb,
             handle,
         })
     }
@@ -1725,14 +1724,14 @@ impl<'a> Group<'a> {
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
     pub fn discard(&mut self) -> Result<i32, Error> {
         let result: models::GroupDiscardResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Group.discard", "layer": self.handle.layer }))?;
         Ok(result.layer_count)
     }
 
     /// Exclude a direct child sprite of the group from output and report whether it existed.
     pub fn discard_sprite(&mut self, sprite: i32) -> Result<bool, Error> {
-        let result: models::BoolResult = self.runtime.exec(
+        let result: models::BoolResult = self.sb.exec(
             json!({ "op": "Group.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
         )?;
         Ok(result.value)
@@ -1741,7 +1740,7 @@ impl<'a> Group<'a> {
     /// Flush zero-duration sprites from the group and return the removed count.
     pub fn flush(&mut self) -> Result<i32, Error> {
         let result: models::GroupFlushResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Group.flush", "layer": self.handle.layer }))?;
         Ok(result.removed)
     }
@@ -1760,19 +1759,19 @@ impl<'a> Group<'a> {
         if let Some(origin_offset) = options.origin_offset {
             request["originOffset"] = json!(origin_offset);
         }
-        let result: models::BoolResult = self.runtime.exec(request)?;
+        let result: models::BoolResult = self.sb.exec(request)?;
         Ok(result.value)
     }
 
     /// Return the group's recorded depth indexes with their lowest and highest bounds.
     pub fn indexes(&mut self) -> Result<models::GroupIndexesResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.indexes", "layer": self.handle.layer }))
     }
 
     /// Return whether any group transform command is active at the requested time.
     pub fn is_active(&mut self, options: GroupTimeOptions) -> Result<bool, Error> {
-        let result: models::BoolResult = self.runtime.exec(
+        let result: models::BoolResult = self.sb.exec(
             json!({ "op": "Group.isActive", "layer": self.handle.layer, "time": options.time }),
         )?;
         Ok(result.value)
@@ -1781,7 +1780,7 @@ impl<'a> Group<'a> {
     /// Move the group first among its siblings so it draws below them.
     pub fn move_to_bottom(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Group.moveToBottom", "layer": self.handle.layer }))?;
         Ok(())
     }
@@ -1789,20 +1788,20 @@ impl<'a> Group<'a> {
     /// Move the group last among its siblings so it draws above them.
     pub fn move_to_top(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
-            .runtime
+            .sb
             .exec(json!({ "op": "Group.moveToTop", "layer": self.handle.layer }))?;
         Ok(())
     }
 
     /// Set whether the group's children are emitted in reverse depth order.
     pub fn reverse_depth(&mut self, options: GroupReverseDepthOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Group.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
     }
 
     /// Return the sound samples directly attached to this group.
     pub fn samples(&mut self) -> Result<models::SamplesResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.samples", "layer": self.handle.layer }))
     }
 
@@ -1839,32 +1838,32 @@ impl<'a> Group<'a> {
         if let Some(flip_v) = options.flip_v {
             request["flipV"] = json!(flip_v);
         }
-        self.runtime.exec(request)
+        self.sb.exec(request)
     }
 
     /// Return the sprites directly attached to this group.
     pub fn sprites(&mut self) -> Result<models::SpritesResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.sprites", "layer": self.handle.layer }))
     }
 
     /// Sample the group's transform state at a time.
     pub fn state_at(&mut self, options: GroupTimeOptions) -> Result<models::SpriteState, Error> {
-        self.runtime.exec(
+        self.sb.exec(
             json!({ "op": "Group.stateAt", "layer": self.handle.layer, "time": options.time }),
         )
     }
 
     /// Return the group's transform command time span.
     pub fn time_range(&mut self) -> Result<models::TimeRangeResult, Error> {
-        self.runtime
+        self.sb
             .exec(json!({ "op": "Group.timeRange", "layer": self.handle.layer }))
     }
 }
 
 /// The osb_client `Sprite` client bound to a live runtime.
 pub struct Sprite<'a> {
-    runtime: &'a mut crate::Runtime,
+    sb: &'a mut crate::OsbRuntime,
     handle: models::Handle,
 }
 
@@ -1899,69 +1898,69 @@ impl<'a> Sprite<'a> {
         if let Some(parameter) = options.parameter {
             request["parameter"] = json!(parameter);
         }
-        let _: models::OkResult = self.runtime.exec(request)?;
+        let _: models::OkResult = self.sb.exec(request)?;
         Ok(())
     }
 
     /// Close the most recent loop or trigger command group on the sprite.
     pub fn end_group(&mut self) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
         Ok(())
     }
 
     /// Return the sprite's identifier, texture, origin and initial state.
     pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
-        self.runtime.exec(json!({ "op": "Sprite.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
+        self.sb.exec(json!({ "op": "Sprite.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
     }
 
     /// Start a loop command group on the sprite with a count and start time.
     pub fn start_loop_group(&mut self, options: StartLoopGroupOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startLoopGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "startTime": options.start_time, "count": options.count }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Sprite.startLoopGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "startTime": options.start_time, "count": options.count }))?;
         Ok(())
     }
 
     /// Start a trigger command group on the sprite with a name, time span and group id.
     pub fn start_trigger_group(&mut self, options: StartTriggerGroupOptions) -> Result<(), Error> {
-        let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startTriggerGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "name": options.name, "startTime": options.start_time, "endTime": options.end_time, "group": options.group }))?;
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Sprite.startTriggerGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "name": options.name, "startTime": options.start_time, "endTime": options.end_time, "group": options.group }))?;
         Ok(())
     }
 
     /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
     pub fn state_at(&mut self, options: SpriteTimeOptions) -> Result<models::SpriteState, Error> {
-        self.runtime.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
+        self.sb.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
     }
 }
 
-/// A live storyboard runtime: the osb_client entry point for the handle-bound clients.
-pub struct Runtime {
-    inner: crate::Runtime,
+/// A live storyboard sb: the osb_client entry point for the handle-bound clients.
+pub struct OsbRuntime {
+    inner: crate::OsbRuntime,
 }
 
-impl Default for Runtime {
+impl Default for OsbRuntime {
     fn default() -> Self {
         Self::new(640.0, 480.0)
     }
 }
 
-impl Runtime {
+impl OsbRuntime {
     /// Creates a runtime of the given storyboard resolution.
     pub fn new(width: f64, height: f64) -> Self {
-        Runtime {
-            inner: crate::Runtime::new(width as f32, height as f32),
+        OsbRuntime {
+            inner: crate::OsbRuntime::new(width as f32, height as f32),
         }
     }
 
     /// The osb_client generator client bound to this runtime.
     pub fn generator(&mut self) -> Generator<'_> {
         Generator {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
         }
     }
 
     /// The osb_client audio client bound to this runtime.
     pub fn audio(&mut self) -> Audio<'_> {
         Audio {
-            runtime: Some(&mut self.inner),
+            sb: Some(&mut self.inner),
         }
     }
 
@@ -1969,7 +1968,7 @@ impl Runtime {
     pub fn layer(&mut self, name: &str) -> Result<Layer<'_>, Error> {
         let handle = self.inner.layer_handle(name)?;
         Ok(Layer {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
             handle,
         })
     }
@@ -1983,7 +1982,7 @@ impl Runtime {
     ) -> Result<Layer<'_>, Error> {
         let handle = self.inner.layer_handle_with_osb_layer(name, osb_layer)?;
         Ok(Layer {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
             handle,
         })
     }
@@ -1997,7 +1996,7 @@ impl Runtime {
     ) -> Result<Layer<'_>, Error> {
         let handle = self.inner.create_layer(name, osb_layer)?;
         Ok(Layer {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
             handle,
         })
     }
@@ -2005,7 +2004,7 @@ impl Runtime {
     /// Binds an existing group handle.
     pub fn group(&mut self, handle: i32) -> Group<'_> {
         Group {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
             handle: models::LayerHandle { layer: handle },
         }
     }
@@ -2013,7 +2012,7 @@ impl Runtime {
     /// Binds an existing layer/sprite pair.
     pub fn sprite(&mut self, layer: i32, sprite: i32) -> Sprite<'_> {
         Sprite {
-            runtime: &mut self.inner,
+            sb: &mut self.inner,
             handle: models::Handle { layer, sprite },
         }
     }
@@ -2024,7 +2023,7 @@ impl Runtime {
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
     create_storyboard_with(crate::StoryboardOptions::default(), callback)
 }
@@ -2038,10 +2037,10 @@ pub fn create_storyboard_with<T, E, F>(
 ) -> Result<T, E>
 where
     E: From<Error>,
-    F: FnOnce(&mut Runtime) -> Result<T, E>,
+    F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
-    let mut runtime = Runtime::new(options.width, options.height);
-    callback(&mut runtime)
+    let mut sb = OsbRuntime::new(options.width, options.height);
+    callback(&mut sb)
 }
 
 fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
@@ -2093,7 +2092,7 @@ impl Default for Client {
 impl Client {
     pub fn new() -> Self {
         Client {
-            audio: Audio { runtime: None },
+            audio: Audio { sb: None },
             core: Core,
             curve: Curve,
             parsing: Parsing,

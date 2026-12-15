@@ -16,40 +16,38 @@ async function main(): Promise<void> {
   osb.io.writeText(projectFile, 'project metadata');
 
   try {
-    await createStoryboard({ width: 640, height: 480 }, async runtime => {
-      const generated = await runtime.generator.generate();
-      const layerHandle = await runtime.generator.layerHandle('Foreground');
-      const groupHandle = await runtime.generator.createGroup({
+    await createStoryboard({ width: 640, height: 480 }, async sb => {
+      const generated = await sb.generator.generate();
+      const layerHandle = await sb.generator.layerHandle('Foreground');
+      const groupHandle = await sb.generator.createGroup({
         parent: { layer: layerHandle },
       });
-      const createdLayer = await runtime.generator.createLayer({
+      const createdLayer = await sb.generator.createLayer({
         name: 'Lyrics',
         osbLayer: OsbLayer.Overlay,
       });
-      const gotLayer = await runtime.generator.getLayer('Lyrics');
-      const imported = await runtime.generator.importOsb(
+      const gotLayer = await sb.generator.getLayer('Lyrics');
+      const imported = await sb.generator.importOsb(
         '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
       );
-      const storyboard = await runtime.generator.storyboard();
-      const spriteCount = await runtime.generator.spriteCount();
-      const audioDuration = await runtime.generator.audioDuration();
-      const generatorFftFrequency = await runtime.generator.getFftFrequency({
+      const storyboard = await sb.generator.storyboard();
+      const spriteCount = await sb.generator.spriteCount();
+      const audioDuration = await sb.generator.audioDuration();
+      const generatorFftFrequency = await sb.generator.getFftFrequency({
         customFrequency: 1000,
       });
-      const mapset = await attempt('Generator.loadMapset', () =>
-        runtime.generator.loadMapset(root)
-      );
+      const mapset = await attempt('Generator.loadMapset', () => sb.generator.loadMapset(root));
       const mapsetFile = await attempt('Generator.readMapsetFile', () =>
-        runtime.generator.readMapsetFile('map.osu')
+        sb.generator.readMapsetFile('map.osu')
       );
       const mapsetBitmap = await attempt('Generator.getMapsetBitmap', () =>
-        runtime.generator.getMapsetBitmap('bg.png')
+        sb.generator.getMapsetBitmap('bg.png')
       );
       const projectBitmap = await attempt('Generator.getProjectBitmap', () =>
-        runtime.generator.getProjectBitmap(projectFile)
+        sb.generator.getProjectBitmap(projectFile)
       );
       const anyBitmap = await attempt('Generator.getBitmap', () =>
-        runtime.generator.getBitmap(projectFile)
+        sb.generator.getBitmap(projectFile)
       );
 
       console.log({

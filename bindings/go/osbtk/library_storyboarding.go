@@ -110,7 +110,7 @@ var Storyboarding = storyboardingLib{}
 
 // CreateStoryboard creates a runtime, runs callback with it and always closes
 // the runtime afterwards, including when callback returns an error or panics.
-func (storyboardingLib) CreateStoryboard(callback func(*Runtime) error) error {
+func (storyboardingLib) CreateStoryboard(callback func(*OsbRuntime) error) error {
 	return CreateStoryboard(callback)
 }
 
@@ -119,7 +119,7 @@ func (storyboardingLib) CreateStoryboard(callback func(*Runtime) error) error {
 // returns an error or panics.
 func (storyboardingLib) CreateStoryboardWithOptions(
 	options StoryboardOptions,
-	callback func(*Runtime) error,
+	callback func(*OsbRuntime) error,
 ) error {
 	return CreateStoryboardWithOptions(options, callback)
 }
