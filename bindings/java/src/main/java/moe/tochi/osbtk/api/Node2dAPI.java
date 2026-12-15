@@ -146,7 +146,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * The updated 2D node
      * 
      * @param node2dAddChildRequest  (required)
      * @return Node2dInput
@@ -164,7 +164,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * The updated 2D node
      * 
      * @param node2dAddChildRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -183,7 +183,7 @@ public class Node2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated 2D node (asynchronously)
      * 
      * @param node2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -273,7 +273,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * An empty 2D group node
      * 
      * @param node2dCreateRequest  (required)
      * @return Node2dInput
@@ -291,7 +291,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * An empty 2D group node
      * 
      * @param node2dCreateRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -310,7 +310,7 @@ public class Node2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * An empty 2D group node (asynchronously)
      * 
      * @param node2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -400,7 +400,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * The node&#39;s keyframed span
      * 
      * @param node2dTimeRangeRequest  (required)
      * @return TimeRangeResult
@@ -418,7 +418,7 @@ public class Node2dAPI {
     }
 
     /**
-     * 
+     * The node&#39;s keyframed span
      * 
      * @param node2dTimeRangeRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
@@ -437,7 +437,7 @@ public class Node2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The node&#39;s keyframed span (asynchronously)
      * 
      * @param node2dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

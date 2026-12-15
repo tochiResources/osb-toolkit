@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class EasingHelperOptions {
     /**
-     * The first easing for blendEasing.
+     * The `a` value.
      */
     public final Easing a;
     /**
@@ -17,7 +17,7 @@ public final class EasingHelperOptions {
      */
     public final Double amount;
     /**
-     * The second easing for blendEasing.
+     * The `b` value.
      */
     public final Easing b;
     /**
@@ -25,7 +25,7 @@ public final class EasingHelperOptions {
      */
     public final Integer count;
     /**
-     * The primary easing function.
+     * The `easing` value.
      */
     public final Easing easing;
     /**
@@ -37,11 +37,11 @@ public final class EasingHelperOptions {
      */
     public final Integer index;
     /**
-     * The inner easing for composeEasing.
+     * The `inner` value.
      */
     public final Easing inner;
     /**
-     * The outer easing for composeEasing.
+     * The `outer` value.
      */
     public final Easing outer;
     /**

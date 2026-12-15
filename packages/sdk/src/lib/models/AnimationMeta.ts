@@ -53,10 +53,16 @@ export function instanceOfAnimationMeta(value: object): value is AnimationMeta {
     return true;
 }
 
+/**
+ * Decodes JSON data into `AnimationMeta`.
+ */
 export function AnimationMetaFromJSON(json: any): AnimationMeta {
     return AnimationMetaFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `AnimationMeta`, optionally ignoring discriminators.
+ */
 export function AnimationMetaFromJSONTyped(json: any, ignoreDiscriminator: boolean): AnimationMeta {
     if (json == null) {
         return json;
@@ -69,10 +75,16 @@ export function AnimationMetaFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `AnimationMeta` as JSON-compatible data.
+ */
 export function AnimationMetaToJSON(json: any): AnimationMeta {
     return AnimationMetaToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `AnimationMeta` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function AnimationMetaToJSONTyped(value?: AnimationMeta | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

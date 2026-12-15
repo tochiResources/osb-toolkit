@@ -21,7 +21,7 @@ public final class ColorOptions {
      */
     public final Object channel;
     /**
-     * The input color.
+     * The `color` value.
      */
     public final Color4 color;
     /**
@@ -61,7 +61,7 @@ public final class ColorOptions {
      */
     public final String op;
     /**
-     * The second color for mixing.
+     * The `other` value.
      */
     public final Color4 other;
     /**

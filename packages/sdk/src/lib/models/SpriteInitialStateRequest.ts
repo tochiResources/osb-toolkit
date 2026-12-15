@@ -114,10 +114,16 @@ export function instanceOfSpriteInitialStateRequest(value: object): value is Spr
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteInitialStateRequest`.
+ */
 export function SpriteInitialStateRequestFromJSON(json: any): SpriteInitialStateRequest {
     return SpriteInitialStateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteInitialStateRequest`, optionally ignoring discriminators.
+ */
 export function SpriteInitialStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteInitialStateRequest {
     if (json == null) {
         return json;
@@ -142,10 +148,16 @@ export function SpriteInitialStateRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
+/**
+ * Encodes `SpriteInitialStateRequest` as JSON-compatible data.
+ */
 export function SpriteInitialStateRequestToJSON(json: any): SpriteInitialStateRequest {
     return SpriteInitialStateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteInitialStateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteInitialStateRequestToJSONTyped(value?: SpriteInitialStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

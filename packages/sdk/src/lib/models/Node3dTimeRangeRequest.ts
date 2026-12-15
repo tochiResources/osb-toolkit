@@ -41,10 +41,16 @@ export function instanceOfNode3dTimeRangeRequest(value: object): value is Node3d
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node3dTimeRangeRequest`.
+ */
 export function Node3dTimeRangeRequestFromJSON(json: any): Node3dTimeRangeRequest {
     return Node3dTimeRangeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node3dTimeRangeRequest`, optionally ignoring discriminators.
+ */
 export function Node3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dTimeRangeRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Node3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `Node3dTimeRangeRequest` as JSON-compatible data.
+ */
 export function Node3dTimeRangeRequestToJSON(json: any): Node3dTimeRangeRequest {
     return Node3dTimeRangeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node3dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node3dTimeRangeRequestToJSONTyped(value?: Node3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

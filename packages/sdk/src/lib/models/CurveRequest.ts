@@ -41,10 +41,16 @@ export function instanceOfCurveRequest(value: object): value is CurveRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurveRequest`.
+ */
 export function CurveRequestFromJSON(json: any): CurveRequest {
     return CurveRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveRequest`, optionally ignoring discriminators.
+ */
 export function CurveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function CurveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `CurveRequest` as JSON-compatible data.
+ */
 export function CurveRequestToJSON(json: any): CurveRequest {
     return CurveRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurveRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveRequestToJSONTyped(value?: CurveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

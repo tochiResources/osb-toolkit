@@ -23,7 +23,7 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @return A new 2D mesh node
      */
@@ -32,7 +32,7 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @param bitmapSize The texture size used for scale conversion.
      *
@@ -43,7 +43,7 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
@@ -55,11 +55,11 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
-     * @param origin The texture anchor origin.
+     * @param origin The `origin` value.
      *
      * @return A new 2D mesh node
      */
@@ -68,11 +68,11 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
-     * @param origin The texture anchor origin.
+     * @param origin The `origin` value.
      * @param texturePath The default texture path.
      *
      * @return A new 2D mesh node
@@ -82,7 +82,7 @@ public final class Mesh2d {
     }
 
     /**
-     * A `Mesh2d.create` request.
+     * A new 2D mesh node
      *
      * @param options A `Mesh2d.create` request.
      *

@@ -52,10 +52,16 @@ export function instanceOfExportStoryboardRequest(value: object): value is Expor
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExportStoryboardRequest`.
+ */
 export function ExportStoryboardRequestFromJSON(json: any): ExportStoryboardRequest {
     return ExportStoryboardRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExportStoryboardRequest`, optionally ignoring discriminators.
+ */
 export function ExportStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportStoryboardRequest {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function ExportStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `ExportStoryboardRequest` as JSON-compatible data.
+ */
 export function ExportStoryboardRequestToJSON(json: any): ExportStoryboardRequest {
     return ExportStoryboardRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExportStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExportStoryboardRequestToJSONTyped(value?: ExportStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

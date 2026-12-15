@@ -170,10 +170,16 @@ export function instanceOfHitObject(value: object): value is HitObject {
     return true;
 }
 
+/**
+ * Decodes JSON data into `HitObject`.
+ */
 export function HitObjectFromJSON(json: any): HitObject {
     return HitObjectFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `HitObject`, optionally ignoring discriminators.
+ */
 export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObject {
     if (json == null) {
         return json;
@@ -204,10 +210,16 @@ export function HitObjectFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `HitObject` as JSON-compatible data.
+ */
 export function HitObjectToJSON(json: any): HitObject {
     return HitObjectToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `HitObject` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HitObjectToJSONTyped(value?: HitObject | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

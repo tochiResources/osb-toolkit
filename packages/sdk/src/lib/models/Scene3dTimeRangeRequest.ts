@@ -41,10 +41,16 @@ export function instanceOfScene3dTimeRangeRequest(value: object): value is Scene
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene3dTimeRangeRequest`.
+ */
 export function Scene3dTimeRangeRequestFromJSON(json: any): Scene3dTimeRangeRequest {
     return Scene3dTimeRangeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene3dTimeRangeRequest`, optionally ignoring discriminators.
+ */
 export function Scene3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dTimeRangeRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Scene3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `Scene3dTimeRangeRequest` as JSON-compatible data.
+ */
 export function Scene3dTimeRangeRequestToJSON(json: any): Scene3dTimeRangeRequest {
     return Scene3dTimeRangeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene3dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene3dTimeRangeRequestToJSONTyped(value?: Scene3dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

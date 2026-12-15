@@ -48,10 +48,16 @@ export function instanceOfRgbaColor(value: object): value is RgbaColor {
     return true;
 }
 
+/**
+ * Decodes JSON data into `RgbaColor`.
+ */
 export function RgbaColorFromJSON(json: any): RgbaColor {
     return RgbaColorFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `RgbaColor`, optionally ignoring discriminators.
+ */
 export function RgbaColorFromJSONTyped(json: any, ignoreDiscriminator: boolean): RgbaColor {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function RgbaColorFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `RgbaColor` as JSON-compatible data.
+ */
 export function RgbaColorToJSON(json: any): RgbaColor {
     return RgbaColorToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `RgbaColor` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function RgbaColorToJSONTyped(value?: RgbaColor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

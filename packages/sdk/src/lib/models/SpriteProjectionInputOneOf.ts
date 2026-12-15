@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface SpriteProjectionInputOneOf {
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteProjectionInputOneOfModeEnum;
 }
@@ -32,6 +32,9 @@ export interface SpriteProjectionInputOneOf {
 export const SpriteProjectionInputOneOfModeEnum = {
     Affine: 'affine',
 } as const;
+/**
+ * The `SpriteProjectionInputOneOfModeEnum` string enum alias.
+ */
 export type SpriteProjectionInputOneOfModeEnum = typeof SpriteProjectionInputOneOfModeEnum[keyof typeof SpriteProjectionInputOneOfModeEnum];
 
 
@@ -45,10 +48,16 @@ export function instanceOfSpriteProjectionInputOneOf(value: object): value is Sp
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteProjectionInputOneOf`.
+ */
 export function SpriteProjectionInputOneOfFromJSON(json: any): SpriteProjectionInputOneOf {
     return SpriteProjectionInputOneOfFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteProjectionInputOneOf`, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionInputOneOf {
     if (json == null) {
         return json;
@@ -59,10 +68,16 @@ export function SpriteProjectionInputOneOfFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `SpriteProjectionInputOneOf` as JSON-compatible data.
+ */
 export function SpriteProjectionInputOneOfToJSON(json: any): SpriteProjectionInputOneOf {
     return SpriteProjectionInputOneOfToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteProjectionInputOneOf` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputOneOfToJSONTyped(value?: SpriteProjectionInputOneOf | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

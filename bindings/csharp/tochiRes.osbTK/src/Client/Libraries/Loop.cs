@@ -13,15 +13,21 @@ public sealed class Loop
 {
     private readonly LoopAPI api;
 
+    /// <summary>
+    /// Creates a new `Loop` client.
+    /// </summary>
     public Loop(LoopAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Loop` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Loop;
 
     /// <summary>
-    /// A `Loop.detect` request.
+    /// The detected loop period, if any
     /// </summary>
     /// <param name="MaxPeriod">Maximum candidate period.</param>
     /// <param name="MinPeriod">Minimum candidate period.</param>
@@ -32,7 +38,7 @@ public sealed class Loop
         this.Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
 
     /// <summary>
-    /// A `Loop.detect` request.
+    /// The detected loop period, if any
     /// </summary>
     /// <param name="options">A `Loop.detect` request.</param>
     /// <returns>The detected loop period, if any</returns>

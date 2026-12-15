@@ -22,7 +22,7 @@ func IsOrientation(value any) bool {
 	return ok
 }
 
-// Resolve: An `Orientation.resolve` request.
+// Resolve: The resolved screen rotation and scale
 //
 // ctx: The request context.
 // options: An `Orientation.resolve` request.

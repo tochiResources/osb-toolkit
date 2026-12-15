@@ -155,7 +155,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * The updated scene
      * 
      * @param scene3dAddChildRequest  (required)
      * @return Scene3dInput
@@ -173,7 +173,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * The updated scene
      * 
      * @param scene3dAddChildRequest  (required)
      * @return ApiResponse&lt;Scene3dInput&gt;
@@ -192,7 +192,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated scene (asynchronously)
      * 
      * @param scene3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -282,7 +282,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D camera value
      * 
      * @param camera3dCreateRequest  (required)
      * @return Camera3dInput
@@ -300,7 +300,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D camera value
      * 
      * @param camera3dCreateRequest  (required)
      * @return ApiResponse&lt;Camera3dInput&gt;
@@ -319,7 +319,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D camera value (asynchronously)
      * 
      * @param camera3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -409,7 +409,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return Node3dInput
@@ -427,7 +427,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -446,7 +446,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D line node (asynchronously)
      * 
      * @param line3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -536,7 +536,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return Node3dInput
@@ -554,7 +554,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -573,7 +573,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D mesh node (asynchronously)
      * 
      * @param mesh3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -663,7 +663,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D node
      * 
      * @param node3dCreateRequest  (required)
      * @return Node3dInput
@@ -681,7 +681,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D node
      * 
      * @param node3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -700,7 +700,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D node (asynchronously)
      * 
      * @param node3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -790,7 +790,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D sprite node
      * 
      * @param scene3dCreateSpriteRequest  (required)
      * @return Node3dInput
@@ -808,7 +808,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D sprite node
      * 
      * @param scene3dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -827,7 +827,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D sprite node (asynchronously)
      * 
      * @param scene3dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -917,7 +917,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D triangle node
      * 
      * @param triangle3dCreateRequest  (required)
      * @return Node3dInput
@@ -935,7 +935,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * A new 3D triangle node
      * 
      * @param triangle3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -954,7 +954,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D triangle node (asynchronously)
      * 
      * @param triangle3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1044,7 +1044,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * Baked command spans
      * 
      * @param scene3dGenerateRequest  (required)
      * @return BakedStoryboard
@@ -1062,7 +1062,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * Baked command spans
      * 
      * @param scene3dGenerateRequest  (required)
      * @return ApiResponse&lt;BakedStoryboard&gt;
@@ -1081,7 +1081,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Baked command spans (asynchronously)
      * 
      * @param scene3dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1171,7 +1171,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * The scene&#39;s keyframed span
      * 
      * @param scene3dTimeRangeRequest  (required)
      * @return Scene3dTimeRangeResult
@@ -1189,7 +1189,7 @@ public class Scene3dAPI {
     }
 
     /**
-     * 
+     * The scene&#39;s keyframed span
      * 
      * @param scene3dTimeRangeRequest  (required)
      * @return ApiResponse&lt;Scene3dTimeRangeResult&gt;
@@ -1208,7 +1208,7 @@ public class Scene3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The scene&#39;s keyframed span (asynchronously)
      * 
      * @param scene3dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

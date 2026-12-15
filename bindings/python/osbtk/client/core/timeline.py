@@ -20,7 +20,7 @@ class Timeline:
 
     @overload
     def add(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Returns:
             The Timeline.add helper result
@@ -29,7 +29,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -41,7 +41,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -54,7 +54,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -68,7 +68,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -83,7 +83,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -99,7 +99,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -116,7 +116,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -134,7 +134,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -153,7 +153,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -173,7 +173,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -194,7 +194,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -216,7 +216,7 @@ class Timeline:
 
     @overload
     def add(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -239,7 +239,7 @@ class Timeline:
 
     @overload
     def add(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -250,7 +250,7 @@ class Timeline:
         ...
 
     def add(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.add helper result
 
         Returns:
             The Timeline.add helper result
@@ -260,7 +260,7 @@ class Timeline:
 
     @overload
     def all_clips(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Returns:
             The Timeline.allClips helper result
@@ -269,7 +269,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -281,7 +281,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -294,7 +294,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -308,7 +308,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -323,7 +323,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -339,7 +339,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -356,7 +356,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -374,7 +374,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -393,7 +393,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -413,7 +413,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -434,7 +434,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -456,7 +456,7 @@ class Timeline:
 
     @overload
     def all_clips(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -479,7 +479,7 @@ class Timeline:
 
     @overload
     def all_clips(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -490,7 +490,7 @@ class Timeline:
         ...
 
     def all_clips(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.allClips helper result
 
         Returns:
             The Timeline.allClips helper result
@@ -500,7 +500,7 @@ class Timeline:
 
     @overload
     def call(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The timeline helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -512,7 +512,7 @@ class Timeline:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The timeline helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -525,7 +525,7 @@ class Timeline:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The timeline helper result
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -536,7 +536,7 @@ class Timeline:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The timeline helper result
 
         Returns:
             The timeline helper result
@@ -546,7 +546,7 @@ class Timeline:
 
     @overload
     def child_count(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Returns:
             The Timeline.childCount helper result
@@ -555,7 +555,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -567,7 +567,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -580,7 +580,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -594,7 +594,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -609,7 +609,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -625,7 +625,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -642,7 +642,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -660,7 +660,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -679,7 +679,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -699,7 +699,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -720,7 +720,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -742,7 +742,7 @@ class Timeline:
 
     @overload
     def child_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -765,7 +765,7 @@ class Timeline:
 
     @overload
     def child_count(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -776,7 +776,7 @@ class Timeline:
         ...
 
     def child_count(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.childCount helper result
 
         Returns:
             The Timeline.childCount helper result
@@ -786,7 +786,7 @@ class Timeline:
 
     @overload
     def clip_count(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Returns:
             The Timeline.clipCount helper result
@@ -795,7 +795,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -807,7 +807,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -820,7 +820,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -834,7 +834,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -849,7 +849,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -865,7 +865,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -882,7 +882,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -900,7 +900,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -919,7 +919,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -939,7 +939,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -960,7 +960,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -982,7 +982,7 @@ class Timeline:
 
     @overload
     def clip_count(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1005,7 +1005,7 @@ class Timeline:
 
     @overload
     def clip_count(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -1016,7 +1016,7 @@ class Timeline:
         ...
 
     def clip_count(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.clipCount helper result
 
         Returns:
             The Timeline.clipCount helper result
@@ -1026,7 +1026,7 @@ class Timeline:
 
     @overload
     def duration(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Returns:
             The Timeline.duration helper result
@@ -1035,7 +1035,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1047,7 +1047,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1060,7 +1060,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1074,7 +1074,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1089,7 +1089,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1105,7 +1105,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1122,7 +1122,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1140,7 +1140,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1159,7 +1159,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1179,7 +1179,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1200,7 +1200,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1222,7 +1222,7 @@ class Timeline:
 
     @overload
     def duration(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1245,7 +1245,7 @@ class Timeline:
 
     @overload
     def duration(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -1256,7 +1256,7 @@ class Timeline:
         ...
 
     def duration(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.duration helper result
 
         Returns:
             The Timeline.duration helper result
@@ -1266,7 +1266,7 @@ class Timeline:
 
     @overload
     def flush(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Returns:
             The Timeline.flush helper result
@@ -1275,7 +1275,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1287,7 +1287,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1300,7 +1300,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1314,7 +1314,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1329,7 +1329,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1345,7 +1345,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1362,7 +1362,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1380,7 +1380,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1399,7 +1399,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1419,7 +1419,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1440,7 +1440,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1462,7 +1462,7 @@ class Timeline:
 
     @overload
     def flush(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1485,7 +1485,7 @@ class Timeline:
 
     @overload
     def flush(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -1496,7 +1496,7 @@ class Timeline:
         ...
 
     def flush(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.flush helper result
 
         Returns:
             The Timeline.flush helper result
@@ -1506,7 +1506,7 @@ class Timeline:
 
     @overload
     def group(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Returns:
             The Timeline.group helper result
@@ -1515,7 +1515,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1527,7 +1527,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1540,7 +1540,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1554,7 +1554,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1569,7 +1569,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1585,7 +1585,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1602,7 +1602,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1620,7 +1620,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1639,7 +1639,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1659,7 +1659,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1680,7 +1680,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1702,7 +1702,7 @@ class Timeline:
 
     @overload
     def group(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1725,7 +1725,7 @@ class Timeline:
 
     @overload
     def group(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -1736,7 +1736,7 @@ class Timeline:
         ...
 
     def group(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.group helper result
 
         Returns:
             The Timeline.group helper result
@@ -1746,7 +1746,7 @@ class Timeline:
 
     @overload
     def merge(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Returns:
             The Timeline.merge helper result
@@ -1755,7 +1755,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1767,7 +1767,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1780,7 +1780,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1794,7 +1794,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1809,7 +1809,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1825,7 +1825,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1842,7 +1842,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1860,7 +1860,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1879,7 +1879,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1899,7 +1899,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1920,7 +1920,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1942,7 +1942,7 @@ class Timeline:
 
     @overload
     def merge(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -1965,7 +1965,7 @@ class Timeline:
 
     @overload
     def merge(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -1976,7 +1976,7 @@ class Timeline:
         ...
 
     def merge(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.merge helper result
 
         Returns:
             The Timeline.merge helper result
@@ -1986,7 +1986,7 @@ class Timeline:
 
     @overload
     def new(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Returns:
             The Timeline.new helper result
@@ -1995,7 +1995,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2007,7 +2007,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2020,7 +2020,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2034,7 +2034,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2049,7 +2049,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2065,7 +2065,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2082,7 +2082,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2100,7 +2100,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2119,7 +2119,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2139,7 +2139,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2160,7 +2160,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2182,7 +2182,7 @@ class Timeline:
 
     @overload
     def new(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2205,7 +2205,7 @@ class Timeline:
 
     @overload
     def new(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -2216,7 +2216,7 @@ class Timeline:
         ...
 
     def new(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.new helper result
 
         Returns:
             The Timeline.new helper result
@@ -2226,7 +2226,7 @@ class Timeline:
 
     @overload
     def repeat(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Returns:
             The Timeline.repeat helper result
@@ -2235,7 +2235,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2247,7 +2247,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2260,7 +2260,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2274,7 +2274,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2289,7 +2289,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2305,7 +2305,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2322,7 +2322,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2340,7 +2340,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2359,7 +2359,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2379,7 +2379,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2400,7 +2400,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2422,7 +2422,7 @@ class Timeline:
 
     @overload
     def repeat(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2445,7 +2445,7 @@ class Timeline:
 
     @overload
     def repeat(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -2456,7 +2456,7 @@ class Timeline:
         ...
 
     def repeat(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.repeat helper result
 
         Returns:
             The Timeline.repeat helper result
@@ -2466,7 +2466,7 @@ class Timeline:
 
     @overload
     def reverse(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Returns:
             The Timeline.reverse helper result
@@ -2475,7 +2475,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2487,7 +2487,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2500,7 +2500,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2514,7 +2514,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2529,7 +2529,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2545,7 +2545,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2562,7 +2562,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2580,7 +2580,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2599,7 +2599,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2619,7 +2619,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2640,7 +2640,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2662,7 +2662,7 @@ class Timeline:
 
     @overload
     def reverse(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2685,7 +2685,7 @@ class Timeline:
 
     @overload
     def reverse(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -2696,7 +2696,7 @@ class Timeline:
         ...
 
     def reverse(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.reverse helper result
 
         Returns:
             The Timeline.reverse helper result
@@ -2706,7 +2706,7 @@ class Timeline:
 
     @overload
     def scale(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Returns:
             The Timeline.scale helper result
@@ -2715,7 +2715,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2727,7 +2727,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2740,7 +2740,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2754,7 +2754,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2769,7 +2769,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2785,7 +2785,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2802,7 +2802,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2820,7 +2820,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2839,7 +2839,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2859,7 +2859,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2880,7 +2880,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2902,7 +2902,7 @@ class Timeline:
 
     @overload
     def scale(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2925,7 +2925,7 @@ class Timeline:
 
     @overload
     def scale(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -2936,7 +2936,7 @@ class Timeline:
         ...
 
     def scale(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.scale helper result
 
         Returns:
             The Timeline.scale helper result
@@ -2946,7 +2946,7 @@ class Timeline:
 
     @overload
     def shift(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Returns:
             The Timeline.shift helper result
@@ -2955,7 +2955,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2967,7 +2967,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2980,7 +2980,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -2994,7 +2994,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3009,7 +3009,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3025,7 +3025,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3042,7 +3042,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3060,7 +3060,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3079,7 +3079,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3099,7 +3099,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3120,7 +3120,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3142,7 +3142,7 @@ class Timeline:
 
     @overload
     def shift(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3165,7 +3165,7 @@ class Timeline:
 
     @overload
     def shift(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -3176,7 +3176,7 @@ class Timeline:
         ...
 
     def shift(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.shift helper result
 
         Returns:
             The Timeline.shift helper result
@@ -3186,7 +3186,7 @@ class Timeline:
 
     @overload
     def slice(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Returns:
             The Timeline.slice helper result
@@ -3195,7 +3195,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3207,7 +3207,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3220,7 +3220,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3234,7 +3234,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3249,7 +3249,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3265,7 +3265,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3282,7 +3282,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3300,7 +3300,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3319,7 +3319,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3339,7 +3339,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3360,7 +3360,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3382,7 +3382,7 @@ class Timeline:
 
     @overload
     def slice(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3405,7 +3405,7 @@ class Timeline:
 
     @overload
     def slice(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -3416,7 +3416,7 @@ class Timeline:
         ...
 
     def slice(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.slice helper result
 
         Returns:
             The Timeline.slice helper result
@@ -3426,7 +3426,7 @@ class Timeline:
 
     @overload
     def stagger(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Returns:
             The Timeline.stagger helper result
@@ -3435,7 +3435,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3447,7 +3447,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3460,7 +3460,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3474,7 +3474,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3489,7 +3489,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3505,7 +3505,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3522,7 +3522,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3540,7 +3540,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3559,7 +3559,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3579,7 +3579,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3600,7 +3600,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3622,7 +3622,7 @@ class Timeline:
 
     @overload
     def stagger(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3645,7 +3645,7 @@ class Timeline:
 
     @overload
     def stagger(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -3656,7 +3656,7 @@ class Timeline:
         ...
 
     def stagger(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.stagger helper result
 
         Returns:
             The Timeline.stagger helper result
@@ -3666,7 +3666,7 @@ class Timeline:
 
     @overload
     def time_range(self) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Returns:
             The Timeline.timeRange helper result
@@ -3675,7 +3675,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3687,7 +3687,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3700,7 +3700,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3714,7 +3714,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3729,7 +3729,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3745,7 +3745,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3762,7 +3762,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3780,7 +3780,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3799,7 +3799,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3819,7 +3819,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3840,7 +3840,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3862,7 +3862,7 @@ class Timeline:
 
     @overload
     def time_range(self, anchor: Optional[float], channel: Optional[Any], child: Optional[Any], count: Optional[int], delta: Optional[float], end: Optional[float], factor: Optional[float], other: Optional[Any], pingPong: Optional[bool], start: Optional[float], step: Optional[float], timeline: Optional[Any]) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             anchor: The scaling anchor time.
@@ -3885,7 +3885,7 @@ class Timeline:
 
     @overload
     def time_range(self, options: TimelineOptions) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Args:
             options: A timeline helper's typed input.
@@ -3896,7 +3896,7 @@ class Timeline:
         ...
 
     def time_range(self, *args: object, **kwargs: object) -> Any:
-        """A timeline helper's typed input.
+        """The Timeline.timeRange helper result
 
         Returns:
             The Timeline.timeRange helper result

@@ -109,10 +109,16 @@ export function instanceOfCommandRequest(value: object): value is CommandRequest
     return true;
 }
 
+/**
+ * Decodes JSON data into `CommandRequest`.
+ */
 export function CommandRequestFromJSON(json: any): CommandRequest {
     return CommandRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandRequest`, optionally ignoring discriminators.
+ */
 export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandRequest {
     if (json == null) {
         return json;
@@ -134,10 +140,16 @@ export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `CommandRequest` as JSON-compatible data.
+ */
 export function CommandRequestToJSON(json: any): CommandRequest {
     return CommandRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandRequestToJSONTyped(value?: CommandRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

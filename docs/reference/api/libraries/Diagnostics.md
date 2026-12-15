@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `diagnoseBeatmap`
 
+Diagnostics for the beatmap model
+
 ```ts
 diagnoseBeatmap(beatmap: Beatmap): DiagnosticReport
 diagnoseBeatmap(options: DiagnoseBeatmapOptions): DiagnosticReport
@@ -22,6 +24,8 @@ A diagnostics request for the beatmap model.
 | `beatmap` | `Beatmap` | yes | The beatmap model. |
 
 ### `diagnoseOsb`
+
+Diagnostics for an `.osb` storyboard
 
 ```ts
 diagnoseOsb(text: string): DiagnosticReport
@@ -38,6 +42,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `diagnoseOsu`
 
+Diagnostics for an `.osu` beatmap
+
 ```ts
 diagnoseOsu(text: string): DiagnosticReport
 diagnoseOsu(options: TextOptions): DiagnosticReport
@@ -52,6 +58,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 | `text` | `string` | yes | The text payload. |
 
 ### `diagnoseStoryboard`
+
+Diagnostics for the storyboard model
 
 ```ts
 diagnoseStoryboard(storyboard: Storyboard): DiagnosticReport

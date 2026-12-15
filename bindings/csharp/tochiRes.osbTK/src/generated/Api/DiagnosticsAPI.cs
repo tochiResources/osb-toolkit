@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// Diagnostics for the beatmap model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         DiagnosticReport DiagnoseBeatmap(DiagnoseBeatmapRequest diagnoseBeatmapRequest);
 
         /// <summary>
-        /// 
+        /// Diagnostics for the beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="diagnoseBeatmapRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         DiagnosticReport DiagnoseOsb(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         DiagnosticReport DiagnoseOsu(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for the storyboard model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         DiagnosticReport DiagnoseStoryboard(DiagnoseStoryboardRequest diagnoseStoryboardRequest);
 
         /// <summary>
-        /// 
+        /// Diagnostics for the storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// Diagnostics for the beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -119,7 +119,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseBeatmapAsync(DiagnoseBeatmapRequest diagnoseBeatmapRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Diagnostics for the beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -129,7 +129,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard
         /// </summary>
         /// <remarks>
         /// 
@@ -141,7 +141,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseOsbAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard
         /// </summary>
         /// <remarks>
         /// 
@@ -151,7 +151,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -163,7 +163,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseOsuAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -173,7 +173,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// 
+        /// Diagnostics for the storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -185,7 +185,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseStoryboardAsync(DiagnoseStoryboardRequest diagnoseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Diagnostics for the storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -408,7 +408,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -420,7 +420,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -464,7 +464,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -477,7 +477,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -525,7 +525,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -537,7 +537,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -581,7 +581,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -594,7 +594,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -642,7 +642,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -654,7 +654,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -698,7 +698,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -711,7 +711,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -759,7 +759,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -771,7 +771,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -815,7 +815,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -828,7 +828,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Diagnostics for the storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>

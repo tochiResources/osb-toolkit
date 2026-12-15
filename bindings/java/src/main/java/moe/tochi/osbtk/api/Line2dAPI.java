@@ -143,7 +143,7 @@ public class Line2dAPI {
     }
 
     /**
-     * 
+     * A new 2D line node
      * 
      * @param line2dCreateRequest  (required)
      * @return Node2dInput
@@ -161,7 +161,7 @@ public class Line2dAPI {
     }
 
     /**
-     * 
+     * A new 2D line node
      * 
      * @param line2dCreateRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -180,7 +180,7 @@ public class Line2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D line node (asynchronously)
      * 
      * @param line2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

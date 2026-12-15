@@ -11,14 +11,20 @@ import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOptions, isOpt
  * The clean `Optimize` client.
  */
 export class Optimize {
+    /**
+     * Creates a new `Optimize` client.
+     */
     constructor(private readonly api: OptimizeAPI) {}
 
+    /**
+     * Returns whether `value` is a `Optimize` instance.
+     */
     static instanceOf(value: unknown): value is Optimize {
         return value instanceof Optimize;
     }
 
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
      *
@@ -26,22 +32,29 @@ export class Optimize {
      */
     async exportOsb(text: string): Promise<string>;
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
-     * @param _export Optional writer/export settings.
+     * @param _export The `export` value.
      *
      * @returns The exported `.osb` text
      */
     async exportOsb(text: string, _export: ExportSettingsInput | null): Promise<string>;
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param options A direct `.osb` export request from raw text.
      *
      * @returns The exported `.osb` text
      */
     async exportOsb(options: ExportOsbOptions): Promise<string>;
+    /**
+     * The exported `.osb` text
+     *
+     * @param options A direct `.osb` export request from raw text.
+     *
+     * @returns The exported `.osb` text
+     */
     async exportOsb(optionsOrText?: ExportOsbOptions | string, _export?: ExportSettingsInput | null): Promise<string> {
         const options: ExportOsbOptions = isExportOsbOptions(optionsOrText)
             ? optionsOrText
@@ -50,7 +63,7 @@ export class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
      *
@@ -58,22 +71,29 @@ export class Optimize {
      */
     async exportStoryboard(storyboard: Storyboard): Promise<string>;
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
-     * @param _export Optional writer/export settings.
+     * @param _export The `export` value.
      *
      * @returns The exported `.osb` text
      */
     async exportStoryboard(storyboard: Storyboard, _export: ExportSettingsInput | null): Promise<string>;
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param options A direct `.osb` export request from a storyboard model.
      *
      * @returns The exported `.osb` text
      */
     async exportStoryboard(options: ExportStoryboardOptions): Promise<string>;
+    /**
+     * The exported `.osb` text
+     *
+     * @param options A direct `.osb` export request from a storyboard model.
+     *
+     * @returns The exported `.osb` text
+     */
     async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, _export?: ExportSettingsInput | null): Promise<string> {
         const options: ExportStoryboardOptions = isExportStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
@@ -82,7 +102,7 @@ export class Optimize {
     }
 
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
@@ -91,23 +111,30 @@ export class Optimize {
      */
     async optimizeOsb(options: OptimizeOptionsInput, text: string): Promise<OptimizeResult>;
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
-     * @param _export Optional writer/export settings for the optimized `.osb` text.
+     * @param _export The `export` value.
      *
      * @returns The optimized `.osb` text and stats
      */
     async optimizeOsb(options: OptimizeOptionsInput, text: string, _export: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options An `.osb` optimization request.
      *
      * @returns The optimized `.osb` text and stats
      */
     async optimizeOsb(options: OptimizeOptions): Promise<OptimizeResult>;
+    /**
+     * The optimized `.osb` text and stats
+     *
+     * @param options An `.osb` optimization request.
+     *
+     * @returns The optimized `.osb` text and stats
+     */
     async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, _export?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeOptions = isOptimizeOptions(optionsOrOptions)
             ? optionsOrOptions
@@ -116,7 +143,7 @@ export class Optimize {
     }
 
     /**
-     * An `.osu` optimization request.
+     * The optimized `.osu` text and stats
      *
      * @param text The `.osu` beatmap text.
      *
@@ -124,13 +151,20 @@ export class Optimize {
      */
     async optimizeOsu(text: string): Promise<OptimizeOsuResult>;
     /**
-     * An `.osu` optimization request.
+     * The optimized `.osu` text and stats
      *
      * @param options An `.osu` optimization request.
      *
      * @returns The optimized `.osu` text and stats
      */
     async optimizeOsu(options: OptimizeOsuOptions): Promise<OptimizeOsuResult>;
+    /**
+     * The optimized `.osu` text and stats
+     *
+     * @param options An `.osu` optimization request.
+     *
+     * @returns The optimized `.osu` text and stats
+     */
     async optimizeOsu(optionsOrText?: OptimizeOsuOptions | string): Promise<OptimizeOsuResult> {
         const options: OptimizeOsuOptions = isOptimizeOsuOptions(optionsOrText)
             ? optionsOrText
@@ -139,7 +173,7 @@ export class Optimize {
     }
 
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
@@ -148,23 +182,30 @@ export class Optimize {
      */
     async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): Promise<OptimizeResult>;
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param _export Optional writer/export settings for the optimized `.osb` text.
+     * @param _export The `export` value.
      *
      * @returns The optimized `.osb` text and stats
      */
     async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, _export: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options A live-model optimization/export request.
      *
      * @returns The optimized `.osb` text and stats
      */
     async optimizeStoryboard(options: OptimizeStoryboardOptions): Promise<OptimizeResult>;
+    /**
+     * The optimized `.osb` text and stats
+     *
+     * @param options A live-model optimization/export request.
+     *
+     * @returns The optimized `.osb` text and stats
+     */
     async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, _export?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
             ? optionsOrOptions

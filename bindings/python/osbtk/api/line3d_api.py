@@ -54,7 +54,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -120,7 +120,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -186,7 +186,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -324,7 +324,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_ex
+        """A new extended 3D line node
 
 
         :param line3d_ex_create_request: (required)
@@ -390,7 +390,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_ex
+        """A new extended 3D line node
 
 
         :param line3d_ex_create_request: (required)
@@ -456,7 +456,7 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_ex
+        """A new extended 3D line node
 
 
         :param line3d_ex_create_request: (required)

@@ -52,10 +52,16 @@ export function instanceOfScene2dCreateSpriteRequest(value: object): value is Sc
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene2dCreateSpriteRequest`.
+ */
 export function Scene2dCreateSpriteRequestFromJSON(json: any): Scene2dCreateSpriteRequest {
     return Scene2dCreateSpriteRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene2dCreateSpriteRequest`, optionally ignoring discriminators.
+ */
 export function Scene2dCreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dCreateSpriteRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function Scene2dCreateSpriteRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `Scene2dCreateSpriteRequest` as JSON-compatible data.
+ */
 export function Scene2dCreateSpriteRequestToJSON(json: any): Scene2dCreateSpriteRequest {
     return Scene2dCreateSpriteRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene2dCreateSpriteRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene2dCreateSpriteRequestToJSONTyped(value?: Scene2dCreateSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

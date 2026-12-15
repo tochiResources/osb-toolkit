@@ -43,10 +43,16 @@ export function instanceOfOptimizeOsuStats(value: object): value is OptimizeOsuS
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptimizeOsuStats`.
+ */
 export function OptimizeOsuStatsFromJSON(json: any): OptimizeOsuStats {
     return OptimizeOsuStatsFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptimizeOsuStats`, optionally ignoring discriminators.
+ */
 export function OptimizeOsuStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeOsuStats {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function OptimizeOsuStatsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `OptimizeOsuStats` as JSON-compatible data.
+ */
 export function OptimizeOsuStatsToJSON(json: any): OptimizeOsuStats {
     return OptimizeOsuStatsToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptimizeOsuStats` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptimizeOsuStatsToJSONTyped(value?: OptimizeOsuStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

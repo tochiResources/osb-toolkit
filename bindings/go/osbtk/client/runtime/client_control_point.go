@@ -22,7 +22,7 @@ func IsControlPoint(value any) bool {
 	return ok
 }
 
-// Bpm: A `ControlPoint.*` value query.
+// Bpm: The BPM for the control point
 //
 // ctx: The request context.
 // options: A `ControlPoint.*` value query.
@@ -37,7 +37,7 @@ func (c *ControlPoint) Bpm(ctx context.Context, options clean.ControlPointValueO
 	return value.Value, resp, nil
 }
 
-// IsInherited: A `ControlPoint.*` value query.
+// IsInherited: Whether the control point is inherited
 //
 // ctx: The request context.
 // options: A `ControlPoint.*` value query.

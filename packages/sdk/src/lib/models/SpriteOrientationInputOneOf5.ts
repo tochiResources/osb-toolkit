@@ -24,7 +24,7 @@ export interface SpriteOrientationInputOneOf5 {
      */
     maxSlices: number;
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteOrientationInputOneOf5ModeEnum;
     /**
@@ -40,6 +40,9 @@ export interface SpriteOrientationInputOneOf5 {
 export const SpriteOrientationInputOneOf5ModeEnum = {
     Hybrid: 'hybrid',
 } as const;
+/**
+ * The `SpriteOrientationInputOneOf5ModeEnum` string enum alias.
+ */
 export type SpriteOrientationInputOneOf5ModeEnum = typeof SpriteOrientationInputOneOf5ModeEnum[keyof typeof SpriteOrientationInputOneOf5ModeEnum];
 
 
@@ -55,10 +58,16 @@ export function instanceOfSpriteOrientationInputOneOf5(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf5`.
+ */
 export function SpriteOrientationInputOneOf5FromJSON(json: any): SpriteOrientationInputOneOf5 {
     return SpriteOrientationInputOneOf5FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf5`, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf5FromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationInputOneOf5 {
     if (json == null) {
         return json;
@@ -71,10 +80,16 @@ export function SpriteOrientationInputOneOf5FromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf5` as JSON-compatible data.
+ */
 export function SpriteOrientationInputOneOf5ToJSON(json: any): SpriteOrientationInputOneOf5 {
     return SpriteOrientationInputOneOf5ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf5` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf5ToJSONTyped(value?: SpriteOrientationInputOneOf5 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

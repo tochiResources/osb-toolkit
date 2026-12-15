@@ -12,7 +12,7 @@ public final class FftOptions {
      */
     public final Double cutoff;
     /**
-     * The easing applied across the bins.
+     * The `easing` value.
      */
     public final Easing easing;
     /**

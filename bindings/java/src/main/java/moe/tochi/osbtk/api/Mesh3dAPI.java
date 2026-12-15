@@ -143,7 +143,7 @@ public class Mesh3dAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return Node3dInput
@@ -161,7 +161,7 @@ public class Mesh3dAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -180,7 +180,7 @@ public class Mesh3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D mesh node (asynchronously)
      * 
      * @param mesh3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

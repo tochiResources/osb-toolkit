@@ -24,7 +24,7 @@ class Node2d:
 
     @overload
     def add_child(self, child: Node2dInput, node: Node2dInput) -> Node2dInput:
-        """A `Node2d.addChild` request.
+        """The updated 2D node
 
         Args:
             child: The child to append.
@@ -37,7 +37,7 @@ class Node2d:
 
     @overload
     def add_child(self, options: Node2dAddChildOptions) -> Node2dInput:
-        """A `Node2d.addChild` request.
+        """The updated 2D node
 
         Args:
             options: A `Node2d.addChild` request.
@@ -48,7 +48,7 @@ class Node2d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A `Node2d.addChild` request.
+        """The updated 2D node
 
         Returns:
             The updated 2D node
@@ -58,7 +58,7 @@ class Node2d:
 
     @overload
     def create(self) -> Node2dInput:
-        """A `Node2d.create` request.
+        """An empty 2D group node
 
         Returns:
             An empty 2D group node
@@ -67,10 +67,10 @@ class Node2d:
 
     @overload
     def create(self, layer: Optional[OsbLayer]) -> Node2dInput:
-        """A `Node2d.create` request.
+        """An empty 2D group node
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The `layer` value.
 
         Returns:
             An empty 2D group node
@@ -79,10 +79,10 @@ class Node2d:
 
     @overload
     def create(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
-        """A `Node2d.create` request.
+        """An empty 2D group node
 
         Args:
-            layer: The osu! layer this node writes to.
+            layer: The `layer` value.
             name: A label for debugging.
 
         Returns:
@@ -92,7 +92,7 @@ class Node2d:
 
     @overload
     def create(self, options: Node2dCreateOptions) -> Node2dInput:
-        """A `Node2d.create` request.
+        """An empty 2D group node
 
         Args:
             options: A `Node2d.create` request.
@@ -103,7 +103,7 @@ class Node2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A `Node2d.create` request.
+        """An empty 2D group node
 
         Returns:
             An empty 2D group node
@@ -113,7 +113,7 @@ class Node2d:
 
     @overload
     def time_range(self, node: Node2dInput) -> TimeRangeResult:
-        """A `Node2d.timeRange` request.
+        """The node's keyframed span
 
         Args:
             node: The node to inspect.
@@ -125,7 +125,7 @@ class Node2d:
 
     @overload
     def time_range(self, options: Node2dTimeRangeOptions) -> TimeRangeResult:
-        """A `Node2d.timeRange` request.
+        """The node's keyframed span
 
         Args:
             options: A `Node2d.timeRange` request.
@@ -136,7 +136,7 @@ class Node2d:
         ...
 
     def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult:
-        """A `Node2d.timeRange` request.
+        """The node's keyframed span
 
         Returns:
             The node's keyframed span

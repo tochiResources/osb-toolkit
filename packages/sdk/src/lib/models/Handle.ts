@@ -38,10 +38,16 @@ export function instanceOfHandle(value: object): value is Handle {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Handle`.
+ */
 export function HandleFromJSON(json: any): Handle {
     return HandleFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Handle`, optionally ignoring discriminators.
+ */
 export function HandleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Handle {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function HandleFromJSONTyped(json: any, ignoreDiscriminator: boolean): Ha
     };
 }
 
+/**
+ * Encodes `Handle` as JSON-compatible data.
+ */
 export function HandleToJSON(json: any): Handle {
     return HandleToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Handle` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HandleToJSONTyped(value?: Handle | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

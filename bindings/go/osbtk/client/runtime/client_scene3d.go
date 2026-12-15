@@ -22,7 +22,7 @@ func IsScene3d(value any) bool {
 	return ok
 }
 
-// AddChild: A `Scene3d.addChild` request: append a node to a scene's root list.
+// AddChild: The updated scene
 //
 // ctx: The request context.
 // options: A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -33,7 +33,7 @@ func (c *Scene3d) AddChild(ctx context.Context, options clean.Scene3dAddChildOpt
 	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
 }
 
-// CreateCamera: A `Camera3d.create` request.
+// CreateCamera: A new 3D camera value
 //
 // ctx: The request context.
 // options: A `Camera3d.create` request.
@@ -47,7 +47,7 @@ func (c *Scene3d) CreateCamera(ctx context.Context, options clean.Camera3dCreate
 	return c.api.CreateCamera(ctx).Camera3dCreateRequest(*body).Execute()
 }
 
-// CreateLine: A `Line3d.create` request.
+// CreateLine: A new 3D line node
 //
 // ctx: The request context.
 // options: A `Line3d.create` request.
@@ -64,7 +64,7 @@ func (c *Scene3d) CreateLine(ctx context.Context, options clean.Line3dCreateOpti
 	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
 }
 
-// CreateMesh: A `Mesh3d.create` request.
+// CreateMesh: A new 3D mesh node
 //
 // ctx: The request context.
 // options: A `Mesh3d.create` request.
@@ -78,7 +78,7 @@ func (c *Scene3d) CreateMesh(ctx context.Context, options clean.Mesh3dCreateOpti
 	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
 }
 
-// CreateNode: A `Node3d.create` request: an empty group node.
+// CreateNode: A new 3D node
 //
 // ctx: The request context.
 // options: A `Node3d.create` request: an empty group node.
@@ -95,7 +95,7 @@ func (c *Scene3d) CreateNode(ctx context.Context, options clean.Node3dCreateOpti
 	return c.api.CreateNode(ctx).Node3dCreateRequest(*body).Execute()
 }
 
-// CreateSprite: A `Scene3d.createSprite` request: a sprite node.
+// CreateSprite: A new 3D sprite node
 //
 // ctx: The request context.
 // options: A `Scene3d.createSprite` request: a sprite node.
@@ -112,7 +112,7 @@ func (c *Scene3d) CreateSprite(ctx context.Context, options clean.Scene3dCreateS
 	return c.api.CreateSprite(ctx).Scene3dCreateSpriteRequest(*body).Execute()
 }
 
-// CreateTriangle: A `Triangle3d.create` request.
+// CreateTriangle: A new 3D triangle node
 //
 // ctx: The request context.
 // options: A `Triangle3d.create` request.
@@ -129,7 +129,7 @@ func (c *Scene3d) CreateTriangle(ctx context.Context, options clean.Triangle3dCr
 	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
-// Generate: A `Scene3d.generate` request: a plain 3D scene.
+// Generate: Baked command spans
 //
 // ctx: The request context.
 // options: A `Scene3d.generate` request: a plain 3D scene.
@@ -140,7 +140,7 @@ func (c *Scene3d) Generate(ctx context.Context, options clean.Scene3dGenerateOpt
 	return c.api.Generate(ctx).Scene3dGenerateRequest(*body).Execute()
 }
 
-// TimeRange: A `Scene3d.timeRange` request: read a scene's keyframed span.
+// TimeRange: The scene's keyframed span
 //
 // ctx: The request context.
 // options: A `Scene3d.timeRange` request: read a scene's keyframed span.

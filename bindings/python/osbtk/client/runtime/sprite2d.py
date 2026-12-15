@@ -21,7 +21,7 @@ class Sprite2d:
 
     @overload
     def create(self, origin: OsbOrigin, texturePath: str) -> Node2dInput:
-        """A `Scene2d.createSprite` request: a sprite leaf.
+        """A new 2D sprite node
 
         Args:
             origin: The sprite anchor origin.
@@ -34,7 +34,7 @@ class Sprite2d:
 
     @overload
     def create(self, origin: OsbOrigin, texturePath: str, additive: Optional[bool]) -> Node2dInput:
-        """A `Scene2d.createSprite` request: a sprite leaf.
+        """A new 2D sprite node
 
         Args:
             origin: The sprite anchor origin.
@@ -48,7 +48,7 @@ class Sprite2d:
 
     @overload
     def create(self, options: Scene2dCreateSpriteOptions) -> Node2dInput:
-        """A `Scene2d.createSprite` request: a sprite leaf.
+        """A new 2D sprite node
 
         Args:
             options: A `Scene2d.createSprite` request: a sprite leaf.
@@ -59,7 +59,7 @@ class Sprite2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A `Scene2d.createSprite` request: a sprite leaf.
+        """A new 2D sprite node
 
         Returns:
             A new 2D sprite node

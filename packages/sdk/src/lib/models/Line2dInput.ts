@@ -71,10 +71,16 @@ export function instanceOfLine2dInput(value: object): value is Line2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Line2dInput`.
+ */
 export function Line2dInputFromJSON(json: any): Line2dInput {
     return Line2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Line2dInput`, optionally ignoring discriminators.
+ */
 export function Line2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line2dInput {
     if (json == null) {
         return json;
@@ -90,10 +96,16 @@ export function Line2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `Line2dInput` as JSON-compatible data.
+ */
 export function Line2dInputToJSON(json: any): Line2dInput {
     return Line2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Line2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Line2dInputToJSONTyped(value?: Line2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

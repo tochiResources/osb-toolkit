@@ -24,7 +24,7 @@ func IsLayer(value any) bool {
 	return ok
 }
 
-// AddIndex: Record a depth index on a segment.
+// AddIndex: Acknowledged
 //
 // ctx: The request context.
 // options: Record a depth index on a segment.
@@ -36,7 +36,7 @@ func (c *Layer) AddIndex(ctx context.Context, options clean.SegmentAddIndexOptio
 	return resp, err
 }
 
-// ChangePosition: Move a segment to another osu! layer (`ChangePosition`).
+// ChangePosition: Acknowledged
 //
 // ctx: The request context.
 // options: Move a segment to another osu! layer (`ChangePosition`).
@@ -48,7 +48,7 @@ func (c *Layer) ChangePosition(ctx context.Context, options clean.SegmentChangeP
 	return resp, err
 }
 
-// Clean: A segment handle request.
+// Clean: The number of sprites removed
 //
 // ctx: The request context.
 //
@@ -62,7 +62,7 @@ func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
 	return value.Removed, resp, nil
 }
 
-// CreateAnimation: Create an animation sprite.
+// CreateAnimation: The new animation handle
 //
 // ctx: The request context.
 // options: Create an animation sprite.
@@ -78,7 +78,7 @@ func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimati
 	return value, resp, err
 }
 
-// CreateSample: Create a sound sample on a layer.
+// CreateSample: The new sample handle
 //
 // ctx: The request context.
 // options: Create a sound sample on a layer.
@@ -97,7 +97,7 @@ func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOpti
 	return value, resp, err
 }
 
-// CreateSegment: A segment handle request.
+// CreateSegment: The new segment handle
 //
 // ctx: The request context.
 //
@@ -111,7 +111,7 @@ func (c *Layer) CreateSegment(ctx context.Context) (*Layer, *http.Response, erro
 	return NewLayer(c.api, c.sprites, handle.Layer), resp, nil
 }
 
-// CreateSprite: Create a sprite.
+// CreateSprite: The new sprite handle
 //
 // ctx: The request context.
 // options: Create a sprite.
@@ -133,7 +133,7 @@ func (c *Layer) CreateSprite(ctx context.Context, options clean.CreateSpriteOpti
 	return NewSprite(c.sprites, handle.Layer, handle.Sprite), resp, nil
 }
 
-// Discard: A segment handle request.
+// Discard: The remaining top-level layer count
 //
 // ctx: The request context.
 //
@@ -147,7 +147,7 @@ func (c *Layer) Discard(ctx context.Context) (int32, *http.Response, error) {
 	return value.LayerCount, resp, nil
 }
 
-// DiscardSprite: A sprite handle pair.
+// DiscardSprite: Whether the sprite was discarded
 //
 // ctx: The request context.
 // sprite: The sprite handle.
@@ -162,7 +162,7 @@ func (c *Layer) DiscardSprite(ctx context.Context, sprite int32) (bool, *http.Re
 	return value.Value, resp, nil
 }
 
-// Indexes: A segment handle request.
+// Indexes: The segment's indexes and bounds
 //
 // ctx: The request context.
 //
@@ -172,7 +172,7 @@ func (c *Layer) Indexes(ctx context.Context) (*osbtk.SegmentIndexesResult, *http
 	return c.api.Indexes(ctx).SegmentRequest(*body).Execute()
 }
 
-// MoveToBottom: A segment handle request.
+// MoveToBottom: Acknowledged
 //
 // ctx: The request context.
 //
@@ -183,7 +183,7 @@ func (c *Layer) MoveToBottom(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
-// MoveToTop: A segment handle request.
+// MoveToTop: Acknowledged
 //
 // ctx: The request context.
 //
@@ -194,7 +194,7 @@ func (c *Layer) MoveToTop(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
-// ReverseDepth: Set a segment's reverse-depth flag.
+// ReverseDepth: Acknowledged
 //
 // ctx: The request context.
 // options: Set a segment's reverse-depth flag.
@@ -206,7 +206,7 @@ func (c *Layer) ReverseDepth(ctx context.Context, options clean.SegmentReverseDe
 	return resp, err
 }
 
-// Samples: A segment handle request.
+// Samples: The layer's sound samples
 //
 // ctx: The request context.
 //
@@ -216,7 +216,7 @@ func (c *Layer) Samples(ctx context.Context) (*osbtk.SamplesResult, *http.Respon
 	return c.api.Samples(ctx).SegmentRequest(*body).Execute()
 }
 
-// Sprites: A segment handle request.
+// Sprites: The layer's sprites
 //
 // ctx: The request context.
 //

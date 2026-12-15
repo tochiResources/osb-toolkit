@@ -30,14 +30,14 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// A new 2D camera value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2dInput</returns>
         Camera2dInput Create();
 
         /// <summary>
-        /// 
+        /// A new 2D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2dInput</returns>
         /// <summary>
-        /// 
+        /// The sampled 2D camera
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>
@@ -53,7 +53,7 @@ namespace tochiRes.osbTK.Api
         Camera2dState StateAt(Camera2dStateRequest camera2dStateRequest);
 
         /// <summary>
-        /// 
+        /// The sampled 2D camera
         /// </summary>
         /// <remarks>
         /// 
@@ -71,7 +71,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// A new 2D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -82,7 +82,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2dInput> CreateAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 2D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -91,7 +91,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2dInput)</returns>
         /// <summary>
-        /// 
+        /// The sampled 2D camera
         /// </summary>
         /// <remarks>
         /// 
@@ -103,7 +103,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2dState> StateAtAsync(Camera2dStateRequest camera2dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sampled 2D camera
         /// </summary>
         /// <remarks>
         /// 
@@ -326,7 +326,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2dInput</returns>
@@ -337,7 +337,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2dInput</returns>
@@ -374,7 +374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -386,7 +386,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -427,7 +427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D camera 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>
@@ -439,7 +439,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D camera 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>
@@ -483,7 +483,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D camera 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>
@@ -496,7 +496,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D camera 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>

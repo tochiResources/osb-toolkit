@@ -53,7 +53,7 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ResolvedSpriteOutput:
-        """resolve
+        """The resolved screen rotation and scale
 
 
         :param orientation_resolve_request: (required)
@@ -119,7 +119,7 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ResolvedSpriteOutput]:
-        """resolve
+        """The resolved screen rotation and scale
 
 
         :param orientation_resolve_request: (required)
@@ -185,7 +185,7 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """resolve
+        """The resolved screen rotation and scale
 
 
         :param orientation_resolve_request: (required)

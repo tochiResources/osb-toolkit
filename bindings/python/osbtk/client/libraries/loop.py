@@ -21,7 +21,7 @@ class Loop:
 
     @overload
     def detect(self, maxPeriod: float, minPeriod: float, samples: List[LoopSampleInput], tolerance: float) -> LoopDetectResult:
-        """A `Loop.detect` request.
+        """The detected loop period, if any
 
         Args:
             maxPeriod: Maximum candidate period.
@@ -36,7 +36,7 @@ class Loop:
 
     @overload
     def detect(self, options: LoopDetectOptions) -> LoopDetectResult:
-        """A `Loop.detect` request.
+        """The detected loop period, if any
 
         Args:
             options: A `Loop.detect` request.
@@ -47,7 +47,7 @@ class Loop:
         ...
 
     def detect(self, *args: object, **kwargs: object) -> LoopDetectResult:
-        """A `Loop.detect` request.
+        """The detected loop period, if any
 
         Returns:
             The detected loop period, if any

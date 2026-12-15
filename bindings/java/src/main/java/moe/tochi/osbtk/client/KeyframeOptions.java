@@ -58,7 +58,7 @@ public final class KeyframeOptions {
      */
     public final Double duration;
     /**
-     * The easing function.
+     * The `easing` value.
      */
     public final Easing easing;
     /**
@@ -78,7 +78,7 @@ public final class KeyframeOptions {
      */
     public final Integer index;
     /**
-     * The command kind for command-based transforms.
+     * The `kind` value.
      */
     public final StoryboardCommandKind kind;
     /**

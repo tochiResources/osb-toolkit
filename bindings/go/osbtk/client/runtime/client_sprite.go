@@ -24,7 +24,7 @@ func IsSprite(value any) bool {
 	return ok
 }
 
-// ClearAllCommands: Clear all commands on a sprite, optionally within a time range.
+// ClearAllCommands: Whether any commands were cleared
 //
 // ctx: The request context.
 // options: Clear all commands on a sprite, optionally within a time range.
@@ -48,7 +48,7 @@ func (c *Sprite) ClearAllCommands(ctx context.Context, options clean.SpriteClear
 	return value.Value, resp, nil
 }
 
-// ClearCommands: Clear commands of one kind on a sprite, optionally within a time range.
+// ClearCommands: Whether any commands were cleared
 //
 // ctx: The request context.
 // options: Clear commands of one kind on a sprite, optionally within a time range.
@@ -72,7 +72,7 @@ func (c *Sprite) ClearCommands(ctx context.Context, options clean.SpriteClearCom
 	return value.Value, resp, nil
 }
 
-// Command: A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+// Command: Acknowledged
 //
 // ctx: The request context.
 // options: A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
@@ -102,7 +102,7 @@ func (c *Sprite) Command(ctx context.Context, options clean.CommandOptions) (*ht
 	return resp, err
 }
 
-// CommandStats: A sprite handle pair.
+// CommandStats: The sprite's command counts, costs, bounds and diagnostics
 //
 // ctx: The request context.
 //
@@ -112,7 +112,7 @@ func (c *Sprite) CommandStats(ctx context.Context) (*osbtk.SpriteCommandStats, *
 	return c.api.CommandStats(ctx).HandleRequest(*body).Execute()
 }
 
-// Commands: A sprite handle pair.
+// Commands: The sprite's commands, loops and triggers
 //
 // ctx: The request context.
 //
@@ -122,7 +122,7 @@ func (c *Sprite) Commands(ctx context.Context) (*osbtk.SpriteCommandsResult, *ht
 	return c.api.Commands(ctx).HandleRequest(*body).Execute()
 }
 
-// EndGroup: A sprite handle pair.
+// EndGroup: Acknowledged
 //
 // ctx: The request context.
 //
@@ -133,7 +133,7 @@ func (c *Sprite) EndGroup(ctx context.Context) (*http.Response, error) {
 	return resp, err
 }
 
-// InScreenBounds: An instance screen-bounds query.
+// InScreenBounds: Whether the sprite's sampled bounds intersect the screen
 //
 // ctx: The request context.
 // options: An instance screen-bounds query.
@@ -154,7 +154,7 @@ func (c *Sprite) InScreenBounds(ctx context.Context, options clean.SpriteBoundsO
 	return value.Value, resp, nil
 }
 
-// Info: A sprite handle pair.
+// Info: The sprite's initial state
 //
 // ctx: The request context.
 //
@@ -164,7 +164,7 @@ func (c *Sprite) Info(ctx context.Context) (*osbtk.SpriteInfo, *http.Response, e
 	return c.api.Info(ctx).HandleRequest(*body).Execute()
 }
 
-// IsActive: A sprite handle pair plus a sample time.
+// IsActive: Whether any command is active at the time
 //
 // ctx: The request context.
 // options: A sprite handle pair plus a sample time.
@@ -179,7 +179,7 @@ func (c *Sprite) IsActive(ctx context.Context, options clean.SpriteTimeOptions) 
 	return value.Value, resp, nil
 }
 
-// SetExclude: Set a sprite's excluded flag.
+// SetExclude: Acknowledged
 //
 // ctx: The request context.
 // options: Set a sprite's excluded flag.
@@ -191,7 +191,7 @@ func (c *Sprite) SetExclude(ctx context.Context, options clean.SpriteExcludeOpti
 	return resp, err
 }
 
-// SetInitialState: Update a sprite's initial state, name or exclusion flag.
+// SetInitialState: The updated sprite state
 //
 // ctx: The request context.
 // options: Update a sprite's initial state, name or exclusion flag.
@@ -241,7 +241,7 @@ func (c *Sprite) SetInitialState(ctx context.Context, options clean.SpriteInitia
 	return c.api.SetInitialState(ctx).SpriteInitialStateRequest(*body).Execute()
 }
 
-// SetName: Set a sprite's name.
+// SetName: Acknowledged
 //
 // ctx: The request context.
 // options: Set a sprite's name.
@@ -253,7 +253,7 @@ func (c *Sprite) SetName(ctx context.Context, options clean.SpriteNameOptions) (
 	return resp, err
 }
 
-// StartLoopGroup: Start a loop group.
+// StartLoopGroup: Acknowledged
 //
 // ctx: The request context.
 // options: Start a loop group.
@@ -265,7 +265,7 @@ func (c *Sprite) StartLoopGroup(ctx context.Context, options clean.StartLoopGrou
 	return resp, err
 }
 
-// StartTriggerGroup: Start a trigger group.
+// StartTriggerGroup: Acknowledged
 //
 // ctx: The request context.
 // options: Start a trigger group.
@@ -277,7 +277,7 @@ func (c *Sprite) StartTriggerGroup(ctx context.Context, options clean.StartTrigg
 	return resp, err
 }
 
-// StateAt: A sprite handle pair plus a sample time.
+// StateAt: The sampled sprite state
 //
 // ctx: The request context.
 // options: A sprite handle pair plus a sample time.
@@ -288,7 +288,7 @@ func (c *Sprite) StateAt(ctx context.Context, options clean.SpriteTimeOptions) (
 	return c.api.StateAt(ctx).SpriteTimeRequest(*body).Execute()
 }
 
-// TimeRange: A sprite handle pair.
+// TimeRange: The sprite's command time span
 //
 // ctx: The request context.
 //
@@ -298,7 +298,7 @@ func (c *Sprite) TimeRange(ctx context.Context) (*osbtk.TimeRangeResult, *http.R
 	return c.api.TimeRange(ctx).HandleRequest(*body).Execute()
 }
 
-// WriteOsb: Write one sprite to its `.osb` text form with writer settings.
+// WriteOsb: The sprite's `.osb` text
 //
 // ctx: The request context.
 // options: Write one sprite to its `.osb` text form with writer settings.

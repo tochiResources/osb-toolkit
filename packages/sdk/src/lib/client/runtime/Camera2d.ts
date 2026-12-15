@@ -8,14 +8,20 @@ import { isCamera2dStateOptions } from '../options';
  * The clean `Camera2d` client.
  */
 export class Camera2d {
+    /**
+     * Creates a new `Camera2d` client.
+     */
     constructor(private readonly api: Camera2dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Camera2d` instance.
+     */
     static instanceOf(value: unknown): value is Camera2d {
         return value instanceof Camera2d;
     }
 
     /**
-     * Calls the Camera2d.create bridge operation.
+     * A new 2D camera value
      *
      * @returns A new 2D camera value
      */
@@ -24,7 +30,7 @@ export class Camera2d {
     }
 
     /**
-     * A request to sample a 2D camera.
+     * The sampled 2D camera
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -33,13 +39,20 @@ export class Camera2d {
      */
     async stateAt(camera: Camera2dInput, time: number): Promise<Camera2dState>;
     /**
-     * A request to sample a 2D camera.
+     * The sampled 2D camera
      *
      * @param options A request to sample a 2D camera.
      *
      * @returns The sampled 2D camera
      */
     async stateAt(options: Camera2dStateOptions): Promise<Camera2dState>;
+    /**
+     * The sampled 2D camera
+     *
+     * @param options A request to sample a 2D camera.
+     *
+     * @returns The sampled 2D camera
+     */
     async stateAt(optionsOrCamera?: Camera2dStateOptions | Camera2dInput, time?: number): Promise<Camera2dState> {
         const options: Camera2dStateOptions = isCamera2dStateOptions(optionsOrCamera)
             ? optionsOrCamera

@@ -53,10 +53,16 @@ export function instanceOfCurveDistanceRequest(value: object): value is CurveDis
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurveDistanceRequest`.
+ */
 export function CurveDistanceRequestFromJSON(json: any): CurveDistanceRequest {
     return CurveDistanceRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveDistanceRequest`, optionally ignoring discriminators.
+ */
 export function CurveDistanceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveDistanceRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function CurveDistanceRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `CurveDistanceRequest` as JSON-compatible data.
+ */
 export function CurveDistanceRequestToJSON(json: any): CurveDistanceRequest {
     return CurveDistanceRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurveDistanceRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveDistanceRequestToJSONTyped(value?: CurveDistanceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

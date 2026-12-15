@@ -41,10 +41,16 @@ export function instanceOfTimelineKeyInput(value: object): value is TimelineKeyI
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimelineKeyInput`.
+ */
 export function TimelineKeyInputFromJSON(json: any): TimelineKeyInput {
     return TimelineKeyInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimelineKeyInput`, optionally ignoring discriminators.
+ */
 export function TimelineKeyInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineKeyInput {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function TimelineKeyInputFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `TimelineKeyInput` as JSON-compatible data.
+ */
 export function TimelineKeyInputToJSON(json: any): TimelineKeyInput {
     return TimelineKeyInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimelineKeyInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimelineKeyInputToJSONTyped(value?: TimelineKeyInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

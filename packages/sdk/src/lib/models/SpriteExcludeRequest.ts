@@ -43,10 +43,16 @@ export function instanceOfSpriteExcludeRequest(value: object): value is SpriteEx
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteExcludeRequest`.
+ */
 export function SpriteExcludeRequestFromJSON(json: any): SpriteExcludeRequest {
     return SpriteExcludeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteExcludeRequest`, optionally ignoring discriminators.
+ */
 export function SpriteExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteExcludeRequest {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function SpriteExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SpriteExcludeRequest` as JSON-compatible data.
+ */
 export function SpriteExcludeRequestToJSON(json: any): SpriteExcludeRequest {
     return SpriteExcludeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteExcludeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteExcludeRequestToJSONTyped(value?: SpriteExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -268,6 +268,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any commands were cleared
      */
     protected async _clearAllCommandsRaw(requestParameters: ApiSpriteAPIClearAllCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._clearAllCommandsRequestOpts(requestParameters);
@@ -277,6 +278,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any commands were cleared
      */
     async clearAllCommands(spriteClearRequest: SpriteClearRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._clearAllCommandsRaw({ spriteClearRequest: spriteClearRequest }, initOverrides);
@@ -313,6 +315,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any commands were cleared
      */
     protected async _clearCommandsRaw(requestParameters: ApiSpriteAPIClearCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._clearCommandsRequestOpts(requestParameters);
@@ -322,6 +325,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any commands were cleared
      */
     async clearCommands(spriteClearCommandsRequest: SpriteClearCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._clearCommandsRaw({ spriteClearCommandsRequest: spriteClearCommandsRequest }, initOverrides);
@@ -358,6 +362,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _commandRaw(requestParameters: ApiSpriteAPICommandOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._commandRequestOpts(requestParameters);
@@ -367,6 +372,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async command(commandRequest: CommandRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._commandRaw({ commandRequest: commandRequest }, initOverrides);
@@ -403,6 +409,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s command counts, costs, bounds and diagnostics
      */
     protected async _commandStatsRaw(requestParameters: ApiSpriteAPICommandStatsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteCommandStats>> {
         const requestOptions = await this._commandStatsRequestOpts(requestParameters);
@@ -412,6 +419,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s command counts, costs, bounds and diagnostics
      */
     async commandStats(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteCommandStats> {
         const response = await this._commandStatsRaw({ handleRequest: handleRequest }, initOverrides);
@@ -448,6 +456,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s commands, loops and triggers
      */
     protected async _commandsRaw(requestParameters: ApiSpriteAPICommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteCommandsResult>> {
         const requestOptions = await this._commandsRequestOpts(requestParameters);
@@ -457,6 +466,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s commands, loops and triggers
      */
     async commands(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteCommandsResult> {
         const response = await this._commandsRaw({ handleRequest: handleRequest }, initOverrides);
@@ -493,6 +503,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _endGroupRaw(requestParameters: ApiSpriteAPIEndGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._endGroupRequestOpts(requestParameters);
@@ -502,6 +513,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async endGroup(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._endGroupRaw({ handleRequest: handleRequest }, initOverrides);
@@ -538,6 +550,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite\'s sampled bounds intersect the screen
      */
     protected async _inScreenBoundsRaw(requestParameters: ApiSpriteAPIInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
@@ -547,6 +560,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite\'s sampled bounds intersect the screen
      */
     async inScreenBounds(spriteBoundsRequest: SpriteBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._inScreenBoundsRaw({ spriteBoundsRequest: spriteBoundsRequest }, initOverrides);
@@ -583,6 +597,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s initial state
      */
     protected async _infoRaw(requestParameters: ApiSpriteAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -592,6 +607,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s initial state
      */
     async info(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteInfo> {
         const response = await this._infoRaw({ handleRequest: handleRequest }, initOverrides);
@@ -628,6 +644,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any command is active at the time
      */
     protected async _isActiveRaw(requestParameters: ApiSpriteAPIIsActiveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._isActiveRequestOpts(requestParameters);
@@ -637,6 +654,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether any command is active at the time
      */
     async isActive(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._isActiveRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
@@ -673,6 +691,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _setExcludeRaw(requestParameters: ApiSpriteAPISetExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._setExcludeRequestOpts(requestParameters);
@@ -682,6 +701,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async setExclude(spriteExcludeRequest: SpriteExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setExcludeRaw({ spriteExcludeRequest: spriteExcludeRequest }, initOverrides);
@@ -718,6 +738,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated sprite state
      */
     protected async _setInitialStateRaw(requestParameters: ApiSpriteAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteInfo>> {
         const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
@@ -727,6 +748,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated sprite state
      */
     async setInitialState(spriteInitialStateRequest: SpriteInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteInfo> {
         const response = await this._setInitialStateRaw({ spriteInitialStateRequest: spriteInitialStateRequest }, initOverrides);
@@ -763,6 +785,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _setNameRaw(requestParameters: ApiSpriteAPISetNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._setNameRequestOpts(requestParameters);
@@ -772,6 +795,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async setName(spriteNameRequest: SpriteNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setNameRaw({ spriteNameRequest: spriteNameRequest }, initOverrides);
@@ -808,6 +832,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _startLoopGroupRaw(requestParameters: ApiSpriteAPIStartLoopGroupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._startLoopGroupRequestOpts(requestParameters);
@@ -817,6 +842,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async startLoopGroup(startLoopGroupRequest: StartLoopGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._startLoopGroupRaw({ startLoopGroupRequest: startLoopGroupRequest }, initOverrides);
@@ -853,6 +879,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _startTriggerGroupRaw(requestParameters: ApiSpriteAPIStartTriggerGroupOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._startTriggerGroupRequestOpts(requestParameters);
@@ -862,6 +889,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async startTriggerGroup(startTriggerGroupRequest: StartTriggerGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._startTriggerGroupRaw({ startTriggerGroupRequest: startTriggerGroupRequest }, initOverrides);
@@ -898,6 +926,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled sprite state
      */
     protected async _stateAtRaw(requestParameters: ApiSpriteAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteState>> {
         const requestOptions = await this._stateAtRequestOpts(requestParameters);
@@ -907,6 +936,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled sprite state
      */
     async stateAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteState> {
         const response = await this._stateAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
@@ -943,6 +973,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s command time span
      */
     protected async _timeRangeRaw(requestParameters: ApiSpriteAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -952,6 +983,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s command time span
      */
     async timeRange(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
         const response = await this._timeRangeRaw({ handleRequest: handleRequest }, initOverrides);
@@ -988,6 +1020,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s `.osb` text
      */
     protected async _writeOsbRaw(requestParameters: ApiSpriteAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._writeOsbRequestOpts(requestParameters);
@@ -997,6 +1030,7 @@ export class SpriteAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sprite\'s `.osb` text
      */
     async writeOsb(spriteWriteOsbRequest: SpriteWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._writeOsbRaw({ spriteWriteOsbRequest: spriteWriteOsbRequest }, initOverrides);

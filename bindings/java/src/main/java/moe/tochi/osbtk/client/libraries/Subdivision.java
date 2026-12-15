@@ -25,7 +25,7 @@ public final class Subdivision {
     }
 
     /**
-     * A `Subdivision.sprite` request.
+     * The subdivision cells
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -39,7 +39,7 @@ public final class Subdivision {
     }
 
     /**
-     * A `Subdivision.sprite` request.
+     * The subdivision cells
      *
      * @param options A `Subdivision.sprite` request.
      *

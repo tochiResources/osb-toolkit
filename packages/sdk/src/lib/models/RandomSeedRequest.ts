@@ -33,10 +33,16 @@ export function instanceOfRandomSeedRequest(value: object): value is RandomSeedR
     return true;
 }
 
+/**
+ * Decodes JSON data into `RandomSeedRequest`.
+ */
 export function RandomSeedRequestFromJSON(json: any): RandomSeedRequest {
     return RandomSeedRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `RandomSeedRequest`, optionally ignoring discriminators.
+ */
 export function RandomSeedRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RandomSeedRequest {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function RandomSeedRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `RandomSeedRequest` as JSON-compatible data.
+ */
 export function RandomSeedRequestToJSON(json: any): RandomSeedRequest {
     return RandomSeedRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `RandomSeedRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function RandomSeedRequestToJSONTyped(value?: RandomSeedRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

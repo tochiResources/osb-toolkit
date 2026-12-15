@@ -8,11 +8,15 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 2D camera value
+
 ```ts
 create(): Camera2dInput
 ```
 
 ### `stateAt`
+
+The sampled 2D camera
 
 ```ts
 stateAt(camera: Camera2dInput, time: number): Camera2dState

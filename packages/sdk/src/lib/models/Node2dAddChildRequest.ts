@@ -46,10 +46,16 @@ export function instanceOfNode2dAddChildRequest(value: object): value is Node2dA
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node2dAddChildRequest`.
+ */
 export function Node2dAddChildRequestFromJSON(json: any): Node2dAddChildRequest {
     return Node2dAddChildRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node2dAddChildRequest`, optionally ignoring discriminators.
+ */
 export function Node2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dAddChildRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Node2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `Node2dAddChildRequest` as JSON-compatible data.
+ */
 export function Node2dAddChildRequestToJSON(json: any): Node2dAddChildRequest {
     return Node2dAddChildRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node2dAddChildRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node2dAddChildRequestToJSONTyped(value?: Node2dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -90,6 +90,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The loaded audio duration
      */
     protected async _audioDurationRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
         const requestOptions = await this._audioDurationRequestOpts();
@@ -99,6 +100,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The loaded audio duration
      */
     async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
         const response = await this._audioDurationRaw(initOverrides);
@@ -135,6 +137,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT magnitudes
      */
     protected async _fftRaw(requestParameters: ApiAudioAPIFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
         const requestOptions = await this._fftRequestOpts(requestParameters);
@@ -144,6 +147,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT magnitudes
      */
     async fft(fftRequest: FftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
         const response = await this._fftRaw({ fftRequest: fftRequest }, initOverrides);
@@ -180,6 +184,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT magnitudes
      */
     protected async _getFftRaw(requestParameters: ApiAudioAPIGetFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
         const requestOptions = await this._getFftRequestOpts(requestParameters);
@@ -189,6 +194,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT magnitudes
      */
     async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
         const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
@@ -225,6 +231,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT frequency in hertz
      */
     protected async _getFftFrequencyRaw(requestParameters: ApiAudioAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
@@ -234,6 +241,7 @@ export class AudioAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The FFT frequency in hertz
      */
     async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);

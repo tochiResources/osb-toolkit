@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated 3D node
+
 ```ts
 addChild(child: Node3dInput, node: Node3dInput): Node3dInput
 addChild(options: Node3dAddChildOptions): Node3dInput
@@ -24,6 +26,8 @@ A `Node3d.addChild` request.
 
 ### `create`
 
+An empty 3D group node
+
 ```ts
 create(): Node3dInput
 create(layer: OsbLayer | null): Node3dInput
@@ -37,10 +41,12 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `OsbLayer | null` | no | The `layer` value. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `timeRange`
+
+The node's keyframed span
 
 ```ts
 timeRange(node: Node3dInput): TimeRangeResult

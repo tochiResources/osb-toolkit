@@ -128,10 +128,16 @@ export function instanceOfNode2dInput(value: object): value is Node2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node2dInput`.
+ */
 export function Node2dInputFromJSON(json: any): Node2dInput {
     return Node2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node2dInput`, optionally ignoring discriminators.
+ */
 export function Node2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dInput {
     if (json == null) {
         return json;
@@ -153,10 +159,16 @@ export function Node2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `Node2dInput` as JSON-compatible data.
+ */
 export function Node2dInputToJSON(json: any): Node2dInput {
     return Node2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node2dInputToJSONTyped(value?: Node2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

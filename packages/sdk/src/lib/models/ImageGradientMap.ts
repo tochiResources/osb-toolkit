@@ -47,10 +47,16 @@ export function instanceOfImageGradientMap(value: object): value is ImageGradien
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageGradientMap`.
+ */
 export function ImageGradientMapFromJSON(json: any): ImageGradientMap {
     return ImageGradientMapFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageGradientMap`, optionally ignoring discriminators.
+ */
 export function ImageGradientMapFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGradientMap {
     if (json == null) {
         return json;
@@ -62,10 +68,16 @@ export function ImageGradientMapFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `ImageGradientMap` as JSON-compatible data.
+ */
 export function ImageGradientMapToJSON(json: any): ImageGradientMap {
     return ImageGradientMapToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageGradientMap` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageGradientMapToJSONTyped(value?: ImageGradientMap | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

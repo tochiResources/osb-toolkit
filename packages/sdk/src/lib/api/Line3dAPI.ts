@@ -78,6 +78,7 @@ export class Line3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D line node
      */
     protected async _createRaw(requestParameters: ApiLine3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -87,6 +88,7 @@ export class Line3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D line node
      */
     async create(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
@@ -123,6 +125,7 @@ export class Line3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new extended 3D line node
      */
     protected async _createExRaw(requestParameters: ApiLine3dAPICreateExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createExRequestOpts(requestParameters);
@@ -132,6 +135,7 @@ export class Line3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new extended 3D line node
      */
     async createEx(line3dExCreateRequest: Line3dExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createExRaw({ line3dExCreateRequest: line3dExCreateRequest }, initOverrides);

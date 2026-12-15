@@ -53,7 +53,7 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SubdivisionResult:
-        """sprite
+        """The subdivision cells
 
 
         :param subdivision_request: (required)
@@ -119,7 +119,7 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SubdivisionResult]:
-        """sprite
+        """The subdivision cells
 
 
         :param subdivision_request: (required)
@@ -185,7 +185,7 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sprite
+        """The subdivision cells
 
 
         :param subdivision_request: (required)

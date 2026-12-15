@@ -9,14 +9,20 @@ import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextOptions } 
  * The clean `Diagnostics` client.
  */
 export class Diagnostics {
+    /**
+     * Creates a new `Diagnostics` client.
+     */
     constructor(private readonly api: DiagnosticsAPI) {}
 
+    /**
+     * Returns whether `value` is a `Diagnostics` instance.
+     */
     static instanceOf(value: unknown): value is Diagnostics {
         return value instanceof Diagnostics;
     }
 
     /**
-     * A diagnostics request for the beatmap model.
+     * Diagnostics for the beatmap model
      *
      * @param beatmap The beatmap model.
      *
@@ -24,13 +30,20 @@ export class Diagnostics {
      */
     async diagnoseBeatmap(beatmap: Beatmap): Promise<DiagnosticReport>;
     /**
-     * A diagnostics request for the beatmap model.
+     * Diagnostics for the beatmap model
      *
      * @param options A diagnostics request for the beatmap model.
      *
      * @returns Diagnostics for the beatmap model
      */
     async diagnoseBeatmap(options: DiagnoseBeatmapOptions): Promise<DiagnosticReport>;
+    /**
+     * Diagnostics for the beatmap model
+     *
+     * @param options A diagnostics request for the beatmap model.
+     *
+     * @returns Diagnostics for the beatmap model
+     */
     async diagnoseBeatmap(optionsOrBeatmap?: DiagnoseBeatmapOptions | Beatmap): Promise<DiagnosticReport> {
         const options: DiagnoseBeatmapOptions = isDiagnoseBeatmapOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
@@ -39,7 +52,7 @@ export class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osb` storyboard
      *
      * @param text The text payload.
      *
@@ -47,13 +60,20 @@ export class Diagnostics {
      */
     async diagnoseOsb(text: string): Promise<DiagnosticReport>;
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osb` storyboard
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
     async diagnoseOsb(options: TextOptions): Promise<DiagnosticReport>;
+    /**
+     * Diagnostics for an `.osb` storyboard
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns Diagnostics for an `.osb` storyboard
+     */
     async diagnoseOsb(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
@@ -62,7 +82,7 @@ export class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osu` beatmap
      *
      * @param text The text payload.
      *
@@ -70,13 +90,20 @@ export class Diagnostics {
      */
     async diagnoseOsu(text: string): Promise<DiagnosticReport>;
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osu` beatmap
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
     async diagnoseOsu(options: TextOptions): Promise<DiagnosticReport>;
+    /**
+     * Diagnostics for an `.osu` beatmap
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns Diagnostics for an `.osu` beatmap
+     */
     async diagnoseOsu(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
@@ -85,7 +112,7 @@ export class Diagnostics {
     }
 
     /**
-     * A diagnostics request for the storyboard model.
+     * Diagnostics for the storyboard model
      *
      * @param storyboard The storyboard model.
      *
@@ -93,13 +120,20 @@ export class Diagnostics {
      */
     async diagnoseStoryboard(storyboard: Storyboard): Promise<DiagnosticReport>;
     /**
-     * A diagnostics request for the storyboard model.
+     * Diagnostics for the storyboard model
      *
      * @param options A diagnostics request for the storyboard model.
      *
      * @returns Diagnostics for the storyboard model
      */
     async diagnoseStoryboard(options: DiagnoseStoryboardOptions): Promise<DiagnosticReport>;
+    /**
+     * Diagnostics for the storyboard model
+     *
+     * @param options A diagnostics request for the storyboard model.
+     *
+     * @returns Diagnostics for the storyboard model
+     */
     async diagnoseStoryboard(optionsOrStoryboard?: DiagnoseStoryboardOptions | Storyboard): Promise<DiagnosticReport> {
         const options: DiagnoseStoryboardOptions = isDiagnoseStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard

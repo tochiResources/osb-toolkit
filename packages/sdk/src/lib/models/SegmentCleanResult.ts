@@ -33,10 +33,16 @@ export function instanceOfSegmentCleanResult(value: object): value is SegmentCle
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentCleanResult`.
+ */
 export function SegmentCleanResultFromJSON(json: any): SegmentCleanResult {
     return SegmentCleanResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentCleanResult`, optionally ignoring discriminators.
+ */
 export function SegmentCleanResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentCleanResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function SegmentCleanResultFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `SegmentCleanResult` as JSON-compatible data.
+ */
 export function SegmentCleanResultToJSON(json: any): SegmentCleanResult {
     return SegmentCleanResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentCleanResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentCleanResultToJSONTyped(value?: SegmentCleanResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

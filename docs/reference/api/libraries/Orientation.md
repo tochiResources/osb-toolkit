@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `resolve`
 
+The resolved screen rotation and scale
+
 ```ts
 resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): ResolvedSpriteOutput
 resolve(options: OrientationResolveOptions): ResolvedSpriteOutput

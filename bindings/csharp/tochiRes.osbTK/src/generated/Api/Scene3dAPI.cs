@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The updated scene
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         Scene3dInput AddChild(Scene3dAddChildRequest scene3dAddChildRequest);
 
         /// <summary>
-        /// 
+        /// The updated scene
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene3dAddChildRequest"></param>
         /// <returns>ApiResponse of Scene3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D camera value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         Camera3dInput CreateCamera(Camera3dCreateRequest camera3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="camera3dCreateRequest"></param>
         /// <returns>ApiResponse of Camera3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateLine(Line3dCreateRequest line3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="line3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="mesh3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateNode(Node3dCreateRequest node3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D sprite node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dCreateSpriteRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateSprite(Scene3dCreateSpriteRequest scene3dCreateSpriteRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D sprite node
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene3dCreateSpriteRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="triangle3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// Baked command spans
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         BakedStoryboard Generate(Scene3dGenerateRequest scene3dGenerateRequest);
 
         /// <summary>
-        /// 
+        /// Baked command spans
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene3dGenerateRequest"></param>
         /// <returns>ApiResponse of BakedStoryboard</returns>
         /// <summary>
-        /// 
+        /// The scene&#39;s keyframed span
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         Scene3dTimeRangeResult TimeRange(Scene3dTimeRangeRequest scene3dTimeRangeRequest);
 
         /// <summary>
-        /// 
+        /// The scene&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -192,7 +192,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The updated scene
         /// </summary>
         /// <remarks>
         /// 
@@ -204,7 +204,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene3dInput> AddChildAsync(Scene3dAddChildRequest scene3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated scene
         /// </summary>
         /// <remarks>
         /// 
@@ -214,7 +214,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -226,7 +226,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera3dInput> CreateCameraAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -236,7 +236,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -248,7 +248,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -258,7 +258,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -270,7 +270,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -280,7 +280,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -292,7 +292,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateNodeAsync(Node3dCreateRequest node3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D sprite node
         /// </summary>
         /// <remarks>
         /// 
@@ -314,7 +314,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateSpriteAsync(Scene3dCreateSpriteRequest scene3dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D sprite node
         /// </summary>
         /// <remarks>
         /// 
@@ -324,7 +324,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -336,7 +336,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -346,7 +346,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// Baked command spans
         /// </summary>
         /// <remarks>
         /// 
@@ -358,7 +358,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BakedStoryboard> GenerateAsync(Scene3dGenerateRequest scene3dGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Baked command spans
         /// </summary>
         /// <remarks>
         /// 
@@ -368,7 +368,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BakedStoryboard)</returns>
         /// <summary>
-        /// 
+        /// The scene&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -380,7 +380,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene3dTimeRangeResult> TimeRangeAsync(Scene3dTimeRangeRequest scene3dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The scene&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -603,7 +603,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -615,7 +615,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -659,7 +659,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -672,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddChildRequest"></param>
@@ -720,7 +720,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -732,7 +732,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -776,7 +776,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -789,7 +789,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -837,7 +837,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -849,7 +849,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -893,7 +893,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -906,7 +906,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -1188,7 +1188,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D sprite node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dCreateSpriteRequest"></param>
@@ -1200,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D sprite node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dCreateSpriteRequest"></param>
@@ -1244,7 +1244,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D sprite node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dCreateSpriteRequest"></param>
@@ -1257,7 +1257,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D sprite node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dCreateSpriteRequest"></param>
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -1374,7 +1374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -1422,7 +1422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Baked command spans 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1434,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Baked command spans 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1478,7 +1478,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Baked command spans 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Baked command spans 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1539,7 +1539,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scene&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -1551,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scene&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -1595,7 +1595,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scene&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -1608,7 +1608,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scene&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>

@@ -87,10 +87,16 @@ export function instanceOfProjectionContextInput(value: object): value is Projec
     return true;
 }
 
+/**
+ * Decodes JSON data into `ProjectionContextInput`.
+ */
 export function ProjectionContextInputFromJSON(json: any): ProjectionContextInput {
     return ProjectionContextInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ProjectionContextInput`, optionally ignoring discriminators.
+ */
 export function ProjectionContextInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ProjectionContextInput {
     if (json == null) {
         return json;
@@ -106,10 +112,16 @@ export function ProjectionContextInputFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `ProjectionContextInput` as JSON-compatible data.
+ */
 export function ProjectionContextInputToJSON(json: any): ProjectionContextInput {
     return ProjectionContextInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ProjectionContextInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ProjectionContextInputToJSONTyped(value?: ProjectionContextInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

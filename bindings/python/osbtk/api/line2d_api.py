@@ -53,7 +53,7 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """create
+        """A new 2D line node
 
 
         :param line2d_create_request: (required)
@@ -119,7 +119,7 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """create
+        """A new 2D line node
 
 
         :param line2d_create_request: (required)
@@ -185,7 +185,7 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """A new 2D line node
 
 
         :param line2d_create_request: (required)

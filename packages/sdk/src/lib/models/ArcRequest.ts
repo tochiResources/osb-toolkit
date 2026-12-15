@@ -60,10 +60,16 @@ export function instanceOfArcRequest(value: object): value is ArcRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ArcRequest`.
+ */
 export function ArcRequestFromJSON(json: any): ArcRequest {
     return ArcRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ArcRequest`, optionally ignoring discriminators.
+ */
 export function ArcRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ArcRequest {
     if (json == null) {
         return json;
@@ -78,10 +84,16 @@ export function ArcRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `ArcRequest` as JSON-compatible data.
+ */
 export function ArcRequestToJSON(json: any): ArcRequest {
     return ArcRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ArcRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ArcRequestToJSONTyped(value?: ArcRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

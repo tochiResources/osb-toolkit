@@ -33,10 +33,16 @@ export function instanceOfOkResult(value: object): value is OkResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `OkResult`.
+ */
 export function OkResultFromJSON(json: any): OkResult {
     return OkResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OkResult`, optionally ignoring discriminators.
+ */
 export function OkResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OkResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function OkResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): 
     };
 }
 
+/**
+ * Encodes `OkResult` as JSON-compatible data.
+ */
 export function OkResultToJSON(json: any): OkResult {
     return OkResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OkResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OkResultToJSONTyped(value?: OkResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -37,7 +37,7 @@ func (r Object3dAPIAddChildRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-AddChild Method for AddChild
+AddChild The updated 3D node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildRequest
@@ -146,7 +146,7 @@ func (r Object3dAPIParseGltfRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-ParseGltf Method for ParseGltf
+ParseGltf The parsed mesh node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseGltfRequest
@@ -255,7 +255,7 @@ func (r Object3dAPIParseObjRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-ParseObj Method for ParseObj
+ParseObj The parsed mesh node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseObjRequest
@@ -364,7 +364,7 @@ func (r Object3dAPIParseStlRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-ParseStl Method for ParseStl
+ParseStl The parsed mesh node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseStlRequest
@@ -473,7 +473,7 @@ func (r Object3dAPIRotationFlipRequest) Execute() (*Object3dState, *http.Respons
 }
 
 /*
-RotationFlip Method for RotationFlip
+RotationFlip The updated 3D object state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIRotationFlipRequest
@@ -582,7 +582,7 @@ func (r Object3dAPIStateAtRequest) Execute() (*Object3dState, *http.Response, er
 }
 
 /*
-StateAt Method for StateAt
+StateAt The sampled 3D object state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIStateAtRequest

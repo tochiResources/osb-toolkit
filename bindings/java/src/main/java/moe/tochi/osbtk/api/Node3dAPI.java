@@ -146,7 +146,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D node
      * 
      * @param node3dAddChildRequest  (required)
      * @return Node3dInput
@@ -164,7 +164,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D node
      * 
      * @param node3dAddChildRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -183,7 +183,7 @@ public class Node3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated 3D node (asynchronously)
      * 
      * @param node3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -273,7 +273,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * An empty 3D group node
      * 
      * @param node3dCreateRequest  (required)
      * @return Node3dInput
@@ -291,7 +291,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * An empty 3D group node
      * 
      * @param node3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -310,7 +310,7 @@ public class Node3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * An empty 3D group node (asynchronously)
      * 
      * @param node3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -400,7 +400,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * The node&#39;s keyframed span
      * 
      * @param node3dTimeRangeRequest  (required)
      * @return TimeRangeResult
@@ -418,7 +418,7 @@ public class Node3dAPI {
     }
 
     /**
-     * 
+     * The node&#39;s keyframed span
      * 
      * @param node3dTimeRangeRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
@@ -437,7 +437,7 @@ public class Node3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The node&#39;s keyframed span (asynchronously)
      * 
      * @param node3dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

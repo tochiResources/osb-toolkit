@@ -41,10 +41,16 @@ export function instanceOfScene3dCreateSpriteRequest(value: object): value is Sc
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene3dCreateSpriteRequest`.
+ */
 export function Scene3dCreateSpriteRequestFromJSON(json: any): Scene3dCreateSpriteRequest {
     return Scene3dCreateSpriteRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene3dCreateSpriteRequest`, optionally ignoring discriminators.
+ */
 export function Scene3dCreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dCreateSpriteRequest {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function Scene3dCreateSpriteRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `Scene3dCreateSpriteRequest` as JSON-compatible data.
+ */
 export function Scene3dCreateSpriteRequestToJSON(json: any): Scene3dCreateSpriteRequest {
     return Scene3dCreateSpriteRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene3dCreateSpriteRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene3dCreateSpriteRequestToJSONTyped(value?: Scene3dCreateSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

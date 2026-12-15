@@ -152,7 +152,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The serialized .osu text
      * 
      * @param exportOsuRequest  (required)
      * @return ExportOsuResult
@@ -170,7 +170,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The serialized .osu text
      * 
      * @param exportOsuRequest  (required)
      * @return ApiResponse&lt;ExportOsuResult&gt;
@@ -189,7 +189,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The serialized .osu text (asynchronously)
      * 
      * @param exportOsuRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -279,7 +279,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The written archive manifest
      * 
      * @param oszExportRequest  (required)
      * @return OszManifest
@@ -297,7 +297,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The written archive manifest
      * 
      * @param oszExportRequest  (required)
      * @return ApiResponse&lt;OszManifest&gt;
@@ -316,7 +316,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The written archive manifest (asynchronously)
      * 
      * @param oszExportRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -406,7 +406,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The extracted archive manifest
      * 
      * @param oszImportRequest  (required)
      * @return OszManifest
@@ -424,7 +424,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The extracted archive manifest
      * 
      * @param oszImportRequest  (required)
      * @return ApiResponse&lt;OszManifest&gt;
@@ -443,7 +443,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The extracted archive manifest (asynchronously)
      * 
      * @param oszImportRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -533,7 +533,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The storyboard summary
      * 
      * @param textRequest  (required)
      * @return ParseOsbResult
@@ -551,7 +551,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The storyboard summary
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;ParseOsbResult&gt;
@@ -570,7 +570,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The storyboard summary (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -660,7 +660,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The parsed beatmap
      * 
      * @param textRequest  (required)
      * @return Beatmap
@@ -678,7 +678,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The parsed beatmap
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
@@ -697,7 +697,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The parsed beatmap (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -787,7 +787,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The parsed beatmap
      * 
      * @param pathRequest  (required)
      * @return Beatmap
@@ -805,7 +805,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The parsed beatmap
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
@@ -824,7 +824,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The parsed beatmap (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -914,7 +914,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The simplified polyline
      * 
      * @param simplifyRequest  (required)
      * @return PointListResult
@@ -932,7 +932,7 @@ public class ParsingAPI {
     }
 
     /**
-     * 
+     * The simplified polyline
      * 
      * @param simplifyRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -951,7 +951,7 @@ public class ParsingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The simplified polyline (asynchronously)
      * 
      * @param simplifyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

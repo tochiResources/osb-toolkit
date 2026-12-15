@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The serialized .osu text
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         ExportOsuResult ExportOsu(ExportOsuRequest exportOsuRequest);
 
         /// <summary>
-        /// 
+        /// The serialized .osu text
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="exportOsuRequest"></param>
         /// <returns>ApiResponse of ExportOsuResult</returns>
         /// <summary>
-        /// 
+        /// The written archive manifest
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         OszManifest ExportOsz(OszExportRequest oszExportRequest);
 
         /// <summary>
-        /// 
+        /// The written archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="oszExportRequest"></param>
         /// <returns>ApiResponse of OszManifest</returns>
         /// <summary>
-        /// 
+        /// The extracted archive manifest
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         OszManifest ImportOsz(OszImportRequest oszImportRequest);
 
         /// <summary>
-        /// 
+        /// The extracted archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="oszImportRequest"></param>
         /// <returns>ApiResponse of OszManifest</returns>
         /// <summary>
-        /// 
+        /// The storyboard summary
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         ParseOsbResult ParseOsb(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// The storyboard summary
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of ParseOsbResult</returns>
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         Beatmap ParseOsu(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         Beatmap ParseOsuFile(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// 
+        /// The simplified polyline
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Simplify(SimplifyRequest simplifyRequest);
 
         /// <summary>
-        /// 
+        /// The simplified polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -158,7 +158,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The serialized .osu text
         /// </summary>
         /// <remarks>
         /// 
@@ -170,7 +170,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ExportOsuResult> ExportOsuAsync(ExportOsuRequest exportOsuRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The serialized .osu text
         /// </summary>
         /// <remarks>
         /// 
@@ -180,7 +180,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportOsuResult)</returns>
         /// <summary>
-        /// 
+        /// The written archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -192,7 +192,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OszManifest> ExportOszAsync(OszExportRequest oszExportRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The written archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -202,7 +202,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OszManifest)</returns>
         /// <summary>
-        /// 
+        /// The extracted archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -214,7 +214,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OszManifest> ImportOszAsync(OszImportRequest oszImportRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The extracted archive manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -224,7 +224,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OszManifest)</returns>
         /// <summary>
-        /// 
+        /// The storyboard summary
         /// </summary>
         /// <remarks>
         /// 
@@ -236,7 +236,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ParseOsbResult> ParseOsbAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The storyboard summary
         /// </summary>
         /// <remarks>
         /// 
@@ -246,7 +246,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ParseOsbResult)</returns>
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -258,7 +258,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> ParseOsuAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -280,7 +280,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> ParseOsuFileAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The parsed beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -290,7 +290,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// 
+        /// The simplified polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> SimplifyAsync(SimplifyRequest simplifyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The simplified polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -525,7 +525,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The serialized .osu text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -537,7 +537,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The serialized .osu text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -581,7 +581,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The serialized .osu text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -594,7 +594,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The serialized .osu text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -642,7 +642,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The written archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -654,7 +654,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The written archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -698,7 +698,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The written archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -711,7 +711,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The written archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -759,7 +759,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The extracted archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -771,7 +771,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The extracted archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -815,7 +815,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The extracted archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -828,7 +828,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The extracted archive manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -876,7 +876,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard summary 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -888,7 +888,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard summary 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -932,7 +932,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard summary 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -945,7 +945,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard summary 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -993,7 +993,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1005,7 +1005,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1049,7 +1049,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1062,7 +1062,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1110,7 +1110,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1122,7 +1122,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1166,7 +1166,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1179,7 +1179,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1227,7 +1227,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The simplified polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1239,7 +1239,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The simplified polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1283,7 +1283,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The simplified polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1296,7 +1296,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The simplified polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>

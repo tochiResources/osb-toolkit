@@ -27,9 +27,15 @@ export const ShapeKind = {
     Path: 'Path',
     Text: 'Text',
 } as const;
+/**
+ * The `ShapeKind` string enum alias.
+ */
 export type ShapeKind = typeof ShapeKind[keyof typeof ShapeKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `ShapeKind`.
+ */
 export function instanceOfShapeKind(value: any): boolean {
     for (const key in ShapeKind) {
         if (Object.prototype.hasOwnProperty.call(ShapeKind, key)) {
@@ -41,18 +47,30 @@ export function instanceOfShapeKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `ShapeKind`.
+ */
 export function ShapeKindFromJSON(json: any): ShapeKind {
     return ShapeKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ShapeKind`, optionally ignoring discriminators.
+ */
 export function ShapeKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ShapeKind {
     return json as ShapeKind;
 }
 
+/**
+ * Encodes `ShapeKind` as JSON-compatible data.
+ */
 export function ShapeKindToJSON(value?: ShapeKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `ShapeKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ShapeKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ShapeKind {
     return value as ShapeKind;
 }

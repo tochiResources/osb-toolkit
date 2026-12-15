@@ -41,10 +41,16 @@ export function instanceOfScene2dTimeRangeRequest(value: object): value is Scene
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene2dTimeRangeRequest`.
+ */
 export function Scene2dTimeRangeRequestFromJSON(json: any): Scene2dTimeRangeRequest {
     return Scene2dTimeRangeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene2dTimeRangeRequest`, optionally ignoring discriminators.
+ */
 export function Scene2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dTimeRangeRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Scene2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `Scene2dTimeRangeRequest` as JSON-compatible data.
+ */
 export function Scene2dTimeRangeRequestToJSON(json: any): Scene2dTimeRangeRequest {
     return Scene2dTimeRangeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene2dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene2dTimeRangeRequestToJSONTyped(value?: Scene2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

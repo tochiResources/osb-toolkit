@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `exportOsu`
 
+The serialized .osu text
+
 ```ts
 exportOsu(beatmap: Beatmap): ExportOsuResult
 exportOsu(options: ExportOsuOptions): ExportOsuResult
@@ -22,6 +24,8 @@ A request to export a beatmap as `.osu` text.
 | `beatmap` | `Beatmap` | yes | The beatmap to serialize. |
 
 ### `exportOsz`
+
+The written archive manifest
 
 ```ts
 exportOsz(files: string[], output: string): OszManifest
@@ -39,6 +43,8 @@ An `.osz` export request.
 
 ### `importOsz`
 
+The extracted archive manifest
+
 ```ts
 importOsz(outputDir: string, path: string): OszManifest
 importOsz(options: OszImportOptions): OszManifest
@@ -55,6 +61,8 @@ An `.osz` import request.
 
 ### `parseOsb`
 
+The storyboard summary
+
 ```ts
 parseOsb(text: string): ParseOsbResult
 parseOsb(options: TextOptions): ParseOsbResult
@@ -69,6 +77,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 | `text` | `string` | yes | The text payload. |
 
 ### `parseOsu`
+
+The parsed beatmap
 
 ```ts
 parseOsu(text: string): Beatmap
@@ -85,6 +95,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
 ### `parseOsuFile`
 
+The parsed beatmap
+
 ```ts
 parseOsuFile(path: string): Beatmap
 parseOsuFile(options: PathOptions): Beatmap
@@ -99,6 +111,8 @@ A request carrying a single file path.
 | `path` | `string` | yes | The input file path. |
 
 ### `simplify`
+
+The simplified polyline
 
 ```ts
 simplify(points: Vector2[], tolerance: number): PointListResult

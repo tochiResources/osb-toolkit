@@ -38,10 +38,16 @@ export function instanceOfLoopSampleInput(value: object): value is LoopSampleInp
     return true;
 }
 
+/**
+ * Decodes JSON data into `LoopSampleInput`.
+ */
 export function LoopSampleInputFromJSON(json: any): LoopSampleInput {
     return LoopSampleInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LoopSampleInput`, optionally ignoring discriminators.
+ */
 export function LoopSampleInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopSampleInput {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function LoopSampleInputFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `LoopSampleInput` as JSON-compatible data.
+ */
 export function LoopSampleInputToJSON(json: any): LoopSampleInput {
     return LoopSampleInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LoopSampleInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LoopSampleInputToJSONTyped(value?: LoopSampleInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

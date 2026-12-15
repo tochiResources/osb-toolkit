@@ -73,13 +73,13 @@ pub struct CommandOptions {
     pub start: Option<serde_json::Value>,
     /// The end value (scalar, point or color).
     pub end: Option<serde_json::Value>,
-    /// The parameter kind for a `parameter` command.
+    /// The `parameter` value.
     pub parameter: Option<models::ParameterType>,
     /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
     pub cubic_bezier: Option<Vec<f64>>,
-    /// A typed end value (preferred over the legacy raw `end` field).
+    /// The `endValue` value.
     pub end_value: Option<models::CommandValue>,
-    /// A typed start value (preferred over the legacy raw `start` field).
+    /// The `startValue` value.
     pub start_value: Option<models::CommandValue>,
 }
 
@@ -122,7 +122,7 @@ pub struct CreateSpriteOptions {
     pub path: String,
     /// The sprite anchor origin.
     pub origin: models::OsbOrigin,
-    /// The initial position; omitted means the sprite's default.
+    /// The `position` value.
     pub position: Option<models::Vector2>,
     /// The target layer name (omitted when `layerHandle` is set).
     pub layer: Option<String>,
@@ -180,7 +180,7 @@ pub struct CurveSampleOptions {
 pub struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
-    /// A named easing (used when `cubicBezier` is absent).
+    /// The `easing` value.
     pub easing: Option<models::Easing>,
     /// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
     pub cubic_bezier: Option<Vec<f64>>,
@@ -271,7 +271,7 @@ pub struct FftOptions {
     pub path: String,
     /// A normalization cut-off fraction in `0..=1`.
     pub cutoff: Option<f64>,
-    /// The easing applied across the bins.
+    /// The `easing` value.
     pub easing: Option<models::Easing>,
     /// Number of raw FFT floating-point values (default 1024).
     pub floating_point_values: Option<i32>,
@@ -307,7 +307,7 @@ pub struct GetFftOptions {
     pub magnitudes: i32,
     /// A normalization cut-off fraction in `0..=1`.
     pub cutoff: Option<f64>,
-    /// The easing applied across the bins.
+    /// The `easing` value.
     pub easing: Option<models::Easing>,
     /// Number of raw FFT floating-point values (default 1024).
     pub floating_point_values: Option<i32>,
@@ -381,7 +381,7 @@ pub struct Line2dCreateOptions {
     pub texture_path: String,
     /// The texture size used for scale conversion.
     pub bitmap_size: Option<Vec<f64>>,
-    /// The line anchor origin.
+    /// The `origin` value.
     pub origin: Option<models::OsbOrigin>,
 }
 
@@ -405,7 +405,7 @@ pub struct Mesh2dCreateOptions {
     pub bitmap_size: Option<Vec<f64>>,
     /// A label for debugging.
     pub name: Option<String>,
-    /// The texture anchor origin.
+    /// The `origin` value.
     pub origin: Option<models::OsbOrigin>,
     /// The default texture path.
     pub texture_path: Option<String>,
@@ -414,7 +414,7 @@ pub struct Mesh2dCreateOptions {
 /// A `Node3d.create` request: an empty group node.
 #[derive(Clone, Debug)]
 pub struct Node3dCreateOptions {
-    /// The osu! layer this node writes to.
+    /// The `layer` value.
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
     pub name: Option<String>,
@@ -427,7 +427,7 @@ pub struct OptimizeOptions {
     pub options: models::OptimizeOptionsInput,
     /// The `.osb` storyboard text.
     pub text: String,
-    /// Optional writer/export settings for the optimized `.osb` text.
+    /// The `export` value.
     pub export: Option<models::ExportSettingsInput>,
 }
 
@@ -445,7 +445,7 @@ pub struct OptimizeStoryboardOptions {
     pub options: models::OptimizeOptionsInput,
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: models::Storyboard,
-    /// Optional writer/export settings for the optimized `.osb` text.
+    /// The `export` value.
     pub export: Option<models::ExportSettingsInput>,
 }
 
@@ -494,7 +494,7 @@ pub struct RenderShapesOptions {
     pub shapes: Vec<models::Shape>,
     /// The output file path (its extension selects the format).
     pub output: String,
-    /// The background colour (default transparent).
+    /// The `background` value.
     pub background: Option<models::RgbaColor>,
     /// Render at `n`x and downsample for anti-aliasing (default `1`).
     pub supersample: Option<i32>,
@@ -512,7 +512,7 @@ pub struct Scene2dAddChildOptions {
 /// A `Scene2d.createNode` request: an empty group node.
 #[derive(Clone, Debug)]
 pub struct Scene2dCreateNodeOptions {
-    /// The osu! layer this node writes to.
+    /// The `layer` value.
     pub layer: Option<models::OsbLayer>,
     /// A label for debugging.
     pub name: Option<String>,
@@ -699,7 +699,7 @@ pub struct Triangle2dCreateOptions {
     pub texture_path: String,
     /// The texture size used for scale conversion.
     pub bitmap_size: Option<Vec<f64>>,
-    /// The triangle anchor origin.
+    /// The `origin` value.
     pub origin: Option<models::OsbOrigin>,
 }
 
@@ -707,14 +707,17 @@ pub struct Triangle2dCreateOptions {
 pub struct Core;
 
 impl Core {
+    /// The eased value
     pub fn apply_easing(&self, options: ApplyEasingOptions) -> Result<f64, Error> {
         crate::Client::apply_easing(options.easing, options.t)
     }
 
+    /// The eased value (named easing or cubic-bezier)
     pub fn easing_value(&self, options: EasingValueOptions) -> Result<f64, Error> {
         crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
     }
 
+    /// The anchor offset for the origin
     pub fn get_origin_vector(
         &self,
         options: GetOriginVectorOptions,
@@ -722,6 +725,7 @@ impl Core {
         crate::Client::get_origin_vector(options.origin, options.width, options.height)
     }
 
+    /// Whether the sprite's bounds intersect the screen
     pub fn in_screen_bounds(&self, options: InScreenBoundsOptions) -> Result<bool, Error> {
         crate::Client::in_screen_bounds(
             options.position,
@@ -731,6 +735,7 @@ impl Core {
         )
     }
 
+    /// The runtime version
     pub fn version(&self) -> Result<String, Error> {
         crate::Client::version()
     }
@@ -740,6 +745,7 @@ impl Core {
 pub struct Curve;
 
 impl Curve {
+    /// Points along a circular arc
     pub fn arc(&self, options: ArcOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_arc(
             options.center,
@@ -750,22 +756,27 @@ impl Curve {
         )
     }
 
+    /// The resulting contours
     pub fn boolean(&self, options: BooleanOptions) -> Result<models::ContourListResult, Error> {
         crate::Client::curve_boolean(options.subject, options.clip, options.operation)
     }
 
+    /// The curve's axis-aligned bounding box
     pub fn bounding_box(&self, options: CurveOptions) -> Result<models::Box2, Error> {
         crate::Client::curve_bounding_box(options.curve)
     }
 
+    /// The curvature at `t`
     pub fn curvature(&self, options: CurvePointOptions) -> Result<f64, Error> {
         crate::Client::curve_curvature(options.curve, options.t)
     }
 
+    /// The distance from a point to the curve
     pub fn distance_to(&self, options: CurveDistanceOptions) -> Result<f64, Error> {
         crate::Client::curve_distance_to(options.curve, options.point)
     }
 
+    /// Points around an ellipse
     pub fn ellipse(&self, options: EllipseOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_ellipse(
             options.center,
@@ -775,14 +786,17 @@ impl Curve {
         )
     }
 
+    /// The fitted cubic Bézier segments
     pub fn fit(&self, options: FitOptions) -> Result<models::FitResult, Error> {
         crate::Client::curve_fit(options.points, options.tolerance)
     }
 
+    /// The curve's arc length
     pub fn length(&self, options: CurveOptions) -> Result<f64, Error> {
         crate::Client::curve_length(options.curve)
     }
 
+    /// The intersection point, or null
     pub fn line_intersect(
         &self,
         options: LineIntersectOptions,
@@ -790,14 +804,17 @@ impl Curve {
         crate::Client::line_intersect(options.a1, options.a2, options.b1, options.b2)
     }
 
+    /// The unit normal at `t`
     pub fn normal(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_normal(options.curve, options.t)
     }
 
+    /// The polyline offset along the curve's normal
     pub fn offset(&self, options: CurveOffsetOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_offset(options.curve, options.distance)
     }
 
+    /// The point at `t`, parametrically or by arc length
     pub fn point(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_point(
             options.curve,
@@ -806,6 +823,7 @@ impl Curve {
         )
     }
 
+    /// `count` points along the curve
     pub fn sample(&self, options: CurveSampleOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_sample(
             options.curve,
@@ -814,6 +832,7 @@ impl Curve {
         )
     }
 
+    /// The closed stroke outline
     pub fn stroke(&self, options: StrokeOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_stroke(
             options.points,
@@ -822,6 +841,7 @@ impl Curve {
         )
     }
 
+    /// The unit tangent at `t`
     pub fn tangent(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_tangent(options.curve, options.t)
     }
@@ -831,26 +851,32 @@ impl Curve {
 pub struct Parsing;
 
 impl Parsing {
+    /// The serialized .osu text
     pub fn export_osu(&self, options: ExportOsuOptions) -> Result<models::ExportOsuResult, Error> {
         crate::Client::export_osu(options.beatmap)
     }
 
+    /// The written archive manifest
     pub fn export_osz(&self, options: OszExportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::export_osz(&options.output, options.files)
     }
 
+    /// The extracted archive manifest
     pub fn import_osz(&self, options: OszImportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::import_osz(&options.path, &options.output_dir)
     }
 
+    /// The storyboard summary
     pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
         crate::Client::parse_osb(&options.text)
     }
 
+    /// The parsed beatmap
     pub fn parse_osu(&self, options: TextOptions) -> Result<models::Beatmap, Error> {
         crate::Client::parse_beatmap(&options.text)
     }
 
+    /// The simplified polyline
     pub fn simplify(&self, options: SimplifyOptions) -> Result<models::PointListResult, Error> {
         crate::Client::simplify(options.points, options.tolerance)
     }
@@ -860,10 +886,12 @@ impl Parsing {
 pub struct Diagnostics;
 
 impl Diagnostics {
+    /// Diagnostics for an `.osb` storyboard
     pub fn diagnose_osb(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osb(&options.text)
     }
 
+    /// Diagnostics for an `.osu` beatmap
     pub fn diagnose_osu(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osu(&options.text)
     }
@@ -873,14 +901,17 @@ impl Diagnostics {
 pub struct Helpers;
 
 impl Helpers {
+    /// The shared motion-graphics helper's result
     pub fn call(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.call", options)
     }
 
+    /// The helper's result (a command list or scalar)
     pub fn commands(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.commands", options)
     }
 
+    /// The helper's result (a keyframe channel or vectors)
     pub fn keyframes(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.keyframes", options)
     }
@@ -890,10 +921,12 @@ impl Helpers {
 pub struct Image;
 
 impl Image {
+    /// The image's metadata
     pub fn info(&self, options: PathOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_info(&options.path)
     }
 
+    /// The processed image's metadata
     pub fn process(&self, options: ImageProcessOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_process(&options.path, &options.output, options.options)
     }
@@ -903,6 +936,7 @@ impl Image {
 pub struct ImageGen;
 
 impl ImageGen {
+    /// The packed atlas
     pub fn pack_atlas(&self, options: AtlasOptions) -> Result<models::AtlasResult, Error> {
         crate::Client::pack_atlas(models::AtlasRequest {
             max_width: options.max_width,
@@ -912,6 +946,7 @@ impl ImageGen {
         })
     }
 
+    /// The rendered image's metadata
     pub fn render_shapes(&self, options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::render_shapes(models::RenderShapesRequest {
             background: options.background.map(|value| Some(Box::new(value))),
@@ -928,6 +963,7 @@ impl ImageGen {
 pub struct Media;
 
 impl Media {
+    /// The encoded video's metadata
     pub fn encode_video(&self, options: EncodeVideoOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::encode_video(models::EncodeVideoRequest {
             codec: options.codec.map(Some),
@@ -939,6 +975,7 @@ impl Media {
         })
     }
 
+    /// The exported video's metadata
     pub fn export_storyboard(
         &self,
         options: StoryboardVideoOptions,
@@ -960,10 +997,12 @@ impl Media {
         })
     }
 
+    /// Acknowledged
     pub fn extract_audio(&self, options: ExtractAudioOptions) -> Result<(), Error> {
         crate::Client::extract_audio(&options.input, &options.output)
     }
 
+    /// The extracted frame count
     pub fn extract_frames(
         &self,
         options: ExtractFramesOptions,
@@ -981,6 +1020,7 @@ impl Media {
         })
     }
 
+    /// The media metadata
     pub fn info(&self, options: PathOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::media_info(&options.path)
     }
@@ -990,10 +1030,12 @@ impl Media {
 pub struct Optimize;
 
 impl Optimize {
+    /// The optimized `.osb` text and stats
     pub fn optimize_osb(&self, options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
     }
 
+    /// The optimized `.osu` text and stats
     pub fn optimize_osu(
         &self,
         options: OptimizeOsuOptions,
@@ -1001,6 +1043,7 @@ impl Optimize {
         crate::Client::optimize_osu(&options.text)
     }
 
+    /// The optimized `.osb` text and stats
     pub fn optimize_storyboard(
         &self,
         options: OptimizeStoryboardOptions,
@@ -1013,6 +1056,7 @@ impl Optimize {
 pub struct Scene2d;
 
 impl Scene2d {
+    /// The updated scene
     pub fn add_child(
         &self,
         options: Scene2dAddChildOptions,
@@ -1023,6 +1067,7 @@ impl Scene2d {
         })
     }
 
+    /// A new group node
     pub fn create_node(
         &self,
         options: Scene2dCreateNodeOptions,
@@ -1033,6 +1078,7 @@ impl Scene2d {
         })
     }
 
+    /// A new sprite node
     pub fn create_sprite(
         &self,
         options: Scene2dCreateSpriteOptions,
@@ -1044,10 +1090,12 @@ impl Scene2d {
         })
     }
 
+    /// The baked 2D storyboard
     pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
         crate::Client::generate_scene2d(options.input)
     }
 
+    /// The scene's keyframed span
     pub fn time_range(
         &self,
         options: Scene2dTimeRangeOptions,
@@ -1062,6 +1110,7 @@ impl Scene2d {
 pub struct Scene3d;
 
 impl Scene3d {
+    /// The updated scene
     pub fn add_child(
         &self,
         options: Scene3dAddChildOptions,
@@ -1072,6 +1121,7 @@ impl Scene3d {
         })
     }
 
+    /// A new 3D node
     pub fn create_node(&self, options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
@@ -1079,6 +1129,7 @@ impl Scene3d {
         })
     }
 
+    /// A new 3D sprite node
     pub fn create_sprite(
         &self,
         options: Scene3dCreateSpriteOptions,
@@ -1090,6 +1141,7 @@ impl Scene3d {
         })
     }
 
+    /// Baked command spans
     pub fn generate(
         &self,
         options: Scene3dGenerateOptions,
@@ -1097,6 +1149,7 @@ impl Scene3d {
         crate::Client::generate_scene3d(options.input)
     }
 
+    /// The scene's keyframed span
     pub fn time_range(
         &self,
         options: Scene3dTimeRangeOptions,
@@ -1111,6 +1164,7 @@ impl Scene3d {
 pub struct Line2d;
 
 impl Line2d {
+    /// A new 2D line node
     pub fn create(&self, options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::line2d_create(models::Line2dCreateRequest {
             texture_path: options.texture_path,
@@ -1124,6 +1178,7 @@ impl Line2d {
 pub struct Triangle2d;
 
 impl Triangle2d {
+    /// A new 2D triangle node
     pub fn create(&self, options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
             texture_path: options.texture_path,
@@ -1137,6 +1192,7 @@ impl Triangle2d {
 pub struct Mesh2d;
 
 impl Mesh2d {
+    /// A new 2D mesh node
     pub fn create(&self, options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
             name: options.name.map(Some),
@@ -1154,6 +1210,7 @@ pub struct Audio<'a> {
 }
 
 impl<'a> Audio<'a> {
+    /// The loaded audio duration
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let runtime = self
             .runtime
@@ -1165,6 +1222,7 @@ impl<'a> Audio<'a> {
         Ok(result.audio_duration)
     }
 
+    /// The FFT magnitudes
     pub fn fft(&self, options: FftOptions) -> Result<models::FftResult, Error> {
         crate::Client::fft(
             &options.path,
@@ -1173,6 +1231,7 @@ impl<'a> Audio<'a> {
         )
     }
 
+    /// The FFT magnitudes
     pub fn get_fft(&mut self, options: GetFftOptions) -> Result<models::FftResult, Error> {
         let runtime = self
             .runtime
@@ -1192,6 +1251,7 @@ impl<'a> Audio<'a> {
         runtime.exec(request)
     }
 
+    /// The FFT frequency in hertz
     pub fn get_fft_frequency(&mut self, options: FftFrequencyOptions) -> Result<f64, Error> {
         let runtime = self
             .runtime
@@ -1215,10 +1275,12 @@ pub struct Generator<'a> {
 }
 
 impl<'a> Generator<'a> {
+    /// The loaded beatmap, or null
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
         self.runtime.exec(json!({ "op": "Generator.beatmap" }))
     }
 
+    /// The active control point, or null
     pub fn control_point_at(
         &mut self,
         options: TimeOptions,
@@ -1227,6 +1289,7 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
+    /// The sprite count after import
     pub fn import_osb(&mut self, options: TextOptions) -> Result<i32, Error> {
         let result: models::ImportOsbResult = self
             .runtime
@@ -1234,6 +1297,7 @@ impl<'a> Generator<'a> {
         Ok(result.sprite_count)
     }
 
+    /// The layer handle
     pub fn layer_handle(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
         let result: models::LayerHandle = self
             .runtime
@@ -1241,6 +1305,7 @@ impl<'a> Generator<'a> {
         Ok(result.layer)
     }
 
+    /// A summary of the loaded beatmap
     pub fn load_beatmap(
         &mut self,
         options: TextOptions,
@@ -1249,6 +1314,7 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))
     }
 
+    /// A deterministic random value
     pub fn random(&mut self, options: RandomOptions) -> Result<f64, Error> {
         let result: models::RandomResult = self
             .runtime
@@ -1256,6 +1322,7 @@ impl<'a> Generator<'a> {
         Ok(result.value)
     }
 
+    /// The storyboard sprite count
     pub fn sprite_count(&mut self) -> Result<i32, Error> {
         let result: models::SpriteCountResult = self
             .runtime
@@ -1263,10 +1330,12 @@ impl<'a> Generator<'a> {
         Ok(result.sprite_count)
     }
 
+    /// The built storyboard model
     pub fn storyboard(&mut self) -> Result<models::Storyboard, Error> {
         self.runtime.exec(json!({ "op": "Generator.storyboard" }))
     }
 
+    /// The active red timing point
     pub fn timing_point_at(&mut self, options: TimeOptions) -> Result<models::ControlPoint, Error> {
         self.runtime
             .exec(json!({ "op": "Generator.timingPointAt", "time": options.time }))
@@ -1285,6 +1354,7 @@ impl<'a> Layer<'a> {
         self.handle.clone()
     }
 
+    /// Acknowledged
     pub fn add_index(&mut self, options: SegmentAddIndexOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(
             json!({ "op": "Layer.addIndex", "layer": self.handle.layer, "index": options.index }),
@@ -1292,11 +1362,13 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
+    /// Acknowledged
     pub fn change_position(&mut self, options: SegmentChangePositionOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
         Ok(())
     }
 
+    /// The number of sprites removed
     pub fn clean(&mut self) -> Result<i32, Error> {
         let result: models::SegmentCleanResult = self
             .runtime
@@ -1304,6 +1376,7 @@ impl<'a> Layer<'a> {
         Ok(result.removed)
     }
 
+    /// The new animation handle
     pub fn create_animation(
         &mut self,
         options: CreateAnimationOptions,
@@ -1324,6 +1397,7 @@ impl<'a> Layer<'a> {
         })
     }
 
+    /// The new sample handle
     pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
         let mut request = json!({
             "op": "Layer.createSample",
@@ -1339,6 +1413,7 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
+    /// The new segment handle
     pub fn create_segment(&mut self) -> Result<Layer<'_>, Error> {
         let handle: models::LayerHandle = self
             .runtime
@@ -1349,6 +1424,7 @@ impl<'a> Layer<'a> {
         })
     }
 
+    /// The new sprite handle
     pub fn create_sprite(&mut self, options: CreateSpriteOptions) -> Result<Sprite<'_>, Error> {
         let mut request = json!({
             "op": "Layer.createSprite",
@@ -1369,6 +1445,7 @@ impl<'a> Layer<'a> {
         })
     }
 
+    /// The remaining top-level layer count
     pub fn discard(&mut self) -> Result<i32, Error> {
         let result: models::SegmentDiscardResult = self
             .runtime
@@ -1376,6 +1453,7 @@ impl<'a> Layer<'a> {
         Ok(result.layer_count)
     }
 
+    /// Whether the sprite was discarded
     pub fn discard_sprite(&mut self, sprite: i32) -> Result<bool, Error> {
         let result: models::BoolResult = self.runtime.exec(
             json!({ "op": "Layer.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
@@ -1383,11 +1461,13 @@ impl<'a> Layer<'a> {
         Ok(result.value)
     }
 
+    /// The segment's indexes and bounds
     pub fn indexes(&mut self) -> Result<models::SegmentIndexesResult, Error> {
         self.runtime
             .exec(json!({ "op": "Layer.indexes", "layer": self.handle.layer }))
     }
 
+    /// Acknowledged
     pub fn move_to_bottom(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
             .runtime
@@ -1395,6 +1475,7 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
+    /// Acknowledged
     pub fn move_to_top(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
             .runtime
@@ -1402,6 +1483,7 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
+    /// Acknowledged
     pub fn reverse_depth(&mut self, options: SegmentReverseDepthOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
@@ -1425,6 +1507,7 @@ impl<'a> Sprite<'a> {
         self.handle.sprite
     }
 
+    /// Acknowledged
     pub fn command(&mut self, options: CommandOptions) -> Result<(), Error> {
         let mut request = json!({
             "op": "Sprite.command",
@@ -1448,25 +1531,30 @@ impl<'a> Sprite<'a> {
         Ok(())
     }
 
+    /// Acknowledged
     pub fn end_group(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
         Ok(())
     }
 
+    /// The sprite's initial state
     pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
         self.runtime.exec(json!({ "op": "Sprite.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
     }
 
+    /// Acknowledged
     pub fn start_loop_group(&mut self, options: StartLoopGroupOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startLoopGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "startTime": options.start_time, "count": options.count }))?;
         Ok(())
     }
 
+    /// Acknowledged
     pub fn start_trigger_group(&mut self, options: StartTriggerGroupOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startTriggerGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "name": options.name, "startTime": options.start_time, "endTime": options.end_time, "group": options.group }))?;
         Ok(())
     }
 
+    /// The sampled sprite state
     pub fn state_at(&mut self, options: SpriteTimeOptions) -> Result<models::SpriteState, Error> {
         self.runtime.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
     }

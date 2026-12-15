@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `alignKeyframes`
 
+The Keyframe.alignKeyframes helper result
+
 ```ts
 alignKeyframes(): unknown
 alignKeyframes(amount: number | null): unknown
@@ -66,12 +68,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -92,6 +94,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 
 ### `call`
 
+The keyframe helper result
+
 ```ts
 call(name: string): unknown
 call(name: string, input: unknown): unknown
@@ -108,6 +112,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `easeKeyframes`
+
+The Keyframe.easeKeyframes helper result
 
 ```ts
 easeKeyframes(): unknown
@@ -167,12 +173,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -192,6 +198,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `flatten`
+
+The Keyframe.flatten helper result
 
 ```ts
 flatten(): unknown
@@ -251,12 +259,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -276,6 +284,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `loopKeyframes`
+
+The Keyframe.loopKeyframes helper result
 
 ```ts
 loopKeyframes(): unknown
@@ -335,12 +345,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -360,6 +370,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `mergeKeyframes`
+
+The Keyframe.mergeKeyframes helper result
 
 ```ts
 mergeKeyframes(): unknown
@@ -419,12 +431,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -444,6 +456,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `mirror`
+
+The Keyframe.mirror helper result
 
 ```ts
 mirror(): unknown
@@ -503,12 +517,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -528,6 +542,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `offsetKeyframes`
+
+The Keyframe.offsetKeyframes helper result
 
 ```ts
 offsetKeyframes(): unknown
@@ -587,12 +603,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -612,6 +628,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `pulse`
+
+The Keyframe.pulse helper result
 
 ```ts
 pulse(): unknown
@@ -671,12 +689,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -696,6 +714,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `randomize`
+
+The Keyframe.randomize helper result
 
 ```ts
 randomize(): unknown
@@ -755,12 +775,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -780,6 +800,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `repeatKeyframes`
+
+The Keyframe.repeatKeyframes helper result
 
 ```ts
 repeatKeyframes(): unknown
@@ -839,12 +861,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -864,6 +886,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `resampleKeyframes`
+
+The Keyframe.resampleKeyframes helper result
 
 ```ts
 resampleKeyframes(): unknown
@@ -923,12 +947,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -948,6 +972,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `reverseKeyframes`
+
+The Keyframe.reverseKeyframes helper result
 
 ```ts
 reverseKeyframes(): unknown
@@ -1007,12 +1033,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -1032,6 +1058,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `scaleKeyframes`
+
+The Keyframe.scaleKeyframes helper result
 
 ```ts
 scaleKeyframes(): unknown
@@ -1091,12 +1119,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -1116,6 +1144,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `scatter`
+
+The Keyframe.scatter helper result
 
 ```ts
 scatter(): unknown
@@ -1175,12 +1205,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -1200,6 +1230,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `simplifyKeyframes`
+
+The Keyframe.simplifyKeyframes helper result
 
 ```ts
 simplifyKeyframes(): unknown
@@ -1259,12 +1291,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -1284,6 +1316,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `smoothKeyframes`
+
+The Keyframe.smoothKeyframes helper result
 
 ```ts
 smoothKeyframes(): unknown
@@ -1343,12 +1377,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
@@ -1368,6 +1402,8 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `stagger`
+
+The Keyframe.stagger helper result
 
 ```ts
 stagger(): unknown
@@ -1427,12 +1463,12 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 | `delta` | `number | null` | no | The offset delta. |
 | `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
 | `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
 | `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
 | `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |

@@ -66,10 +66,16 @@ export function instanceOfExtractFramesRequest(value: object): value is ExtractF
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExtractFramesRequest`.
+ */
 export function ExtractFramesRequestFromJSON(json: any): ExtractFramesRequest {
     return ExtractFramesRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExtractFramesRequest`, optionally ignoring discriminators.
+ */
 export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExtractFramesRequest {
     if (json == null) {
         return json;
@@ -88,10 +94,16 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `ExtractFramesRequest` as JSON-compatible data.
+ */
 export function ExtractFramesRequestToJSON(json: any): ExtractFramesRequest {
     return ExtractFramesRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExtractFramesRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

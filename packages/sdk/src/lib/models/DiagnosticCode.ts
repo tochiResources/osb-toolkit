@@ -42,9 +42,15 @@ export const DiagnosticCode = {
     OsuHitobjectOffscreen: 'osu.hitobject.offscreen',
     OsuStackingOverflow: 'osu.stacking.overflow',
 } as const;
+/**
+ * The `DiagnosticCode` string enum alias.
+ */
 export type DiagnosticCode = typeof DiagnosticCode[keyof typeof DiagnosticCode];
 
 
+/**
+ * Type guard that checks whether `value` matches `DiagnosticCode`.
+ */
 export function instanceOfDiagnosticCode(value: any): boolean {
     for (const key in DiagnosticCode) {
         if (Object.prototype.hasOwnProperty.call(DiagnosticCode, key)) {
@@ -56,18 +62,30 @@ export function instanceOfDiagnosticCode(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `DiagnosticCode`.
+ */
 export function DiagnosticCodeFromJSON(json: any): DiagnosticCode {
     return DiagnosticCodeFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DiagnosticCode`, optionally ignoring discriminators.
+ */
 export function DiagnosticCodeFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticCode {
     return json as DiagnosticCode;
 }
 
+/**
+ * Encodes `DiagnosticCode` as JSON-compatible data.
+ */
 export function DiagnosticCodeToJSON(value?: DiagnosticCode | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `DiagnosticCode` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DiagnosticCodeToJSONTyped(value: any, ignoreDiscriminator: boolean): DiagnosticCode {
     return value as DiagnosticCode;
 }

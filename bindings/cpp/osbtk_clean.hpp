@@ -104,6 +104,7 @@ struct HitObject {
     std::string sample_path = "";
     /// The sample set used by the object.
     std::string sample_set = "";
+    /// The `slider` value.
     std::optional<SliderData> slider;
     /// The stacking height used for visual offsets.
     int stack_height = 0;
@@ -277,6 +278,7 @@ struct ImagePattern {
 
 /// Fine-grained image processing options (all optional; applied in order).
 struct ImageOptions {
+    /// The `bevel` value.
     std::optional<ImageBevel> bevel;
     /// Gaussian blur sigma.
     std::optional<double> blur;
@@ -284,9 +286,11 @@ struct ImageOptions {
     std::optional<double> brightness;
     /// Contrast in `-1.0..=1.0`.
     std::optional<double> contrast;
+    /// The `crop` value.
     std::optional<ImageCrop> crop;
     /// Morphological dilation radius.
     std::optional<int> dilate;
+    /// The `dropShadow` value.
     std::optional<ImageDropShadow> drop_shadow;
     /// Apply a Sobel edge filter.
     std::optional<bool> edge;
@@ -298,7 +302,9 @@ struct ImageOptions {
     std::optional<bool> flip_vertical;
     /// Gamma adjustment (`>1` darkens, `<1` lightens).
     std::optional<double> gamma;
+    /// The `glow` value.
     std::optional<ImageGlow> glow;
+    /// The `gradientMap` value.
     std::optional<ImageGradientMap> gradient_map;
     /// Convert to grayscale.
     std::optional<bool> grayscale;
@@ -308,7 +314,9 @@ struct ImageOptions {
     std::optional<int> median;
     /// Deterministic monochrome noise amount in `0.0..=1.0`.
     std::optional<double> noise;
+    /// The `outline` value.
     std::optional<ImageOutline> outline;
+    /// The `pattern` value.
     std::optional<ImagePattern> pattern;
     /// Pixelate block size.
     std::optional<int> pixelate;
@@ -362,7 +370,9 @@ struct PatternFill {
 
 /// A shape to draw.
 struct Shape {
+    /// The `booleanOperation` value.
     std::optional<std::string> boolean_operation;
+    /// The `cap` value.
     std::optional<std::string> cap;
     /// The centre (rect/rounded-rect/ellipse/circle/text).
     sdk::Vector2 center = {};
@@ -370,12 +380,17 @@ struct Shape {
     std::optional<std::vector<sdk::Vector2>> clip;
     /// The corner radius for a rounded rectangle.
     std::optional<double> corner_radius;
+    /// The `curveKind` value.
     std::optional<std::string> curve_kind;
     /// A dash pattern as `[dash, gap]` lengths.
     std::optional<std::vector<double>> dash;
+    /// The `fill` value.
     std::optional<RgbaColor> fill;
+    /// The `fillGradient` value.
     std::optional<LinearGradient> fill_gradient;
+    /// The `fillPattern` value.
     std::optional<PatternFill> fill_pattern;
+    /// The `join` value.
     std::optional<std::string> join;
     /// The shape kind.
     std::string kind = "";
@@ -383,6 +398,7 @@ struct Shape {
     std::optional<std::vector<sdk::Vector2>> points;
     /// The size (width and height; a circle's diameter is `size.x`).
     sdk::Vector2 size = {};
+    /// The `stroke` value.
     std::optional<RgbaColor> stroke;
     /// The stroke width in pixels (default `1`).
     std::optional<double> stroke_width;
@@ -540,6 +556,7 @@ struct CurveSampleOptions {
 struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
     double t = 0.0;
+    /// The `easing` value.
     std::string easing = "None";
     /// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
     std::vector<double> cubic_bezier = {};
@@ -699,6 +716,7 @@ struct LineIntersectOptions {
 
 /// A `Node3d.create` request: an empty group node.
 struct Node3dCreateOptions {
+    /// The `layer` value.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
@@ -780,7 +798,7 @@ struct RenderShapesOptions {
     std::string output = "";
     /// The shapes to draw, in order.
     std::vector<Shape> shapes = {};
-    /// The background colour (default transparent).
+    /// The `background` value.
     std::optional<RgbaColor> background;
     /// Render at `n`x and downsample for anti-aliasing (default `1`).
     std::optional<int> supersample;
@@ -796,6 +814,7 @@ struct Scene2dAddChildOptions {
 
 /// A `Scene2d.createNode` request: an empty group node.
 struct Scene2dCreateNodeOptions {
+    /// The `layer` value.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
@@ -1555,12 +1574,12 @@ class Core {
 public:
     explicit Core(const Library& library) : library_(&library), impl_(library) {}
 
-    /// An easing evaluation request.
+    /// The eased value
     double apply_easing(const ApplyEasingOptions& options) const {
         return impl_.apply_easing(options.easing, options.t);
     }
 
-    /// A named-or-custom easing evaluation request.
+    /// The eased value (named easing or cubic-bezier)
     double easing_value(const EasingValueOptions& options) const {
         std::string body = "{\"t\":" + sdk::detail::number(options.t);
         if (!options.cubic_bezier.empty()) {
@@ -1577,17 +1596,17 @@ public:
         return detail::call(*library_, "Core.easingValue", body).at("value").number();
     }
 
-    /// The anchor offset for an origin.
+    /// The anchor offset for the origin
     sdk::Vector2 get_origin_vector(const GetOriginVectorOptions& options) const {
         return impl_.get_origin_vector(options.origin, options.width, options.height);
     }
 
-    /// Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+    /// Whether the sprite's bounds intersect the screen
     bool in_screen_bounds(const InScreenBoundsOptions& options) const {
         return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);
     }
 
-    /// Calls the Core.version bridge operation.
+    /// The runtime version
     std::string version() const {
         return impl_.version();
     }
@@ -1602,77 +1621,77 @@ class Curve {
 public:
     explicit Curve(const Library& library) : impl_(library) {}
 
-    /// A circular-arc sampling request.
+    /// Points along a circular arc
     sdk::PointList arc(const ArcOptions& options) const {
         return impl_.arc(options.center, options.radius, options.start_angle, options.sweep_angle, options.count);
     }
 
-    /// A polygon boolean request.
+    /// The resulting contours
     Json boolean(const BooleanOptions& options) const {
         return impl_.boolean(options.subject, options.clip, options.operation);
     }
 
-    /// A curve query.
+    /// The curve's axis-aligned bounding box
     sdk::Box2 bounding_box(const CurveOptions& options) const {
         return impl_.bounding_box(options.curve);
     }
 
-    /// A curve query at a parametric or arc-length position.
+    /// The curvature at `t`
     double curvature(const CurvePointOptions& options) const {
         return impl_.curvature(options.curve, options.t);
     }
 
-    /// A curve hit-test request.
+    /// The distance from a point to the curve
     double distance_to(const CurveDistanceOptions& options) const {
         return impl_.distance_to(options.curve, options.point);
     }
 
-    /// An ellipse sampling request.
+    /// Points around an ellipse
     sdk::PointList ellipse(const EllipseOptions& options) const {
         return impl_.ellipse(options.center, options.radius_x, options.radius_y, options.count);
     }
 
-    /// A curve-fitting request: approximate a polyline with cubic Béziers.
+    /// The fitted cubic Bézier segments
     Json fit(const FitOptions& options) const {
         return impl_.fit(options.points, options.tolerance);
     }
 
-    /// A curve query.
+    /// The curve's arc length
     double length(const CurveOptions& options) const {
         return impl_.length(options.curve);
     }
 
-    /// A line-segment intersection request.
+    /// The intersection point, or null
     Json line_intersect(const LineIntersectOptions& options) const {
         return impl_.line_intersect(options.a1, options.a2, options.b1, options.b2);
     }
 
-    /// A curve query at a parametric or arc-length position.
+    /// The unit normal at `t`
     sdk::Vector2 normal(const CurvePointOptions& options) const {
         return impl_.normal(options.curve, options.t);
     }
 
-    /// A curve offset request.
+    /// The polyline offset along the curve's normal
     sdk::PointList offset(const CurveOffsetOptions& options) const {
         return impl_.offset(options.curve, options.distance);
     }
 
-    /// A curve query at a parametric or arc-length position.
+    /// The point at `t`, parametrically or by arc length
     sdk::Vector2 point(const CurvePointOptions& options) const {
         return impl_.point(options.curve, options.t, options.by_arc_length);
     }
 
-    /// A curve sampling request.
+    /// `count` points along the curve
     sdk::PointList sample(const CurveSampleOptions& options) const {
         return impl_.sample(options.curve, options.count, options.by_arc_length);
     }
 
-    /// A polyline stroking request.
+    /// The closed stroke outline
     sdk::PointList stroke(const StrokeOptions& options) const {
         return impl_.stroke(options.points, options.width, options.closed);
     }
 
-    /// A curve query at a parametric or arc-length position.
+    /// The unit tangent at `t`
     sdk::Vector2 tangent(const CurvePointOptions& options) const {
         return impl_.tangent(options.curve, options.t);
     }
@@ -1686,32 +1705,32 @@ class Parsing {
 public:
     explicit Parsing(const Library& library) : impl_(library), curve_(library) {}
 
-    /// A request to export a beatmap as `.osu` text.
+    /// The serialized .osu text
     Json export_osu(const ExportOsuOptions& options) const {
         return impl_.export_osu(request_json(options));
     }
 
-    /// An `.osz` export request.
+    /// The written archive manifest
     Json export_osz(const OszExportOptions& options) const {
         return impl_.export_osz(request_json(options));
     }
 
-    /// An `.osz` import request.
+    /// The extracted archive manifest
     Json import_osz(const OszImportOptions& options) const {
         return impl_.import_osz(request_json(options));
     }
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// The storyboard summary
     Json parse_osb(const TextOptions& options) const {
         return impl_.parse_osb(options.text);
     }
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// The parsed beatmap
     sdk::Beatmap parse_osu(const TextOptions& options) const {
         return impl_.parse_beatmap(options.text);
     }
 
-    /// A Douglas-Peucker simplification request.
+    /// The simplified polyline
     sdk::PointList simplify(const SimplifyOptions& options) const {
         return curve_.simplify(options.points, options.tolerance);
     }
@@ -1727,7 +1746,7 @@ public:
     explicit Audio(const Library& library) : library_(&library) {}
     Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}
 
-    /// Calls the Audio.audioDuration bridge operation.
+    /// The loaded audio duration
     double audio_duration() const {
         if (runtime_ == nullptr) {
             throw std::runtime_error("osbtk: Audio.audioDuration needs a runtime");
@@ -1735,7 +1754,7 @@ public:
         return runtime_->exec("Audio.audioDuration", "{}").at("audioDuration").number();
     }
 
-    /// An FFT request against a `.wav` file.
+    /// The FFT magnitudes
     Json fft(const FftOptions& options) const {
         return detail::call(*library_, "Audio.fft",
             "{\"path\":" + sdk::detail::quote(options.path) +
@@ -1743,7 +1762,7 @@ public:
             ",\"magnitudes\":" + std::to_string(options.magnitudes) + "}");
     }
 
-    /// An FFT request against the runtime's loaded audio.
+    /// The FFT magnitudes
     Json get_fft(const GetFftOptions& options) const {
         if (runtime_ == nullptr) {
             throw std::runtime_error("osbtk: Audio.getFft needs a runtime");
@@ -1765,12 +1784,12 @@ class Diagnostics {
 public:
     explicit Diagnostics(const Library& library) : impl_(library) {}
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osb` storyboard
     Json diagnose_osb(const TextOptions& options) const {
         return impl_.diagnose_osb(options.text);
     }
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osu` beatmap
     Json diagnose_osu(const TextOptions& options) const {
         return impl_.diagnose_osu(options.text);
     }
@@ -1784,7 +1803,7 @@ class Optimize {
 public:
     explicit Optimize(const Library& library) : impl_(library) {}
 
-    /// An `.osb` optimization request.
+    /// The optimized `.osb` text and stats
     Json optimize_osb(const OptimizeOptions& options) const {
         std::string optimize = "{\"deduplicate\":" + std::string(options.deduplicate ? "true" : "false");
         if (options.remove_redundant) optimize += ",\"removeRedundant\":true";
@@ -1798,12 +1817,12 @@ public:
         return impl_.optimize_osb_with_options(options.text, optimize);
     }
 
-    /// An `.osu` optimization request.
+    /// The optimized `.osu` text and stats
     Json optimize_osu(const OptimizeOsuOptions& options) const {
         return impl_.optimize_osu(options.text);
     }
 
-    /// A live-model optimization/export request.
+    /// The optimized `.osb` text and stats
     Json optimize_storyboard(const OptimizeStoryboardOptions& options) const {
         return impl_.optimize_storyboard(options.storyboard_json, options.options_json);
     }
@@ -1817,12 +1836,12 @@ class Image {
 public:
     explicit Image(const Library& library) : impl_(library) {}
 
-    /// A request carrying a single file path.
+    /// The image's metadata
     Json info(const PathOptions& options) const {
         return impl_.info(options.path);
     }
 
-    /// An image processing request: read `path`, apply `options`, write `output`.
+    /// The processed image's metadata
     Json process(const ImageProcessOptions& options) const {
         return impl_.process(options.path, options.output, json(options.options));
     }
@@ -1836,12 +1855,12 @@ class ImageGen {
 public:
     explicit ImageGen(const Library& library) : impl_(library) {}
 
-    /// A sprite-atlas packing request.
+    /// The packed atlas
     Json pack_atlas(const AtlasOptions& options) const {
         return impl_.pack_atlas(request_json(options));
     }
 
-    /// A shape-rendering request: a canvas, a background and a shape list.
+    /// The rendered image's metadata
     Json render_shapes(const RenderShapesOptions& options) const {
         return impl_.render_shapes(request_json(options));
     }
@@ -1855,27 +1874,27 @@ class Media {
 public:
     explicit Media(const Library& library) : impl_(library) {}
 
-    /// An image-sequence encoding request (frames -> video).
+    /// The encoded video's metadata
     Json encode_video(const EncodeVideoOptions& options) const {
         return impl_.encode_video(request_json(options));
     }
 
-    /// A storyboard-to-video export request.
+    /// The exported video's metadata
     Json export_storyboard(const StoryboardVideoOptions& options) const {
         return impl_.export_storyboard(request_json(options));
     }
 
-    /// An audio-extraction request (media -> audio file).
+    /// Acknowledged
     void extract_audio(const ExtractAudioOptions& options) const {
         impl_.extract_audio(options.input, options.output);
     }
 
-    /// A frame-extraction request (video -> image sequence).
+    /// The extracted frame count
     Json extract_frames(const ExtractFramesOptions& options) const {
         return impl_.extract_frames(request_json(options));
     }
 
-    /// A request carrying a single file path.
+    /// The media metadata
     Json info(const PathOptions& options) const {
         return impl_.info(options.path);
     }
@@ -1889,27 +1908,27 @@ class Scene2d {
 public:
     explicit Scene2d(const Library& library) : library_(&library) {}
 
-    /// A `Scene2d.addChild` request: append a node to a scene's root.
+    /// The updated scene
     Json add_child(const Scene2dAddChildOptions& options) const {
         return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
     }
 
-    /// A `Scene2d.createNode` request: an empty group node.
+    /// A new group node
     Json create_node(const Scene2dCreateNodeOptions& options) const {
         return detail::call(*library_, "Scene2d.createNode", "{\"layer\":" + sdk::detail::quote(sdk::to_string(options.layer)) + ",\"name\":" + sdk::detail::quote(options.name) + "}");
     }
 
-    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// A new sprite node
     Json create_sprite(const Scene2dCreateSpriteOptions& options) const {
         return detail::call(*library_, "Scene2d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + sdk::detail::quote(sdk::to_string(options.origin)) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
-    /// A `Scene2d.generate` request: a plain 2D scene.
+    /// The baked 2D storyboard
     Json generate(const Scene2dGenerateOptions& options) const {
         return detail::call(*library_, "Scene2d.generate", "{\"input\":" + options.input_json + "}");
     }
 
-    /// A `Scene2d.timeRange` request: read a scene's keyframed span.
+    /// The scene's keyframed span
     Json time_range(const Scene2dTimeRangeOptions& options) const {
         return detail::call(*library_, "Scene2d.timeRange", "{\"scene\":" + options.scene_json + "}");
     }
@@ -1923,27 +1942,27 @@ class Scene3d {
 public:
     explicit Scene3d(const Library& library) : library_(&library) {}
 
-    /// A `Scene3d.addChild` request: append a node to a scene's root list.
+    /// The updated scene
     Json add_child(const Scene3dAddChildOptions& options) const {
         return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
     }
 
-    /// A `Node3d.create` request: an empty group node.
+    /// A new 3D node
     Json create_node(const Node3dCreateOptions& options) const {
         return detail::call(*library_, "Scene3d.createNode", "{}");
     }
 
-    /// A `Scene3d.createSprite` request: a sprite node.
+    /// A new 3D sprite node
     Json create_sprite(const Scene3dCreateSpriteOptions& options) const {
         return detail::call(*library_, "Scene3d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + std::to_string(options.origin) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
-    /// A `Scene3d.generate` request: a plain 3D scene.
+    /// Baked command spans
     Json generate(const Scene3dGenerateOptions& options) const {
         return detail::call(*library_, "Scene3d.generate", "{\"input\":" + options.input_json + "}");
     }
 
-    /// A `Scene3d.timeRange` request: read a scene's keyframed span.
+    /// The scene's keyframed span
     Json time_range(const Scene3dTimeRangeOptions& options) const {
         return detail::call(*library_, "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
     }
@@ -1957,19 +1976,19 @@ class Helpers {
 public:
     explicit Helpers(const Library& library) : library_(&library), impl_(library) {}
 
-    /// A motion-graphics helper call: a helper `name` plus its input.
+    /// The shared motion-graphics helper's result
     Json call(const HelperOptions& options) const {
         return impl_.call(options.name, options.input_json);
     }
 
-    /// A motion-graphics helper call: a helper `name` plus its input.
+    /// The helper's result (a command list or scalar)
     Json commands(const HelperOptions& options) const {
         return detail::call(*library_, "Helpers.commands",
             "{\"name\":" + sdk::detail::quote(options.name) +
             ",\"input\":" + options.input_json + "}");
     }
 
-    /// A motion-graphics helper call: a helper `name` plus its input.
+    /// The helper's result (a keyframe channel or vectors)
     Json keyframes(const HelperOptions& options) const {
         return detail::call(*library_, "Helpers.keyframes",
             "{\"name\":" + sdk::detail::quote(options.name) +
@@ -1986,47 +2005,47 @@ class Generator {
 public:
     explicit Generator(sdk::Runtime& runtime) : runtime_(&runtime) {}
 
-    /// Calls the Generator.beatmap bridge operation.
+    /// The loaded beatmap, or null
     sdk::Beatmap beatmap() {
         return sdk::parse_beatmap_json(runtime_->exec("Generator.beatmap", "{}"));
     }
 
-    /// A time query.
+    /// The active control point, or null
     Json control_point_at(const TimeOptions& options) {
         return runtime_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// The sprite count after import
     int import_osb(const TextOptions& options) {
         return static_cast<int>(runtime_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
     }
 
-    /// Resolve (or create) a layer by name.
+    /// The layer handle
     int layer_handle(const LayerHandleOptions& options) {
         return static_cast<int>(runtime_->exec("Generator.layerHandle", "{\"name\":" + sdk::detail::quote(options.name) + "}").at("layer").number());
     }
 
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// A summary of the loaded beatmap
     Json load_beatmap(const TextOptions& options) {
         return runtime_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
     }
 
-    /// A deterministic random request.
+    /// A deterministic random value
     double random(const RandomOptions& options) {
         return runtime_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
     }
 
-    /// Calls the Generator.spriteCount bridge operation.
+    /// The storyboard sprite count
     int sprite_count() {
         return static_cast<int>(runtime_->exec("Generator.spriteCount", "{}").at("spriteCount").number());
     }
 
-    /// Calls the Generator.storyboard bridge operation.
+    /// The built storyboard model
     Json storyboard() {
         return runtime_->exec("Generator.storyboard", "{}");
     }
 
-    /// A time query.
+    /// The active red timing point
     Json timing_point_at(const TimeOptions& options) {
         return runtime_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
@@ -2044,7 +2063,7 @@ public:
     int layer() const { return layer_; }
     int sprite() const { return sprite_; }
 
-    /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+    /// Acknowledged
     void command(const CommandOptions& options) {
         std::string body = "{\"kind\":" + sdk::detail::quote(options.kind)
             + ",\"layer\":" + std::to_string(layer_)
@@ -2059,27 +2078,27 @@ public:
         runtime_->exec("Sprite.command", body);
     }
 
-    /// A sprite handle pair.
+    /// Acknowledged
     void end_group() {
         runtime_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
-    /// A sprite handle pair.
+    /// The sprite's initial state
     Json info() {
         return runtime_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
-    /// Start a loop group.
+    /// Acknowledged
     void start_loop_group(const StartLoopGroupOptions& options) {
         runtime_->exec("Sprite.startLoopGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"count\":" + sdk::detail::number(options.count) + "}");
     }
 
-    /// Start a trigger group.
+    /// Acknowledged
     void start_trigger_group(const StartTriggerGroupOptions& options) {
         runtime_->exec("Sprite.startTriggerGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"name\":" + sdk::detail::quote(options.name) + ",\"startTime\":" + sdk::detail::number(options.start_time) + ",\"endTime\":" + sdk::detail::number(options.end_time) + ",\"group\":" + std::to_string(options.group) + "}");
     }
 
-    /// A sprite handle pair plus a sample time.
+    /// The sampled sprite state
     sdk::SpriteState state_at(const SpriteTimeOptions& options) {
         return sdk::parse_state(runtime_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
     }
@@ -2095,22 +2114,22 @@ class Layer {
 public:
     Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}
 
-    /// Record a depth index on a segment.
+    /// Acknowledged
     void add_index(const SegmentAddIndexOptions& options) {
         runtime_->exec("Layer.addIndex", "{\"layer\":" + std::to_string(handle_) + ",\"index\":" + sdk::detail::number(options.index) + "}");
     }
 
-    /// Move a segment to another osu! layer (`ChangePosition`).
+    /// Acknowledged
     void change_position(const SegmentChangePositionOptions& options) {
         runtime_->exec("Layer.changePosition", "{\"layer\":" + std::to_string(handle_) + ",\"osbLayer\":" + sdk::detail::quote(sdk::to_string(options.osb_layer)) + "}");
     }
 
-    /// A segment handle request.
+    /// The number of sprites removed
     int clean() {
         return static_cast<int>(runtime_->exec("Layer.clean", "{\"layer\":" + std::to_string(handle_) + "}").at("removed").number());
     }
 
-    /// Create an animation sprite.
+    /// The new animation handle
     Json create_animation(const CreateAnimationOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
@@ -2126,7 +2145,7 @@ public:
                       static_cast<int>(handle.at("sprite").number()));
     }
 
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     Json create_sample(const CreateSampleOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
@@ -2137,14 +2156,14 @@ public:
         runtime_->exec("Layer.createSample", body);
     }
 
-    /// A segment handle request.
+    /// The new segment handle
     Layer create_segment() {
         sdk::Json handle = runtime_->exec("Layer.createSegment",
             "{\"layer\":" + std::to_string(handle_) + "}");
         return Layer(*runtime_, static_cast<int>(handle.at("layer").number()));
     }
 
-    /// Create a sprite.
+    /// The new sprite handle
     Sprite create_sprite(const CreateSpriteOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
@@ -2157,32 +2176,32 @@ public:
                       static_cast<int>(handle.at("sprite").number()));
     }
 
-    /// A segment handle request.
+    /// The remaining top-level layer count
     int discard() {
         return static_cast<int>(runtime_->exec("Layer.discard", "{\"layer\":" + std::to_string(handle_) + "}").at("layerCount").number());
     }
 
-    /// A sprite handle pair.
+    /// Whether the sprite was discarded
     bool discard_sprite(int sprite) {
         return runtime_->exec("Layer.discardSprite", "{\"layer\":" + std::to_string(handle_) + ",\"sprite\":" + std::to_string(sprite) + "}").at("value").boolean();
     }
 
-    /// A segment handle request.
+    /// The segment's indexes and bounds
     Json indexes() {
         return runtime_->exec("Layer.indexes", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
-    /// A segment handle request.
+    /// Acknowledged
     void move_to_bottom() {
         runtime_->exec("Layer.moveToBottom", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
-    /// A segment handle request.
+    /// Acknowledged
     void move_to_top() {
         runtime_->exec("Layer.moveToTop", "{\"layer\":" + std::to_string(handle_) + "}");
     }
 
-    /// Set a segment's reverse-depth flag.
+    /// Acknowledged
     void reverse_depth(const SegmentReverseDepthOptions& options) {
         runtime_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
     }

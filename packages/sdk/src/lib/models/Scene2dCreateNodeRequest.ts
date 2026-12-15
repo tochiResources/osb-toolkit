@@ -46,10 +46,16 @@ export function instanceOfScene2dCreateNodeRequest(value: object): value is Scen
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene2dCreateNodeRequest`.
+ */
 export function Scene2dCreateNodeRequestFromJSON(json: any): Scene2dCreateNodeRequest {
     return Scene2dCreateNodeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene2dCreateNodeRequest`, optionally ignoring discriminators.
+ */
 export function Scene2dCreateNodeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dCreateNodeRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Scene2dCreateNodeRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
+/**
+ * Encodes `Scene2dCreateNodeRequest` as JSON-compatible data.
+ */
 export function Scene2dCreateNodeRequestToJSON(json: any): Scene2dCreateNodeRequest {
     return Scene2dCreateNodeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene2dCreateNodeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene2dCreateNodeRequestToJSONTyped(value?: Scene2dCreateNodeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

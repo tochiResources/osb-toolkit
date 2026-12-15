@@ -22,7 +22,7 @@ func IsSubdivision(value any) bool {
 	return ok
 }
 
-// Sprite: A `Subdivision.sprite` request.
+// Sprite: The subdivision cells
 //
 // ctx: The request context.
 // options: A `Subdivision.sprite` request.

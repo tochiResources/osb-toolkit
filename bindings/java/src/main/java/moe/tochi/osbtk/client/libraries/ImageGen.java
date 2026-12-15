@@ -27,7 +27,7 @@ public final class ImageGen {
     }
 
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -40,7 +40,7 @@ public final class ImageGen {
     }
 
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -54,7 +54,7 @@ public final class ImageGen {
     }
 
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param options A sprite-atlas packing request.
      *
@@ -69,7 +69,7 @@ public final class ImageGen {
     }
 
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
@@ -83,13 +83,13 @@ public final class ImageGen {
     }
 
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The background colour (default transparent).
+     * @param background The `background` value.
      *
      * @return The rendered image's metadata
      */
@@ -98,13 +98,13 @@ public final class ImageGen {
     }
 
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The background colour (default transparent).
+     * @param background The `background` value.
      * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
      *
      * @return The rendered image's metadata
@@ -114,7 +114,7 @@ public final class ImageGen {
     }
 
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param options A shape-rendering request: a canvas, a background and a shape list.
      *

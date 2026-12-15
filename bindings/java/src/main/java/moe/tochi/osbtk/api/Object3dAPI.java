@@ -148,7 +148,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D node
      * 
      * @param node3dAddChildRequest  (required)
      * @return Node3dInput
@@ -166,7 +166,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D node
      * 
      * @param node3dAddChildRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -185,7 +185,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated 3D node (asynchronously)
      * 
      * @param node3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -275,7 +275,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseBytesRequest  (required)
      * @return Node3dInput
@@ -293,7 +293,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseBytesRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -312,7 +312,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The parsed mesh node (asynchronously)
      * 
      * @param parseBytesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -402,7 +402,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseObjRequest  (required)
      * @return Node3dInput
@@ -420,7 +420,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseObjRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -439,7 +439,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The parsed mesh node (asynchronously)
      * 
      * @param parseObjRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -529,7 +529,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseBytesRequest  (required)
      * @return Node3dInput
@@ -547,7 +547,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The parsed mesh node
      * 
      * @param parseBytesRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -566,7 +566,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The parsed mesh node (asynchronously)
      * 
      * @param parseBytesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -656,7 +656,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D object state
      * 
      * @param object3dRotationFlipRequest  (required)
      * @return Object3dState
@@ -674,7 +674,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The updated 3D object state
      * 
      * @param object3dRotationFlipRequest  (required)
      * @return ApiResponse&lt;Object3dState&gt;
@@ -693,7 +693,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated 3D object state (asynchronously)
      * 
      * @param object3dRotationFlipRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -783,7 +783,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The sampled 3D object state
      * 
      * @param object3dStateRequest  (required)
      * @return Object3dState
@@ -801,7 +801,7 @@ public class Object3dAPI {
     }
 
     /**
-     * 
+     * The sampled 3D object state
      * 
      * @param object3dStateRequest  (required)
      * @return ApiResponse&lt;Object3dState&gt;
@@ -820,7 +820,7 @@ public class Object3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sampled 3D object state (asynchronously)
      * 
      * @param object3dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

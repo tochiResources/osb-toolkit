@@ -51,10 +51,16 @@ export function instanceOfSubdivisionResult(value: object): value is Subdivision
     return true;
 }
 
+/**
+ * Decodes JSON data into `SubdivisionResult`.
+ */
 export function SubdivisionResultFromJSON(json: any): SubdivisionResult {
     return SubdivisionResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SubdivisionResult`, optionally ignoring discriminators.
+ */
 export function SubdivisionResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubdivisionResult {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function SubdivisionResultFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `SubdivisionResult` as JSON-compatible data.
+ */
 export function SubdivisionResultToJSON(json: any): SubdivisionResult {
     return SubdivisionResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SubdivisionResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SubdivisionResultToJSONTyped(value?: SubdivisionResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

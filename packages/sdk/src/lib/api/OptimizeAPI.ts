@@ -124,6 +124,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported `.osb` text
      */
     protected async _exportOsbRaw(requestParameters: ApiOptimizeAPIExportOsbOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._exportOsbRequestOpts(requestParameters);
@@ -133,6 +134,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported `.osb` text
      */
     async exportOsb(exportOsbRequest: ExportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._exportOsbRaw({ exportOsbRequest: exportOsbRequest }, initOverrides);
@@ -169,6 +171,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported `.osb` text
      */
     protected async _exportStoryboardRaw(requestParameters: ApiOptimizeAPIExportStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
@@ -178,6 +181,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported `.osb` text
      */
     async exportStoryboard(exportStoryboardRequest: ExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._exportStoryboardRaw({ exportStoryboardRequest: exportStoryboardRequest }, initOverrides);
@@ -214,6 +218,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osb` text and stats
      */
     protected async _optimizeOsbRaw(requestParameters: ApiOptimizeAPIOptimizeOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
         const requestOptions = await this._optimizeOsbRequestOpts(requestParameters);
@@ -223,6 +228,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osb` text and stats
      */
     async optimizeOsb(optimizeRequest: OptimizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeOsbRaw({ optimizeRequest: optimizeRequest }, initOverrides);
@@ -259,6 +265,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osu` text and stats
      */
     protected async _optimizeOsuRaw(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeOsuResult>> {
         const requestOptions = await this._optimizeOsuRequestOpts(requestParameters);
@@ -268,6 +275,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osu` text and stats
      */
     async optimizeOsu(optimizeOsuRequest: OptimizeOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeOsuResult> {
         const response = await this._optimizeOsuRaw({ optimizeOsuRequest: optimizeOsuRequest }, initOverrides);
@@ -304,6 +312,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osb` text and stats
      */
     protected async _optimizeStoryboardRaw(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
         const requestOptions = await this._optimizeStoryboardRequestOpts(requestParameters);
@@ -313,6 +322,7 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The optimized `.osb` text and stats
      */
     async optimizeStoryboard(optimizeStoryboardRequest: OptimizeStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeStoryboardRaw({ optimizeStoryboardRequest: optimizeStoryboardRequest }, initOverrides);

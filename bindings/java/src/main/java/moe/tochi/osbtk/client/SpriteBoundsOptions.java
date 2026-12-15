@@ -9,11 +9,11 @@ import java.util.List;
  */
 public final class SpriteBoundsOptions {
     /**
-     * A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * The `bounds` value.
      */
     public final Box2 bounds;
     /**
-     * An additional origin offset in texture pixels.
+     * The `originOffset` value.
      */
     public final Vector2 originOffset;
     /**

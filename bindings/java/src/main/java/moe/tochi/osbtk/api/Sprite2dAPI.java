@@ -143,7 +143,7 @@ public class Sprite2dAPI {
     }
 
     /**
-     * 
+     * A new 2D sprite node
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @return Node2dInput
@@ -161,7 +161,7 @@ public class Sprite2dAPI {
     }
 
     /**
-     * 
+     * A new 2D sprite node
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -180,7 +180,7 @@ public class Sprite2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D sprite node (asynchronously)
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

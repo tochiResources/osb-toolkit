@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The laid-out glyphs
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         TextLayoutResult Layout(TextLayoutRequest textLayoutRequest);
 
         /// <summary>
-        /// 
+        /// The laid-out glyphs
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textLayoutRequest"></param>
         /// <returns>ApiResponse of TextLayoutResult</returns>
         /// <summary>
-        /// 
+        /// A text node ready for a scene
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput Plane(TextLayoutRequest textLayoutRequest);
 
         /// <summary>
-        /// 
+        /// A text node ready for a scene
         /// </summary>
         /// <remarks>
         /// 
@@ -73,7 +73,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The laid-out glyphs
         /// </summary>
         /// <remarks>
         /// 
@@ -85,7 +85,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TextLayoutResult> LayoutAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The laid-out glyphs
         /// </summary>
         /// <remarks>
         /// 
@@ -95,7 +95,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TextLayoutResult)</returns>
         /// <summary>
-        /// 
+        /// A text node ready for a scene
         /// </summary>
         /// <remarks>
         /// 
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A text node ready for a scene
         /// </summary>
         /// <remarks>
         /// 
@@ -330,7 +330,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The laid-out glyphs 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -342,7 +342,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The laid-out glyphs 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -386,7 +386,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The laid-out glyphs 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -399,7 +399,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The laid-out glyphs 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -447,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A text node ready for a scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -459,7 +459,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A text node ready for a scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -503,7 +503,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A text node ready for a scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -516,7 +516,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A text node ready for a scene 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>

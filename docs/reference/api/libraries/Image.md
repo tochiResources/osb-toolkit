@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `info`
 
+The image's metadata
+
 ```ts
 info(path: string): ImageInfo
 info(options: PathOptions): ImageInfo
@@ -22,6 +24,8 @@ A request carrying a single file path.
 | `path` | `string` | yes | The input file path. |
 
 ### `process`
+
+The processed image's metadata
 
 ```ts
 process(options: ImageOptions, output: string, path: string): ImageInfo

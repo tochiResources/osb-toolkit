@@ -10,7 +10,7 @@ import java.util.List;
  */
 public final class OriginHelperOptions {
     /**
-     * The anchor offset (2D or 3D) in texture pixels.
+     * The `anchor` value.
      */
     public final Vector3 anchor;
     /**
@@ -18,15 +18,15 @@ public final class OriginHelperOptions {
      */
     public final Double height;
     /**
-     * The anchor origin enum.
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**
-     * The resolved origin vector for inScreenBounds.
+     * The `originOffset` value.
      */
     public final Vector2 originOffset;
     /**
-     * The sprite centre for inScreenBounds.
+     * The `position` value.
      */
     public final Vector2 position;
     /**
@@ -34,7 +34,7 @@ public final class OriginHelperOptions {
      */
     public final Double rotation;
     /**
-     * The sprite size for inScreenBounds.
+     * The `size` value.
      */
     public final Vector2 size;
     /**

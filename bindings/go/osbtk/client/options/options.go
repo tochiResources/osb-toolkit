@@ -78,7 +78,7 @@ type Camera2dStateOptions struct {
 
 // A `Camera3d.create` request.
 type Camera3dCreateOptions struct {
-	// The camera projection (default perspective).
+	// The `kind` value.
 	Kind *osbtk.Camera3dKind
 }
 
@@ -124,7 +124,7 @@ type ColorOptions struct {
 	Amount *float64
 	// A color keyframe channel.
 	Channel interface{}
-	// The input color.
+	// The `color` value.
 	Color *osbtk.Color4
 	// The component index for setComponent.
 	Component *int32
@@ -144,7 +144,7 @@ type ColorOptions struct {
 	Min interface{}
 	// The named color operation for `apply`/`applyChannel`.
 	Op *string
-	// The second color for mixing.
+	// The `other` value.
 	Other *osbtk.Color4
 	// Whether gradients repeat.
 	Repeat *bool
@@ -178,13 +178,13 @@ type CommandHelperOptions struct {
 	Count *int32
 	// The shift delta.
 	Delta *float64
-	// The easing function.
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// The range end time.
 	End *float64
 	// The scaling factor.
 	Factor *float64
-	// A command kind filter or target.
+	// The `kind` value.
 	Kind *osbtk.StoryboardCommandKind
 	// The randomization maximum.
 	Max *float64
@@ -233,19 +233,19 @@ type CommandOptions struct {
 	End map[string]interface{}
 	// The command end time in milliseconds.
 	EndTime float64
-	// A typed end value (preferred over the legacy raw `end` field).
+	// The `endValue` value.
 	EndValue *osbtk.CommandValue
 	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
 	// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
 	// `flipV`, `additive`).
 	Kind string
-	// The parameter kind for a `parameter` command.
+	// The `parameter` value.
 	Parameter *osbtk.ParameterType
 	// The start value (scalar, point or color).
 	Start map[string]interface{}
 	// The command start time in milliseconds.
 	StartTime float64
-	// A typed start value (preferred over the legacy raw `start` field).
+	// The `startValue` value.
 	StartValue *osbtk.CommandValue
 }
 
@@ -293,7 +293,7 @@ type CreateSpriteOptions struct {
 	Origin osbtk.OsbOrigin
 	// The texture path (relative to the mapset).
 	Path string
-	// The initial position; omitted means the sprite's default.
+	// The `position` value.
 	Position *osbtk.Vector2
 }
 
@@ -365,23 +365,23 @@ type DifficultyRangeOptions struct {
 
 // An easing helper's typed input.
 type EasingHelperOptions struct {
-	// The first easing for blendEasing.
+	// The `a` value.
 	A *osbtk.Easing
 	// The amplification amount.
 	Amount *float64
-	// The second easing for blendEasing.
+	// The `b` value.
 	B *osbtk.Easing
 	// The repeat/sample count.
 	Count *int32
-	// The primary easing function.
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// The remap range start.
 	From *float64
 	// The stagger index.
 	Index *int32
-	// The inner easing for composeEasing.
+	// The `inner` value.
 	Inner *osbtk.Easing
-	// The outer easing for composeEasing.
+	// The `outer` value.
 	Outer *osbtk.Easing
 	// The piecewise remap segments.
 	Segments []osbtk.EasingSegmentInput
@@ -405,7 +405,7 @@ type EasingHelperOptions struct {
 type EasingValueOptions struct {
 	// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
 	CubicBezier []float64
-	// A named easing (used when `cubicBezier` is absent).
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// The normalized time in `0.0..=1.0`.
 	T float64
@@ -441,7 +441,7 @@ type EncodeVideoOptions struct {
 
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
-	// Optional writer/export settings.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 	// The `.osb` storyboard text to re-export.
 	Text string
@@ -455,7 +455,7 @@ type ExportOsuOptions struct {
 
 // A direct `.osb` export request from a storyboard model.
 type ExportStoryboardOptions struct {
-	// Optional writer/export settings.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 	// The storyboard model to export.
 	Storyboard osbtk.Storyboard
@@ -503,7 +503,7 @@ type FftFrequencyOptions struct {
 type FftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
-	// The easing applied across the bins.
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
@@ -535,7 +535,7 @@ type FitOptions struct {
 type GeneratorCameraCreateOptions struct {
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The 3D projection kind (ignored for 2D cameras).
+	// The `kind` value.
 	Kind *osbtk.Camera3dKind
 }
 
@@ -561,7 +561,7 @@ type GeneratorContextOptions struct {
 type GeneratorNodeCreateOptions struct {
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The osu! layer.
+	// The `layer` value.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -579,7 +579,7 @@ type GeneratorSpriteCreateOptions struct {
 	Additive *bool
 	// The scene dimension.
 	Dimension osbtk.SceneKind
-	// The 2D anchor origin (used for `scene2d`).
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
 	// The 3D anchor origin id (used for `scene3d`).
 	Origin3d *int32
@@ -591,7 +591,7 @@ type GeneratorSpriteCreateOptions struct {
 type GetFftOptions struct {
 	// A normalization cut-off fraction in `0..=1`.
 	Cutoff *float64
-	// The easing applied across the bins.
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// Number of raw FFT floating-point values (default 1024).
 	FloatingPointValues *int32
@@ -679,7 +679,7 @@ type KeyframeOptions struct {
 	DeltaChannel interface{}
 	// The pulse duration.
 	Duration *float64
-	// The easing function.
+	// The `easing` value.
 	Easing *osbtk.Easing
 	// The range end time.
 	End *float64
@@ -689,7 +689,7 @@ type KeyframeOptions struct {
 	Frequency *float64
 	// The stagger index.
 	Index *int32
-	// The command kind for command-based transforms.
+	// The `kind` value.
 	Kind *osbtk.StoryboardCommandKind
 	// The maximum randomization value (number or vec3 array depending on op).
 	Max interface{}
@@ -737,7 +737,7 @@ type LayerHandleOptions struct {
 type Line2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The line anchor origin.
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
 	// The line texture path.
 	TexturePath string
@@ -819,7 +819,7 @@ type Mesh2dCreateOptions struct {
 	BitmapSize []float64
 	// A label for debugging.
 	Name *string
-	// The texture anchor origin.
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
 	// The default texture path.
 	TexturePath *string
@@ -841,7 +841,7 @@ type Node2dAddChildOptions struct {
 
 // A `Node2d.create` request.
 type Node2dCreateOptions struct {
-	// The osu! layer this node writes to.
+	// The `layer` value.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -863,7 +863,7 @@ type Node3dAddChildOptions struct {
 
 // A `Node3d.create` request: an empty group node.
 type Node3dCreateOptions struct {
-	// The osu! layer this node writes to.
+	// The `layer` value.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -907,7 +907,7 @@ type OptimizeOsuOptions struct {
 
 // An `.osb` optimization request.
 type OptimizeOptions struct {
-	// Optional writer/export settings for the optimized `.osb` text.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
@@ -917,7 +917,7 @@ type OptimizeOptions struct {
 
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
-	// Optional writer/export settings for the optimized `.osb` text.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 	// The optimization options.
 	Options osbtk.OptimizeOptionsInput
@@ -935,19 +935,19 @@ type OrientationResolveOptions struct {
 
 // An origin helper's typed input.
 type OriginHelperOptions struct {
-	// The anchor offset (2D or 3D) in texture pixels.
+	// The `anchor` value.
 	Anchor *osbtk.Vector3
 	// The image height.
 	Height *float64
-	// The anchor origin enum.
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
-	// The resolved origin vector for inScreenBounds.
+	// The `originOffset` value.
 	OriginOffset *osbtk.Vector2
-	// The sprite centre for inScreenBounds.
+	// The `position` value.
 	Position *osbtk.Vector2
 	// The rotation in radians for inScreenBounds.
 	Rotation *float64
-	// The sprite size for inScreenBounds.
+	// The `size` value.
 	Size *osbtk.Vector2
 	// The image width.
 	Width *float64
@@ -1015,7 +1015,7 @@ type RandomSeedOptions struct {
 
 // A shape-rendering request: a canvas, a background and a shape list.
 type RenderShapesOptions struct {
-	// The background colour (default transparent).
+	// The `background` value.
 	Background *osbtk.RgbaColor
 	// The canvas height in pixels.
 	Height int32
@@ -1037,7 +1037,7 @@ type SampleExcludeOptions struct {
 
 // Write one sample to its `.osb` text line with writer settings.
 type SampleWriteOsbOptions struct {
-	// Optional writer/export settings.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 }
 
@@ -1051,7 +1051,7 @@ type Scene2dAddChildOptions struct {
 
 // A `Scene2d.createNode` request: an empty group node.
 type Scene2dCreateNodeOptions struct {
-	// The osu! layer this node writes to.
+	// The `layer` value.
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
@@ -1159,9 +1159,9 @@ type Sprite3dCreateOptions struct {
 
 // An instance screen-bounds query.
 type SpriteBoundsOptions struct {
-	// A custom storyboard bounds rectangle (defaults to the widescreen area).
+	// The `bounds` value.
 	Bounds *osbtk.Box2
-	// An additional origin offset in texture pixels.
+	// The `originOffset` value.
 	OriginOffset *osbtk.Vector2
 	// The sprite's bitmap size in pixels.
 	Size osbtk.Vector2
@@ -1217,7 +1217,7 @@ type SpriteGenerateOptions struct {
 type SpriteInitialStateOptions struct {
 	// The new initial additive flag.
 	Additive *bool
-	// The new initial color.
+	// The `color` value.
 	Color *osbtk.Color4
 	// The new command split threshold.
 	CommandSplitThreshold *float64
@@ -1231,13 +1231,13 @@ type SpriteInitialStateOptions struct {
 	Name *string
 	// The new initial opacity in `0..=1`.
 	Opacity *float64
-	// The new anchor origin.
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
-	// The new initial position.
+	// The `position` value.
 	Position *osbtk.Vector2
 	// The new initial rotation in radians.
 	Rotation *float64
-	// The new initial scale.
+	// The `scale` value.
 	Scale *osbtk.Vector2
 	// The new texture path.
 	TexturePath *string
@@ -1257,7 +1257,7 @@ type SpriteTimeOptions struct {
 
 // Write one sprite to its `.osb` text form with writer settings.
 type SpriteWriteOsbOptions struct {
-	// Optional writer/export settings.
+	// The `export` value.
 	Export *osbtk.ExportSettingsInput
 }
 
@@ -1409,7 +1409,7 @@ type TimingTickSpanOptions struct {
 type Triangle2dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
-	// The triangle anchor origin.
+	// The `origin` value.
 	Origin *osbtk.OsbOrigin
 	// The triangle texture path.
 	TexturePath string

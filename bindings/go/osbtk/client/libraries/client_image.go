@@ -22,7 +22,7 @@ func IsImage(value any) bool {
 	return ok
 }
 
-// Info: A request carrying a single file path.
+// Info: The image's metadata
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -33,7 +33,7 @@ func (c *Image) Info(ctx context.Context, options clean.PathOptions) (*osbtk.Ima
 	return c.api.Info(ctx).PathRequest(*body).Execute()
 }
 
-// Process: An image processing request: read `path`, apply `options`, write `output`.
+// Process: The processed image's metadata
 //
 // ctx: The request context.
 // options: An image processing request: read `path`, apply `options`, write `output`.

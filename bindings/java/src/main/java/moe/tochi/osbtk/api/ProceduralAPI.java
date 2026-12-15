@@ -143,7 +143,7 @@ public class ProceduralAPI {
     }
 
     /**
-     * 
+     * The generated sprite manifest
      * 
      * @param spriteGenerateRequest  (required)
      * @return SpriteManifestResult
@@ -161,7 +161,7 @@ public class ProceduralAPI {
     }
 
     /**
-     * 
+     * The generated sprite manifest
      * 
      * @param spriteGenerateRequest  (required)
      * @return ApiResponse&lt;SpriteManifestResult&gt;
@@ -180,7 +180,7 @@ public class ProceduralAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The generated sprite manifest (asynchronously)
      * 
      * @param spriteGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

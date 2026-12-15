@@ -54,7 +54,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """align_commands
+        """The Command.alignCommands helper result
 
 
         :param command_helper_request: (required)
@@ -120,7 +120,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """align_commands
+        """The Command.alignCommands helper result
 
 
         :param command_helper_request: (required)
@@ -186,7 +186,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """align_commands
+        """The Command.alignCommands helper result
 
 
         :param command_helper_request: (required)
@@ -324,7 +324,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """apply_bezier
+        """The Command.applyBezier helper result
 
 
         :param command_helper_request: (required)
@@ -390,7 +390,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """apply_bezier
+        """The Command.applyBezier helper result
 
 
         :param command_helper_request: (required)
@@ -456,7 +456,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """apply_bezier
+        """The Command.applyBezier helper result
 
 
         :param command_helper_request: (required)
@@ -594,7 +594,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """apply_easing
+        """The Command.applyEasing helper result
 
 
         :param command_helper_request: (required)
@@ -660,7 +660,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """apply_easing
+        """The Command.applyEasing helper result
 
 
         :param command_helper_request: (required)
@@ -726,7 +726,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """apply_easing
+        """The Command.applyEasing helper result
 
 
         :param command_helper_request: (required)
@@ -864,7 +864,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The command helper result
 
 
         :param helper_request: (required)
@@ -930,7 +930,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The command helper result
 
 
         :param helper_request: (required)
@@ -996,7 +996,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The command helper result
 
 
         :param helper_request: (required)
@@ -1134,7 +1134,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """duplicate_commands
+        """The Command.duplicateCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1200,7 +1200,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """duplicate_commands
+        """The Command.duplicateCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1266,7 +1266,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """duplicate_commands
+        """The Command.duplicateCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1404,7 +1404,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """filter_commands
+        """The Command.filterCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1470,7 +1470,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """filter_commands
+        """The Command.filterCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1536,7 +1536,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """filter_commands
+        """The Command.filterCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1674,7 +1674,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """flatten_commands
+        """The Command.flattenCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1740,7 +1740,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """flatten_commands
+        """The Command.flattenCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1806,7 +1806,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """flatten_commands
+        """The Command.flattenCommands helper result
 
 
         :param command_helper_request: (required)
@@ -1944,7 +1944,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """map_commands
+        """The Command.mapCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2010,7 +2010,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """map_commands
+        """The Command.mapCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2076,7 +2076,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """map_commands
+        """The Command.mapCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2214,7 +2214,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """merge_commands
+        """The Command.mergeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2280,7 +2280,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """merge_commands
+        """The Command.mergeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2346,7 +2346,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """merge_commands
+        """The Command.mergeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2484,7 +2484,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """quantize_commands
+        """The Command.quantizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2550,7 +2550,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """quantize_commands
+        """The Command.quantizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2616,7 +2616,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """quantize_commands
+        """The Command.quantizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2754,7 +2754,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """randomize_commands
+        """The Command.randomizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2820,7 +2820,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """randomize_commands
+        """The Command.randomizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -2886,7 +2886,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """randomize_commands
+        """The Command.randomizeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3024,7 +3024,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """remove_commands
+        """The Command.removeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3090,7 +3090,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """remove_commands
+        """The Command.removeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3156,7 +3156,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """remove_commands
+        """The Command.removeCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3294,7 +3294,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """reverse_commands
+        """The Command.reverseCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3360,7 +3360,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """reverse_commands
+        """The Command.reverseCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3426,7 +3426,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """reverse_commands
+        """The Command.reverseCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3564,7 +3564,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scale_commands
+        """The Command.scaleCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3630,7 +3630,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scale_commands
+        """The Command.scaleCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3696,7 +3696,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scale_commands
+        """The Command.scaleCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3834,7 +3834,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """select_commands
+        """The Command.selectCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3900,7 +3900,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """select_commands
+        """The Command.selectCommands helper result
 
 
         :param command_helper_request: (required)
@@ -3966,7 +3966,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """select_commands
+        """The Command.selectCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4104,7 +4104,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """set_easing
+        """The Command.setEasing helper result
 
 
         :param command_helper_request: (required)
@@ -4170,7 +4170,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """set_easing
+        """The Command.setEasing helper result
 
 
         :param command_helper_request: (required)
@@ -4236,7 +4236,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """set_easing
+        """The Command.setEasing helper result
 
 
         :param command_helper_request: (required)
@@ -4374,7 +4374,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """shift_commands
+        """The Command.shiftCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4440,7 +4440,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """shift_commands
+        """The Command.shiftCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4506,7 +4506,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """shift_commands
+        """The Command.shiftCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4644,7 +4644,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """split_commands
+        """The Command.splitCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4710,7 +4710,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """split_commands
+        """The Command.splitCommands helper result
 
 
         :param command_helper_request: (required)
@@ -4776,7 +4776,7 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """split_commands
+        """The Command.splitCommands helper result
 
 
         :param command_helper_request: (required)

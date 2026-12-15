@@ -33,10 +33,16 @@ export function instanceOfRandomResult(value: object): value is RandomResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `RandomResult`.
+ */
 export function RandomResultFromJSON(json: any): RandomResult {
     return RandomResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `RandomResult`, optionally ignoring discriminators.
+ */
 export function RandomResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): RandomResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function RandomResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `RandomResult` as JSON-compatible data.
+ */
 export function RandomResultToJSON(json: any): RandomResult {
     return RandomResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `RandomResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function RandomResultToJSONTyped(value?: RandomResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

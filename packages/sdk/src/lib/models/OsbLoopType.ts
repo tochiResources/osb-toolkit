@@ -21,9 +21,15 @@ export const OsbLoopType = {
     LoopOnce: 'LoopOnce',
     LoopForever: 'LoopForever',
 } as const;
+/**
+ * The `OsbLoopType` string enum alias.
+ */
 export type OsbLoopType = typeof OsbLoopType[keyof typeof OsbLoopType];
 
 
+/**
+ * Type guard that checks whether `value` matches `OsbLoopType`.
+ */
 export function instanceOfOsbLoopType(value: any): boolean {
     for (const key in OsbLoopType) {
         if (Object.prototype.hasOwnProperty.call(OsbLoopType, key)) {
@@ -35,18 +41,30 @@ export function instanceOfOsbLoopType(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `OsbLoopType`.
+ */
 export function OsbLoopTypeFromJSON(json: any): OsbLoopType {
     return OsbLoopTypeFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OsbLoopType`, optionally ignoring discriminators.
+ */
 export function OsbLoopTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbLoopType {
     return json as OsbLoopType;
 }
 
+/**
+ * Encodes `OsbLoopType` as JSON-compatible data.
+ */
 export function OsbLoopTypeToJSON(value?: OsbLoopType | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `OsbLoopType` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OsbLoopTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbLoopType {
     return value as OsbLoopType;
 }

@@ -41,10 +41,16 @@ export function instanceOfContourListResult(value: object): value is ContourList
     return true;
 }
 
+/**
+ * Decodes JSON data into `ContourListResult`.
+ */
 export function ContourListResultFromJSON(json: any): ContourListResult {
     return ContourListResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ContourListResult`, optionally ignoring discriminators.
+ */
 export function ContourListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ContourListResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function ContourListResultFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `ContourListResult` as JSON-compatible data.
+ */
 export function ContourListResultToJSON(json: any): ContourListResult {
     return ContourListResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ContourListResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ContourListResultToJSONTyped(value?: ContourListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

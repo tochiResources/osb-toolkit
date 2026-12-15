@@ -22,7 +22,7 @@ class Orientation:
 
     @overload
     def resolve(self, context: ProjectionContextInput, orientation: SpriteOrientationInput) -> ResolvedSpriteOutput:
-        """An `Orientation.resolve` request.
+        """The resolved screen rotation and scale
 
         Args:
             context: The projected sprite context.
@@ -35,7 +35,7 @@ class Orientation:
 
     @overload
     def resolve(self, options: OrientationResolveOptions) -> ResolvedSpriteOutput:
-        """An `Orientation.resolve` request.
+        """The resolved screen rotation and scale
 
         Args:
             options: An `Orientation.resolve` request.
@@ -46,7 +46,7 @@ class Orientation:
         ...
 
     def resolve(self, *args: object, **kwargs: object) -> ResolvedSpriteOutput:
-        """An `Orientation.resolve` request.
+        """The resolved screen rotation and scale
 
         Returns:
             The resolved screen rotation and scale

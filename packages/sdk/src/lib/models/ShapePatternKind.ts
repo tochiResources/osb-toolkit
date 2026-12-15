@@ -23,9 +23,15 @@ export const ShapePatternKind = {
     Dots: 'Dots',
     Stripes: 'Stripes',
 } as const;
+/**
+ * The `ShapePatternKind` string enum alias.
+ */
 export type ShapePatternKind = typeof ShapePatternKind[keyof typeof ShapePatternKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `ShapePatternKind`.
+ */
 export function instanceOfShapePatternKind(value: any): boolean {
     for (const key in ShapePatternKind) {
         if (Object.prototype.hasOwnProperty.call(ShapePatternKind, key)) {
@@ -37,18 +43,30 @@ export function instanceOfShapePatternKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `ShapePatternKind`.
+ */
 export function ShapePatternKindFromJSON(json: any): ShapePatternKind {
     return ShapePatternKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ShapePatternKind`, optionally ignoring discriminators.
+ */
 export function ShapePatternKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ShapePatternKind {
     return json as ShapePatternKind;
 }
 
+/**
+ * Encodes `ShapePatternKind` as JSON-compatible data.
+ */
 export function ShapePatternKindToJSON(value?: ShapePatternKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `ShapePatternKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ShapePatternKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ShapePatternKind {
     return value as ShapePatternKind;
 }

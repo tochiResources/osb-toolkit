@@ -21,9 +21,15 @@ export const UpAxis = {
     Y: 'y',
     Z: 'z',
 } as const;
+/**
+ * The `UpAxis` string enum alias.
+ */
 export type UpAxis = typeof UpAxis[keyof typeof UpAxis];
 
 
+/**
+ * Type guard that checks whether `value` matches `UpAxis`.
+ */
 export function instanceOfUpAxis(value: any): boolean {
     for (const key in UpAxis) {
         if (Object.prototype.hasOwnProperty.call(UpAxis, key)) {
@@ -35,18 +41,30 @@ export function instanceOfUpAxis(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `UpAxis`.
+ */
 export function UpAxisFromJSON(json: any): UpAxis {
     return UpAxisFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `UpAxis`, optionally ignoring discriminators.
+ */
 export function UpAxisFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpAxis {
     return json as UpAxis;
 }
 
+/**
+ * Encodes `UpAxis` as JSON-compatible data.
+ */
 export function UpAxisToJSON(value?: UpAxis | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `UpAxis` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function UpAxisToJSONTyped(value: any, ignoreDiscriminator: boolean): UpAxis {
     return value as UpAxis;
 }

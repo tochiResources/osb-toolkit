@@ -60,10 +60,16 @@ export function instanceOfTransform2dInput(value: object): value is Transform2dI
     return true;
 }
 
+/**
+ * Decodes JSON data into `Transform2dInput`.
+ */
 export function Transform2dInputFromJSON(json: any): Transform2dInput {
     return Transform2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Transform2dInput`, optionally ignoring discriminators.
+ */
 export function Transform2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Transform2dInput {
     if (json == null) {
         return json;
@@ -79,10 +85,16 @@ export function Transform2dInputFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `Transform2dInput` as JSON-compatible data.
+ */
 export function Transform2dInputToJSON(json: any): Transform2dInput {
     return Transform2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Transform2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Transform2dInputToJSONTyped(value?: Transform2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

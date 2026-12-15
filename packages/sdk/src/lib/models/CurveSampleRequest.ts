@@ -50,10 +50,16 @@ export function instanceOfCurveSampleRequest(value: object): value is CurveSampl
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurveSampleRequest`.
+ */
 export function CurveSampleRequestFromJSON(json: any): CurveSampleRequest {
     return CurveSampleRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveSampleRequest`, optionally ignoring discriminators.
+ */
 export function CurveSampleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveSampleRequest {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function CurveSampleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `CurveSampleRequest` as JSON-compatible data.
+ */
 export function CurveSampleRequestToJSON(json: any): CurveSampleRequest {
     return CurveSampleRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurveSampleRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveSampleRequestToJSONTyped(value?: CurveSampleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

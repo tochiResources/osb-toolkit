@@ -66,6 +66,7 @@ export class Triangle3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D triangle node
      */
     protected async _createRaw(requestParameters: ApiTriangle3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class Triangle3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D triangle node
      */
     async create(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);

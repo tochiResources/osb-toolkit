@@ -37,7 +37,7 @@ func (r Object2dAPIAddChildRequest) Execute() (*Node2dInput, *http.Response, err
 }
 
 /*
-AddChild Method for AddChild
+AddChild The updated 2D node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object2dAPIAddChildRequest
@@ -146,7 +146,7 @@ func (r Object2dAPIStateAtRequest) Execute() (*Object2dState, *http.Response, er
 }
 
 /*
-StateAt Method for StateAt
+StateAt The sampled 2D object state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object2dAPIStateAtRequest

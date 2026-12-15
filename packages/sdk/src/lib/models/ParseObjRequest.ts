@@ -45,10 +45,16 @@ export function instanceOfParseObjRequest(value: object): value is ParseObjReque
     return true;
 }
 
+/**
+ * Decodes JSON data into `ParseObjRequest`.
+ */
 export function ParseObjRequestFromJSON(json: any): ParseObjRequest {
     return ParseObjRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParseObjRequest`, optionally ignoring discriminators.
+ */
 export function ParseObjRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParseObjRequest {
     if (json == null) {
         return json;
@@ -60,10 +66,16 @@ export function ParseObjRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `ParseObjRequest` as JSON-compatible data.
+ */
 export function ParseObjRequestToJSON(json: any): ParseObjRequest {
     return ParseObjRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ParseObjRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParseObjRequestToJSONTyped(value?: ParseObjRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -117,6 +117,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sample handle
      */
     protected async _createRaw(requestParameters: ApiSampleAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -126,6 +127,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sample handle
      */
     async create(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
         const response = await this._createRaw({ createSampleRequest: createSampleRequest }, initOverrides);
@@ -162,6 +164,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sample\'s state and identity
      */
     protected async _infoRaw(requestParameters: ApiSampleAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -171,6 +174,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sample\'s state and identity
      */
     async info(sampleHandleRequest: SampleHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleInfo> {
         const response = await this._infoRaw({ sampleHandleRequest: sampleHandleRequest }, initOverrides);
@@ -207,6 +211,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _setExcludeRaw(requestParameters: ApiSampleAPISetExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._setExcludeRequestOpts(requestParameters);
@@ -216,6 +221,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async setExclude(sampleExcludeRequest: SampleExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setExcludeRaw({ sampleExcludeRequest: sampleExcludeRequest }, initOverrides);
@@ -252,6 +258,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sample\'s `.osb` line
      */
     protected async _writeOsbRaw(requestParameters: ApiSampleAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._writeOsbRequestOpts(requestParameters);
@@ -261,6 +268,7 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sample\'s `.osb` line
      */
     async writeOsb(sampleWriteOsbRequest: SampleWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._writeOsbRaw({ sampleWriteOsbRequest: sampleWriteOsbRequest }, initOverrides);

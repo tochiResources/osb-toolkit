@@ -37,7 +37,7 @@ func (r OrientationAPIResolveRequest) Execute() (*ResolvedSpriteOutput, *http.Re
 }
 
 /*
-Resolve Method for Resolve
+Resolve The resolved screen rotation and scale
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OrientationAPIResolveRequest

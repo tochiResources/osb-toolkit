@@ -22,7 +22,7 @@ func IsCommand(value any) bool {
 	return ok
 }
 
-// AlignCommands: A 2D command helper's typed input.
+// AlignCommands: The Command.alignCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -115,7 +115,7 @@ func (c *Command) AlignCommands(ctx context.Context, options clean.CommandHelper
 	return value.Value, resp, nil
 }
 
-// ApplyBezier: A 2D command helper's typed input.
+// ApplyBezier: The Command.applyBezier helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -208,7 +208,7 @@ func (c *Command) ApplyBezier(ctx context.Context, options clean.CommandHelperOp
 	return value.Value, resp, nil
 }
 
-// ApplyEasing: A 2D command helper's typed input.
+// ApplyEasing: The Command.applyEasing helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -301,7 +301,7 @@ func (c *Command) ApplyEasing(ctx context.Context, options clean.CommandHelperOp
 	return value.Value, resp, nil
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The command helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -319,7 +319,7 @@ func (c *Command) Call(ctx context.Context, options clean.HelperOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// DuplicateCommands: A 2D command helper's typed input.
+// DuplicateCommands: The Command.duplicateCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -412,7 +412,7 @@ func (c *Command) DuplicateCommands(ctx context.Context, options clean.CommandHe
 	return value.Value, resp, nil
 }
 
-// FilterCommands: A 2D command helper's typed input.
+// FilterCommands: The Command.filterCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -505,7 +505,7 @@ func (c *Command) FilterCommands(ctx context.Context, options clean.CommandHelpe
 	return value.Value, resp, nil
 }
 
-// FlattenCommands: A 2D command helper's typed input.
+// FlattenCommands: The Command.flattenCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -598,7 +598,7 @@ func (c *Command) FlattenCommands(ctx context.Context, options clean.CommandHelp
 	return value.Value, resp, nil
 }
 
-// MapCommands: A 2D command helper's typed input.
+// MapCommands: The Command.mapCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -691,7 +691,7 @@ func (c *Command) MapCommands(ctx context.Context, options clean.CommandHelperOp
 	return value.Value, resp, nil
 }
 
-// MergeCommands: A 2D command helper's typed input.
+// MergeCommands: The Command.mergeCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -784,7 +784,7 @@ func (c *Command) MergeCommands(ctx context.Context, options clean.CommandHelper
 	return value.Value, resp, nil
 }
 
-// QuantizeCommands: A 2D command helper's typed input.
+// QuantizeCommands: The Command.quantizeCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -877,7 +877,7 @@ func (c *Command) QuantizeCommands(ctx context.Context, options clean.CommandHel
 	return value.Value, resp, nil
 }
 
-// RandomizeCommands: A 2D command helper's typed input.
+// RandomizeCommands: The Command.randomizeCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -970,7 +970,7 @@ func (c *Command) RandomizeCommands(ctx context.Context, options clean.CommandHe
 	return value.Value, resp, nil
 }
 
-// RemoveCommands: A 2D command helper's typed input.
+// RemoveCommands: The Command.removeCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1063,7 +1063,7 @@ func (c *Command) RemoveCommands(ctx context.Context, options clean.CommandHelpe
 	return value.Value, resp, nil
 }
 
-// ReverseCommands: A 2D command helper's typed input.
+// ReverseCommands: The Command.reverseCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1156,7 +1156,7 @@ func (c *Command) ReverseCommands(ctx context.Context, options clean.CommandHelp
 	return value.Value, resp, nil
 }
 
-// ScaleCommands: A 2D command helper's typed input.
+// ScaleCommands: The Command.scaleCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1249,7 +1249,7 @@ func (c *Command) ScaleCommands(ctx context.Context, options clean.CommandHelper
 	return value.Value, resp, nil
 }
 
-// SelectCommands: A 2D command helper's typed input.
+// SelectCommands: The Command.selectCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1342,7 +1342,7 @@ func (c *Command) SelectCommands(ctx context.Context, options clean.CommandHelpe
 	return value.Value, resp, nil
 }
 
-// SetEasing: A 2D command helper's typed input.
+// SetEasing: The Command.setEasing helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1435,7 +1435,7 @@ func (c *Command) SetEasing(ctx context.Context, options clean.CommandHelperOpti
 	return value.Value, resp, nil
 }
 
-// ShiftCommands: A 2D command helper's typed input.
+// ShiftCommands: The Command.shiftCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1528,7 +1528,7 @@ func (c *Command) ShiftCommands(ctx context.Context, options clean.CommandHelper
 	return value.Value, resp, nil
 }
 
-// SplitCommands: A 2D command helper's typed input.
+// SplitCommands: The Command.splitCommands helper result
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.

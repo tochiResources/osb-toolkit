@@ -23,7 +23,7 @@ public final class Loop {
     }
 
     /**
-     * A `Loop.detect` request.
+     * The detected loop period, if any
      *
      * @param maxPeriod Maximum candidate period.
      * @param minPeriod Minimum candidate period.
@@ -37,7 +37,7 @@ public final class Loop {
     }
 
     /**
-     * A `Loop.detect` request.
+     * The detected loop period, if any
      *
      * @param options A `Loop.detect` request.
      *

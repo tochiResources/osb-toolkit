@@ -37,7 +37,7 @@ func (r SpriteAPIClearAllCommandsRequest) Execute() (*BoolResult, *http.Response
 }
 
 /*
-ClearAllCommands Method for ClearAllCommands
+ClearAllCommands Whether any commands were cleared
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIClearAllCommandsRequest
@@ -146,7 +146,7 @@ func (r SpriteAPIClearCommandsRequest) Execute() (*BoolResult, *http.Response, e
 }
 
 /*
-ClearCommands Method for ClearCommands
+ClearCommands Whether any commands were cleared
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIClearCommandsRequest
@@ -255,7 +255,7 @@ func (r SpriteAPICommandRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-Command Method for Command
+Command Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPICommandRequest
@@ -364,7 +364,7 @@ func (r SpriteAPICommandStatsRequest) Execute() (*SpriteCommandStats, *http.Resp
 }
 
 /*
-CommandStats Method for CommandStats
+CommandStats The sprite's command counts, costs, bounds and diagnostics
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPICommandStatsRequest
@@ -473,7 +473,7 @@ func (r SpriteAPICommandsRequest) Execute() (*SpriteCommandsResult, *http.Respon
 }
 
 /*
-Commands Method for Commands
+Commands The sprite's commands, loops and triggers
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPICommandsRequest
@@ -582,7 +582,7 @@ func (r SpriteAPIEndGroupRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-EndGroup Method for EndGroup
+EndGroup Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIEndGroupRequest
@@ -691,7 +691,7 @@ func (r SpriteAPIInScreenBoundsRequest) Execute() (*BoolResult, *http.Response, 
 }
 
 /*
-InScreenBounds Method for InScreenBounds
+InScreenBounds Whether the sprite's sampled bounds intersect the screen
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIInScreenBoundsRequest
@@ -800,7 +800,7 @@ func (r SpriteAPIInfoRequest) Execute() (*SpriteInfo, *http.Response, error) {
 }
 
 /*
-Info Method for Info
+Info The sprite's initial state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIInfoRequest
@@ -909,7 +909,7 @@ func (r SpriteAPIIsActiveRequest) Execute() (*BoolResult, *http.Response, error)
 }
 
 /*
-IsActive Method for IsActive
+IsActive Whether any command is active at the time
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIIsActiveRequest
@@ -1018,7 +1018,7 @@ func (r SpriteAPISetExcludeRequest) Execute() (*OkResult, *http.Response, error)
 }
 
 /*
-SetExclude Method for SetExclude
+SetExclude Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPISetExcludeRequest
@@ -1127,7 +1127,7 @@ func (r SpriteAPISetInitialStateRequest) Execute() (*SpriteInfo, *http.Response,
 }
 
 /*
-SetInitialState Method for SetInitialState
+SetInitialState The updated sprite state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPISetInitialStateRequest
@@ -1236,7 +1236,7 @@ func (r SpriteAPISetNameRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-SetName Method for SetName
+SetName Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPISetNameRequest
@@ -1345,7 +1345,7 @@ func (r SpriteAPIStartLoopGroupRequest) Execute() (*OkResult, *http.Response, er
 }
 
 /*
-StartLoopGroup Method for StartLoopGroup
+StartLoopGroup Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIStartLoopGroupRequest
@@ -1454,7 +1454,7 @@ func (r SpriteAPIStartTriggerGroupRequest) Execute() (*OkResult, *http.Response,
 }
 
 /*
-StartTriggerGroup Method for StartTriggerGroup
+StartTriggerGroup Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIStartTriggerGroupRequest
@@ -1563,7 +1563,7 @@ func (r SpriteAPIStateAtRequest) Execute() (*SpriteState, *http.Response, error)
 }
 
 /*
-StateAt Method for StateAt
+StateAt The sampled sprite state
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIStateAtRequest
@@ -1672,7 +1672,7 @@ func (r SpriteAPITimeRangeRequest) Execute() (*TimeRangeResult, *http.Response, 
 }
 
 /*
-TimeRange Method for TimeRange
+TimeRange The sprite's command time span
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPITimeRangeRequest
@@ -1781,7 +1781,7 @@ func (r SpriteAPIWriteOsbRequest) Execute() (*StringResult, *http.Response, erro
 }
 
 /*
-WriteOsb Method for WriteOsb
+WriteOsb The sprite's `.osb` text
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SpriteAPIWriteOsbRequest

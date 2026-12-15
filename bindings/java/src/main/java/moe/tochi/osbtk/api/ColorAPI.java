@@ -144,7 +144,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.adjustHue helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -162,7 +162,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.adjustHue helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -181,7 +181,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.adjustHue helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.apply helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -289,7 +289,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.apply helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -308,7 +308,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.apply helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -398,7 +398,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.applyChannel helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -416,7 +416,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.applyChannel helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -435,7 +435,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.applyChannel helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -525,7 +525,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The color helper result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -543,7 +543,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The color helper result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -562,7 +562,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The color helper result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -652,7 +652,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.complement helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -670,7 +670,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.complement helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -689,7 +689,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.complement helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -779,7 +779,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.darken helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -797,7 +797,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.darken helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -816,7 +816,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.darken helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -906,7 +906,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.desaturate helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -924,7 +924,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.desaturate helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -943,7 +943,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.desaturate helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1033,7 +1033,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fade helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1051,7 +1051,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fade helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1070,7 +1070,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.fade helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1160,7 +1160,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fadeIn helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1178,7 +1178,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fadeIn helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1197,7 +1197,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.fadeIn helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1287,7 +1287,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fadeOut helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1305,7 +1305,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fadeOut helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1324,7 +1324,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.fadeOut helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1414,7 +1414,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fromSpace helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1432,7 +1432,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.fromSpace helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1451,7 +1451,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.fromSpace helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1541,7 +1541,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.gradient helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1559,7 +1559,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.gradient helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1578,7 +1578,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.gradient helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1668,7 +1668,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.gradientChannel helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1686,7 +1686,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.gradientChannel helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1705,7 +1705,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.gradientChannel helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1795,7 +1795,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.grayscale helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1813,7 +1813,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.grayscale helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1832,7 +1832,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.grayscale helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1922,7 +1922,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.invert helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -1940,7 +1940,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.invert helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1959,7 +1959,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.invert helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2049,7 +2049,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.lighten helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2067,7 +2067,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.lighten helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2086,7 +2086,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.lighten helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2176,7 +2176,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.mix helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2194,7 +2194,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.mix helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2213,7 +2213,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.mix helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2303,7 +2303,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.offset helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2321,7 +2321,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.offset helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2340,7 +2340,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.offset helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2430,7 +2430,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.offsetChannel helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2448,7 +2448,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.offsetChannel helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2467,7 +2467,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.offsetChannel helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2557,7 +2557,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.opacify helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2575,7 +2575,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.opacify helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2594,7 +2594,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.opacify helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2684,7 +2684,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.randomize helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2702,7 +2702,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.randomize helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2721,7 +2721,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.randomize helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2811,7 +2811,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.randomizeChannel helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2829,7 +2829,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.randomizeChannel helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2848,7 +2848,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.randomizeChannel helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2938,7 +2938,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.rotateHue helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -2956,7 +2956,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.rotateHue helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2975,7 +2975,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.rotateHue helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3065,7 +3065,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.saturate helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3083,7 +3083,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.saturate helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3102,7 +3102,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.saturate helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3192,7 +3192,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.scale helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3210,7 +3210,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.scale helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3229,7 +3229,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.scale helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3319,7 +3319,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.scaleChannel helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3337,7 +3337,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.scaleChannel helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3356,7 +3356,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.scaleChannel helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3446,7 +3446,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.setComponent helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3464,7 +3464,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.setComponent helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3483,7 +3483,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.setComponent helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3573,7 +3573,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.shade helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3591,7 +3591,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.shade helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3610,7 +3610,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.shade helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3700,7 +3700,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.tint helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3718,7 +3718,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.tint helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3737,7 +3737,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.tint helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3827,7 +3827,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.toSpace helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3845,7 +3845,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.toSpace helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3864,7 +3864,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.toSpace helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3954,7 +3954,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.transparentize helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -3972,7 +3972,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.transparentize helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -3991,7 +3991,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.transparentize helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4081,7 +4081,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.withAlpha helper result
      * 
      * @param colorRequest  (required)
      * @return HelperResult
@@ -4099,7 +4099,7 @@ public class ColorAPI {
     }
 
     /**
-     * 
+     * The Color.withAlpha helper result
      * 
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -4118,7 +4118,7 @@ public class ColorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Color.withAlpha helper result (asynchronously)
      * 
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

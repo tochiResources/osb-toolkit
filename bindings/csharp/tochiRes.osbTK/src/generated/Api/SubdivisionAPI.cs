@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The subdivision cells
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         SubdivisionResult Sprite(SubdivisionRequest subdivisionRequest);
 
         /// <summary>
-        /// 
+        /// The subdivision cells
         /// </summary>
         /// <remarks>
         /// 
@@ -56,7 +56,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The subdivision cells
         /// </summary>
         /// <remarks>
         /// 
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SubdivisionResult> SpriteAsync(SubdivisionRequest subdivisionRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The subdivision cells
         /// </summary>
         /// <remarks>
         /// 
@@ -291,7 +291,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The subdivision cells 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The subdivision cells 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -347,7 +347,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The subdivision cells 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The subdivision cells 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>

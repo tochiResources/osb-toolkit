@@ -24,7 +24,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
-        """A sprite-atlas packing request.
+        """The packed atlas
 
         Args:
             maxWidth: The maximum atlas width in pixels.
@@ -38,7 +38,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
-        """A sprite-atlas packing request.
+        """The packed atlas
 
         Args:
             maxWidth: The maximum atlas width in pixels.
@@ -53,7 +53,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, options: AtlasOptions) -> AtlasResult:
-        """A sprite-atlas packing request.
+        """The packed atlas
 
         Args:
             options: A sprite-atlas packing request.
@@ -64,7 +64,7 @@ class ImageGen:
         ...
 
     def pack_atlas(self, *args: object, **kwargs: object) -> AtlasResult:
-        """A sprite-atlas packing request.
+        """The packed atlas
 
         Returns:
             The packed atlas
@@ -74,7 +74,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:
-        """A shape-rendering request: a canvas, a background and a shape list.
+        """The rendered image's metadata
 
         Args:
             width: The canvas width in pixels.
@@ -89,14 +89,14 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor]) -> ImageInfo:
-        """A shape-rendering request: a canvas, a background and a shape list.
+        """The rendered image's metadata
 
         Args:
             width: The canvas width in pixels.
             height: The canvas height in pixels.
             shapes: The shapes to draw, in order.
             output: The output file path (its extension selects the format).
-            background: The background colour (default transparent).
+            background: The `background` value.
 
         Returns:
             The rendered image's metadata
@@ -105,14 +105,14 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
-        """A shape-rendering request: a canvas, a background and a shape list.
+        """The rendered image's metadata
 
         Args:
             width: The canvas width in pixels.
             height: The canvas height in pixels.
             shapes: The shapes to draw, in order.
             output: The output file path (its extension selects the format).
-            background: The background colour (default transparent).
+            background: The `background` value.
             supersample: Render at `n`x and downsample for anti-aliasing (default `1`).
 
         Returns:
@@ -122,7 +122,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, options: RenderShapesOptions) -> ImageInfo:
-        """A shape-rendering request: a canvas, a background and a shape list.
+        """The rendered image's metadata
 
         Args:
             options: A shape-rendering request: a canvas, a background and a shape list.
@@ -133,7 +133,7 @@ class ImageGen:
         ...
 
     def render_shapes(self, *args: object, **kwargs: object) -> ImageInfo:
-        """A shape-rendering request: a canvas, a background and a shape list.
+        """The rendered image's metadata
 
         Returns:
             The rendered image's metadata

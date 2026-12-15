@@ -37,7 +37,7 @@ class Layer:
 
     @overload
     def add_index(self, index: float) -> None:
-        """Record a depth index on a segment.
+        """Acknowledged
 
         Args:
             index: The index to record.
@@ -49,7 +49,7 @@ class Layer:
 
     @overload
     def add_index(self, options: SegmentAddIndexOptions) -> None:
-        """Record a depth index on a segment.
+        """Acknowledged
 
         Args:
             options: Record a depth index on a segment.
@@ -60,7 +60,7 @@ class Layer:
         ...
 
     def add_index(self, *args: object, **kwargs: object) -> None:
-        """Record a depth index on a segment.
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -70,7 +70,7 @@ class Layer:
 
     @overload
     def change_position(self, osbLayer: OsbLayer) -> None:
-        """Move a segment to another osu! layer (`ChangePosition`).
+        """Acknowledged
 
         Args:
             osbLayer: The destination osu! layer.
@@ -82,7 +82,7 @@ class Layer:
 
     @overload
     def change_position(self, options: SegmentChangePositionOptions) -> None:
-        """Move a segment to another osu! layer (`ChangePosition`).
+        """Acknowledged
 
         Args:
             options: Move a segment to another osu! layer (`ChangePosition`).
@@ -93,7 +93,7 @@ class Layer:
         ...
 
     def change_position(self, *args: object, **kwargs: object) -> None:
-        """Move a segment to another osu! layer (`ChangePosition`).
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -102,7 +102,7 @@ class Layer:
         self._api.change_position(SegmentChangePositionRequest(layer=self._handle, **to_kwargs(options)))
 
     def clean(self) -> int:
-        """A segment handle request.
+        """The number of sprites removed
 
         Returns:
             The number of sprites removed
@@ -111,7 +111,7 @@ class Layer:
 
     @overload
     def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> None:
-        """Create an animation sprite.
+        """The new animation handle
 
         Args:
             path: The texture path (relative to the mapset).
@@ -128,7 +128,7 @@ class Layer:
 
     @overload
     def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> None:
-        """Create an animation sprite.
+        """The new animation handle
 
         Args:
             path: The texture path (relative to the mapset).
@@ -146,7 +146,7 @@ class Layer:
 
     @overload
     def create_animation(self, options: CreateAnimationOptions) -> None:
-        """Create an animation sprite.
+        """The new animation handle
 
         Args:
             options: Create an animation sprite.
@@ -157,7 +157,7 @@ class Layer:
         ...
 
     def create_animation(self, *args: object, **kwargs: object) -> None:
-        """Create an animation sprite.
+        """The new animation handle
 
         Returns:
             The new animation handle
@@ -168,7 +168,7 @@ class Layer:
 
     @overload
     def create_sample(self, path: str, time: float) -> None:
-        """Create a sound sample on a layer.
+        """The new sample handle
 
         Args:
             path: The sample path (relative to the mapset).
@@ -181,7 +181,7 @@ class Layer:
 
     @overload
     def create_sample(self, path: str, time: float, volume: Optional[float]) -> None:
-        """Create a sound sample on a layer.
+        """The new sample handle
 
         Args:
             path: The sample path (relative to the mapset).
@@ -195,7 +195,7 @@ class Layer:
 
     @overload
     def create_sample(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> None:
-        """Create a sound sample on a layer.
+        """The new sample handle
 
         Args:
             path: The sample path (relative to the mapset).
@@ -210,7 +210,7 @@ class Layer:
 
     @overload
     def create_sample(self, options: CreateSampleOptions) -> None:
-        """Create a sound sample on a layer.
+        """The new sample handle
 
         Args:
             options: Create a sound sample on a layer.
@@ -221,7 +221,7 @@ class Layer:
         ...
 
     def create_sample(self, *args: object, **kwargs: object) -> None:
-        """Create a sound sample on a layer.
+        """The new sample handle
 
         Returns:
             The new sample handle
@@ -230,7 +230,7 @@ class Layer:
         return self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
 
     def create_segment(self) -> Layer:
-        """A segment handle request.
+        """The new segment handle
 
         Returns:
             The new segment handle
@@ -240,7 +240,7 @@ class Layer:
 
     @overload
     def create_sprite(self, path: str, origin: OsbOrigin) -> Sprite:
-        """Create a sprite.
+        """The new sprite handle
 
         Args:
             path: The texture path (relative to the mapset).
@@ -253,12 +253,12 @@ class Layer:
 
     @overload
     def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2]) -> Sprite:
-        """Create a sprite.
+        """The new sprite handle
 
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The initial position; omitted means the sprite's default.
+            position: The `position` value.
 
         Returns:
             The new sprite handle
@@ -267,12 +267,12 @@ class Layer:
 
     @overload
     def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2], layer: Optional[str]) -> Sprite:
-        """Create a sprite.
+        """The new sprite handle
 
         Args:
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
-            position: The initial position; omitted means the sprite's default.
+            position: The `position` value.
             layer: The target layer name (omitted when `layerHandle` is set).
 
         Returns:
@@ -282,7 +282,7 @@ class Layer:
 
     @overload
     def create_sprite(self, options: CreateSpriteOptions) -> Sprite:
-        """Create a sprite.
+        """The new sprite handle
 
         Args:
             options: Create a sprite.
@@ -293,7 +293,7 @@ class Layer:
         ...
 
     def create_sprite(self, *args: object, **kwargs: object) -> Sprite:
-        """Create a sprite.
+        """The new sprite handle
 
         Returns:
             The new sprite handle
@@ -303,7 +303,7 @@ class Layer:
         return Sprite(self._sprites, handle.layer, handle.sprite)
 
     def discard(self) -> int:
-        """A segment handle request.
+        """The remaining top-level layer count
 
         Returns:
             The remaining top-level layer count
@@ -311,7 +311,7 @@ class Layer:
         return self._api.discard(SegmentRequest(layer=self._handle)).layer_count
 
     def discard_sprite(self, sprite: int) -> bool:
-        """A sprite handle pair.
+        """Whether the sprite was discarded
 
         Args:
             sprite: The sprite handle.
@@ -322,7 +322,7 @@ class Layer:
         return self._api.discard_sprite(HandleRequest(layer=self._handle, sprite=sprite)).value
 
     def indexes(self) -> SegmentIndexesResult:
-        """A segment handle request.
+        """The segment's indexes and bounds
 
         Returns:
             The segment's indexes and bounds
@@ -330,7 +330,7 @@ class Layer:
         return self._api.indexes(SegmentRequest(layer=self._handle))
 
     def move_to_bottom(self) -> None:
-        """A segment handle request.
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -338,7 +338,7 @@ class Layer:
         self._api.move_to_bottom(SegmentRequest(layer=self._handle))
 
     def move_to_top(self) -> None:
-        """A segment handle request.
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -347,7 +347,7 @@ class Layer:
 
     @overload
     def reverse_depth(self, value: bool) -> None:
-        """Set a segment's reverse-depth flag.
+        """Acknowledged
 
         Args:
             value: Whether children are emitted in reverse order.
@@ -359,7 +359,7 @@ class Layer:
 
     @overload
     def reverse_depth(self, options: SegmentReverseDepthOptions) -> None:
-        """Set a segment's reverse-depth flag.
+        """Acknowledged
 
         Args:
             options: Set a segment's reverse-depth flag.
@@ -370,7 +370,7 @@ class Layer:
         ...
 
     def reverse_depth(self, *args: object, **kwargs: object) -> None:
-        """Set a segment's reverse-depth flag.
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -379,7 +379,7 @@ class Layer:
         self._api.reverse_depth(SegmentReverseDepthRequest(layer=self._handle, **to_kwargs(options)))
 
     def samples(self) -> SamplesResult:
-        """A segment handle request.
+        """The layer's sound samples
 
         Returns:
             The layer's sound samples
@@ -387,7 +387,7 @@ class Layer:
         return self._api.samples(SegmentRequest(layer=self._handle))
 
     def sprites(self) -> SpritesResult:
-        """A segment handle request.
+        """The layer's sprites
 
         Returns:
             The layer's sprites

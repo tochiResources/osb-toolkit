@@ -23,7 +23,7 @@ public final class Sprite2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -35,7 +35,7 @@ public final class Sprite2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -48,7 +48,7 @@ public final class Sprite2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *

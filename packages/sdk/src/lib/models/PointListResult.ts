@@ -41,10 +41,16 @@ export function instanceOfPointListResult(value: object): value is PointListResu
     return true;
 }
 
+/**
+ * Decodes JSON data into `PointListResult`.
+ */
 export function PointListResultFromJSON(json: any): PointListResult {
     return PointListResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `PointListResult`, optionally ignoring discriminators.
+ */
 export function PointListResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): PointListResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function PointListResultFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `PointListResult` as JSON-compatible data.
+ */
 export function PointListResultToJSON(json: any): PointListResult {
     return PointListResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `PointListResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function PointListResultToJSONTyped(value?: PointListResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

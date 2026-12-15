@@ -36,10 +36,16 @@ export function instanceOfAutoFlipSettingsInput(value: object): value is AutoFli
     return true;
 }
 
+/**
+ * Decodes JSON data into `AutoFlipSettingsInput`.
+ */
 export function AutoFlipSettingsInputFromJSON(json: any): AutoFlipSettingsInput {
     return AutoFlipSettingsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `AutoFlipSettingsInput`, optionally ignoring discriminators.
+ */
 export function AutoFlipSettingsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): AutoFlipSettingsInput {
     if (json == null) {
         return json;
@@ -51,10 +57,16 @@ export function AutoFlipSettingsInputFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `AutoFlipSettingsInput` as JSON-compatible data.
+ */
 export function AutoFlipSettingsInputToJSON(json: any): AutoFlipSettingsInput {
     return AutoFlipSettingsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `AutoFlipSettingsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function AutoFlipSettingsInputToJSONTyped(value?: AutoFlipSettingsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

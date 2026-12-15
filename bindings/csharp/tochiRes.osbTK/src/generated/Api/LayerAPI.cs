@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentAddIndexRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         OkResult AddIndex(SegmentAddIndexRequest segmentAddIndexRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentAddIndexRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentChangePositionRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         OkResult ChangePosition(SegmentChangePositionRequest segmentChangePositionRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentChangePositionRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The number of sprites removed
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         SegmentCleanResult Clean(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The number of sprites removed
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of SegmentCleanResult</returns>
         /// <summary>
-        /// 
+        /// The new animation handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         Handle CreateAnimation(CreateAnimationRequest createAnimationRequest);
 
         /// <summary>
-        /// 
+        /// The new animation handle
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="createAnimationRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
-        /// 
+        /// The new sample handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         SampleHandle CreateSample(CreateSampleRequest createSampleRequest);
 
         /// <summary>
-        /// 
+        /// The new sample handle
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="createSampleRequest"></param>
         /// <returns>ApiResponse of SampleHandle</returns>
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         LayerHandle CreateSegment(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// 
+        /// The new sprite handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         Handle CreateSprite(CreateSpriteRequest createSpriteRequest);
 
         /// <summary>
-        /// 
+        /// The new sprite handle
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="createSpriteRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
-        /// 
+        /// The remaining top-level layer count
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         SegmentDiscardResult Discard(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The remaining top-level layer count
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of SegmentDiscardResult</returns>
         /// <summary>
-        /// 
+        /// Whether the sprite was discarded
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         BoolResult DiscardSprite(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// Whether the sprite was discarded
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// The segment&#39;s indexes and bounds
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         SegmentIndexesResult Indexes(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The segment&#39;s indexes and bounds
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of SegmentIndexesResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         OkResult MoveToBottom(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         OkResult MoveToTop(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         OkResult ReverseDepth(SegmentReverseDepthRequest segmentReverseDepthRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentReverseDepthRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The layer&#39;s sound samples
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         SamplesResult Samples(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The layer&#39;s sound samples
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="segmentRequest"></param>
         /// <returns>ApiResponse of SamplesResult</returns>
         /// <summary>
-        /// 
+        /// The layer&#39;s sprites
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         SpritesResult Sprites(SegmentRequest segmentRequest);
 
         /// <summary>
-        /// 
+        /// The layer&#39;s sprites
         /// </summary>
         /// <remarks>
         /// 
@@ -294,7 +294,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -306,7 +306,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> AddIndexAsync(SegmentAddIndexRequest segmentAddIndexRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -316,7 +316,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -328,7 +328,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> ChangePositionAsync(SegmentChangePositionRequest segmentChangePositionRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -338,7 +338,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The number of sprites removed
         /// </summary>
         /// <remarks>
         /// 
@@ -350,7 +350,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SegmentCleanResult> CleanAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The number of sprites removed
         /// </summary>
         /// <remarks>
         /// 
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SegmentCleanResult)</returns>
         /// <summary>
-        /// 
+        /// The new animation handle
         /// </summary>
         /// <remarks>
         /// 
@@ -372,7 +372,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Handle> CreateAnimationAsync(CreateAnimationRequest createAnimationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The new animation handle
         /// </summary>
         /// <remarks>
         /// 
@@ -382,7 +382,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
         /// <summary>
-        /// 
+        /// The new sample handle
         /// </summary>
         /// <remarks>
         /// 
@@ -394,7 +394,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SampleHandle> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The new sample handle
         /// </summary>
         /// <remarks>
         /// 
@@ -404,7 +404,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SampleHandle)</returns>
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -416,7 +416,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> CreateSegmentAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -426,7 +426,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// 
+        /// The new sprite handle
         /// </summary>
         /// <remarks>
         /// 
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Handle> CreateSpriteAsync(CreateSpriteRequest createSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The new sprite handle
         /// </summary>
         /// <remarks>
         /// 
@@ -448,7 +448,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
         /// <summary>
-        /// 
+        /// The remaining top-level layer count
         /// </summary>
         /// <remarks>
         /// 
@@ -460,7 +460,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SegmentDiscardResult> DiscardAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The remaining top-level layer count
         /// </summary>
         /// <remarks>
         /// 
@@ -470,7 +470,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SegmentDiscardResult)</returns>
         /// <summary>
-        /// 
+        /// Whether the sprite was discarded
         /// </summary>
         /// <remarks>
         /// 
@@ -482,7 +482,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> DiscardSpriteAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether the sprite was discarded
         /// </summary>
         /// <remarks>
         /// 
@@ -492,7 +492,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// The segment&#39;s indexes and bounds
         /// </summary>
         /// <remarks>
         /// 
@@ -504,7 +504,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SegmentIndexesResult> IndexesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The segment&#39;s indexes and bounds
         /// </summary>
         /// <remarks>
         /// 
@@ -514,7 +514,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SegmentIndexesResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -526,7 +526,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> MoveToBottomAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -536,7 +536,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -548,7 +548,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> MoveToTopAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -558,7 +558,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -570,7 +570,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> ReverseDepthAsync(SegmentReverseDepthRequest segmentReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -580,7 +580,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The layer&#39;s sound samples
         /// </summary>
         /// <remarks>
         /// 
@@ -592,7 +592,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SamplesResult> SamplesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The layer&#39;s sound samples
         /// </summary>
         /// <remarks>
         /// 
@@ -602,7 +602,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SamplesResult)</returns>
         /// <summary>
-        /// 
+        /// The layer&#39;s sprites
         /// </summary>
         /// <remarks>
         /// 
@@ -614,7 +614,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpritesResult> SpritesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The layer&#39;s sprites
         /// </summary>
         /// <remarks>
         /// 
@@ -837,7 +837,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentAddIndexRequest"></param>
@@ -849,7 +849,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentAddIndexRequest"></param>
@@ -893,7 +893,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentAddIndexRequest"></param>
@@ -906,7 +906,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentAddIndexRequest"></param>
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentChangePositionRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentChangePositionRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentChangePositionRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentChangePositionRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of sprites removed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of sprites removed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of sprites removed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of sprites removed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1188,7 +1188,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new animation handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1200,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new animation handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1244,7 +1244,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new animation handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1257,7 +1257,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new animation handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sample handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sample handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sample handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1374,7 +1374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sample handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1422,7 +1422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1434,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1478,7 +1478,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1539,7 +1539,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sprite handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1551,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sprite handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1595,7 +1595,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sprite handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1608,7 +1608,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new sprite handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1656,7 +1656,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The remaining top-level layer count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1668,7 +1668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The remaining top-level layer count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1712,7 +1712,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The remaining top-level layer count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1725,7 +1725,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The remaining top-level layer count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1773,7 +1773,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite was discarded 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1785,7 +1785,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite was discarded 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1829,7 +1829,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite was discarded 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1842,7 +1842,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite was discarded 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1890,7 +1890,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The segment&#39;s indexes and bounds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1902,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The segment&#39;s indexes and bounds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1946,7 +1946,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The segment&#39;s indexes and bounds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -1959,7 +1959,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The segment&#39;s indexes and bounds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2007,7 +2007,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2019,7 +2019,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2063,7 +2063,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2076,7 +2076,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2124,7 +2124,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2136,7 +2136,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2180,7 +2180,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2193,7 +2193,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2241,7 +2241,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
@@ -2253,7 +2253,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
@@ -2297,7 +2297,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
@@ -2310,7 +2310,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentReverseDepthRequest"></param>
@@ -2358,7 +2358,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sound samples 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2370,7 +2370,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sound samples 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2414,7 +2414,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sound samples 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2427,7 +2427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sound samples 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2475,7 +2475,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sprites 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2487,7 +2487,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sprites 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2531,7 +2531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sprites 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>
@@ -2544,7 +2544,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer&#39;s sprites 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="segmentRequest"></param>

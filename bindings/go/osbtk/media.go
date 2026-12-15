@@ -37,7 +37,7 @@ func (r MediaAPIEncodeVideoRequest) Execute() (*MediaInfo, *http.Response, error
 }
 
 /*
-EncodeVideo Method for EncodeVideo
+EncodeVideo The encoded video's metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIEncodeVideoRequest
@@ -146,7 +146,7 @@ func (r MediaAPIExportStoryboardRequest) Execute() (*MediaInfo, *http.Response, 
 }
 
 /*
-ExportStoryboard Method for ExportStoryboard
+ExportStoryboard The exported video's metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExportStoryboardRequest
@@ -255,7 +255,7 @@ func (r MediaAPIExtractAudioRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-ExtractAudio Method for ExtractAudio
+ExtractAudio Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractAudioRequest
@@ -364,7 +364,7 @@ func (r MediaAPIExtractFramesRequest) Execute() (*FrameResult, *http.Response, e
 }
 
 /*
-ExtractFrames Method for ExtractFrames
+ExtractFrames The extracted frame count
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractFramesRequest
@@ -473,7 +473,7 @@ func (r MediaAPIInfoRequest) Execute() (*MediaInfo, *http.Response, error) {
 }
 
 /*
-Info Method for Info
+Info The media metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIInfoRequest

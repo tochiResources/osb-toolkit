@@ -97,6 +97,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for the beatmap model
      */
     protected async _diagnoseBeatmapRaw(requestParameters: ApiDiagnosticsAPIDiagnoseBeatmapOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
         const requestOptions = await this._diagnoseBeatmapRequestOpts(requestParameters);
@@ -106,6 +107,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for the beatmap model
      */
     async diagnoseBeatmap(diagnoseBeatmapRequest: DiagnoseBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseBeatmapRaw({ diagnoseBeatmapRequest: diagnoseBeatmapRequest }, initOverrides);
@@ -142,6 +144,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for an `.osb` storyboard
      */
     protected async _diagnoseOsbRaw(requestParameters: ApiDiagnosticsAPIDiagnoseOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
         const requestOptions = await this._diagnoseOsbRequestOpts(requestParameters);
@@ -151,6 +154,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for an `.osb` storyboard
      */
     async diagnoseOsb(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseOsbRaw({ textRequest: textRequest }, initOverrides);
@@ -187,6 +191,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for an `.osu` beatmap
      */
     protected async _diagnoseOsuRaw(requestParameters: ApiDiagnosticsAPIDiagnoseOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
         const requestOptions = await this._diagnoseOsuRequestOpts(requestParameters);
@@ -196,6 +201,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for an `.osu` beatmap
      */
     async diagnoseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseOsuRaw({ textRequest: textRequest }, initOverrides);
@@ -232,6 +238,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for the storyboard model
      */
     protected async _diagnoseStoryboardRaw(requestParameters: ApiDiagnosticsAPIDiagnoseStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<DiagnosticReport>> {
         const requestOptions = await this._diagnoseStoryboardRequestOpts(requestParameters);
@@ -241,6 +248,7 @@ export class DiagnosticsAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Diagnostics for the storyboard model
      */
     async diagnoseStoryboard(diagnoseStoryboardRequest: DiagnoseStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DiagnosticReport> {
         const response = await this._diagnoseStoryboardRaw({ diagnoseStoryboardRequest: diagnoseStoryboardRequest }, initOverrides);

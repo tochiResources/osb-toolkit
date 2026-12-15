@@ -85,10 +85,16 @@ export function instanceOfStoryboardVideoRequest(value: object): value is Storyb
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardVideoRequest`.
+ */
 export function StoryboardVideoRequestFromJSON(json: any): StoryboardVideoRequest {
     return StoryboardVideoRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardVideoRequest`, optionally ignoring discriminators.
+ */
 export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardVideoRequest {
     if (json == null) {
         return json;
@@ -111,10 +117,16 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `StoryboardVideoRequest` as JSON-compatible data.
+ */
 export function StoryboardVideoRequestToJSON(json: any): StoryboardVideoRequest {
     return StoryboardVideoRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardVideoRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

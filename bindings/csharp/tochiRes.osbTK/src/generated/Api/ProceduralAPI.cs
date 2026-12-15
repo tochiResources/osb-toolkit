@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The generated sprite manifest
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         SpriteManifestResult Generate(SpriteGenerateRequest spriteGenerateRequest);
 
         /// <summary>
-        /// 
+        /// The generated sprite manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -56,7 +56,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The generated sprite manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteManifestResult> GenerateAsync(SpriteGenerateRequest spriteGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The generated sprite manifest
         /// </summary>
         /// <remarks>
         /// 
@@ -291,7 +291,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generated sprite manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generated sprite manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -347,7 +347,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generated sprite manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generated sprite manifest 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>

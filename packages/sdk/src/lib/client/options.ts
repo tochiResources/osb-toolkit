@@ -57,6 +57,7 @@ export interface ApplyEasingOptions {
     t: number;
 }
 
+/** Type guard for {@link ApplyEasingOptions}. */
 export function isApplyEasingOptions(value: unknown): value is ApplyEasingOptions {
     return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
 }
@@ -87,6 +88,7 @@ export interface ArcOptions {
     sweepAngle: number;
 }
 
+/** Type guard for {@link ArcOptions}. */
 export function isArcOptions(value: unknown): value is ArcOptions {
     return typeof value === 'object' && value !== null && ('center' in value && 'radius' in value && 'startAngle' in value && 'sweepAngle' in value);
 }
@@ -113,6 +115,7 @@ export interface AtlasOptions {
     paths: string[];
 }
 
+/** Type guard for {@link AtlasOptions}. */
 export function isAtlasOptions(value: unknown): value is AtlasOptions {
     return typeof value === 'object' && value !== null && ('maxWidth' in value && 'output' in value && 'paths' in value);
 }
@@ -127,6 +130,7 @@ export interface BeatmapNameOptions {
     name: string;
 }
 
+/** Type guard for {@link BeatmapNameOptions}. */
 export function isBeatmapNameOptions(value: unknown): value is BeatmapNameOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -145,6 +149,7 @@ export interface BeatmapTimeOptions {
     time: number;
 }
 
+/** Type guard for {@link BeatmapTimeOptions}. */
 export function isBeatmapTimeOptions(value: unknown): value is BeatmapTimeOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value && 'time' in value);
 }
@@ -159,6 +164,7 @@ export interface BeatmapValueOptions {
     beatmap: Beatmap;
 }
 
+/** Type guard for {@link BeatmapValueOptions}. */
 export function isBeatmapValueOptions(value: unknown): value is BeatmapValueOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value);
 }
@@ -181,6 +187,7 @@ export interface BooleanOptions {
     subject: Vector2[];
 }
 
+/** Type guard for {@link BooleanOptions}. */
 export function isBooleanOptions(value: unknown): value is BooleanOptions {
     return typeof value === 'object' && value !== null && ('clip' in value && 'operation' in value && 'subject' in value);
 }
@@ -199,6 +206,7 @@ export interface Camera2dStateOptions {
     time: number;
 }
 
+/** Type guard for {@link Camera2dStateOptions}. */
 export function isCamera2dStateOptions(value: unknown): value is Camera2dStateOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
 }
@@ -208,11 +216,12 @@ export function isCamera2dStateOptions(value: unknown): value is Camera2dStateOp
  */
 export interface Camera3dCreateOptions {
     /**
-     * The camera projection (default perspective).
+     * The `kind` value.
      */
     kind?: Camera3dKind | null;
 }
 
+/** Type guard for {@link Camera3dCreateOptions}. */
 export function isCamera3dCreateOptions(value: unknown): value is Camera3dCreateOptions {
     return typeof value === 'object' && value !== null && ('kind' in value);
 }
@@ -231,6 +240,7 @@ export interface Camera3dLinearizeZOptions {
     z: number;
 }
 
+/** Type guard for {@link Camera3dLinearizeZOptions}. */
 export function isCamera3dLinearizeZOptions(value: unknown): value is Camera3dLinearizeZOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'z' in value);
 }
@@ -249,6 +259,7 @@ export interface Camera3dOpacityAtOptions {
     distance: number;
 }
 
+/** Type guard for {@link Camera3dOpacityAtOptions}. */
 export function isCamera3dOpacityAtOptions(value: unknown): value is Camera3dOpacityAtOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'distance' in value);
 }
@@ -267,6 +278,7 @@ export interface Camera3dStateOptions {
     time: number;
 }
 
+/** Type guard for {@link Camera3dStateOptions}. */
 export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
 }
@@ -289,6 +301,7 @@ export interface Camera3dToScreenSpaceOptions {
     transform: Matrix4;
 }
 
+/** Type guard for {@link Camera3dToScreenSpaceOptions}. */
 export function isCamera3dToScreenSpaceOptions(value: unknown): value is Camera3dToScreenSpaceOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'point' in value && 'transform' in value);
 }
@@ -310,7 +323,7 @@ export interface ColorOptions {
      */
     channel?: unknown;
     /**
-     * The input color.
+     * The `color` value.
      */
     color?: Color4 | null;
     /**
@@ -350,7 +363,7 @@ export interface ColorOptions {
      */
     op?: string | null;
     /**
-     * The second color for mixing.
+     * The `other` value.
      */
     other?: Color4 | null;
     /**
@@ -387,6 +400,7 @@ export interface ColorOptions {
     weight?: number | null;
 }
 
+/** Type guard for {@link ColorOptions}. */
 export function isColorOptions(value: unknown): value is ColorOptions {
     return typeof value === 'object' && value !== null && ('alpha' in value || 'amount' in value || 'channel' in value || 'color' in value || 'component' in value || 'count' in value || 'degrees' in value || 'delta' in value || 'end' in value || 'factor' in value || 'max' in value || 'min' in value || 'op' in value || 'other' in value || 'repeat' in value || 'seed' in value || 'space' in value || 'start' in value || 'stops' in value || 't' in value || 'value' in value || 'weight' in value);
 }
@@ -420,7 +434,7 @@ export interface CommandHelperOptions {
      */
     delta?: number | null;
     /**
-     * The easing function.
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -432,7 +446,7 @@ export interface CommandHelperOptions {
      */
     factor?: number | null;
     /**
-     * A command kind filter or target.
+     * The `kind` value.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -505,6 +519,7 @@ export interface CommandHelperOptions {
     y2?: number | null;
 }
 
+/** Type guard for {@link CommandHelperOptions}. */
 export function isCommandHelperOptions(value: unknown): value is CommandHelperOptions {
     return typeof value === 'object' && value !== null && ('commands' in value);
 }
@@ -531,7 +546,7 @@ export interface CommandOptions {
      */
     endTime: number;
     /**
-     * A typed end value (preferred over the legacy raw `end` field).
+     * The `endValue` value.
      */
     endValue?: CommandValue | null;
     /**
@@ -541,7 +556,7 @@ export interface CommandOptions {
      */
     kind: string;
     /**
-     * The parameter kind for a `parameter` command.
+     * The `parameter` value.
      */
     parameter?: ParameterType | null;
     /**
@@ -553,11 +568,12 @@ export interface CommandOptions {
      */
     startTime: number;
     /**
-     * A typed start value (preferred over the legacy raw `start` field).
+     * The `startValue` value.
      */
     startValue?: CommandValue | null;
 }
 
+/** Type guard for {@link CommandOptions}. */
 export function isCommandOptions(value: unknown): value is CommandOptions {
     return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
 }
@@ -572,6 +588,7 @@ export interface ControlPointValueOptions {
     controlPoint: ControlPoint;
 }
 
+/** Type guard for {@link ControlPointValueOptions}. */
 export function isControlPointValueOptions(value: unknown): value is ControlPointValueOptions {
     return typeof value === 'object' && value !== null && ('controlPoint' in value);
 }
@@ -610,6 +627,7 @@ export interface CreateAnimationOptions {
     position: Vector2;
 }
 
+/** Type guard for {@link CreateAnimationOptions}. */
 export function isCreateAnimationOptions(value: unknown): value is CreateAnimationOptions {
     return typeof value === 'object' && value !== null && ('frameDelay' in value && 'frames' in value && 'loopType' in value && 'origin' in value && 'path' in value && 'position' in value);
 }
@@ -636,6 +654,7 @@ export interface CreateSampleOptions {
     volume?: number | null;
 }
 
+/** Type guard for {@link CreateSampleOptions}. */
 export function isCreateSampleOptions(value: unknown): value is CreateSampleOptions {
     return typeof value === 'object' && value !== null && ('path' in value && 'time' in value);
 }
@@ -657,11 +676,12 @@ export interface CreateSpriteOptions {
      */
     path: string;
     /**
-     * The initial position; omitted means the sprite's default.
+     * The `position` value.
      */
     position?: Vector2 | null;
 }
 
+/** Type guard for {@link CreateSpriteOptions}. */
 export function isCreateSpriteOptions(value: unknown): value is CreateSpriteOptions {
     return typeof value === 'object' && value !== null && ('origin' in value && 'path' in value);
 }
@@ -680,6 +700,7 @@ export interface CurveDistanceOptions {
     point: Vector2;
 }
 
+/** Type guard for {@link CurveDistanceOptions}. */
 export function isCurveDistanceOptions(value: unknown): value is CurveDistanceOptions {
     return typeof value === 'object' && value !== null && ('curve' in value && 'point' in value);
 }
@@ -698,6 +719,7 @@ export interface CurveOffsetOptions {
     distance: number;
 }
 
+/** Type guard for {@link CurveOffsetOptions}. */
 export function isCurveOffsetOptions(value: unknown): value is CurveOffsetOptions {
     return typeof value === 'object' && value !== null && ('curve' in value && 'distance' in value);
 }
@@ -720,6 +742,7 @@ export interface CurvePointOptions {
     t: number;
 }
 
+/** Type guard for {@link CurvePointOptions}. */
 export function isCurvePointOptions(value: unknown): value is CurvePointOptions {
     return typeof value === 'object' && value !== null && ('curve' in value && 't' in value);
 }
@@ -734,6 +757,7 @@ export interface CurveOptions {
     curve: CurveSpec;
 }
 
+/** Type guard for {@link CurveOptions}. */
 export function isCurveOptions(value: unknown): value is CurveOptions {
     return typeof value === 'object' && value !== null && ('curve' in value);
 }
@@ -756,6 +780,7 @@ export interface CurveSampleOptions {
     curve: CurveSpec;
 }
 
+/** Type guard for {@link CurveSampleOptions}. */
 export function isCurveSampleOptions(value: unknown): value is CurveSampleOptions {
     return typeof value === 'object' && value !== null && ('count' in value && 'curve' in value);
 }
@@ -770,6 +795,7 @@ export interface DiagnoseBeatmapOptions {
     beatmap: Beatmap;
 }
 
+/** Type guard for {@link DiagnoseBeatmapOptions}. */
 export function isDiagnoseBeatmapOptions(value: unknown): value is DiagnoseBeatmapOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value);
 }
@@ -784,6 +810,7 @@ export interface DiagnoseStoryboardOptions {
     storyboard: Storyboard;
 }
 
+/** Type guard for {@link DiagnoseStoryboardOptions}. */
 export function isDiagnoseStoryboardOptions(value: unknown): value is DiagnoseStoryboardOptions {
     return typeof value === 'object' && value !== null && ('storyboard' in value);
 }
@@ -810,6 +837,7 @@ export interface DifficultyRangeOptions {
     min: number;
 }
 
+/** Type guard for {@link DifficultyRangeOptions}. */
 export function isDifficultyRangeOptions(value: unknown): value is DifficultyRangeOptions {
     return typeof value === 'object' && value !== null && ('difficulty' in value && 'max' in value && 'mid' in value && 'min' in value);
 }
@@ -819,7 +847,7 @@ export function isDifficultyRangeOptions(value: unknown): value is DifficultyRan
  */
 export interface EasingHelperOptions {
     /**
-     * The first easing for blendEasing.
+     * The `a` value.
      */
     a?: Easing | null;
     /**
@@ -827,7 +855,7 @@ export interface EasingHelperOptions {
      */
     amount?: number | null;
     /**
-     * The second easing for blendEasing.
+     * The `b` value.
      */
     b?: Easing | null;
     /**
@@ -835,7 +863,7 @@ export interface EasingHelperOptions {
      */
     count?: number | null;
     /**
-     * The primary easing function.
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -847,11 +875,11 @@ export interface EasingHelperOptions {
      */
     index?: number | null;
     /**
-     * The inner easing for composeEasing.
+     * The `inner` value.
      */
     inner?: Easing | null;
     /**
-     * The outer easing for composeEasing.
+     * The `outer` value.
      */
     outer?: Easing | null;
     /**
@@ -888,6 +916,7 @@ export interface EasingHelperOptions {
     y2?: number | null;
 }
 
+/** Type guard for {@link EasingHelperOptions}. */
 export function isEasingHelperOptions(value: unknown): value is EasingHelperOptions {
     return typeof value === 'object' && value !== null && ('a' in value || 'amount' in value || 'b' in value || 'count' in value || 'easing' in value || 'from' in value || 'index' in value || 'inner' in value || 'outer' in value || 'segments' in value || 'step' in value || 't' in value || 'to' in value || 'x1' in value || 'x2' in value || 'y1' in value || 'y2' in value);
 }
@@ -901,7 +930,7 @@ export interface EasingValueOptions {
      */
     cubicBezier?: number[] | null;
     /**
-     * A named easing (used when `cubicBezier` is absent).
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -910,6 +939,7 @@ export interface EasingValueOptions {
     t: number;
 }
 
+/** Type guard for {@link EasingValueOptions}. */
 export function isEasingValueOptions(value: unknown): value is EasingValueOptions {
     return typeof value === 'object' && value !== null && ('t' in value);
 }
@@ -936,6 +966,7 @@ export interface EllipseOptions {
     radiusY: number;
 }
 
+/** Type guard for {@link EllipseOptions}. */
 export function isEllipseOptions(value: unknown): value is EllipseOptions {
     return typeof value === 'object' && value !== null && ('center' in value && 'radiusX' in value && 'radiusY' in value);
 }
@@ -970,6 +1001,7 @@ export interface EncodeVideoOptions {
     pixelFormat?: string | null;
 }
 
+/** Type guard for {@link EncodeVideoOptions}. */
 export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOptions {
     return typeof value === 'object' && value !== null && ('fps' in value && 'inputPattern' in value && 'output' in value);
 }
@@ -979,7 +1011,7 @@ export function isEncodeVideoOptions(value: unknown): value is EncodeVideoOption
  */
 export interface ExportOsbOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
     /**
@@ -988,6 +1020,7 @@ export interface ExportOsbOptions {
     text: string;
 }
 
+/** Type guard for {@link ExportOsbOptions}. */
 export function isExportOsbOptions(value: unknown): value is ExportOsbOptions {
     return typeof value === 'object' && value !== null && ('text' in value);
 }
@@ -1002,6 +1035,7 @@ export interface ExportOsuOptions {
     beatmap: Beatmap;
 }
 
+/** Type guard for {@link ExportOsuOptions}. */
 export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value);
 }
@@ -1011,7 +1045,7 @@ export function isExportOsuOptions(value: unknown): value is ExportOsuOptions {
  */
 export interface ExportStoryboardOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
     /**
@@ -1020,6 +1054,7 @@ export interface ExportStoryboardOptions {
     storyboard: Storyboard;
 }
 
+/** Type guard for {@link ExportStoryboardOptions}. */
 export function isExportStoryboardOptions(value: unknown): value is ExportStoryboardOptions {
     return typeof value === 'object' && value !== null && ('storyboard' in value);
 }
@@ -1038,6 +1073,7 @@ export interface ExtractAudioOptions {
     output: string;
 }
 
+/** Type guard for {@link ExtractAudioOptions}. */
 export function isExtractAudioOptions(value: unknown): value is ExtractAudioOptions {
     return typeof value === 'object' && value !== null && ('input' in value && 'output' in value);
 }
@@ -1084,6 +1120,7 @@ export interface ExtractFramesOptions {
     width?: number | null;
 }
 
+/** Type guard for {@link ExtractFramesOptions}. */
 export function isExtractFramesOptions(value: unknown): value is ExtractFramesOptions {
     return typeof value === 'object' && value !== null && ('input' in value && 'outputDir' in value);
 }
@@ -1102,6 +1139,7 @@ export interface FftFrequencyOptions {
     path?: string | null;
 }
 
+/** Type guard for {@link FftFrequencyOptions}. */
 export function isFftFrequencyOptions(value: unknown): value is FftFrequencyOptions {
     return typeof value === 'object' && value !== null && ('customFrequency' in value || 'path' in value);
 }
@@ -1115,7 +1153,7 @@ export interface FftOptions {
      */
     cutoff?: number | null;
     /**
-     * The easing applied across the bins.
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -1152,6 +1190,7 @@ export interface FftOptions {
     time?: number | null;
 }
 
+/** Type guard for {@link FftOptions}. */
 export function isFftOptions(value: unknown): value is FftOptions {
     return typeof value === 'object' && value !== null && ('path' in value);
 }
@@ -1170,6 +1209,7 @@ export interface FitOptions {
     tolerance: number;
 }
 
+/** Type guard for {@link FitOptions}. */
 export function isFitOptions(value: unknown): value is FitOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
 }
@@ -1183,11 +1223,12 @@ export interface GeneratorCameraCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The 3D projection kind (ignored for 2D cameras).
+     * The `kind` value.
      */
     kind?: Camera3dKind | null;
 }
 
+/** Type guard for {@link GeneratorCameraCreateOptions}. */
 export function isGeneratorCameraCreateOptions(value: unknown): value is GeneratorCameraCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value);
 }
@@ -1226,6 +1267,7 @@ export interface GeneratorContextOptions {
     storyboardFolder?: string | null;
 }
 
+/** Type guard for {@link GeneratorContextOptions}. */
 export function isGeneratorContextOptions(value: unknown): value is GeneratorContextOptions {
     return typeof value === 'object' && value !== null && ('baseName' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value);
 }
@@ -1239,7 +1281,7 @@ export interface GeneratorNodeCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The osu! layer.
+     * The `layer` value.
      */
     layer?: OsbLayer | null;
     /**
@@ -1248,6 +1290,7 @@ export interface GeneratorNodeCreateOptions {
     name?: string | null;
 }
 
+/** Type guard for {@link GeneratorNodeCreateOptions}. */
 export function isGeneratorNodeCreateOptions(value: unknown): value is GeneratorNodeCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value);
 }
@@ -1262,6 +1305,7 @@ export interface GeneratorSegmentOptions {
     parent: LayerHandle;
 }
 
+/** Type guard for {@link GeneratorSegmentOptions}. */
 export function isGeneratorSegmentOptions(value: unknown): value is GeneratorSegmentOptions {
     return typeof value === 'object' && value !== null && ('parent' in value);
 }
@@ -1279,7 +1323,7 @@ export interface GeneratorSpriteCreateOptions {
      */
     dimension: SceneKind;
     /**
-     * The 2D anchor origin (used for `scene2d`).
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
@@ -1292,6 +1336,7 @@ export interface GeneratorSpriteCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link GeneratorSpriteCreateOptions}. */
 export function isGeneratorSpriteCreateOptions(value: unknown): value is GeneratorSpriteCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value && 'texturePath' in value);
 }
@@ -1305,7 +1350,7 @@ export interface GetFftOptions {
      */
     cutoff?: number | null;
     /**
-     * The easing applied across the bins.
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -1343,6 +1388,7 @@ export interface GetFftOptions {
     time: number;
 }
 
+/** Type guard for {@link GetFftOptions}. */
 export function isGetFftOptions(value: unknown): value is GetFftOptions {
     return typeof value === 'object' && value !== null && ('magnitudes' in value && 'time' in value);
 }
@@ -1365,6 +1411,7 @@ export interface GetOriginVectorOptions {
     width: number;
 }
 
+/** Type guard for {@link GetOriginVectorOptions}. */
 export function isGetOriginVectorOptions(value: unknown): value is GetOriginVectorOptions {
     return typeof value === 'object' && value !== null && ('height' in value && 'origin' in value && 'width' in value);
 }
@@ -1383,6 +1430,7 @@ export interface HelperOptions {
     name: string;
 }
 
+/** Type guard for {@link HelperOptions}. */
 export function isHelperOptions(value: unknown): value is HelperOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -1405,6 +1453,7 @@ export interface ImageProcessOptions {
     path: string;
 }
 
+/** Type guard for {@link ImageProcessOptions}. */
 export function isImageProcessOptions(value: unknown): value is ImageProcessOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'output' in value && 'path' in value);
 }
@@ -1432,6 +1481,7 @@ export interface InScreenBoundsOptions {
     size: Vector2;
 }
 
+/** Type guard for {@link InScreenBoundsOptions}. */
 export function isInScreenBoundsOptions(value: unknown): value is InScreenBoundsOptions {
     return typeof value === 'object' && value !== null && ('origin' in value && 'position' in value && 'rotation' in value && 'size' in value);
 }
@@ -1489,7 +1539,7 @@ export interface KeyframeOptions {
      */
     duration?: number | null;
     /**
-     * The easing function.
+     * The `easing` value.
      */
     easing?: Easing | null;
     /**
@@ -1509,7 +1559,7 @@ export interface KeyframeOptions {
      */
     index?: number | null;
     /**
-     * The command kind for command-based transforms.
+     * The `kind` value.
      */
     kind?: StoryboardCommandKind | null;
     /**
@@ -1582,6 +1632,7 @@ export interface KeyframeOptions {
     window?: number | null;
 }
 
+/** Type guard for {@link KeyframeOptions}. */
 export function isKeyframeOptions(value: unknown): value is KeyframeOptions {
     return typeof value === 'object' && value !== null && ('amount' in value || 'amplitude' in value || 'axis' in value || 'base' in value || 'beat' in value || 'channel' in value || 'commands' in value || 'count' in value || 'decimals' in value || 'delta' in value || 'deltaChannel' in value || 'duration' in value || 'easing' in value || 'end' in value || 'factor' in value || 'frequency' in value || 'index' in value || 'kind' in value || 'max' in value || 'min' in value || 'mode' in value || 'offset' in value || 'other' in value || 'phase' in value || 'pingPong' in value || 'pivot' in value || 'samples' in value || 'seed' in value || 'spread' in value || 'start' in value || 'step' in value || 'subdivision' in value || 'tolerance' in value || 'value' in value || 'window' in value);
 }
@@ -1596,6 +1647,7 @@ export interface LayerHandleOptions {
     name: string;
 }
 
+/** Type guard for {@link LayerHandleOptions}. */
 export function isLayerHandleOptions(value: unknown): value is LayerHandleOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -1609,7 +1661,7 @@ export interface Line2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
-     * The line anchor origin.
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
@@ -1618,6 +1670,7 @@ export interface Line2dCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Line2dCreateOptions}. */
 export function isLine2dCreateOptions(value: unknown): value is Line2dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -1640,6 +1693,7 @@ export interface Line3dCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Line3dCreateOptions}. */
 export function isLine3dCreateOptions(value: unknown): value is Line3dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -1698,6 +1752,7 @@ export interface Line3dExCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Line3dExCreateOptions}. */
 export function isLine3dExCreateOptions(value: unknown): value is Line3dExCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -1724,6 +1779,7 @@ export interface LineIntersectOptions {
     b2: Vector2;
 }
 
+/** Type guard for {@link LineIntersectOptions}. */
 export function isLineIntersectOptions(value: unknown): value is LineIntersectOptions {
     return typeof value === 'object' && value !== null && ('a1' in value && 'a2' in value && 'b1' in value && 'b2' in value);
 }
@@ -1750,6 +1806,7 @@ export interface LoopDetectOptions {
     tolerance: number;
 }
 
+/** Type guard for {@link LoopDetectOptions}. */
 export function isLoopDetectOptions(value: unknown): value is LoopDetectOptions {
     return typeof value === 'object' && value !== null && ('maxPeriod' in value && 'minPeriod' in value && 'samples' in value && 'tolerance' in value);
 }
@@ -1768,6 +1825,7 @@ export interface MathOptions {
     name: string;
 }
 
+/** Type guard for {@link MathOptions}. */
 export function isMathOptions(value: unknown): value is MathOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -1785,7 +1843,7 @@ export interface Mesh2dCreateOptions {
      */
     name?: string | null;
     /**
-     * The texture anchor origin.
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
@@ -1794,6 +1852,7 @@ export interface Mesh2dCreateOptions {
     texturePath?: string | null;
 }
 
+/** Type guard for {@link Mesh2dCreateOptions}. */
 export function isMesh2dCreateOptions(value: unknown): value is Mesh2dCreateOptions {
     return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
 }
@@ -1808,6 +1867,7 @@ export interface Mesh3dCreateOptions {
     name?: string | null;
 }
 
+/** Type guard for {@link Mesh3dCreateOptions}. */
 export function isMesh3dCreateOptions(value: unknown): value is Mesh3dCreateOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -1826,6 +1886,7 @@ export interface Node2dAddChildOptions {
     node: Node2dInput;
 }
 
+/** Type guard for {@link Node2dAddChildOptions}. */
 export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
 }
@@ -1835,7 +1896,7 @@ export function isNode2dAddChildOptions(value: unknown): value is Node2dAddChild
  */
 export interface Node2dCreateOptions {
     /**
-     * The osu! layer this node writes to.
+     * The `layer` value.
      */
     layer?: OsbLayer | null;
     /**
@@ -1844,6 +1905,7 @@ export interface Node2dCreateOptions {
     name?: string | null;
 }
 
+/** Type guard for {@link Node2dCreateOptions}. */
 export function isNode2dCreateOptions(value: unknown): value is Node2dCreateOptions {
     return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
 }
@@ -1858,6 +1920,7 @@ export interface Node2dTimeRangeOptions {
     node: Node2dInput;
 }
 
+/** Type guard for {@link Node2dTimeRangeOptions}. */
 export function isNode2dTimeRangeOptions(value: unknown): value is Node2dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('node' in value);
 }
@@ -1876,6 +1939,7 @@ export interface Node3dAddChildOptions {
     node: Node3dInput;
 }
 
+/** Type guard for {@link Node3dAddChildOptions}. */
 export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'node' in value);
 }
@@ -1885,7 +1949,7 @@ export function isNode3dAddChildOptions(value: unknown): value is Node3dAddChild
  */
 export interface Node3dCreateOptions {
     /**
-     * The osu! layer this node writes to.
+     * The `layer` value.
      */
     layer?: OsbLayer | null;
     /**
@@ -1894,6 +1958,7 @@ export interface Node3dCreateOptions {
     name?: string | null;
 }
 
+/** Type guard for {@link Node3dCreateOptions}. */
 export function isNode3dCreateOptions(value: unknown): value is Node3dCreateOptions {
     return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
 }
@@ -1908,6 +1973,7 @@ export interface Node3dTimeRangeOptions {
     node: Node3dInput;
 }
 
+/** Type guard for {@link Node3dTimeRangeOptions}. */
 export function isNode3dTimeRangeOptions(value: unknown): value is Node3dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('node' in value);
 }
@@ -1926,6 +1992,7 @@ export interface Object2dStateOptions {
     time: number;
 }
 
+/** Type guard for {@link Object2dStateOptions}. */
 export function isObject2dStateOptions(value: unknown): value is Object2dStateOptions {
     return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
 }
@@ -1944,6 +2011,7 @@ export interface Object3dRotationFlipOptions {
     state: Object3dState;
 }
 
+/** Type guard for {@link Object3dRotationFlipOptions}. */
 export function isObject3dRotationFlipOptions(value: unknown): value is Object3dRotationFlipOptions {
     return typeof value === 'object' && value !== null && ('state' in value);
 }
@@ -1962,6 +2030,7 @@ export interface Object3dStateOptions {
     time: number;
 }
 
+/** Type guard for {@link Object3dStateOptions}. */
 export function isObject3dStateOptions(value: unknown): value is Object3dStateOptions {
     return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
 }
@@ -1976,6 +2045,7 @@ export interface OptimizeOsuOptions {
     text: string;
 }
 
+/** Type guard for {@link OptimizeOsuOptions}. */
 export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOptions {
     return typeof value === 'object' && value !== null && ('text' in value);
 }
@@ -1985,7 +2055,7 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
  */
 export interface OptimizeOptions {
     /**
-     * Optional writer/export settings for the optimized `.osb` text.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
     /**
@@ -1998,6 +2068,7 @@ export interface OptimizeOptions {
     text: string;
 }
 
+/** Type guard for {@link OptimizeOptions}. */
 export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
 }
@@ -2007,7 +2078,7 @@ export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
  */
 export interface OptimizeStoryboardOptions {
     /**
-     * Optional writer/export settings for the optimized `.osb` text.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
     /**
@@ -2020,6 +2091,7 @@ export interface OptimizeStoryboardOptions {
     storyboard: Storyboard;
 }
 
+/** Type guard for {@link OptimizeStoryboardOptions}. */
 export function isOptimizeStoryboardOptions(value: unknown): value is OptimizeStoryboardOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'storyboard' in value);
 }
@@ -2038,6 +2110,7 @@ export interface OrientationResolveOptions {
     orientation: SpriteOrientationInput;
 }
 
+/** Type guard for {@link OrientationResolveOptions}. */
 export function isOrientationResolveOptions(value: unknown): value is OrientationResolveOptions {
     return typeof value === 'object' && value !== null && ('context' in value && 'orientation' in value);
 }
@@ -2047,7 +2120,7 @@ export function isOrientationResolveOptions(value: unknown): value is Orientatio
  */
 export interface OriginHelperOptions {
     /**
-     * The anchor offset (2D or 3D) in texture pixels.
+     * The `anchor` value.
      */
     anchor?: Vector3 | null;
     /**
@@ -2055,15 +2128,15 @@ export interface OriginHelperOptions {
      */
     height?: number | null;
     /**
-     * The anchor origin enum.
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
-     * The resolved origin vector for inScreenBounds.
+     * The `originOffset` value.
      */
     originOffset?: Vector2 | null;
     /**
-     * The sprite centre for inScreenBounds.
+     * The `position` value.
      */
     position?: Vector2 | null;
     /**
@@ -2071,7 +2144,7 @@ export interface OriginHelperOptions {
      */
     rotation?: number | null;
     /**
-     * The sprite size for inScreenBounds.
+     * The `size` value.
      */
     size?: Vector2 | null;
     /**
@@ -2080,6 +2153,7 @@ export interface OriginHelperOptions {
     width?: number | null;
 }
 
+/** Type guard for {@link OriginHelperOptions}. */
 export function isOriginHelperOptions(value: unknown): value is OriginHelperOptions {
     return typeof value === 'object' && value !== null && ('anchor' in value || 'height' in value || 'origin' in value || 'originOffset' in value || 'position' in value || 'rotation' in value || 'size' in value || 'width' in value);
 }
@@ -2098,6 +2172,7 @@ export interface OszExportOptions {
     output: string;
 }
 
+/** Type guard for {@link OszExportOptions}. */
 export function isOszExportOptions(value: unknown): value is OszExportOptions {
     return typeof value === 'object' && value !== null && ('files' in value && 'output' in value);
 }
@@ -2116,6 +2191,7 @@ export interface OszImportOptions {
     path: string;
 }
 
+/** Type guard for {@link OszImportOptions}. */
 export function isOszImportOptions(value: unknown): value is OszImportOptions {
     return typeof value === 'object' && value !== null && ('outputDir' in value && 'path' in value);
 }
@@ -2134,6 +2210,7 @@ export interface ParseBytesOptions {
     parseOptions?: ObjParseOptionsInput;
 }
 
+/** Type guard for {@link ParseBytesOptions}. */
 export function isParseBytesOptions(value: unknown): value is ParseBytesOptions {
     return typeof value === 'object' && value !== null && ('bytes' in value);
 }
@@ -2152,6 +2229,7 @@ export interface ParseObjOptions {
     text: string;
 }
 
+/** Type guard for {@link ParseObjOptions}. */
 export function isParseObjOptions(value: unknown): value is ParseObjOptions {
     return typeof value === 'object' && value !== null && ('text' in value);
 }
@@ -2166,6 +2244,7 @@ export interface PathOptions {
     path: string;
 }
 
+/** Type guard for {@link PathOptions}. */
 export function isPathOptions(value: unknown): value is PathOptions {
     return typeof value === 'object' && value !== null && ('path' in value);
 }
@@ -2184,6 +2263,7 @@ export interface RandomIntOptions {
     min: number;
 }
 
+/** Type guard for {@link RandomIntOptions}. */
 export function isRandomIntOptions(value: unknown): value is RandomIntOptions {
     return typeof value === 'object' && value !== null && ('max' in value && 'min' in value);
 }
@@ -2202,6 +2282,7 @@ export interface RandomOptions {
     min: number;
 }
 
+/** Type guard for {@link RandomOptions}. */
 export function isRandomOptions(value: unknown): value is RandomOptions {
     return typeof value === 'object' && value !== null && ('max' in value && 'min' in value);
 }
@@ -2216,6 +2297,7 @@ export interface RandomSeedOptions {
     seed: number;
 }
 
+/** Type guard for {@link RandomSeedOptions}. */
 export function isRandomSeedOptions(value: unknown): value is RandomSeedOptions {
     return typeof value === 'object' && value !== null && ('seed' in value);
 }
@@ -2225,7 +2307,7 @@ export function isRandomSeedOptions(value: unknown): value is RandomSeedOptions 
  */
 export interface RenderShapesOptions {
     /**
-     * The background colour (default transparent).
+     * The `background` value.
      */
     background?: RgbaColor | null;
     /**
@@ -2250,6 +2332,7 @@ export interface RenderShapesOptions {
     width: number;
 }
 
+/** Type guard for {@link RenderShapesOptions}. */
 export function isRenderShapesOptions(value: unknown): value is RenderShapesOptions {
     return typeof value === 'object' && value !== null && ('height' in value && 'output' in value && 'shapes' in value && 'width' in value);
 }
@@ -2264,6 +2347,7 @@ export interface SampleExcludeOptions {
     exclude: boolean;
 }
 
+/** Type guard for {@link SampleExcludeOptions}. */
 export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOptions {
     return typeof value === 'object' && value !== null && ('exclude' in value);
 }
@@ -2273,11 +2357,12 @@ export function isSampleExcludeOptions(value: unknown): value is SampleExcludeOp
  */
 export interface SampleWriteOsbOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
 }
 
+/** Type guard for {@link SampleWriteOsbOptions}. */
 export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsbOptions {
     return typeof value === 'object' && value !== null && ('export' in value);
 }
@@ -2296,6 +2381,7 @@ export interface Scene2dAddChildOptions {
     scene: Scene2dInput;
 }
 
+/** Type guard for {@link Scene2dAddChildOptions}. */
 export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
 }
@@ -2305,7 +2391,7 @@ export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChi
  */
 export interface Scene2dCreateNodeOptions {
     /**
-     * The osu! layer this node writes to.
+     * The `layer` value.
      */
     layer?: OsbLayer | null;
     /**
@@ -2314,6 +2400,7 @@ export interface Scene2dCreateNodeOptions {
     name?: string | null;
 }
 
+/** Type guard for {@link Scene2dCreateNodeOptions}. */
 export function isScene2dCreateNodeOptions(value: unknown): value is Scene2dCreateNodeOptions {
     return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value);
 }
@@ -2336,6 +2423,7 @@ export interface Scene2dCreateSpriteOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Scene2dCreateSpriteOptions}. */
 export function isScene2dCreateSpriteOptions(value: unknown): value is Scene2dCreateSpriteOptions {
     return typeof value === 'object' && value !== null && ('origin' in value && 'texturePath' in value);
 }
@@ -2350,6 +2438,7 @@ export interface Scene2dGenerateOptions {
     input: Scene2dInput;
 }
 
+/** Type guard for {@link Scene2dGenerateOptions}. */
 export function isScene2dGenerateOptions(value: unknown): value is Scene2dGenerateOptions {
     return typeof value === 'object' && value !== null && ('input' in value);
 }
@@ -2364,6 +2453,7 @@ export interface Scene2dTimeRangeOptions {
     scene: Scene2dInput;
 }
 
+/** Type guard for {@link Scene2dTimeRangeOptions}. */
 export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
 }
@@ -2382,6 +2472,7 @@ export interface Scene3dAddChildOptions {
     scene: Scene3dInput;
 }
 
+/** Type guard for {@link Scene3dAddChildOptions}. */
 export function isScene3dAddChildOptions(value: unknown): value is Scene3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
 }
@@ -2404,6 +2495,7 @@ export interface Scene3dCreateSpriteOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Scene3dCreateSpriteOptions}. */
 export function isScene3dCreateSpriteOptions(value: unknown): value is Scene3dCreateSpriteOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -2418,6 +2510,7 @@ export interface Scene3dGenerateOptions {
     input: Scene3dInput;
 }
 
+/** Type guard for {@link Scene3dGenerateOptions}. */
 export function isScene3dGenerateOptions(value: unknown): value is Scene3dGenerateOptions {
     return typeof value === 'object' && value !== null && ('input' in value);
 }
@@ -2432,6 +2525,7 @@ export interface Scene3dTimeRangeOptions {
     scene: Scene3dInput;
 }
 
+/** Type guard for {@link Scene3dTimeRangeOptions}. */
 export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
 }
@@ -2446,6 +2540,7 @@ export interface SceneCreateOptions {
     kind: SceneKind;
 }
 
+/** Type guard for {@link SceneCreateOptions}. */
 export function isSceneCreateOptions(value: unknown): value is SceneCreateOptions {
     return typeof value === 'object' && value !== null && ('kind' in value);
 }
@@ -2460,6 +2555,7 @@ export interface SceneGenerateOptions {
     scene: SceneInput;
 }
 
+/** Type guard for {@link SceneGenerateOptions}. */
 export function isSceneGenerateOptions(value: unknown): value is SceneGenerateOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
 }
@@ -2474,6 +2570,7 @@ export interface SegmentAddIndexOptions {
     index: number;
 }
 
+/** Type guard for {@link SegmentAddIndexOptions}. */
 export function isSegmentAddIndexOptions(value: unknown): value is SegmentAddIndexOptions {
     return typeof value === 'object' && value !== null && ('index' in value);
 }
@@ -2488,6 +2585,7 @@ export interface SegmentChangePositionOptions {
     osbLayer: OsbLayer;
 }
 
+/** Type guard for {@link SegmentChangePositionOptions}. */
 export function isSegmentChangePositionOptions(value: unknown): value is SegmentChangePositionOptions {
     return typeof value === 'object' && value !== null && ('osbLayer' in value);
 }
@@ -2502,6 +2600,7 @@ export interface SegmentReverseDepthOptions {
     value: boolean;
 }
 
+/** Type guard for {@link SegmentReverseDepthOptions}. */
 export function isSegmentReverseDepthOptions(value: unknown): value is SegmentReverseDepthOptions {
     return typeof value === 'object' && value !== null && ('value' in value);
 }
@@ -2520,6 +2619,7 @@ export interface SimplifyOptions {
     tolerance: number;
 }
 
+/** Type guard for {@link SimplifyOptions}. */
 export function isSimplifyOptions(value: unknown): value is SimplifyOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'tolerance' in value);
 }
@@ -2542,6 +2642,7 @@ export interface Sprite3dCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Sprite3dCreateOptions}. */
 export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -2551,11 +2652,11 @@ export function isSprite3dCreateOptions(value: unknown): value is Sprite3dCreate
  */
 export interface SpriteBoundsOptions {
     /**
-     * A custom storyboard bounds rectangle (defaults to the widescreen area).
+     * The `bounds` value.
      */
     bounds?: Box2 | null;
     /**
-     * An additional origin offset in texture pixels.
+     * The `originOffset` value.
      */
     originOffset?: Vector2 | null;
     /**
@@ -2568,6 +2669,7 @@ export interface SpriteBoundsOptions {
     time: number;
 }
 
+/** Type guard for {@link SpriteBoundsOptions}. */
 export function isSpriteBoundsOptions(value: unknown): value is SpriteBoundsOptions {
     return typeof value === 'object' && value !== null && ('size' in value && 'time' in value);
 }
@@ -2594,6 +2696,7 @@ export interface SpriteClearCommandsOptions {
     toTime?: number | null;
 }
 
+/** Type guard for {@link SpriteClearCommandsOptions}. */
 export function isSpriteClearCommandsOptions(value: unknown): value is SpriteClearCommandsOptions {
     return typeof value === 'object' && value !== null && ('kind' in value);
 }
@@ -2616,6 +2719,7 @@ export interface SpriteClearOptions {
     toTime?: number | null;
 }
 
+/** Type guard for {@link SpriteClearOptions}. */
 export function isSpriteClearOptions(value: unknown): value is SpriteClearOptions {
     return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'toTime' in value);
 }
@@ -2630,6 +2734,7 @@ export interface SpriteExcludeOptions {
     exclude: boolean;
 }
 
+/** Type guard for {@link SpriteExcludeOptions}. */
 export function isSpriteExcludeOptions(value: unknown): value is SpriteExcludeOptions {
     return typeof value === 'object' && value !== null && ('exclude' in value);
 }
@@ -2664,6 +2769,7 @@ export interface SpriteGenerateOptions {
     sourcePath: string;
 }
 
+/** Type guard for {@link SpriteGenerateOptions}. */
 export function isSpriteGenerateOptions(value: unknown): value is SpriteGenerateOptions {
     return typeof value === 'object' && value !== null && ('anchor' in value && 'bitmapSize' in value && 'context' in value && 'outDir' in value && 'projection' in value && 'sourcePath' in value);
 }
@@ -2677,7 +2783,7 @@ export interface SpriteInitialStateOptions {
      */
     additive?: boolean | null;
     /**
-     * The new initial color.
+     * The `color` value.
      */
     color?: Color4 | null;
     /**
@@ -2705,11 +2811,11 @@ export interface SpriteInitialStateOptions {
      */
     opacity?: number | null;
     /**
-     * The new anchor origin.
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
-     * The new initial position.
+     * The `position` value.
      */
     position?: Vector2 | null;
     /**
@@ -2717,7 +2823,7 @@ export interface SpriteInitialStateOptions {
      */
     rotation?: number | null;
     /**
-     * The new initial scale.
+     * The `scale` value.
      */
     scale?: Vector2 | null;
     /**
@@ -2726,6 +2832,7 @@ export interface SpriteInitialStateOptions {
     texturePath?: string | null;
 }
 
+/** Type guard for {@link SpriteInitialStateOptions}. */
 export function isSpriteInitialStateOptions(value: unknown): value is SpriteInitialStateOptions {
     return typeof value === 'object' && value !== null && ('additive' in value || 'color' in value || 'commandSplitThreshold' in value || 'exclude' in value || 'flipH' in value || 'flipV' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'texturePath' in value);
 }
@@ -2740,6 +2847,7 @@ export interface SpriteNameOptions {
     name: string;
 }
 
+/** Type guard for {@link SpriteNameOptions}. */
 export function isSpriteNameOptions(value: unknown): value is SpriteNameOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
 }
@@ -2754,6 +2862,7 @@ export interface SpriteTimeOptions {
     time: number;
 }
 
+/** Type guard for {@link SpriteTimeOptions}. */
 export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
 }
@@ -2763,11 +2872,12 @@ export function isSpriteTimeOptions(value: unknown): value is SpriteTimeOptions 
  */
 export interface SpriteWriteOsbOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     export?: ExportSettingsInput | null;
 }
 
+/** Type guard for {@link SpriteWriteOsbOptions}. */
 export function isSpriteWriteOsbOptions(value: unknown): value is SpriteWriteOsbOptions {
     return typeof value === 'object' && value !== null && ('export' in value);
 }
@@ -2786,6 +2896,7 @@ export interface StartLoopGroupOptions {
     startTime: number;
 }
 
+/** Type guard for {@link StartLoopGroupOptions}. */
 export function isStartLoopGroupOptions(value: unknown): value is StartLoopGroupOptions {
     return typeof value === 'object' && value !== null && ('count' in value && 'startTime' in value);
 }
@@ -2812,6 +2923,7 @@ export interface StartTriggerGroupOptions {
     startTime: number;
 }
 
+/** Type guard for {@link StartTriggerGroupOptions}. */
 export function isStartTriggerGroupOptions(value: unknown): value is StartTriggerGroupOptions {
     return typeof value === 'object' && value !== null && ('endTime' in value && 'group' in value && 'name' in value && 'startTime' in value);
 }
@@ -2874,6 +2986,7 @@ export interface StoryboardVideoOptions {
     width: number;
 }
 
+/** Type guard for {@link StoryboardVideoOptions}. */
 export function isStoryboardVideoOptions(value: unknown): value is StoryboardVideoOptions {
     return typeof value === 'object' && value !== null && ('height' in value && 'output' in value && 'resourceDir' in value && 'text' in value && 'width' in value);
 }
@@ -2896,6 +3009,7 @@ export interface StrokeOptions {
     width: number;
 }
 
+/** Type guard for {@link StrokeOptions}. */
 export function isStrokeOptions(value: unknown): value is StrokeOptions {
     return typeof value === 'object' && value !== null && ('points' in value && 'width' in value);
 }
@@ -2922,6 +3036,7 @@ export interface SubdivisionOptions {
     projection: SpriteProjectionInput;
 }
 
+/** Type guard for {@link SubdivisionOptions}. */
 export function isSubdivisionOptions(value: unknown): value is SubdivisionOptions {
     return typeof value === 'object' && value !== null && ('anchor' in value && 'bitmapSize' in value && 'context' in value && 'projection' in value);
 }
@@ -2944,6 +3059,7 @@ export interface TextLayoutOptions {
     text: string;
 }
 
+/** Type guard for {@link TextLayoutOptions}. */
 export function isTextLayoutOptions(value: unknown): value is TextLayoutOptions {
     return typeof value === 'object' && value !== null && ('atlas' in value && 'text' in value);
 }
@@ -2958,6 +3074,7 @@ export interface TextOptions {
     text: string;
 }
 
+/** Type guard for {@link TextOptions}. */
 export function isTextOptions(value: unknown): value is TextOptions {
     return typeof value === 'object' && value !== null && ('text' in value);
 }
@@ -2972,6 +3089,7 @@ export interface TimeOptions {
     time: number;
 }
 
+/** Type guard for {@link TimeOptions}. */
 export function isTimeOptions(value: unknown): value is TimeOptions {
     return typeof value === 'object' && value !== null && ('time' in value);
 }
@@ -3030,6 +3148,7 @@ export interface TimelineOptions {
     timeline?: unknown;
 }
 
+/** Type guard for {@link TimelineOptions}. */
 export function isTimelineOptions(value: unknown): value is TimelineOptions {
     return typeof value === 'object' && value !== null && ('anchor' in value || 'channel' in value || 'child' in value || 'count' in value || 'delta' in value || 'end' in value || 'factor' in value || 'other' in value || 'pingPong' in value || 'start' in value || 'step' in value || 'timeline' in value);
 }
@@ -3056,6 +3175,7 @@ export interface TimingTickOptions {
     startTime: number;
 }
 
+/** Type guard for {@link TimingTickOptions}. */
 export function isTimingTickOptions(value: unknown): value is TimingTickOptions {
     return typeof value === 'object' && value !== null && ('beatmap' in value && 'endTime' in value && 'snapDivisor' in value && 'startTime' in value);
 }
@@ -3078,6 +3198,7 @@ export interface TimingTickSpanOptions {
     startTime: number;
 }
 
+/** Type guard for {@link TimingTickSpanOptions}. */
 export function isTimingTickSpanOptions(value: unknown): value is TimingTickSpanOptions {
     return typeof value === 'object' && value !== null && ('endTime' in value && 'snapDivisor' in value && 'startTime' in value);
 }
@@ -3091,7 +3212,7 @@ export interface Triangle2dCreateOptions {
      */
     bitmapSize?: number[] | null;
     /**
-     * The triangle anchor origin.
+     * The `origin` value.
      */
     origin?: OsbOrigin | null;
     /**
@@ -3100,6 +3221,7 @@ export interface Triangle2dCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Triangle2dCreateOptions}. */
 export function isTriangle2dCreateOptions(value: unknown): value is Triangle2dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }
@@ -3122,6 +3244,7 @@ export interface Triangle3dCreateOptions {
     texturePath: string;
 }
 
+/** Type guard for {@link Triangle3dCreateOptions}. */
 export function isTriangle3dCreateOptions(value: unknown): value is Triangle3dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
 }

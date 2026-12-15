@@ -37,7 +37,7 @@ func (r Node3dAPIAddChildRequest) Execute() (*Node3dInput, *http.Response, error
 }
 
 /*
-AddChild Method for AddChild
+AddChild The updated 3D node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node3dAPIAddChildRequest
@@ -146,7 +146,7 @@ func (r Node3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) 
 }
 
 /*
-Create Method for Create
+Create An empty 3D group node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node3dAPICreateRequest
@@ -255,7 +255,7 @@ func (r Node3dAPITimeRangeRequest) Execute() (*TimeRangeResult, *http.Response, 
 }
 
 /*
-TimeRange Method for TimeRange
+TimeRange The node's keyframed span
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node3dAPITimeRangeRequest

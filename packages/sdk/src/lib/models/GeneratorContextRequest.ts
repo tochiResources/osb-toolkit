@@ -56,10 +56,16 @@ export function instanceOfGeneratorContextRequest(value: object): value is Gener
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratorContextRequest`.
+ */
 export function GeneratorContextRequestFromJSON(json: any): GeneratorContextRequest {
     return GeneratorContextRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratorContextRequest`, optionally ignoring discriminators.
+ */
 export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorContextRequest {
     if (json == null) {
         return json;
@@ -76,10 +82,16 @@ export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `GeneratorContextRequest` as JSON-compatible data.
+ */
 export function GeneratorContextRequestToJSON(json: any): GeneratorContextRequest {
     return GeneratorContextRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratorContextRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

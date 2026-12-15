@@ -13,15 +13,21 @@ public sealed class Procedural
 {
     private readonly ProceduralAPI api;
 
+    /// <summary>
+    /// Creates a new `Procedural` client.
+    /// </summary>
     public Procedural(ProceduralAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Procedural` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Procedural;
 
     /// <summary>
-    /// A `Procedural.generate` request.
+    /// The generated sprite manifest
     /// </summary>
     /// <param name="Anchor">The sprite anchor in local `0..1` space.</param>
     /// <param name="BitmapSize">The source bitmap size.</param>
@@ -34,7 +40,7 @@ public sealed class Procedural
         this.Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
 
     /// <summary>
-    /// A `Procedural.generate` request.
+    /// The generated sprite manifest
     /// </summary>
     /// <param name="options">A `Procedural.generate` request.</param>
     /// <returns>The generated sprite manifest</returns>

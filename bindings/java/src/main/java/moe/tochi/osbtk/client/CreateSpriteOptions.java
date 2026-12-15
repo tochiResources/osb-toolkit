@@ -21,7 +21,7 @@ public final class CreateSpriteOptions {
      */
     public final String path;
     /**
-     * The initial position; omitted means the sprite's default.
+     * The `position` value.
      */
     public final Vector2 position;
 

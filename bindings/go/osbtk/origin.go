@@ -37,7 +37,7 @@ func (r OriginAPICallRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Call Method for Call
+Call The origin helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPICallRequest
@@ -146,7 +146,7 @@ func (r OriginAPIGetOriginVectorRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-GetOriginVector Method for GetOriginVector
+GetOriginVector The Origin.getOriginVector helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIGetOriginVectorRequest
@@ -255,7 +255,7 @@ func (r OriginAPIInScreenBoundsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-InScreenBounds Method for InScreenBounds
+InScreenBounds The Origin.inScreenBounds helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIInScreenBoundsRequest
@@ -364,7 +364,7 @@ func (r OriginAPIResolveAnchorRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-ResolveAnchor Method for ResolveAnchor
+ResolveAnchor The Origin.resolveAnchor helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIResolveAnchorRequest
@@ -473,7 +473,7 @@ func (r OriginAPIResolveAnchor3dRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-ResolveAnchor3d Method for ResolveAnchor3d
+ResolveAnchor3d The Origin.resolveAnchor3d helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIResolveAnchor3dRequest

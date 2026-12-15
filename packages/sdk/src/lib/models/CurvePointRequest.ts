@@ -50,10 +50,16 @@ export function instanceOfCurvePointRequest(value: object): value is CurvePointR
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurvePointRequest`.
+ */
 export function CurvePointRequestFromJSON(json: any): CurvePointRequest {
     return CurvePointRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurvePointRequest`, optionally ignoring discriminators.
+ */
 export function CurvePointRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurvePointRequest {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function CurvePointRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `CurvePointRequest` as JSON-compatible data.
+ */
 export function CurvePointRequestToJSON(json: any): CurvePointRequest {
     return CurvePointRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurvePointRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurvePointRequestToJSONTyped(value?: CurvePointRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

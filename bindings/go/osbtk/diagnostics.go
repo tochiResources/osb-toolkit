@@ -37,7 +37,7 @@ func (r DiagnosticsAPIDiagnoseBeatmapRequest) Execute() (*DiagnosticReport, *htt
 }
 
 /*
-DiagnoseBeatmap Method for DiagnoseBeatmap
+DiagnoseBeatmap Diagnostics for the beatmap model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseBeatmapRequest
@@ -146,7 +146,7 @@ func (r DiagnosticsAPIDiagnoseOsbRequest) Execute() (*DiagnosticReport, *http.Re
 }
 
 /*
-DiagnoseOsb Method for DiagnoseOsb
+DiagnoseOsb Diagnostics for an `.osb` storyboard
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsbRequest
@@ -255,7 +255,7 @@ func (r DiagnosticsAPIDiagnoseOsuRequest) Execute() (*DiagnosticReport, *http.Re
 }
 
 /*
-DiagnoseOsu Method for DiagnoseOsu
+DiagnoseOsu Diagnostics for an `.osu` beatmap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsuRequest
@@ -364,7 +364,7 @@ func (r DiagnosticsAPIDiagnoseStoryboardRequest) Execute() (*DiagnosticReport, *
 }
 
 /*
-DiagnoseStoryboard Method for DiagnoseStoryboard
+DiagnoseStoryboard Diagnostics for the storyboard model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseStoryboardRequest

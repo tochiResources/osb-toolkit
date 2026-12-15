@@ -28,7 +28,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.addChild` request.
+     * The updated 2D node
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -40,7 +40,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.addChild` request.
+     * The updated 2D node
      *
      * @param options A `Node2d.addChild` request.
      *
@@ -53,7 +53,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.create` request.
+     * An empty 2D group node
      *
      * @return An empty 2D group node
      */
@@ -62,9 +62,9 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.create` request.
+     * An empty 2D group node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      *
      * @return An empty 2D group node
      */
@@ -73,9 +73,9 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.create` request.
+     * An empty 2D group node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      * @param name A label for debugging.
      *
      * @return An empty 2D group node
@@ -85,7 +85,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.create` request.
+     * An empty 2D group node
      *
      * @param options A `Node2d.create` request.
      *
@@ -98,7 +98,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.timeRange` request.
+     * The node's keyframed span
      *
      * @param node The node to inspect.
      *
@@ -109,7 +109,7 @@ public final class Node2d {
     }
 
     /**
-     * A `Node2d.timeRange` request.
+     * The node's keyframed span
      *
      * @param options A `Node2d.timeRange` request.
      *

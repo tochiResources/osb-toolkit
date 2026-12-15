@@ -22,7 +22,7 @@ func IsCamera2d(value any) bool {
 	return ok
 }
 
-// Create: Calls the Camera2d.create bridge operation.
+// Create: A new 2D camera value
 //
 // ctx: The request context.
 //
@@ -31,7 +31,7 @@ func (c *Camera2d) Create(ctx context.Context) (*osbtk.Camera2dInput, *http.Resp
 	return c.api.Create(ctx).Execute()
 }
 
-// StateAt: A request to sample a 2D camera.
+// StateAt: The sampled 2D camera
 //
 // ctx: The request context.
 // options: A request to sample a 2D camera.

@@ -95,6 +95,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D node
      */
     protected async _addChildRaw(requestParameters: ApiNode3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -104,6 +105,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D node
      */
     async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._addChildRaw({ node3dAddChildRequest: node3dAddChildRequest }, initOverrides);
@@ -140,6 +142,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * An empty 3D group node
      */
     protected async _createRaw(requestParameters: ApiNode3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -149,6 +152,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * An empty 3D group node
      */
     async create(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
@@ -185,6 +189,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The node\'s keyframed span
      */
     protected async _timeRangeRaw(requestParameters: ApiNode3dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -194,6 +199,7 @@ export class Node3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The node\'s keyframed span
      */
     async timeRange(node3dTimeRangeRequest: Node3dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
         const response = await this._timeRangeRaw({ node3dTimeRangeRequest: node3dTimeRangeRequest }, initOverrides);

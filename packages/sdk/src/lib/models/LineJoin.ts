@@ -22,9 +22,15 @@ export const LineJoin = {
     Bevel: 'Bevel',
     Round: 'Round',
 } as const;
+/**
+ * The `LineJoin` string enum alias.
+ */
 export type LineJoin = typeof LineJoin[keyof typeof LineJoin];
 
 
+/**
+ * Type guard that checks whether `value` matches `LineJoin`.
+ */
 export function instanceOfLineJoin(value: any): boolean {
     for (const key in LineJoin) {
         if (Object.prototype.hasOwnProperty.call(LineJoin, key)) {
@@ -36,18 +42,30 @@ export function instanceOfLineJoin(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `LineJoin`.
+ */
 export function LineJoinFromJSON(json: any): LineJoin {
     return LineJoinFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LineJoin`, optionally ignoring discriminators.
+ */
 export function LineJoinFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineJoin {
     return json as LineJoin;
 }
 
+/**
+ * Encodes `LineJoin` as JSON-compatible data.
+ */
 export function LineJoinToJSON(value?: LineJoin | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `LineJoin` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LineJoinToJSONTyped(value: any, ignoreDiscriminator: boolean): LineJoin {
     return value as LineJoin;
 }

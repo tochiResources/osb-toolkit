@@ -124,6 +124,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The encoded video\'s metadata
      */
     protected async _encodeVideoRaw(requestParameters: ApiMediaAPIEncodeVideoOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._encodeVideoRequestOpts(requestParameters);
@@ -133,6 +134,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The encoded video\'s metadata
      */
     async encodeVideo(encodeVideoRequest: EncodeVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._encodeVideoRaw({ encodeVideoRequest: encodeVideoRequest }, initOverrides);
@@ -169,6 +171,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported video\'s metadata
      */
     protected async _exportStoryboardRaw(requestParameters: ApiMediaAPIExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
@@ -178,6 +181,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The exported video\'s metadata
      */
     async exportStoryboard(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._exportStoryboardRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
@@ -214,6 +218,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _extractAudioRaw(requestParameters: ApiMediaAPIExtractAudioOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._extractAudioRequestOpts(requestParameters);
@@ -223,6 +228,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async extractAudio(extractAudioRequest: ExtractAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._extractAudioRaw({ extractAudioRequest: extractAudioRequest }, initOverrides);
@@ -259,6 +265,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The extracted frame count
      */
     protected async _extractFramesRaw(requestParameters: ApiMediaAPIExtractFramesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameResult>> {
         const requestOptions = await this._extractFramesRequestOpts(requestParameters);
@@ -268,6 +275,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The extracted frame count
      */
     async extractFrames(extractFramesRequest: ExtractFramesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameResult> {
         const response = await this._extractFramesRaw({ extractFramesRequest: extractFramesRequest }, initOverrides);
@@ -304,6 +312,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The media metadata
      */
     protected async _infoRaw(requestParameters: ApiMediaAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -313,6 +322,7 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The media metadata
      */
     async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);

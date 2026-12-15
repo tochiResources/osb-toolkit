@@ -48,10 +48,16 @@ export function instanceOfPlacedGlyphOutput(value: object): value is PlacedGlyph
     return true;
 }
 
+/**
+ * Decodes JSON data into `PlacedGlyphOutput`.
+ */
 export function PlacedGlyphOutputFromJSON(json: any): PlacedGlyphOutput {
     return PlacedGlyphOutputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `PlacedGlyphOutput`, optionally ignoring discriminators.
+ */
 export function PlacedGlyphOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): PlacedGlyphOutput {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function PlacedGlyphOutputFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `PlacedGlyphOutput` as JSON-compatible data.
+ */
 export function PlacedGlyphOutputToJSON(json: any): PlacedGlyphOutput {
     return PlacedGlyphOutputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `PlacedGlyphOutput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function PlacedGlyphOutputToJSONTyped(value?: PlacedGlyphOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

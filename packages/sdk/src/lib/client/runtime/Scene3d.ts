@@ -13,14 +13,20 @@ import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, 
  * The clean `Scene3d` client.
  */
 export class Scene3d {
+    /**
+     * Creates a new `Scene3d` client.
+     */
     constructor(private readonly api: Scene3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Scene3d` instance.
+     */
     static instanceOf(value: unknown): value is Scene3d {
         return value instanceof Scene3d;
     }
 
     /**
-     * A `Scene3d.addChild` request: append a node to a scene's root list.
+     * The updated scene
      *
      * @param child The node to append.
      * @param scene The scene to update.
@@ -29,13 +35,20 @@ export class Scene3d {
      */
     async addChild(child: Node3dInput, scene: Scene3dInput): Promise<Scene3dInput>;
     /**
-     * A `Scene3d.addChild` request: append a node to a scene's root list.
+     * The updated scene
      *
      * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
      *
      * @returns The updated scene
      */
     async addChild(options: Scene3dAddChildOptions): Promise<Scene3dInput>;
+    /**
+     * The updated scene
+     *
+     * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
+     *
+     * @returns The updated scene
+     */
     async addChild(optionsOrChild?: Scene3dAddChildOptions | Node3dInput, scene?: Scene3dInput): Promise<Scene3dInput> {
         const options: Scene3dAddChildOptions = isScene3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
@@ -44,27 +57,34 @@ export class Scene3d {
     }
 
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @returns A new 3D camera value
      */
     async createCamera(): Promise<Camera3dInput>;
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
-     * @param kind The camera projection (default perspective).
+     * @param kind The `kind` value.
      *
      * @returns A new 3D camera value
      */
     async createCamera(kind: Camera3dKind | null): Promise<Camera3dInput>;
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @param options A `Camera3d.create` request.
      *
      * @returns A new 3D camera value
      */
     async createCamera(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    /**
+     * A new 3D camera value
+     *
+     * @param options A `Camera3d.create` request.
+     *
+     * @returns A new 3D camera value
+     */
     async createCamera(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
@@ -73,7 +93,7 @@ export class Scene3d {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      *
@@ -81,7 +101,7 @@ export class Scene3d {
      */
     async createLine(texturePath: string): Promise<Node3dInput>;
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -90,7 +110,7 @@ export class Scene3d {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -100,13 +120,20 @@ export class Scene3d {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param options A `Line3d.create` request.
      *
      * @returns A new 3D line node
      */
     async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D line node
+     *
+     * @param options A `Line3d.create` request.
+     *
+     * @returns A new 3D line node
+     */
     async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
@@ -115,13 +142,13 @@ export class Scene3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @returns A new 3D mesh node
      */
     async createMesh(): Promise<Node3dInput>;
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param name A label for debugging.
      *
@@ -129,13 +156,20 @@ export class Scene3d {
      */
     async createMesh(name: string | null): Promise<Node3dInput>;
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param options A `Mesh3d.create` request.
      *
      * @returns A new 3D mesh node
      */
     async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D mesh node
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @returns A new 3D mesh node
+     */
     async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
@@ -144,36 +178,43 @@ export class Scene3d {
     }
 
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
      * @returns A new 3D node
      */
     async createNode(): Promise<Node3dInput>;
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      *
      * @returns A new 3D node
      */
     async createNode(layer: OsbLayer | null): Promise<Node3dInput>;
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      * @param name A label for debugging.
      *
      * @returns A new 3D node
      */
     async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
      * @returns A new 3D node
      */
     async createNode(options: Node3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D node
+     *
+     * @param options A `Node3d.create` request: an empty group node.
+     *
+     * @returns A new 3D node
+     */
     async createNode(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
@@ -182,7 +223,7 @@ export class Scene3d {
     }
 
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      *
@@ -190,7 +231,7 @@ export class Scene3d {
      */
     async createSprite(texturePath: string): Promise<Node3dInput>;
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -199,7 +240,7 @@ export class Scene3d {
      */
     async createSprite(texturePath: string, additive: boolean | null): Promise<Node3dInput>;
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -209,13 +250,20 @@ export class Scene3d {
      */
     async createSprite(texturePath: string, additive: boolean | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param options A `Scene3d.createSprite` request: a sprite node.
      *
      * @returns A new 3D sprite node
      */
     async createSprite(options: Scene3dCreateSpriteOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D sprite node
+     *
+     * @param options A `Scene3d.createSprite` request: a sprite node.
+     *
+     * @returns A new 3D sprite node
+     */
     async createSprite(optionsOrTexturePath?: Scene3dCreateSpriteOptions | string, additive?: boolean | null, origin?: number | null): Promise<Node3dInput> {
         const options: Scene3dCreateSpriteOptions = isScene3dCreateSpriteOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
@@ -224,7 +272,7 @@ export class Scene3d {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -232,7 +280,7 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -241,7 +289,7 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -251,13 +299,20 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param options A `Triangle3d.create` request.
      *
      * @returns A new 3D triangle node
      */
     async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D triangle node
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @returns A new 3D triangle node
+     */
     async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
@@ -266,7 +321,7 @@ export class Scene3d {
     }
 
     /**
-     * A `Scene3d.generate` request: a plain 3D scene.
+     * Baked command spans
      *
      * @param input The 3D scene.
      *
@@ -274,13 +329,20 @@ export class Scene3d {
      */
     async generate(input: Scene3dInput): Promise<BakedStoryboard>;
     /**
-     * A `Scene3d.generate` request: a plain 3D scene.
+     * Baked command spans
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
      * @returns Baked command spans
      */
     async generate(options: Scene3dGenerateOptions): Promise<BakedStoryboard>;
+    /**
+     * Baked command spans
+     *
+     * @param options A `Scene3d.generate` request: a plain 3D scene.
+     *
+     * @returns Baked command spans
+     */
     async generate(optionsOrInput?: Scene3dGenerateOptions | Scene3dInput): Promise<BakedStoryboard> {
         const options: Scene3dGenerateOptions = isScene3dGenerateOptions(optionsOrInput)
             ? optionsOrInput
@@ -289,7 +351,7 @@ export class Scene3d {
     }
 
     /**
-     * A `Scene3d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param scene The scene to inspect.
      *
@@ -297,13 +359,20 @@ export class Scene3d {
      */
     async timeRange(scene: Scene3dInput): Promise<Scene3dTimeRangeResult>;
     /**
-     * A `Scene3d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *
      * @returns The scene's keyframed span
      */
     async timeRange(options: Scene3dTimeRangeOptions): Promise<Scene3dTimeRangeResult>;
+    /**
+     * The scene's keyframed span
+     *
+     * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
+     *
+     * @returns The scene's keyframed span
+     */
     async timeRange(optionsOrScene?: Scene3dTimeRangeOptions | Scene3dInput): Promise<Scene3dTimeRangeResult> {
         const options: Scene3dTimeRangeOptions = isScene3dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene

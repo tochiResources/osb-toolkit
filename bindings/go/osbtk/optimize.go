@@ -37,7 +37,7 @@ func (r OptimizeAPIExportOsbRequest) Execute() (*StringResult, *http.Response, e
 }
 
 /*
-ExportOsb Method for ExportOsb
+ExportOsb The exported `.osb` text
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIExportOsbRequest
@@ -146,7 +146,7 @@ func (r OptimizeAPIExportStoryboardRequest) Execute() (*StringResult, *http.Resp
 }
 
 /*
-ExportStoryboard Method for ExportStoryboard
+ExportStoryboard The exported `.osb` text
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIExportStoryboardRequest
@@ -255,7 +255,7 @@ func (r OptimizeAPIOptimizeOsbRequest) Execute() (*OptimizeResult, *http.Respons
 }
 
 /*
-OptimizeOsb Method for OptimizeOsb
+OptimizeOsb The optimized `.osb` text and stats
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeOsbRequest
@@ -364,7 +364,7 @@ func (r OptimizeAPIOptimizeOsuRequest) Execute() (*OptimizeOsuResult, *http.Resp
 }
 
 /*
-OptimizeOsu Method for OptimizeOsu
+OptimizeOsu The optimized `.osu` text and stats
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeOsuRequest
@@ -473,7 +473,7 @@ func (r OptimizeAPIOptimizeStoryboardRequest) Execute() (*OptimizeResult, *http.
 }
 
 /*
-OptimizeStoryboard Method for OptimizeStoryboard
+OptimizeStoryboard The optimized `.osb` text and stats
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeStoryboardRequest

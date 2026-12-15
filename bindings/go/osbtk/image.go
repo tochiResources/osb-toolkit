@@ -37,7 +37,7 @@ func (r ImageAPIInfoRequest) Execute() (*ImageInfo, *http.Response, error) {
 }
 
 /*
-Info Method for Info
+Info The image's metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIInfoRequest
@@ -146,7 +146,7 @@ func (r ImageAPIProcessRequest) Execute() (*ImageInfo, *http.Response, error) {
 }
 
 /*
-Process Method for Process
+Process The processed image's metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIProcessRequest

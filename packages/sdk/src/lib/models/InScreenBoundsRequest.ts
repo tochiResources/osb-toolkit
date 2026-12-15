@@ -57,10 +57,16 @@ export function instanceOfInScreenBoundsRequest(value: object): value is InScree
     return true;
 }
 
+/**
+ * Decodes JSON data into `InScreenBoundsRequest`.
+ */
 export function InScreenBoundsRequestFromJSON(json: any): InScreenBoundsRequest {
     return InScreenBoundsRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `InScreenBoundsRequest`, optionally ignoring discriminators.
+ */
 export function InScreenBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): InScreenBoundsRequest {
     if (json == null) {
         return json;
@@ -74,10 +80,16 @@ export function InScreenBoundsRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `InScreenBoundsRequest` as JSON-compatible data.
+ */
 export function InScreenBoundsRequestToJSON(json: any): InScreenBoundsRequest {
     return InScreenBoundsRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `InScreenBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function InScreenBoundsRequestToJSONTyped(value?: InScreenBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

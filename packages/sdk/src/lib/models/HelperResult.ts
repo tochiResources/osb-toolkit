@@ -34,10 +34,16 @@ export function instanceOfHelperResult(value: object): value is HelperResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `HelperResult`.
+ */
 export function HelperResultFromJSON(json: any): HelperResult {
     return HelperResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `HelperResult`, optionally ignoring discriminators.
+ */
 export function HelperResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): HelperResult {
     if (json == null) {
         return json;
@@ -48,10 +54,16 @@ export function HelperResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `HelperResult` as JSON-compatible data.
+ */
 export function HelperResultToJSON(json: any): HelperResult {
     return HelperResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `HelperResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HelperResultToJSONTyped(value?: HelperResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

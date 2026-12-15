@@ -41,10 +41,16 @@ export function instanceOfScene2dGenerateRequest(value: object): value is Scene2
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene2dGenerateRequest`.
+ */
 export function Scene2dGenerateRequestFromJSON(json: any): Scene2dGenerateRequest {
     return Scene2dGenerateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene2dGenerateRequest`, optionally ignoring discriminators.
+ */
 export function Scene2dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dGenerateRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Scene2dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `Scene2dGenerateRequest` as JSON-compatible data.
+ */
 export function Scene2dGenerateRequestToJSON(json: any): Scene2dGenerateRequest {
     return Scene2dGenerateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene2dGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene2dGenerateRequestToJSONTyped(value?: Scene2dGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

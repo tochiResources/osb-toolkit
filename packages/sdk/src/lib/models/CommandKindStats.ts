@@ -53,10 +53,16 @@ export function instanceOfCommandKindStats(value: object): value is CommandKindS
     return true;
 }
 
+/**
+ * Decodes JSON data into `CommandKindStats`.
+ */
 export function CommandKindStatsFromJSON(json: any): CommandKindStats {
     return CommandKindStatsFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandKindStats`, optionally ignoring discriminators.
+ */
 export function CommandKindStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandKindStats {
     if (json == null) {
         return json;
@@ -69,10 +75,16 @@ export function CommandKindStatsFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `CommandKindStats` as JSON-compatible data.
+ */
 export function CommandKindStatsToJSON(json: any): CommandKindStats {
     return CommandKindStatsToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandKindStats` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandKindStatsToJSONTyped(value?: CommandKindStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

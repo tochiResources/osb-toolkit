@@ -23,7 +23,7 @@ public final class Camera2d {
     }
 
     /**
-     * Calls the Camera2d.create bridge operation.
+     * A new 2D camera value
      *
      * @return A new 2D camera value
      */
@@ -32,7 +32,7 @@ public final class Camera2d {
     }
 
     /**
-     * A request to sample a 2D camera.
+     * The sampled 2D camera
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -44,7 +44,7 @@ public final class Camera2d {
     }
 
     /**
-     * A request to sample a 2D camera.
+     * The sampled 2D camera
      *
      * @param options A request to sample a 2D camera.
      *

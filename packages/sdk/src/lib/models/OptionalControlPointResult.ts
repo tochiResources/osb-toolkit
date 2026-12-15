@@ -40,10 +40,16 @@ export function instanceOfOptionalControlPointResult(value: object): value is Op
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptionalControlPointResult`.
+ */
 export function OptionalControlPointResultFromJSON(json: any): OptionalControlPointResult {
     return OptionalControlPointResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptionalControlPointResult`, optionally ignoring discriminators.
+ */
 export function OptionalControlPointResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalControlPointResult {
     if (json == null) {
         return json;
@@ -54,10 +60,16 @@ export function OptionalControlPointResultFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `OptionalControlPointResult` as JSON-compatible data.
+ */
 export function OptionalControlPointResultToJSON(json: any): OptionalControlPointResult {
     return OptionalControlPointResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptionalControlPointResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptionalControlPointResultToJSONTyped(value?: OptionalControlPointResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

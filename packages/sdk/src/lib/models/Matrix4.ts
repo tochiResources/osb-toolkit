@@ -33,10 +33,16 @@ export function instanceOfMatrix4(value: object): value is Matrix4 {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Matrix4`.
+ */
 export function Matrix4FromJSON(json: any): Matrix4 {
     return Matrix4FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Matrix4`, optionally ignoring discriminators.
+ */
 export function Matrix4FromJSONTyped(json: any, ignoreDiscriminator: boolean): Matrix4 {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function Matrix4FromJSONTyped(json: any, ignoreDiscriminator: boolean): M
     };
 }
 
+/**
+ * Encodes `Matrix4` as JSON-compatible data.
+ */
 export function Matrix4ToJSON(json: any): Matrix4 {
     return Matrix4ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Matrix4` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Matrix4ToJSONTyped(value?: Matrix4 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

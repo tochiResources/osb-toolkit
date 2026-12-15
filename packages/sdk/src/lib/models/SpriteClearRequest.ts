@@ -50,10 +50,16 @@ export function instanceOfSpriteClearRequest(value: object): value is SpriteClea
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteClearRequest`.
+ */
 export function SpriteClearRequestFromJSON(json: any): SpriteClearRequest {
     return SpriteClearRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteClearRequest`, optionally ignoring discriminators.
+ */
 export function SpriteClearRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteClearRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function SpriteClearRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `SpriteClearRequest` as JSON-compatible data.
+ */
 export function SpriteClearRequestToJSON(json: any): SpriteClearRequest {
     return SpriteClearRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteClearRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteClearRequestToJSONTyped(value?: SpriteClearRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

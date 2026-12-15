@@ -23,7 +23,7 @@ public final class Line2d {
     }
 
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      *
@@ -34,7 +34,7 @@ public final class Line2d {
     }
 
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -46,11 +46,11 @@ public final class Line2d {
     }
 
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
+     * @param origin The `origin` value.
      *
      * @return A new 2D line node
      */
@@ -59,7 +59,7 @@ public final class Line2d {
     }
 
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param options A `Line2d.create` request.
      *

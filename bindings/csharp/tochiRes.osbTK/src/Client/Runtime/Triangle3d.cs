@@ -13,15 +13,21 @@ public sealed class Triangle3d
 {
     private readonly Triangle3dAPI api;
 
+    /// <summary>
+    /// Creates a new `Triangle3d` client.
+    /// </summary>
     public Triangle3d(Triangle3dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Triangle3d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Triangle3d;
 
     /// <summary>
-    /// A `Triangle3d.create` request.
+    /// A new 3D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 3D triangle node</returns>
@@ -29,7 +35,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A `Triangle3d.create` request.
+    /// A new 3D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -38,7 +44,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A `Triangle3d.create` request.
+    /// A new 3D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -48,7 +54,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A `Triangle3d.create` request.
+    /// A new 3D triangle node
     /// </summary>
     /// <param name="options">A `Triangle3d.create` request.</param>
     /// <returns>A new 3D triangle node</returns>

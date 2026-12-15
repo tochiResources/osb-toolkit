@@ -91,10 +91,16 @@ export function instanceOfCamera3dState(value: object): value is Camera3dState {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dState`.
+ */
 export function Camera3dStateFromJSON(json: any): Camera3dState {
     return Camera3dStateFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dState`, optionally ignoring discriminators.
+ */
 export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dState {
     if (json == null) {
         return json;
@@ -115,10 +121,16 @@ export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `Camera3dState` as JSON-compatible data.
+ */
 export function Camera3dStateToJSON(json: any): Camera3dState {
     return Camera3dStateToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dState` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dStateToJSONTyped(value?: Camera3dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

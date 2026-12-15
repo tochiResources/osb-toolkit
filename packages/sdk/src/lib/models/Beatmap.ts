@@ -161,10 +161,16 @@ export function instanceOfBeatmap(value: object): value is Beatmap {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Beatmap`.
+ */
 export function BeatmapFromJSON(json: any): Beatmap {
     return BeatmapFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Beatmap`, optionally ignoring discriminators.
+ */
 export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): Beatmap {
     if (json == null) {
         return json;
@@ -195,10 +201,16 @@ export function BeatmapFromJSONTyped(json: any, ignoreDiscriminator: boolean): B
     };
 }
 
+/**
+ * Encodes `Beatmap` as JSON-compatible data.
+ */
 export function BeatmapToJSON(json: any): Beatmap {
     return BeatmapToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Beatmap` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BeatmapToJSONTyped(value?: Beatmap | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

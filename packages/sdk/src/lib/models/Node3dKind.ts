@@ -25,9 +25,15 @@ export const Node3dKind = {
     Triangle: 'triangle',
     Mesh: 'mesh',
 } as const;
+/**
+ * The `Node3dKind` string enum alias.
+ */
 export type Node3dKind = typeof Node3dKind[keyof typeof Node3dKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `Node3dKind`.
+ */
 export function instanceOfNode3dKind(value: any): boolean {
     for (const key in Node3dKind) {
         if (Object.prototype.hasOwnProperty.call(Node3dKind, key)) {
@@ -39,18 +45,30 @@ export function instanceOfNode3dKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `Node3dKind`.
+ */
 export function Node3dKindFromJSON(json: any): Node3dKind {
     return Node3dKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node3dKind`, optionally ignoring discriminators.
+ */
 export function Node3dKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dKind {
     return json as Node3dKind;
 }
 
+/**
+ * Encodes `Node3dKind` as JSON-compatible data.
+ */
 export function Node3dKindToJSON(value?: Node3dKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `Node3dKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node3dKindToJSONTyped(value: any, ignoreDiscriminator: boolean): Node3dKind {
     return value as Node3dKind;
 }

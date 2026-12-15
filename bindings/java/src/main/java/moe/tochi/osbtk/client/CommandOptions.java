@@ -27,7 +27,7 @@ public final class CommandOptions {
      */
     public final Double endTime;
     /**
-     * A typed end value (preferred over the legacy raw `end` field).
+     * The `endValue` value.
      */
     public final CommandValue endValue;
     /**
@@ -37,7 +37,7 @@ public final class CommandOptions {
      */
     public final String kind;
     /**
-     * The parameter kind for a `parameter` command.
+     * The `parameter` value.
      */
     public final ParameterType parameter;
     /**
@@ -49,7 +49,7 @@ public final class CommandOptions {
      */
     public final Double startTime;
     /**
-     * A typed start value (preferred over the legacy raw `start` field).
+     * The `startValue` value.
      */
     public final CommandValue startValue;
 

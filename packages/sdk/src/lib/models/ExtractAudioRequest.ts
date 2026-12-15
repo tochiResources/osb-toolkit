@@ -38,10 +38,16 @@ export function instanceOfExtractAudioRequest(value: object): value is ExtractAu
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExtractAudioRequest`.
+ */
 export function ExtractAudioRequestFromJSON(json: any): ExtractAudioRequest {
     return ExtractAudioRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExtractAudioRequest`, optionally ignoring discriminators.
+ */
 export function ExtractAudioRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExtractAudioRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function ExtractAudioRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `ExtractAudioRequest` as JSON-compatible data.
+ */
 export function ExtractAudioRequestToJSON(json: any): ExtractAudioRequest {
     return ExtractAudioRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExtractAudioRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExtractAudioRequestToJSONTyped(value?: ExtractAudioRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

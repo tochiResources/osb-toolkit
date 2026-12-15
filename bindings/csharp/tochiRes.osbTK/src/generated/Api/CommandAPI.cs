@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The Command.alignCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult AlignCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.alignCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.applyBezier helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ApplyBezier(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.applyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.applyEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ApplyEasing(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.applyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The command helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The command helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.duplicateCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         HelperResult DuplicateCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.duplicateCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.filterCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         HelperResult FilterCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.filterCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.flattenCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         HelperResult FlattenCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.flattenCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.mapCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         HelperResult MapCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.mapCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.mergeCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         HelperResult MergeCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.mergeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.quantizeCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         HelperResult QuantizeCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.quantizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.randomizeCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RandomizeCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.randomizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.removeCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RemoveCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.removeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.reverseCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ReverseCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.reverseCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.scaleCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ScaleCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.scaleCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.selectCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SelectCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.selectCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -285,7 +285,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.setEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -293,7 +293,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SetEasing(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.setEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.shiftCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -310,7 +310,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ShiftCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.shiftCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -319,7 +319,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Command.splitCommands helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -327,7 +327,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SplitCommands(CommandHelperRequest commandHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Command.splitCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -345,7 +345,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The Command.alignCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -357,7 +357,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AlignCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.alignCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -367,7 +367,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.applyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -379,7 +379,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ApplyBezierAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.applyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -389,7 +389,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.applyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -401,7 +401,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ApplyEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.applyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -411,7 +411,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The command helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -423,7 +423,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The command helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -433,7 +433,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.duplicateCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -445,7 +445,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> DuplicateCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.duplicateCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -455,7 +455,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.filterCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -467,7 +467,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FilterCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.filterCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -477,7 +477,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.flattenCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -489,7 +489,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FlattenCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.flattenCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -499,7 +499,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.mapCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -511,7 +511,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MapCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.mapCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -521,7 +521,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.mergeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -533,7 +533,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MergeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.mergeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -543,7 +543,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.quantizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -555,7 +555,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> QuantizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.quantizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -565,7 +565,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.randomizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -577,7 +577,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RandomizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.randomizeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -587,7 +587,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.removeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -599,7 +599,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RemoveCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.removeCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -609,7 +609,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.reverseCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -621,7 +621,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ReverseCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.reverseCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -631,7 +631,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.scaleCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -643,7 +643,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScaleCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.scaleCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -653,7 +653,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.selectCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -665,7 +665,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SelectCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.selectCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -675,7 +675,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.setEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -687,7 +687,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SetEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.setEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -697,7 +697,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.shiftCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -709,7 +709,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ShiftCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.shiftCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -719,7 +719,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Command.splitCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -731,7 +731,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SplitCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Command.splitCommands helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.alignCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.alignCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.alignCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.alignCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1188,7 +1188,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1200,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1244,7 +1244,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1257,7 +1257,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.applyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The command helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The command helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The command helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1374,7 +1374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The command helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1422,7 +1422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.duplicateCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1434,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.duplicateCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1478,7 +1478,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.duplicateCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.duplicateCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1539,7 +1539,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.filterCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1551,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.filterCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1595,7 +1595,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.filterCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1608,7 +1608,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.filterCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1656,7 +1656,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.flattenCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1668,7 +1668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.flattenCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1712,7 +1712,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.flattenCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1725,7 +1725,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.flattenCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1773,7 +1773,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mapCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1785,7 +1785,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mapCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1829,7 +1829,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mapCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1842,7 +1842,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mapCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1890,7 +1890,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mergeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1902,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mergeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1946,7 +1946,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mergeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -1959,7 +1959,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.mergeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2007,7 +2007,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.quantizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2019,7 +2019,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.quantizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2063,7 +2063,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.quantizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2076,7 +2076,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.quantizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2124,7 +2124,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.randomizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2136,7 +2136,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.randomizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2180,7 +2180,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.randomizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2193,7 +2193,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.randomizeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2241,7 +2241,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.removeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2253,7 +2253,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.removeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2297,7 +2297,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.removeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2310,7 +2310,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.removeCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2358,7 +2358,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.reverseCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2370,7 +2370,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.reverseCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2414,7 +2414,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.reverseCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2427,7 +2427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.reverseCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2475,7 +2475,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.scaleCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2487,7 +2487,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.scaleCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2531,7 +2531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.scaleCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2544,7 +2544,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.scaleCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2592,7 +2592,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.selectCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2604,7 +2604,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.selectCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2648,7 +2648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.selectCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2661,7 +2661,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.selectCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2709,7 +2709,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.setEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2721,7 +2721,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.setEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2765,7 +2765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.setEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2778,7 +2778,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.setEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2826,7 +2826,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.shiftCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2838,7 +2838,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.shiftCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2882,7 +2882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.shiftCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2895,7 +2895,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.shiftCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2943,7 +2943,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.splitCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2955,7 +2955,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.splitCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -2999,7 +2999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.splitCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>
@@ -3012,7 +3012,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Command.splitCommands helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandHelperRequest"></param>

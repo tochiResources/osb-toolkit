@@ -151,7 +151,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The updated scene
      * 
      * @param scene2dAddChildRequest  (required)
      * @return Scene2dInput
@@ -169,7 +169,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The updated scene
      * 
      * @param scene2dAddChildRequest  (required)
      * @return ApiResponse&lt;Scene2dInput&gt;
@@ -188,7 +188,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated scene (asynchronously)
      * 
      * @param scene2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new 2D camera value
      * 
      * @return Camera2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -288,7 +288,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new 2D camera value
      * 
      * @return ApiResponse&lt;Camera2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -306,7 +306,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D camera value (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -395,7 +395,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new group node
      * 
      * @param scene2dCreateNodeRequest  (required)
      * @return Node2dInput
@@ -413,7 +413,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new group node
      * 
      * @param scene2dCreateNodeRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -432,7 +432,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new group node (asynchronously)
      * 
      * @param scene2dCreateNodeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -522,7 +522,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new sprite node
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @return Node2dInput
@@ -540,7 +540,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * A new sprite node
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -559,7 +559,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new sprite node (asynchronously)
      * 
      * @param scene2dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -649,7 +649,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The baked 2D storyboard
      * 
      * @param scene2dGenerateRequest  (required)
      * @return Storyboard
@@ -667,7 +667,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The baked 2D storyboard
      * 
      * @param scene2dGenerateRequest  (required)
      * @return ApiResponse&lt;Storyboard&gt;
@@ -686,7 +686,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The baked 2D storyboard (asynchronously)
      * 
      * @param scene2dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -776,7 +776,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The scene&#39;s keyframed span
      * 
      * @param scene2dTimeRangeRequest  (required)
      * @return Scene2dTimeRangeResult
@@ -794,7 +794,7 @@ public class Scene2dAPI {
     }
 
     /**
-     * 
+     * The scene&#39;s keyframed span
      * 
      * @param scene2dTimeRangeRequest  (required)
      * @return ApiResponse&lt;Scene2dTimeRangeResult&gt;
@@ -813,7 +813,7 @@ public class Scene2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The scene&#39;s keyframed span (asynchronously)
      * 
      * @param scene2dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

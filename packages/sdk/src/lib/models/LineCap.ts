@@ -22,9 +22,15 @@ export const LineCap = {
     Round: 'Round',
     Square: 'Square',
 } as const;
+/**
+ * The `LineCap` string enum alias.
+ */
 export type LineCap = typeof LineCap[keyof typeof LineCap];
 
 
+/**
+ * Type guard that checks whether `value` matches `LineCap`.
+ */
 export function instanceOfLineCap(value: any): boolean {
     for (const key in LineCap) {
         if (Object.prototype.hasOwnProperty.call(LineCap, key)) {
@@ -36,18 +42,30 @@ export function instanceOfLineCap(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `LineCap`.
+ */
 export function LineCapFromJSON(json: any): LineCap {
     return LineCapFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LineCap`, optionally ignoring discriminators.
+ */
 export function LineCapFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineCap {
     return json as LineCap;
 }
 
+/**
+ * Encodes `LineCap` as JSON-compatible data.
+ */
 export function LineCapToJSON(value?: LineCap | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `LineCap` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LineCapToJSONTyped(value: any, ignoreDiscriminator: boolean): LineCap {
     return value as LineCap;
 }

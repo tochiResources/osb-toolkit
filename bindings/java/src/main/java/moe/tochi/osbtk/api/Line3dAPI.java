@@ -144,7 +144,7 @@ public class Line3dAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return Node3dInput
@@ -162,7 +162,7 @@ public class Line3dAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -181,7 +181,7 @@ public class Line3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D line node (asynchronously)
      * 
      * @param line3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class Line3dAPI {
     }
 
     /**
-     * 
+     * A new extended 3D line node
      * 
      * @param line3dExCreateRequest  (required)
      * @return Node3dInput
@@ -289,7 +289,7 @@ public class Line3dAPI {
     }
 
     /**
-     * 
+     * A new extended 3D line node
      * 
      * @param line3dExCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -308,7 +308,7 @@ public class Line3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new extended 3D line node (asynchronously)
      * 
      * @param line3dExCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

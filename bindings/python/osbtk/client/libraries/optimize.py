@@ -28,7 +28,7 @@ class Optimize:
 
     @overload
     def export_osb(self, text: str) -> str:
-        """A direct `.osb` export request from raw text.
+        """The exported `.osb` text
 
         Args:
             text: The `.osb` storyboard text to re-export.
@@ -40,11 +40,11 @@ class Optimize:
 
     @overload
     def export_osb(self, text: str, export: Optional[ExportSettingsInput]) -> str:
-        """A direct `.osb` export request from raw text.
+        """The exported `.osb` text
 
         Args:
             text: The `.osb` storyboard text to re-export.
-            export: Optional writer/export settings.
+            export: The `export` value.
 
         Returns:
             The exported `.osb` text
@@ -53,7 +53,7 @@ class Optimize:
 
     @overload
     def export_osb(self, options: ExportOsbOptions) -> str:
-        """A direct `.osb` export request from raw text.
+        """The exported `.osb` text
 
         Args:
             options: A direct `.osb` export request from raw text.
@@ -64,7 +64,7 @@ class Optimize:
         ...
 
     def export_osb(self, *args: object, **kwargs: object) -> str:
-        """A direct `.osb` export request from raw text.
+        """The exported `.osb` text
 
         Returns:
             The exported `.osb` text
@@ -74,7 +74,7 @@ class Optimize:
 
     @overload
     def export_storyboard(self, storyboard: Storyboard) -> str:
-        """A direct `.osb` export request from a storyboard model.
+        """The exported `.osb` text
 
         Args:
             storyboard: The storyboard model to export.
@@ -86,11 +86,11 @@ class Optimize:
 
     @overload
     def export_storyboard(self, storyboard: Storyboard, export: Optional[ExportSettingsInput]) -> str:
-        """A direct `.osb` export request from a storyboard model.
+        """The exported `.osb` text
 
         Args:
             storyboard: The storyboard model to export.
-            export: Optional writer/export settings.
+            export: The `export` value.
 
         Returns:
             The exported `.osb` text
@@ -99,7 +99,7 @@ class Optimize:
 
     @overload
     def export_storyboard(self, options: ExportStoryboardOptions) -> str:
-        """A direct `.osb` export request from a storyboard model.
+        """The exported `.osb` text
 
         Args:
             options: A direct `.osb` export request from a storyboard model.
@@ -110,7 +110,7 @@ class Optimize:
         ...
 
     def export_storyboard(self, *args: object, **kwargs: object) -> str:
-        """A direct `.osb` export request from a storyboard model.
+        """The exported `.osb` text
 
         Returns:
             The exported `.osb` text
@@ -120,7 +120,7 @@ class Optimize:
 
     @overload
     def optimize_osb(self, options: OptimizeOptionsInput, text: str) -> OptimizeResult:
-        """An `.osb` optimization request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
@@ -133,12 +133,12 @@ class Optimize:
 
     @overload
     def optimize_osb(self, options: OptimizeOptionsInput, text: str, export: Optional[ExportSettingsInput]) -> OptimizeResult:
-        """An `.osb` optimization request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
             text: The `.osb` storyboard text.
-            export: Optional writer/export settings for the optimized `.osb` text.
+            export: The `export` value.
 
         Returns:
             The optimized `.osb` text and stats
@@ -147,7 +147,7 @@ class Optimize:
 
     @overload
     def optimize_osb(self, options: OptimizeOptions) -> OptimizeResult:
-        """An `.osb` optimization request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: An `.osb` optimization request.
@@ -158,7 +158,7 @@ class Optimize:
         ...
 
     def optimize_osb(self, *args: object, **kwargs: object) -> OptimizeResult:
-        """An `.osb` optimization request.
+        """The optimized `.osb` text and stats
 
         Returns:
             The optimized `.osb` text and stats
@@ -168,7 +168,7 @@ class Optimize:
 
     @overload
     def optimize_osu(self, text: str) -> OptimizeOsuResult:
-        """An `.osu` optimization request.
+        """The optimized `.osu` text and stats
 
         Args:
             text: The `.osu` beatmap text.
@@ -180,7 +180,7 @@ class Optimize:
 
     @overload
     def optimize_osu(self, options: OptimizeOsuOptions) -> OptimizeOsuResult:
-        """An `.osu` optimization request.
+        """The optimized `.osu` text and stats
 
         Args:
             options: An `.osu` optimization request.
@@ -191,7 +191,7 @@ class Optimize:
         ...
 
     def optimize_osu(self, *args: object, **kwargs: object) -> OptimizeOsuResult:
-        """An `.osu` optimization request.
+        """The optimized `.osu` text and stats
 
         Returns:
             The optimized `.osu` text and stats
@@ -201,7 +201,7 @@ class Optimize:
 
     @overload
     def optimize_storyboard(self, options: OptimizeOptionsInput, storyboard: Storyboard) -> OptimizeResult:
-        """A live-model optimization/export request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
@@ -214,12 +214,12 @@ class Optimize:
 
     @overload
     def optimize_storyboard(self, options: OptimizeOptionsInput, storyboard: Storyboard, export: Optional[ExportSettingsInput]) -> OptimizeResult:
-        """A live-model optimization/export request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: The optimization options.
             storyboard: The storyboard model (`Generator.storyboard` shape).
-            export: Optional writer/export settings for the optimized `.osb` text.
+            export: The `export` value.
 
         Returns:
             The optimized `.osb` text and stats
@@ -228,7 +228,7 @@ class Optimize:
 
     @overload
     def optimize_storyboard(self, options: OptimizeStoryboardOptions) -> OptimizeResult:
-        """A live-model optimization/export request.
+        """The optimized `.osb` text and stats
 
         Args:
             options: A live-model optimization/export request.
@@ -239,7 +239,7 @@ class Optimize:
         ...
 
     def optimize_storyboard(self, *args: object, **kwargs: object) -> OptimizeResult:
-        """A live-model optimization/export request.
+        """The optimized `.osb` text and stats
 
         Returns:
             The optimized `.osb` text and stats

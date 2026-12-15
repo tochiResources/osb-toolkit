@@ -10,6 +10,9 @@ import { isSpriteTimeOptions } from '../options';
  * The clean `Animation` client.
  */
 export class Animation extends Sprite {
+    /**
+     * Creates a new `Animation` client.
+     */
     constructor(
         private readonly animationApi: AnimationAPI,
         sprites: SpriteAPI,
@@ -19,12 +22,15 @@ export class Animation extends Sprite {
         super(sprites, layer, sprite);
     }
 
+    /**
+     * Returns whether `value` is a `Animation` instance.
+     */
     static instanceOf(value: unknown): value is Animation {
         return value instanceof Animation;
     }
 
     /**
-     * A sprite handle pair.
+     * The animation's effective end time in milliseconds
      *
      * @returns The animation's effective end time in milliseconds
      */
@@ -33,7 +39,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The active animation frame
      *
      * @param time The sample time in milliseconds.
      *
@@ -41,13 +47,20 @@ export class Animation extends Sprite {
      */
     async frameAt(time: number): Promise<FrameIndexResult>;
     /**
-     * A sprite handle pair plus a sample time.
+     * The active animation frame
      *
      * @param options A sprite handle pair plus a sample time.
      *
      * @returns The active animation frame
      */
     async frameAt(options: SpriteTimeOptions): Promise<FrameIndexResult>;
+    /**
+     * The active animation frame
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The active animation frame
+     */
     async frameAt(optionsOrTime?: SpriteTimeOptions | number): Promise<FrameIndexResult> {
         const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
             ? optionsOrTime
@@ -56,7 +69,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * A sprite handle pair.
+     * The animation sprite's initial state and animation metadata
      *
      * @returns The animation sprite's initial state and animation metadata
      */
@@ -65,7 +78,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * A sprite handle pair.
+     * The duration of one animation loop in milliseconds
      *
      * @returns The duration of one animation loop in milliseconds
      */
@@ -74,7 +87,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The frame-numbered texture path at the time
      *
      * @param time The sample time in milliseconds.
      *
@@ -82,13 +95,20 @@ export class Animation extends Sprite {
      */
     async texturePathAt(time: number): Promise<string>;
     /**
-     * A sprite handle pair plus a sample time.
+     * The frame-numbered texture path at the time
      *
      * @param options A sprite handle pair plus a sample time.
      *
      * @returns The frame-numbered texture path at the time
      */
     async texturePathAt(options: SpriteTimeOptions): Promise<string>;
+    /**
+     * The frame-numbered texture path at the time
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The frame-numbered texture path at the time
+     */
     async texturePathAt(optionsOrTime?: SpriteTimeOptions | number): Promise<string> {
         const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
             ? optionsOrTime

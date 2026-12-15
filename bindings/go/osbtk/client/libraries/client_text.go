@@ -22,7 +22,7 @@ func IsText(value any) bool {
 	return ok
 }
 
-// Layout: A text layout/plane request.
+// Layout: The laid-out glyphs
 //
 // ctx: The request context.
 // options: A text layout/plane request.
@@ -36,7 +36,7 @@ func (c *Text) Layout(ctx context.Context, options clean.TextLayoutOptions) (*os
 	return c.api.Layout(ctx).TextLayoutRequest(*body).Execute()
 }
 
-// Plane: A text layout/plane request.
+// Plane: A text node ready for a scene
 //
 // ctx: The request context.
 // options: A text layout/plane request.

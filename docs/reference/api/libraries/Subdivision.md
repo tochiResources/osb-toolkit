@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `sprite`
 
+The subdivision cells
+
 ```ts
 sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): SubdivisionResult
 sprite(options: SubdivisionOptions): SubdivisionResult

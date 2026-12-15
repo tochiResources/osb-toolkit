@@ -51,10 +51,16 @@ export function instanceOfImageProcessRequest(value: object): value is ImageProc
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageProcessRequest`.
+ */
 export function ImageProcessRequestFromJSON(json: any): ImageProcessRequest {
     return ImageProcessRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageProcessRequest`, optionally ignoring discriminators.
+ */
 export function ImageProcessRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageProcessRequest {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function ImageProcessRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `ImageProcessRequest` as JSON-compatible data.
+ */
 export function ImageProcessRequestToJSON(json: any): ImageProcessRequest {
     return ImageProcessRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageProcessRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageProcessRequestToJSONTyped(value?: ImageProcessRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

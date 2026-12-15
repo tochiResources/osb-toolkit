@@ -51,10 +51,16 @@ export function instanceOfLine2dCreateRequest(value: object): value is Line2dCre
     return true;
 }
 
+/**
+ * Decodes JSON data into `Line2dCreateRequest`.
+ */
 export function Line2dCreateRequestFromJSON(json: any): Line2dCreateRequest {
     return Line2dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Line2dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Line2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line2dCreateRequest {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function Line2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `Line2dCreateRequest` as JSON-compatible data.
+ */
 export function Line2dCreateRequestToJSON(json: any): Line2dCreateRequest {
     return Line2dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Line2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Line2dCreateRequestToJSONTyped(value?: Line2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

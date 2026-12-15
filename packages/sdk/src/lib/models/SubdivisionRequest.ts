@@ -70,10 +70,16 @@ export function instanceOfSubdivisionRequest(value: object): value is Subdivisio
     return true;
 }
 
+/**
+ * Decodes JSON data into `SubdivisionRequest`.
+ */
 export function SubdivisionRequestFromJSON(json: any): SubdivisionRequest {
     return SubdivisionRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SubdivisionRequest`, optionally ignoring discriminators.
+ */
 export function SubdivisionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubdivisionRequest {
     if (json == null) {
         return json;
@@ -87,10 +93,16 @@ export function SubdivisionRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `SubdivisionRequest` as JSON-compatible data.
+ */
 export function SubdivisionRequestToJSON(json: any): SubdivisionRequest {
     return SubdivisionRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SubdivisionRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SubdivisionRequestToJSONTyped(value?: SubdivisionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

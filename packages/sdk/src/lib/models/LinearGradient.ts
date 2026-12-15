@@ -51,10 +51,16 @@ export function instanceOfLinearGradient(value: object): value is LinearGradient
     return true;
 }
 
+/**
+ * Decodes JSON data into `LinearGradient`.
+ */
 export function LinearGradientFromJSON(json: any): LinearGradient {
     return LinearGradientFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LinearGradient`, optionally ignoring discriminators.
+ */
 export function LinearGradientFromJSONTyped(json: any, ignoreDiscriminator: boolean): LinearGradient {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function LinearGradientFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `LinearGradient` as JSON-compatible data.
+ */
 export function LinearGradientToJSON(json: any): LinearGradient {
     return LinearGradientToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LinearGradient` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LinearGradientToJSONTyped(value?: LinearGradient | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

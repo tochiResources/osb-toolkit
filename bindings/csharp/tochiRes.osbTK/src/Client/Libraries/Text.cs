@@ -13,15 +13,21 @@ public sealed class Text
 {
     private readonly TextAPI api;
 
+    /// <summary>
+    /// Creates a new `Text` client.
+    /// </summary>
     public Text(TextAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Text` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Text;
 
     /// <summary>
-    /// A text layout/plane request.
+    /// The laid-out glyphs
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -30,7 +36,7 @@ public sealed class Text
         this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
-    /// A text layout/plane request.
+    /// The laid-out glyphs
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -40,14 +46,14 @@ public sealed class Text
         this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
-    /// A text layout/plane request.
+    /// The laid-out glyphs
     /// </summary>
     /// <param name="options">A text layout/plane request.</param>
     /// <returns>The laid-out glyphs</returns>
     public Model.TextLayoutResult Layout(TextLayoutOptions options) => api.Layout(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
 
     /// <summary>
-    /// A text layout/plane request.
+    /// A text node ready for a scene
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -56,7 +62,7 @@ public sealed class Text
         this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
-    /// A text layout/plane request.
+    /// A text node ready for a scene
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -66,7 +72,7 @@ public sealed class Text
         this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
-    /// A text layout/plane request.
+    /// A text node ready for a scene
     /// </summary>
     /// <param name="options">A text layout/plane request.</param>
     /// <returns>A text node ready for a scene</returns>

@@ -67,10 +67,16 @@ export function instanceOfGeneratorSpriteCreateRequest(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratorSpriteCreateRequest`.
+ */
 export function GeneratorSpriteCreateRequestFromJSON(json: any): GeneratorSpriteCreateRequest {
     return GeneratorSpriteCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratorSpriteCreateRequest`, optionally ignoring discriminators.
+ */
 export function GeneratorSpriteCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorSpriteCreateRequest {
     if (json == null) {
         return json;
@@ -85,10 +91,16 @@ export function GeneratorSpriteCreateRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `GeneratorSpriteCreateRequest` as JSON-compatible data.
+ */
 export function GeneratorSpriteCreateRequestToJSON(json: any): GeneratorSpriteCreateRequest {
     return GeneratorSpriteCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratorSpriteCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratorSpriteCreateRequestToJSONTyped(value?: GeneratorSpriteCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

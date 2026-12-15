@@ -71,10 +71,16 @@ export function instanceOfBakedSprite(value: object): value is BakedSprite {
     return true;
 }
 
+/**
+ * Decodes JSON data into `BakedSprite`.
+ */
 export function BakedSpriteFromJSON(json: any): BakedSprite {
     return BakedSpriteFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakedSprite`, optionally ignoring discriminators.
+ */
 export function BakedSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedSprite {
     if (json == null) {
         return json;
@@ -91,10 +97,16 @@ export function BakedSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `BakedSprite` as JSON-compatible data.
+ */
 export function BakedSpriteToJSON(json: any): BakedSprite {
     return BakedSpriteToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakedSprite` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakedSpriteToJSONTyped(value?: BakedSprite | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

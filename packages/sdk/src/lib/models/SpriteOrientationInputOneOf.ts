@@ -32,7 +32,7 @@ export interface SpriteOrientationInputOneOf {
      */
     axis?: LegacyAxisInput;
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteOrientationInputOneOfModeEnum;
 }
@@ -44,6 +44,9 @@ export interface SpriteOrientationInputOneOf {
 export const SpriteOrientationInputOneOfModeEnum = {
     Legacy: 'legacy',
 } as const;
+/**
+ * The `SpriteOrientationInputOneOfModeEnum` string enum alias.
+ */
 export type SpriteOrientationInputOneOfModeEnum = typeof SpriteOrientationInputOneOfModeEnum[keyof typeof SpriteOrientationInputOneOfModeEnum];
 
 
@@ -57,10 +60,16 @@ export function instanceOfSpriteOrientationInputOneOf(value: object): value is S
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf`.
+ */
 export function SpriteOrientationInputOneOfFromJSON(json: any): SpriteOrientationInputOneOf {
     return SpriteOrientationInputOneOfFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf`, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationInputOneOf {
     if (json == null) {
         return json;
@@ -72,10 +81,16 @@ export function SpriteOrientationInputOneOfFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf` as JSON-compatible data.
+ */
 export function SpriteOrientationInputOneOfToJSON(json: any): SpriteOrientationInputOneOf {
     return SpriteOrientationInputOneOfToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOfToJSONTyped(value?: SpriteOrientationInputOneOf | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

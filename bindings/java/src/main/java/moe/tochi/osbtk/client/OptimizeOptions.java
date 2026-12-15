@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class OptimizeOptions {
     /**
-     * Optional writer/export settings for the optimized `.osb` text.
+     * The `export` value.
      */
     public final ExportSettingsInput export;
     /**

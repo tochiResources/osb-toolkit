@@ -58,10 +58,16 @@ export function instanceOfGeneratedSpriteOutput(value: object): value is Generat
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratedSpriteOutput`.
+ */
 export function GeneratedSpriteOutputFromJSON(json: any): GeneratedSpriteOutput {
     return GeneratedSpriteOutputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratedSpriteOutput`, optionally ignoring discriminators.
+ */
 export function GeneratedSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratedSpriteOutput {
     if (json == null) {
         return json;
@@ -77,10 +83,16 @@ export function GeneratedSpriteOutputFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `GeneratedSpriteOutput` as JSON-compatible data.
+ */
 export function GeneratedSpriteOutputToJSON(json: any): GeneratedSpriteOutput {
     return GeneratedSpriteOutputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratedSpriteOutput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratedSpriteOutputToJSONTyped(value?: GeneratedSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated 2D node
+
 ```ts
 addChild(child: Node2dInput, node: Node2dInput): Node2dInput
 addChild(options: Node2dAddChildOptions): Node2dInput
@@ -23,6 +25,8 @@ A `Node2d.addChild` request.
 | `node` | `Node2dInput` | yes | The node to update. |
 
 ### `stateAt`
+
+The sampled 2D object state
 
 ```ts
 stateAt(node: Node2dInput, time: number): Object2dState

@@ -66,6 +66,7 @@ export class Mesh3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D mesh node
      */
     protected async _createRaw(requestParameters: ApiMesh3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class Mesh3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D mesh node
      */
     async create(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);

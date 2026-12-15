@@ -37,7 +37,7 @@ func (r HelpersAPICallRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Call Method for Call
+Call The shared motion-graphics helper's result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICallRequest
@@ -146,7 +146,7 @@ func (r HelpersAPICommandsRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Commands Method for Commands
+Commands The helper's result (a command list or scalar)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICommandsRequest
@@ -255,7 +255,7 @@ func (r HelpersAPIKeyframesRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-Keyframes Method for Keyframes
+Keyframes The helper's result (a keyframe channel or vectors)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPIKeyframesRequest

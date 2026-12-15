@@ -42,10 +42,16 @@ export function instanceOfCamera3dCreateRequest(value: object): value is Camera3
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dCreateRequest`.
+ */
 export function Camera3dCreateRequestFromJSON(json: any): Camera3dCreateRequest {
     return Camera3dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Camera3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dCreateRequest {
     if (json == null) {
         return json;
@@ -56,10 +62,16 @@ export function Camera3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `Camera3dCreateRequest` as JSON-compatible data.
+ */
 export function Camera3dCreateRequestToJSON(json: any): Camera3dCreateRequest {
     return Camera3dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dCreateRequestToJSONTyped(value?: Camera3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

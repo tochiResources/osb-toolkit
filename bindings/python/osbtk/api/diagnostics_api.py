@@ -55,7 +55,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """diagnose_beatmap
+        """Diagnostics for the beatmap model
 
 
         :param diagnose_beatmap_request: (required)
@@ -121,7 +121,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """diagnose_beatmap
+        """Diagnostics for the beatmap model
 
 
         :param diagnose_beatmap_request: (required)
@@ -187,7 +187,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """diagnose_beatmap
+        """Diagnostics for the beatmap model
 
 
         :param diagnose_beatmap_request: (required)
@@ -325,7 +325,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """diagnose_osb
+        """Diagnostics for an `.osb` storyboard
 
 
         :param text_request: (required)
@@ -391,7 +391,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """diagnose_osb
+        """Diagnostics for an `.osb` storyboard
 
 
         :param text_request: (required)
@@ -457,7 +457,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """diagnose_osb
+        """Diagnostics for an `.osb` storyboard
 
 
         :param text_request: (required)
@@ -595,7 +595,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """diagnose_osu
+        """Diagnostics for an `.osu` beatmap
 
 
         :param text_request: (required)
@@ -661,7 +661,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """diagnose_osu
+        """Diagnostics for an `.osu` beatmap
 
 
         :param text_request: (required)
@@ -727,7 +727,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """diagnose_osu
+        """Diagnostics for an `.osu` beatmap
 
 
         :param text_request: (required)
@@ -865,7 +865,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """diagnose_storyboard
+        """Diagnostics for the storyboard model
 
 
         :param diagnose_storyboard_request: (required)
@@ -931,7 +931,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """diagnose_storyboard
+        """Diagnostics for the storyboard model
 
 
         :param diagnose_storyboard_request: (required)
@@ -997,7 +997,7 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """diagnose_storyboard
+        """Diagnostics for the storyboard model
 
 
         :param diagnose_storyboard_request: (required)

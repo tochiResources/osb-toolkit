@@ -20,7 +20,7 @@ class ControlPoint:
 
     @overload
     def bpm(self, controlPoint: ControlPoint) -> float:
-        """A `ControlPoint.*` value query.
+        """The BPM for the control point
 
         Args:
             controlPoint: The control point value.
@@ -32,7 +32,7 @@ class ControlPoint:
 
     @overload
     def bpm(self, options: ControlPointValueOptions) -> float:
-        """A `ControlPoint.*` value query.
+        """The BPM for the control point
 
         Args:
             options: A `ControlPoint.*` value query.
@@ -43,7 +43,7 @@ class ControlPoint:
         ...
 
     def bpm(self, *args: object, **kwargs: object) -> float:
-        """A `ControlPoint.*` value query.
+        """The BPM for the control point
 
         Returns:
             The BPM for the control point
@@ -53,7 +53,7 @@ class ControlPoint:
 
     @overload
     def is_inherited(self, controlPoint: ControlPoint) -> bool:
-        """A `ControlPoint.*` value query.
+        """Whether the control point is inherited
 
         Args:
             controlPoint: The control point value.
@@ -65,7 +65,7 @@ class ControlPoint:
 
     @overload
     def is_inherited(self, options: ControlPointValueOptions) -> bool:
-        """A `ControlPoint.*` value query.
+        """Whether the control point is inherited
 
         Args:
             options: A `ControlPoint.*` value query.
@@ -76,7 +76,7 @@ class ControlPoint:
         ...
 
     def is_inherited(self, *args: object, **kwargs: object) -> bool:
-        """A `ControlPoint.*` value query.
+        """Whether the control point is inherited
 
         Returns:
             Whether the control point is inherited

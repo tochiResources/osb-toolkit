@@ -13,15 +13,21 @@ public sealed class Diagnostics
 {
     private readonly DiagnosticsAPI api;
 
+    /// <summary>
+    /// Creates a new `Diagnostics` client.
+    /// </summary>
     public Diagnostics(DiagnosticsAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Diagnostics` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Diagnostics;
 
     /// <summary>
-    /// A diagnostics request for the beatmap model.
+    /// Diagnostics for the beatmap model
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>Diagnostics for the beatmap model</returns>
@@ -29,14 +35,14 @@ public sealed class Diagnostics
         this.DiagnoseBeatmap(new DiagnoseBeatmapOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// A diagnostics request for the beatmap model.
+    /// Diagnostics for the beatmap model
     /// </summary>
     /// <param name="options">A diagnostics request for the beatmap model.</param>
     /// <returns>Diagnostics for the beatmap model</returns>
     public Model.DiagnosticReport DiagnoseBeatmap(DiagnoseBeatmapOptions options) => api.DiagnoseBeatmap(new Model.DiagnoseBeatmapRequest(options.Beatmap));
 
     /// <summary>
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osb` storyboard
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osb` storyboard</returns>
@@ -44,14 +50,14 @@ public sealed class Diagnostics
         this.DiagnoseOsb(new TextOptions { Text = Text });
 
     /// <summary>
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osb` storyboard
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>Diagnostics for an `.osb` storyboard</returns>
     public Model.DiagnosticReport DiagnoseOsb(TextOptions options) => api.DiagnoseOsb(new Model.TextRequest(options.Text));
 
     /// <summary>
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osu` beatmap
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osu` beatmap</returns>
@@ -59,14 +65,14 @@ public sealed class Diagnostics
         this.DiagnoseOsu(new TextOptions { Text = Text });
 
     /// <summary>
-    /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
+    /// Diagnostics for an `.osu` beatmap
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>Diagnostics for an `.osu` beatmap</returns>
     public Model.DiagnosticReport DiagnoseOsu(TextOptions options) => api.DiagnoseOsu(new Model.TextRequest(options.Text));
 
     /// <summary>
-    /// A diagnostics request for the storyboard model.
+    /// Diagnostics for the storyboard model
     /// </summary>
     /// <param name="Storyboard">The storyboard model.</param>
     /// <returns>Diagnostics for the storyboard model</returns>
@@ -74,7 +80,7 @@ public sealed class Diagnostics
         this.DiagnoseStoryboard(new DiagnoseStoryboardOptions { Storyboard = Storyboard });
 
     /// <summary>
-    /// A diagnostics request for the storyboard model.
+    /// Diagnostics for the storyboard model
     /// </summary>
     /// <param name="options">A diagnostics request for the storyboard model.</param>
     /// <returns>Diagnostics for the storyboard model</returns>

@@ -62,7 +62,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ExportOsuResult:
-        """export_osu
+        """The serialized .osu text
 
 
         :param export_osu_request: (required)
@@ -128,7 +128,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ExportOsuResult]:
-        """export_osu
+        """The serialized .osu text
 
 
         :param export_osu_request: (required)
@@ -194,7 +194,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """export_osu
+        """The serialized .osu text
 
 
         :param export_osu_request: (required)
@@ -332,7 +332,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OszManifest:
-        """export_osz
+        """The written archive manifest
 
 
         :param osz_export_request: (required)
@@ -398,7 +398,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OszManifest]:
-        """export_osz
+        """The written archive manifest
 
 
         :param osz_export_request: (required)
@@ -464,7 +464,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """export_osz
+        """The written archive manifest
 
 
         :param osz_export_request: (required)
@@ -602,7 +602,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OszManifest:
-        """import_osz
+        """The extracted archive manifest
 
 
         :param osz_import_request: (required)
@@ -668,7 +668,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OszManifest]:
-        """import_osz
+        """The extracted archive manifest
 
 
         :param osz_import_request: (required)
@@ -734,7 +734,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """import_osz
+        """The extracted archive manifest
 
 
         :param osz_import_request: (required)
@@ -872,7 +872,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ParseOsbResult:
-        """parse_osb
+        """The storyboard summary
 
 
         :param text_request: (required)
@@ -938,7 +938,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ParseOsbResult]:
-        """parse_osb
+        """The storyboard summary
 
 
         :param text_request: (required)
@@ -1004,7 +1004,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_osb
+        """The storyboard summary
 
 
         :param text_request: (required)
@@ -1142,7 +1142,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """parse_osu
+        """The parsed beatmap
 
 
         :param text_request: (required)
@@ -1208,7 +1208,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """parse_osu
+        """The parsed beatmap
 
 
         :param text_request: (required)
@@ -1274,7 +1274,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_osu
+        """The parsed beatmap
 
 
         :param text_request: (required)
@@ -1412,7 +1412,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """parse_osu_file
+        """The parsed beatmap
 
 
         :param path_request: (required)
@@ -1478,7 +1478,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """parse_osu_file
+        """The parsed beatmap
 
 
         :param path_request: (required)
@@ -1544,7 +1544,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_osu_file
+        """The parsed beatmap
 
 
         :param path_request: (required)
@@ -1682,7 +1682,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """simplify
+        """The simplified polyline
 
 
         :param simplify_request: (required)
@@ -1748,7 +1748,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """simplify
+        """The simplified polyline
 
 
         :param simplify_request: (required)
@@ -1814,7 +1814,7 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """simplify
+        """The simplified polyline
 
 
         :param simplify_request: (required)

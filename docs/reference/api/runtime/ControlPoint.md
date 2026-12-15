@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `bpm`
 
+The BPM for the control point
+
 ```ts
 bpm(controlPoint: ControlPoint): number
 bpm(options: ControlPointValueOptions): number
@@ -22,6 +24,8 @@ A `ControlPoint.*` value query.
 | `controlPoint` | `ControlPoint` | yes | The control point value. |
 
 ### `isInherited`
+
+Whether the control point is inherited
 
 ```ts
 isInherited(controlPoint: ControlPoint): boolean

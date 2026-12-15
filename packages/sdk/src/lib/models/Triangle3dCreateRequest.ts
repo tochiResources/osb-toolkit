@@ -41,10 +41,16 @@ export function instanceOfTriangle3dCreateRequest(value: object): value is Trian
     return true;
 }
 
+/**
+ * Decodes JSON data into `Triangle3dCreateRequest`.
+ */
 export function Triangle3dCreateRequestFromJSON(json: any): Triangle3dCreateRequest {
     return Triangle3dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Triangle3dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Triangle3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Triangle3dCreateRequest {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function Triangle3dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `Triangle3dCreateRequest` as JSON-compatible data.
+ */
 export function Triangle3dCreateRequestToJSON(json: any): Triangle3dCreateRequest {
     return Triangle3dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Triangle3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Triangle3dCreateRequestToJSONTyped(value?: Triangle3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

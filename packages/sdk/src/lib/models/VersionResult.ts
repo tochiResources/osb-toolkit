@@ -33,10 +33,16 @@ export function instanceOfVersionResult(value: object): value is VersionResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `VersionResult`.
+ */
 export function VersionResultFromJSON(json: any): VersionResult {
     return VersionResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `VersionResult`, optionally ignoring discriminators.
+ */
 export function VersionResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): VersionResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function VersionResultFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `VersionResult` as JSON-compatible data.
+ */
 export function VersionResultToJSON(json: any): VersionResult {
     return VersionResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `VersionResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function VersionResultToJSONTyped(value?: VersionResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -144,7 +144,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.amplifyBezier helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -162,7 +162,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.amplifyBezier helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -181,7 +181,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.amplifyBezier helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.amplifyEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -289,7 +289,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.amplifyEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -308,7 +308,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.amplifyEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -398,7 +398,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.bezierValue helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -416,7 +416,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.bezierValue helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -435,7 +435,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.bezierValue helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -525,7 +525,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.blendEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -543,7 +543,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.blendEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -562,7 +562,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.blendEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -652,7 +652,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The easing helper result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -670,7 +670,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The easing helper result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -689,7 +689,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The easing helper result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -779,7 +779,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.composeEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -797,7 +797,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.composeEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -816,7 +816,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.composeEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -906,7 +906,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.mirrorEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -924,7 +924,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.mirrorEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -943,7 +943,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.mirrorEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1033,7 +1033,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.pingPongEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1051,7 +1051,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.pingPongEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1070,7 +1070,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.pingPongEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1160,7 +1160,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.remapEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1178,7 +1178,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.remapEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1197,7 +1197,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.remapEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1287,7 +1287,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.repeatEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1305,7 +1305,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.repeatEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1324,7 +1324,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.repeatEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1414,7 +1414,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.reverseEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1432,7 +1432,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.reverseEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1451,7 +1451,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.reverseEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1541,7 +1541,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.sampleBezier helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1559,7 +1559,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.sampleBezier helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1578,7 +1578,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.sampleBezier helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1668,7 +1668,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.sampleEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1686,7 +1686,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.sampleEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1705,7 +1705,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.sampleEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1795,7 +1795,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.staggerEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1813,7 +1813,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.staggerEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1832,7 +1832,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.staggerEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1922,7 +1922,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.stretchEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return HelperResult
@@ -1940,7 +1940,7 @@ public class EasingAPI {
     }
 
     /**
-     * 
+     * The Easing.stretchEasing helper result
      * 
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1959,7 +1959,7 @@ public class EasingAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Easing.stretchEasing helper result (asynchronously)
      * 
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

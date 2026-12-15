@@ -137,7 +137,7 @@ public class Camera2dAPI {
     }
 
     /**
-     * 
+     * A new 2D camera value
      * 
      * @return Camera2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -154,7 +154,7 @@ public class Camera2dAPI {
     }
 
     /**
-     * 
+     * A new 2D camera value
      * 
      * @return ApiResponse&lt;Camera2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -172,7 +172,7 @@ public class Camera2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D camera value (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -261,7 +261,7 @@ public class Camera2dAPI {
     }
 
     /**
-     * 
+     * The sampled 2D camera
      * 
      * @param camera2dStateRequest  (required)
      * @return Camera2dState
@@ -279,7 +279,7 @@ public class Camera2dAPI {
     }
 
     /**
-     * 
+     * The sampled 2D camera
      * 
      * @param camera2dStateRequest  (required)
      * @return ApiResponse&lt;Camera2dState&gt;
@@ -298,7 +298,7 @@ public class Camera2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sampled 2D camera (asynchronously)
      * 
      * @param camera2dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

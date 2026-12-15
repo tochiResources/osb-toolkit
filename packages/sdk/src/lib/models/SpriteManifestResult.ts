@@ -56,10 +56,16 @@ export function instanceOfSpriteManifestResult(value: object): value is SpriteMa
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteManifestResult`.
+ */
 export function SpriteManifestResultFromJSON(json: any): SpriteManifestResult {
     return SpriteManifestResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteManifestResult`, optionally ignoring discriminators.
+ */
 export function SpriteManifestResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteManifestResult {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function SpriteManifestResultFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SpriteManifestResult` as JSON-compatible data.
+ */
 export function SpriteManifestResultToJSON(json: any): SpriteManifestResult {
     return SpriteManifestResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteManifestResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteManifestResultToJSONTyped(value?: SpriteManifestResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -26,9 +26,15 @@ export const CommandKind = {
     Additive: 'additive',
     FlipH: 'flipH',
 } as const;
+/**
+ * The `CommandKind` string enum alias.
+ */
 export type CommandKind = typeof CommandKind[keyof typeof CommandKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `CommandKind`.
+ */
 export function instanceOfCommandKind(value: any): boolean {
     for (const key in CommandKind) {
         if (Object.prototype.hasOwnProperty.call(CommandKind, key)) {
@@ -40,18 +46,30 @@ export function instanceOfCommandKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `CommandKind`.
+ */
 export function CommandKindFromJSON(json: any): CommandKind {
     return CommandKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandKind`, optionally ignoring discriminators.
+ */
 export function CommandKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandKind {
     return json as CommandKind;
 }
 
+/**
+ * Encodes `CommandKind` as JSON-compatible data.
+ */
 export function CommandKindToJSON(value?: CommandKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `CommandKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandKindToJSONTyped(value: any, ignoreDiscriminator: boolean): CommandKind {
     return value as CommandKind;
 }

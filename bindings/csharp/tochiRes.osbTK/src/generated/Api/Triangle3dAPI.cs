@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput Create(Triangle3dCreateRequest triangle3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -56,7 +56,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -291,7 +291,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -347,7 +347,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>

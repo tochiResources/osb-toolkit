@@ -22,7 +22,7 @@ func IsEasing(value any) bool {
 	return ok
 }
 
-// AmplifyBezier: An easing helper's typed input.
+// AmplifyBezier: The Easing.amplifyBezier helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -88,7 +88,7 @@ func (c *Easing) AmplifyBezier(ctx context.Context, options clean.EasingHelperOp
 	return value.Value, resp, nil
 }
 
-// AmplifyEasing: An easing helper's typed input.
+// AmplifyEasing: The Easing.amplifyEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -154,7 +154,7 @@ func (c *Easing) AmplifyEasing(ctx context.Context, options clean.EasingHelperOp
 	return value.Value, resp, nil
 }
 
-// BezierValue: An easing helper's typed input.
+// BezierValue: The Easing.bezierValue helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -220,7 +220,7 @@ func (c *Easing) BezierValue(ctx context.Context, options clean.EasingHelperOpti
 	return value.Value, resp, nil
 }
 
-// BlendEasing: An easing helper's typed input.
+// BlendEasing: The Easing.blendEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -286,7 +286,7 @@ func (c *Easing) BlendEasing(ctx context.Context, options clean.EasingHelperOpti
 	return value.Value, resp, nil
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The easing helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -304,7 +304,7 @@ func (c *Easing) Call(ctx context.Context, options clean.HelperOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// ComposeEasing: An easing helper's typed input.
+// ComposeEasing: The Easing.composeEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -370,7 +370,7 @@ func (c *Easing) ComposeEasing(ctx context.Context, options clean.EasingHelperOp
 	return value.Value, resp, nil
 }
 
-// MirrorEasing: An easing helper's typed input.
+// MirrorEasing: The Easing.mirrorEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -436,7 +436,7 @@ func (c *Easing) MirrorEasing(ctx context.Context, options clean.EasingHelperOpt
 	return value.Value, resp, nil
 }
 
-// PingPongEasing: An easing helper's typed input.
+// PingPongEasing: The Easing.pingPongEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -502,7 +502,7 @@ func (c *Easing) PingPongEasing(ctx context.Context, options clean.EasingHelperO
 	return value.Value, resp, nil
 }
 
-// RemapEasing: An easing helper's typed input.
+// RemapEasing: The Easing.remapEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -568,7 +568,7 @@ func (c *Easing) RemapEasing(ctx context.Context, options clean.EasingHelperOpti
 	return value.Value, resp, nil
 }
 
-// RepeatEasing: An easing helper's typed input.
+// RepeatEasing: The Easing.repeatEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -634,7 +634,7 @@ func (c *Easing) RepeatEasing(ctx context.Context, options clean.EasingHelperOpt
 	return value.Value, resp, nil
 }
 
-// ReverseEasing: An easing helper's typed input.
+// ReverseEasing: The Easing.reverseEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -700,7 +700,7 @@ func (c *Easing) ReverseEasing(ctx context.Context, options clean.EasingHelperOp
 	return value.Value, resp, nil
 }
 
-// SampleBezier: An easing helper's typed input.
+// SampleBezier: The Easing.sampleBezier helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -766,7 +766,7 @@ func (c *Easing) SampleBezier(ctx context.Context, options clean.EasingHelperOpt
 	return value.Value, resp, nil
 }
 
-// SampleEasing: An easing helper's typed input.
+// SampleEasing: The Easing.sampleEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -832,7 +832,7 @@ func (c *Easing) SampleEasing(ctx context.Context, options clean.EasingHelperOpt
 	return value.Value, resp, nil
 }
 
-// StaggerEasing: An easing helper's typed input.
+// StaggerEasing: The Easing.staggerEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -898,7 +898,7 @@ func (c *Easing) StaggerEasing(ctx context.Context, options clean.EasingHelperOp
 	return value.Value, resp, nil
 }
 
-// StretchEasing: An easing helper's typed input.
+// StretchEasing: The Easing.stretchEasing helper result
 //
 // ctx: The request context.
 // options: An easing helper's typed input.

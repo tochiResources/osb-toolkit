@@ -37,7 +37,7 @@ func (r CurveAPIArcRequest) Execute() (*PointListResult, *http.Response, error) 
 }
 
 /*
-Arc Method for Arc
+Arc Points along a circular arc
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIArcRequest
@@ -146,7 +146,7 @@ func (r CurveAPIBooleanRequest) Execute() (*ContourListResult, *http.Response, e
 }
 
 /*
-Boolean Method for Boolean
+Boolean The resulting contours
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIBooleanRequest
@@ -255,7 +255,7 @@ func (r CurveAPIBoundingBoxRequest) Execute() (*Box2, *http.Response, error) {
 }
 
 /*
-BoundingBox Method for BoundingBox
+BoundingBox The curve's axis-aligned bounding box
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIBoundingBoxRequest
@@ -364,7 +364,7 @@ func (r CurveAPICurvatureRequest) Execute() (*ScalarResult, *http.Response, erro
 }
 
 /*
-Curvature Method for Curvature
+Curvature The curvature at `t`
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPICurvatureRequest
@@ -473,7 +473,7 @@ func (r CurveAPIDistanceToRequest) Execute() (*ScalarResult, *http.Response, err
 }
 
 /*
-DistanceTo Method for DistanceTo
+DistanceTo The distance from a point to the curve
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIDistanceToRequest
@@ -582,7 +582,7 @@ func (r CurveAPIEllipseRequest) Execute() (*PointListResult, *http.Response, err
 }
 
 /*
-Ellipse Method for Ellipse
+Ellipse Points around an ellipse
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIEllipseRequest
@@ -691,7 +691,7 @@ func (r CurveAPIFitRequest) Execute() (*FitResult, *http.Response, error) {
 }
 
 /*
-Fit Method for Fit
+Fit The fitted cubic Bézier segments
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIFitRequest
@@ -800,7 +800,7 @@ func (r CurveAPIFlattenRequest) Execute() (*PointListResult, *http.Response, err
 }
 
 /*
-Flatten Method for Flatten
+Flatten The flattened polyline
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIFlattenRequest
@@ -909,7 +909,7 @@ func (r CurveAPILengthRequest) Execute() (*ScalarResult, *http.Response, error) 
 }
 
 /*
-Length Method for Length
+Length The curve's arc length
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPILengthRequest
@@ -1018,7 +1018,7 @@ func (r CurveAPILineIntersectRequest) Execute() (*OptionalPointResult, *http.Res
 }
 
 /*
-LineIntersect Method for LineIntersect
+LineIntersect The intersection point, or null
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPILineIntersectRequest
@@ -1127,7 +1127,7 @@ func (r CurveAPINormalRequest) Execute() (*Vector2, *http.Response, error) {
 }
 
 /*
-Normal Method for Normal
+Normal The unit normal at `t`
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPINormalRequest
@@ -1236,7 +1236,7 @@ func (r CurveAPIOffsetRequest) Execute() (*PointListResult, *http.Response, erro
 }
 
 /*
-Offset Method for Offset
+Offset The polyline offset along the curve's normal
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIOffsetRequest
@@ -1345,7 +1345,7 @@ func (r CurveAPIPointRequest) Execute() (*Vector2, *http.Response, error) {
 }
 
 /*
-Point Method for Point
+Point The point at `t`, parametrically or by arc length
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIPointRequest
@@ -1454,7 +1454,7 @@ func (r CurveAPISampleRequest) Execute() (*PointListResult, *http.Response, erro
 }
 
 /*
-Sample Method for Sample
+Sample `count` points along the curve
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPISampleRequest
@@ -1563,7 +1563,7 @@ func (r CurveAPIStrokeRequest) Execute() (*PointListResult, *http.Response, erro
 }
 
 /*
-Stroke Method for Stroke
+Stroke The closed stroke outline
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPIStrokeRequest
@@ -1672,7 +1672,7 @@ func (r CurveAPITangentRequest) Execute() (*Vector2, *http.Response, error) {
 }
 
 /*
-Tangent Method for Tangent
+Tangent The unit tangent at `t`
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CurveAPITangentRequest

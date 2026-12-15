@@ -247,7 +247,8 @@ export function emitCleanDocs(): void {
       }
 
       lines.push(`### \`${op.name}\``, '');
-      if (op.description) lines.push(op.description.trim(), '');
+      const description = op.description || op.summary;
+      if (description) lines.push(description.trim(), '');
       lines.push('```ts', ...signatures, '```', '');
 
       if (option && option.properties.length > 0) {

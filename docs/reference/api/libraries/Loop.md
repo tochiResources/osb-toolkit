@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `detect`
 
+The detected loop period, if any
+
 ```ts
 detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): LoopDetectResult
 detect(options: LoopDetectOptions): LoopDetectResult

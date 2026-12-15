@@ -56,10 +56,16 @@ export function instanceOfImageDropShadow(value: object): value is ImageDropShad
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageDropShadow`.
+ */
 export function ImageDropShadowFromJSON(json: any): ImageDropShadow {
     return ImageDropShadowFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageDropShadow`, optionally ignoring discriminators.
+ */
 export function ImageDropShadowFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageDropShadow {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function ImageDropShadowFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `ImageDropShadow` as JSON-compatible data.
+ */
 export function ImageDropShadowToJSON(json: any): ImageDropShadow {
     return ImageDropShadowToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageDropShadow` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageDropShadowToJSONTyped(value?: ImageDropShadow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

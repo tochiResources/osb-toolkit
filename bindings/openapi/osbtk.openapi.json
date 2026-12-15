@@ -30,7 +30,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The loaded audio duration"
       }
     },
     "/bridge/Audio.fft": {
@@ -60,7 +61,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The FFT magnitudes"
       }
     },
     "/bridge/Audio.getFft": {
@@ -90,7 +92,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The FFT magnitudes"
       }
     },
     "/bridge/Beatmap.beatDurationAt": {
@@ -120,7 +123,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beat duration at the time"
       }
     },
     "/bridge/Beatmap.bpmAt": {
@@ -150,7 +154,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The BPM at the time"
       }
     },
     "/bridge/Beatmap.controlPointAt": {
@@ -180,7 +185,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active control point, if any"
       }
     },
     "/bridge/Beatmap.controlPoints": {
@@ -210,7 +216,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beatmap's control points"
       }
     },
     "/bridge/Beatmap.difficultyRange": {
@@ -240,7 +247,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The scaled difficulty value"
       }
     },
     "/bridge/Beatmap.hitObjectCount": {
@@ -270,7 +278,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The number of hit objects"
       }
     },
     "/bridge/Beatmap.hitObjects": {
@@ -300,7 +309,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beatmap's hit objects"
       }
     },
     "/bridge/Beatmap.info": {
@@ -330,7 +340,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beatmap model"
       }
     },
     "/bridge/Beatmap.timingPointAt": {
@@ -360,7 +371,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active red timing point"
       }
     },
     "/bridge/Beatmap.timingPoints": {
@@ -390,7 +402,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beatmap's red timing points"
       }
     },
     "/bridge/Beatmap.timingTicks": {
@@ -420,7 +433,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The timing ticks in the requested range"
       }
     },
     "/bridge/Camera2d.create": {
@@ -440,7 +454,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D camera value"
       }
     },
     "/bridge/Camera2d.stateAt": {
@@ -470,7 +485,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sampled 2D camera"
       }
     },
     "/bridge/Camera3d.create": {
@@ -500,7 +516,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D camera value"
       }
     },
     "/bridge/Camera3d.linearizeZ": {
@@ -530,7 +547,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The linearized depth"
       }
     },
     "/bridge/Camera3d.opacityAt": {
@@ -560,7 +578,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The distance fade opacity"
       }
     },
     "/bridge/Camera3d.stateAt": {
@@ -590,7 +609,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sampled 3D camera"
       }
     },
     "/bridge/Camera3d.toScreenSpace": {
@@ -620,7 +640,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The projected screen-space point `(x, y, depth, w)`"
       }
     },
     "/bridge/Color.adjustHue": {
@@ -650,7 +671,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.adjustHue helper result"
       }
     },
     "/bridge/Color.apply": {
@@ -680,7 +702,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.apply helper result"
       }
     },
     "/bridge/Color.applyChannel": {
@@ -710,7 +733,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.applyChannel helper result"
       }
     },
     "/bridge/Color.call": {
@@ -740,7 +764,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The color helper result"
       }
     },
     "/bridge/Color.complement": {
@@ -770,7 +795,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.complement helper result"
       }
     },
     "/bridge/Color.darken": {
@@ -800,7 +826,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.darken helper result"
       }
     },
     "/bridge/Color.desaturate": {
@@ -830,7 +857,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.desaturate helper result"
       }
     },
     "/bridge/Color.fade": {
@@ -860,7 +888,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.fade helper result"
       }
     },
     "/bridge/Color.fadeIn": {
@@ -890,7 +919,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.fadeIn helper result"
       }
     },
     "/bridge/Color.fadeOut": {
@@ -920,7 +950,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.fadeOut helper result"
       }
     },
     "/bridge/Color.fromSpace": {
@@ -950,7 +981,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.fromSpace helper result"
       }
     },
     "/bridge/Color.gradient": {
@@ -980,7 +1012,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.gradient helper result"
       }
     },
     "/bridge/Color.gradientChannel": {
@@ -1010,7 +1043,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.gradientChannel helper result"
       }
     },
     "/bridge/Color.grayscale": {
@@ -1040,7 +1074,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.grayscale helper result"
       }
     },
     "/bridge/Color.invert": {
@@ -1070,7 +1105,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.invert helper result"
       }
     },
     "/bridge/Color.lighten": {
@@ -1100,7 +1136,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.lighten helper result"
       }
     },
     "/bridge/Color.mix": {
@@ -1130,7 +1167,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.mix helper result"
       }
     },
     "/bridge/Color.offset": {
@@ -1160,7 +1198,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.offset helper result"
       }
     },
     "/bridge/Color.offsetChannel": {
@@ -1190,7 +1229,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.offsetChannel helper result"
       }
     },
     "/bridge/Color.opacify": {
@@ -1220,7 +1260,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.opacify helper result"
       }
     },
     "/bridge/Color.randomize": {
@@ -1250,7 +1291,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.randomize helper result"
       }
     },
     "/bridge/Color.randomizeChannel": {
@@ -1280,7 +1322,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.randomizeChannel helper result"
       }
     },
     "/bridge/Color.rotateHue": {
@@ -1310,7 +1353,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.rotateHue helper result"
       }
     },
     "/bridge/Color.saturate": {
@@ -1340,7 +1384,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.saturate helper result"
       }
     },
     "/bridge/Color.scale": {
@@ -1370,7 +1415,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.scale helper result"
       }
     },
     "/bridge/Color.scaleChannel": {
@@ -1400,7 +1446,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.scaleChannel helper result"
       }
     },
     "/bridge/Color.setComponent": {
@@ -1430,7 +1477,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.setComponent helper result"
       }
     },
     "/bridge/Color.shade": {
@@ -1460,7 +1508,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.shade helper result"
       }
     },
     "/bridge/Color.tint": {
@@ -1490,7 +1539,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.tint helper result"
       }
     },
     "/bridge/Color.toSpace": {
@@ -1520,7 +1570,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.toSpace helper result"
       }
     },
     "/bridge/Color.transparentize": {
@@ -1550,7 +1601,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.transparentize helper result"
       }
     },
     "/bridge/Color.withAlpha": {
@@ -1580,7 +1632,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Color.withAlpha helper result"
       }
     },
     "/bridge/Command.alignCommands": {
@@ -1610,7 +1663,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.alignCommands helper result"
       }
     },
     "/bridge/Command.applyBezier": {
@@ -1640,7 +1694,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.applyBezier helper result"
       }
     },
     "/bridge/Command.applyEasing": {
@@ -1670,7 +1725,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.applyEasing helper result"
       }
     },
     "/bridge/Command.call": {
@@ -1700,7 +1756,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The command helper result"
       }
     },
     "/bridge/Command.duplicateCommands": {
@@ -1730,7 +1787,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.duplicateCommands helper result"
       }
     },
     "/bridge/Command.filterCommands": {
@@ -1760,7 +1818,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.filterCommands helper result"
       }
     },
     "/bridge/Command.flattenCommands": {
@@ -1790,7 +1849,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.flattenCommands helper result"
       }
     },
     "/bridge/Command.mapCommands": {
@@ -1820,7 +1880,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.mapCommands helper result"
       }
     },
     "/bridge/Command.mergeCommands": {
@@ -1850,7 +1911,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.mergeCommands helper result"
       }
     },
     "/bridge/Command.quantizeCommands": {
@@ -1880,7 +1942,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.quantizeCommands helper result"
       }
     },
     "/bridge/Command.randomizeCommands": {
@@ -1910,7 +1973,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.randomizeCommands helper result"
       }
     },
     "/bridge/Command.removeCommands": {
@@ -1940,7 +2004,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.removeCommands helper result"
       }
     },
     "/bridge/Command.reverseCommands": {
@@ -1970,7 +2035,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.reverseCommands helper result"
       }
     },
     "/bridge/Command.scaleCommands": {
@@ -2000,7 +2066,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.scaleCommands helper result"
       }
     },
     "/bridge/Command.selectCommands": {
@@ -2030,7 +2097,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.selectCommands helper result"
       }
     },
     "/bridge/Command.setEasing": {
@@ -2060,7 +2128,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.setEasing helper result"
       }
     },
     "/bridge/Command.shiftCommands": {
@@ -2090,7 +2159,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.shiftCommands helper result"
       }
     },
     "/bridge/Command.splitCommands": {
@@ -2120,7 +2190,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Command.splitCommands helper result"
       }
     },
     "/bridge/ControlPoint.bpm": {
@@ -2150,7 +2221,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The BPM for the control point"
       }
     },
     "/bridge/ControlPoint.isInherited": {
@@ -2180,7 +2252,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether the control point is inherited"
       }
     },
     "/bridge/Core.applyEasing": {
@@ -2210,7 +2283,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The eased value"
       }
     },
     "/bridge/Core.easingValue": {
@@ -2240,7 +2314,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The eased value (named easing or cubic-bezier)"
       }
     },
     "/bridge/Core.getOriginVector": {
@@ -2270,7 +2345,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The anchor offset for the origin"
       }
     },
     "/bridge/Core.inScreenBounds": {
@@ -2300,7 +2376,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether the sprite's bounds intersect the screen"
       }
     },
     "/bridge/Core.math": {
@@ -2330,7 +2407,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The stateless math result"
       }
     },
     "/bridge/Core.version": {
@@ -2350,7 +2428,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The runtime version"
       }
     },
     "/bridge/Curve.arc": {
@@ -2380,7 +2459,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Points along a circular arc"
       }
     },
     "/bridge/Curve.boolean": {
@@ -2410,7 +2490,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The resulting contours"
       }
     },
     "/bridge/Curve.boundingBox": {
@@ -2440,7 +2521,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The curve's axis-aligned bounding box"
       }
     },
     "/bridge/Curve.curvature": {
@@ -2470,7 +2552,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The curvature at `t`"
       }
     },
     "/bridge/Curve.distanceTo": {
@@ -2500,7 +2583,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The distance from a point to the curve"
       }
     },
     "/bridge/Curve.ellipse": {
@@ -2530,7 +2614,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Points around an ellipse"
       }
     },
     "/bridge/Curve.fit": {
@@ -2560,7 +2645,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The fitted cubic Bézier segments"
       }
     },
     "/bridge/Curve.flatten": {
@@ -2590,7 +2676,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The flattened polyline"
       }
     },
     "/bridge/Curve.length": {
@@ -2620,7 +2707,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The curve's arc length"
       }
     },
     "/bridge/Curve.lineIntersect": {
@@ -2650,7 +2738,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The intersection point, or null"
       }
     },
     "/bridge/Curve.normal": {
@@ -2680,7 +2769,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The unit normal at `t`"
       }
     },
     "/bridge/Curve.offset": {
@@ -2710,7 +2800,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The polyline offset along the curve's normal"
       }
     },
     "/bridge/Curve.point": {
@@ -2740,7 +2831,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The point at `t`, parametrically or by arc length"
       }
     },
     "/bridge/Curve.sample": {
@@ -2770,7 +2862,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "`count` points along the curve"
       }
     },
     "/bridge/Curve.stroke": {
@@ -2800,7 +2893,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The closed stroke outline"
       }
     },
     "/bridge/Curve.tangent": {
@@ -2830,7 +2924,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The unit tangent at `t`"
       }
     },
     "/bridge/Diagnostics.diagnoseBeatmap": {
@@ -2860,7 +2955,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Diagnostics for the beatmap model"
       }
     },
     "/bridge/Diagnostics.diagnoseOsb": {
@@ -2890,7 +2986,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Diagnostics for an `.osb` storyboard"
       }
     },
     "/bridge/Diagnostics.diagnoseOsu": {
@@ -2920,7 +3017,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Diagnostics for an `.osu` beatmap"
       }
     },
     "/bridge/Diagnostics.diagnoseStoryboard": {
@@ -2950,7 +3048,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Diagnostics for the storyboard model"
       }
     },
     "/bridge/Easing.amplifyBezier": {
@@ -2980,7 +3079,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.amplifyBezier helper result"
       }
     },
     "/bridge/Easing.amplifyEasing": {
@@ -3010,7 +3110,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.amplifyEasing helper result"
       }
     },
     "/bridge/Easing.bezierValue": {
@@ -3040,7 +3141,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.bezierValue helper result"
       }
     },
     "/bridge/Easing.blendEasing": {
@@ -3070,7 +3172,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.blendEasing helper result"
       }
     },
     "/bridge/Easing.call": {
@@ -3100,7 +3203,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The easing helper result"
       }
     },
     "/bridge/Easing.composeEasing": {
@@ -3130,7 +3234,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.composeEasing helper result"
       }
     },
     "/bridge/Easing.mirrorEasing": {
@@ -3160,7 +3265,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.mirrorEasing helper result"
       }
     },
     "/bridge/Easing.pingPongEasing": {
@@ -3190,7 +3296,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.pingPongEasing helper result"
       }
     },
     "/bridge/Easing.remapEasing": {
@@ -3220,7 +3327,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.remapEasing helper result"
       }
     },
     "/bridge/Easing.repeatEasing": {
@@ -3250,7 +3358,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.repeatEasing helper result"
       }
     },
     "/bridge/Easing.reverseEasing": {
@@ -3280,7 +3389,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.reverseEasing helper result"
       }
     },
     "/bridge/Easing.sampleBezier": {
@@ -3310,7 +3420,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.sampleBezier helper result"
       }
     },
     "/bridge/Easing.sampleEasing": {
@@ -3340,7 +3451,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.sampleEasing helper result"
       }
     },
     "/bridge/Easing.staggerEasing": {
@@ -3370,7 +3482,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.staggerEasing helper result"
       }
     },
     "/bridge/Easing.stretchEasing": {
@@ -3400,7 +3513,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Easing.stretchEasing helper result"
       }
     },
     "/bridge/Helpers.call": {
@@ -3430,7 +3544,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The shared motion-graphics helper's result"
       }
     },
     "/bridge/Helpers.commands": {
@@ -3460,7 +3575,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The helper's result (a command list or scalar)"
       }
     },
     "/bridge/Helpers.keyframes": {
@@ -3490,7 +3606,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The helper's result (a keyframe channel or vectors)"
       }
     },
     "/bridge/Image.info": {
@@ -3520,7 +3637,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The image's metadata"
       }
     },
     "/bridge/Image.process": {
@@ -3550,7 +3668,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The processed image's metadata"
       }
     },
     "/bridge/ImageGen.packAtlas": {
@@ -3580,7 +3699,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The packed atlas"
       }
     },
     "/bridge/ImageGen.renderShapes": {
@@ -3610,7 +3730,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The rendered image's metadata"
       }
     },
     "/bridge/Keyframe.alignKeyframes": {
@@ -3640,7 +3761,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.alignKeyframes helper result"
       }
     },
     "/bridge/Keyframe.call": {
@@ -3670,7 +3792,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The keyframe helper result"
       }
     },
     "/bridge/Keyframe.easeKeyframes": {
@@ -3700,7 +3823,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.easeKeyframes helper result"
       }
     },
     "/bridge/Keyframe.flatten": {
@@ -3730,7 +3854,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.flatten helper result"
       }
     },
     "/bridge/Keyframe.loopKeyframes": {
@@ -3760,7 +3885,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.loopKeyframes helper result"
       }
     },
     "/bridge/Keyframe.mergeKeyframes": {
@@ -3790,7 +3916,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.mergeKeyframes helper result"
       }
     },
     "/bridge/Keyframe.mirror": {
@@ -3820,7 +3947,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.mirror helper result"
       }
     },
     "/bridge/Keyframe.offsetKeyframes": {
@@ -3850,7 +3978,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.offsetKeyframes helper result"
       }
     },
     "/bridge/Keyframe.pulse": {
@@ -3880,7 +4009,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.pulse helper result"
       }
     },
     "/bridge/Keyframe.randomize": {
@@ -3910,7 +4040,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.randomize helper result"
       }
     },
     "/bridge/Keyframe.repeatKeyframes": {
@@ -3940,7 +4071,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.repeatKeyframes helper result"
       }
     },
     "/bridge/Keyframe.resampleKeyframes": {
@@ -3970,7 +4102,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.resampleKeyframes helper result"
       }
     },
     "/bridge/Keyframe.reverseKeyframes": {
@@ -4000,7 +4133,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.reverseKeyframes helper result"
       }
     },
     "/bridge/Keyframe.scaleKeyframes": {
@@ -4030,7 +4164,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.scaleKeyframes helper result"
       }
     },
     "/bridge/Keyframe.scatter": {
@@ -4060,7 +4195,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.scatter helper result"
       }
     },
     "/bridge/Keyframe.simplifyKeyframes": {
@@ -4090,7 +4226,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.simplifyKeyframes helper result"
       }
     },
     "/bridge/Keyframe.smoothKeyframes": {
@@ -4120,7 +4257,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.smoothKeyframes helper result"
       }
     },
     "/bridge/Keyframe.stagger": {
@@ -4150,7 +4288,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Keyframe.stagger helper result"
       }
     },
     "/bridge/Line2d.create": {
@@ -4180,7 +4319,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D line node"
       }
     },
     "/bridge/Line3d.create": {
@@ -4210,7 +4350,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D line node"
       }
     },
     "/bridge/Line3d.createEx": {
@@ -4240,7 +4381,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new extended 3D line node"
       }
     },
     "/bridge/Loop.detect": {
@@ -4270,7 +4412,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The detected loop period, if any"
       }
     },
     "/bridge/Media.encodeVideo": {
@@ -4300,7 +4443,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The encoded video's metadata"
       }
     },
     "/bridge/Media.exportStoryboard": {
@@ -4330,7 +4474,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The exported video's metadata"
       }
     },
     "/bridge/Media.extractAudio": {
@@ -4360,7 +4505,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/bridge/Media.extractFrames": {
@@ -4390,7 +4536,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The extracted frame count"
       }
     },
     "/bridge/Media.info": {
@@ -4420,7 +4567,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The media metadata"
       }
     },
     "/bridge/Mesh2d.create": {
@@ -4450,7 +4598,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D mesh node"
       }
     },
     "/bridge/Mesh3d.create": {
@@ -4480,7 +4629,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D mesh node"
       }
     },
     "/bridge/Node2d.addChild": {
@@ -4510,7 +4660,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated 2D node"
       }
     },
     "/bridge/Node2d.create": {
@@ -4540,7 +4691,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "An empty 2D group node"
       }
     },
     "/bridge/Node2d.timeRange": {
@@ -4570,7 +4722,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The node's keyframed span"
       }
     },
     "/bridge/Node3d.addChild": {
@@ -4600,7 +4753,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated 3D node"
       }
     },
     "/bridge/Node3d.create": {
@@ -4630,7 +4784,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "An empty 3D group node"
       }
     },
     "/bridge/Node3d.timeRange": {
@@ -4660,7 +4815,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The node's keyframed span"
       }
     },
     "/bridge/Object2d.addChild": {
@@ -4690,7 +4846,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated 2D node"
       }
     },
     "/bridge/Object2d.stateAt": {
@@ -4720,7 +4877,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sampled 2D object state"
       }
     },
     "/bridge/Object3d.addChild": {
@@ -4750,7 +4908,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated 3D node"
       }
     },
     "/bridge/Object3d.parseGltf": {
@@ -4780,7 +4939,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The parsed mesh node"
       }
     },
     "/bridge/Object3d.parseObj": {
@@ -4810,7 +4970,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The parsed mesh node"
       }
     },
     "/bridge/Object3d.parseStl": {
@@ -4840,7 +5001,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The parsed mesh node"
       }
     },
     "/bridge/Object3d.rotationFlip": {
@@ -4870,7 +5032,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated 3D object state"
       }
     },
     "/bridge/Object3d.stateAt": {
@@ -4900,7 +5063,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sampled 3D object state"
       }
     },
     "/bridge/Optimize.exportOsb": {
@@ -4930,7 +5094,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The exported `.osb` text"
       }
     },
     "/bridge/Optimize.exportStoryboard": {
@@ -4960,7 +5125,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The exported `.osb` text"
       }
     },
     "/bridge/Optimize.optimizeOsb": {
@@ -4990,7 +5156,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The optimized `.osb` text and stats"
       }
     },
     "/bridge/Optimize.optimizeOsu": {
@@ -5020,7 +5187,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The optimized `.osu` text and stats"
       }
     },
     "/bridge/Optimize.optimizeStoryboard": {
@@ -5050,7 +5218,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The optimized `.osb` text and stats"
       }
     },
     "/bridge/Orientation.resolve": {
@@ -5080,7 +5249,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The resolved screen rotation and scale"
       }
     },
     "/bridge/Origin.call": {
@@ -5110,7 +5280,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The origin helper result"
       }
     },
     "/bridge/Origin.getOriginVector": {
@@ -5140,7 +5311,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Origin.getOriginVector helper result"
       }
     },
     "/bridge/Origin.inScreenBounds": {
@@ -5170,7 +5342,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Origin.inScreenBounds helper result"
       }
     },
     "/bridge/Origin.resolveAnchor": {
@@ -5200,7 +5373,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Origin.resolveAnchor helper result"
       }
     },
     "/bridge/Origin.resolveAnchor3d": {
@@ -5230,7 +5404,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Origin.resolveAnchor3d helper result"
       }
     },
     "/bridge/Parsing.exportOsu": {
@@ -5260,7 +5435,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The serialized .osu text"
       }
     },
     "/bridge/Parsing.exportOsz": {
@@ -5290,7 +5466,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The written archive manifest"
       }
     },
     "/bridge/Parsing.importOsz": {
@@ -5320,7 +5497,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The extracted archive manifest"
       }
     },
     "/bridge/Parsing.parseOsb": {
@@ -5350,7 +5528,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The storyboard summary"
       }
     },
     "/bridge/Parsing.parseOsu": {
@@ -5380,7 +5559,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The parsed beatmap"
       }
     },
     "/bridge/Parsing.parseOsuFile": {
@@ -5410,7 +5590,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The parsed beatmap"
       }
     },
     "/bridge/Parsing.simplify": {
@@ -5440,7 +5621,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The simplified polyline"
       }
     },
     "/bridge/Procedural.generate": {
@@ -5470,7 +5652,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The generated sprite manifest"
       }
     },
     "/bridge/Scene2d.addChild": {
@@ -5500,7 +5683,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated scene"
       }
     },
     "/bridge/Scene2d.createCamera": {
@@ -5520,7 +5704,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D camera value"
       }
     },
     "/bridge/Scene2d.createNode": {
@@ -5550,7 +5735,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new group node"
       }
     },
     "/bridge/Scene2d.createSprite": {
@@ -5580,7 +5766,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new sprite node"
       }
     },
     "/bridge/Scene2d.generate": {
@@ -5610,7 +5797,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The baked 2D storyboard"
       }
     },
     "/bridge/Scene2d.timeRange": {
@@ -5640,7 +5828,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The scene's keyframed span"
       }
     },
     "/bridge/Scene3d.addChild": {
@@ -5670,7 +5859,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated scene"
       }
     },
     "/bridge/Scene3d.createCamera": {
@@ -5700,7 +5890,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D camera value"
       }
     },
     "/bridge/Scene3d.createLine": {
@@ -5730,7 +5921,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D line node"
       }
     },
     "/bridge/Scene3d.createMesh": {
@@ -5760,7 +5952,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D mesh node"
       }
     },
     "/bridge/Scene3d.createNode": {
@@ -5790,7 +5983,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D node"
       }
     },
     "/bridge/Scene3d.createSprite": {
@@ -5820,7 +6014,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D sprite node"
       }
     },
     "/bridge/Scene3d.createTriangle": {
@@ -5850,7 +6045,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D triangle node"
       }
     },
     "/bridge/Scene3d.generate": {
@@ -5880,7 +6076,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Baked command spans"
       }
     },
     "/bridge/Scene3d.timeRange": {
@@ -5910,7 +6107,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The scene's keyframed span"
       }
     },
     "/bridge/Sprite2d.create": {
@@ -5940,7 +6138,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D sprite node"
       }
     },
     "/bridge/Sprite3d.create": {
@@ -5970,7 +6169,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D sprite node"
       }
     },
     "/bridge/Subdivision.sprite": {
@@ -6000,7 +6200,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The subdivision cells"
       }
     },
     "/bridge/Text.layout": {
@@ -6030,7 +6231,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The laid-out glyphs"
       }
     },
     "/bridge/Text.plane": {
@@ -6060,7 +6262,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A text node ready for a scene"
       }
     },
     "/bridge/Timeline.add": {
@@ -6090,7 +6293,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.add helper result"
       }
     },
     "/bridge/Timeline.allClips": {
@@ -6120,7 +6324,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.allClips helper result"
       }
     },
     "/bridge/Timeline.call": {
@@ -6150,7 +6355,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The timeline helper result"
       }
     },
     "/bridge/Timeline.childCount": {
@@ -6180,7 +6386,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.childCount helper result"
       }
     },
     "/bridge/Timeline.clipCount": {
@@ -6210,7 +6417,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.clipCount helper result"
       }
     },
     "/bridge/Timeline.duration": {
@@ -6240,7 +6448,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.duration helper result"
       }
     },
     "/bridge/Timeline.flush": {
@@ -6270,7 +6479,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.flush helper result"
       }
     },
     "/bridge/Timeline.group": {
@@ -6300,7 +6510,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.group helper result"
       }
     },
     "/bridge/Timeline.merge": {
@@ -6330,7 +6541,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.merge helper result"
       }
     },
     "/bridge/Timeline.new": {
@@ -6360,7 +6572,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.new helper result"
       }
     },
     "/bridge/Timeline.repeat": {
@@ -6390,7 +6603,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.repeat helper result"
       }
     },
     "/bridge/Timeline.reverse": {
@@ -6420,7 +6634,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.reverse helper result"
       }
     },
     "/bridge/Timeline.scale": {
@@ -6450,7 +6665,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.scale helper result"
       }
     },
     "/bridge/Timeline.shift": {
@@ -6480,7 +6696,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.shift helper result"
       }
     },
     "/bridge/Timeline.slice": {
@@ -6510,7 +6727,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.slice helper result"
       }
     },
     "/bridge/Timeline.stagger": {
@@ -6540,7 +6758,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.stagger helper result"
       }
     },
     "/bridge/Timeline.timeRange": {
@@ -6570,7 +6789,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The Timeline.timeRange helper result"
       }
     },
     "/bridge/Triangle2d.create": {
@@ -6600,7 +6820,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D triangle node"
       }
     },
     "/bridge/Triangle3d.create": {
@@ -6630,7 +6851,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D triangle node"
       }
     },
     "/runtime/Animation.endTime": {
@@ -6660,7 +6882,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The animation's effective end time in milliseconds"
       }
     },
     "/runtime/Animation.frameAt": {
@@ -6690,7 +6913,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active animation frame"
       }
     },
     "/runtime/Animation.info": {
@@ -6720,7 +6944,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The animation sprite's initial state and animation metadata"
       }
     },
     "/runtime/Animation.loopDuration": {
@@ -6750,7 +6975,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The duration of one animation loop in milliseconds"
       }
     },
     "/runtime/Animation.texturePathAt": {
@@ -6780,7 +7006,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The frame-numbered texture path at the time"
       }
     },
     "/runtime/Audio.getFftFrequency": {
@@ -6810,7 +7037,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The FFT frequency in hertz"
       }
     },
     "/runtime/Generator.addDependency": {
@@ -6840,7 +7068,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Generator.audioDuration": {
@@ -6860,7 +7089,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The loaded audio duration in milliseconds"
       }
     },
     "/runtime/Generator.beatmap": {
@@ -6880,7 +7110,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The loaded beatmap, or null"
       }
     },
     "/runtime/Generator.beatmapCount": {
@@ -6900,7 +7131,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The number of loaded beatmaps"
       }
     },
     "/runtime/Generator.beatmaps": {
@@ -6920,7 +7152,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The loaded beatmaps"
       }
     },
     "/runtime/Generator.beginTransaction": {
@@ -6940,7 +7173,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Generator.commitTransaction": {
@@ -6960,7 +7194,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether a transaction was committed"
       }
     },
     "/runtime/Generator.configureContext": {
@@ -6990,7 +7225,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated generator context metadata"
       }
     },
     "/runtime/Generator.contextInfo": {
@@ -7010,7 +7246,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The generator context metadata"
       }
     },
     "/runtime/Generator.controlPointAt": {
@@ -7040,7 +7277,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active control point, or null"
       }
     },
     "/runtime/Generator.controlPoints": {
@@ -7060,7 +7298,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active beatmap's control points"
       }
     },
     "/runtime/Generator.createCamera": {
@@ -7090,7 +7329,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D or 3D camera value"
       }
     },
     "/runtime/Generator.createLayer": {
@@ -7120,7 +7360,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The layer handle"
       }
     },
     "/runtime/Generator.createLine": {
@@ -7150,7 +7391,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D line node"
       }
     },
     "/runtime/Generator.createMesh": {
@@ -7180,7 +7422,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D mesh node"
       }
     },
     "/runtime/Generator.createNode": {
@@ -7210,7 +7453,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D or 3D node value"
       }
     },
     "/runtime/Generator.createScene": {
@@ -7240,7 +7484,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "An empty scene value"
       }
     },
     "/runtime/Generator.createSegment": {
@@ -7270,7 +7515,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new segment handle"
       }
     },
     "/runtime/Generator.createSprite": {
@@ -7300,7 +7546,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 2D or 3D sprite node value"
       }
     },
     "/runtime/Generator.createTriangle": {
@@ -7330,7 +7577,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A new 3D triangle node"
       }
     },
     "/runtime/Generator.createWorld": {
@@ -7360,7 +7608,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "An empty world value"
       }
     },
     "/runtime/Generator.generate": {
@@ -7380,7 +7629,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The built storyboard model"
       }
     },
     "/runtime/Generator.generateScene": {
@@ -7410,7 +7660,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The baked storyboard model"
       }
     },
     "/runtime/Generator.getBeatmap": {
@@ -7440,7 +7691,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The named beatmap, or null"
       }
     },
     "/runtime/Generator.getBitmap": {
@@ -7470,7 +7722,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The image dimensions at an arbitrary path"
       }
     },
     "/runtime/Generator.getFft": {
@@ -7500,7 +7753,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The FFT magnitudes"
       }
     },
     "/runtime/Generator.getFftFrequency": {
@@ -7530,7 +7784,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The FFT frequency in hertz"
       }
     },
     "/runtime/Generator.getLayer": {
@@ -7560,7 +7815,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The layer handle"
       }
     },
     "/runtime/Generator.getMapsetBitmap": {
@@ -7590,7 +7846,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The mapset image dimensions"
       }
     },
     "/runtime/Generator.getProjectBitmap": {
@@ -7620,7 +7877,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The project image dimensions"
       }
     },
     "/runtime/Generator.hitObjects": {
@@ -7640,7 +7898,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active beatmap's hit objects"
       }
     },
     "/runtime/Generator.importOsb": {
@@ -7670,7 +7929,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite count after import"
       }
     },
     "/runtime/Generator.isWatched": {
@@ -7700,7 +7960,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether the path is a registered dependency"
       }
     },
     "/runtime/Generator.layerHandle": {
@@ -7730,7 +7991,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The layer handle"
       }
     },
     "/runtime/Generator.loadAudio": {
@@ -7760,7 +8022,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The loaded audio duration in milliseconds"
       }
     },
     "/runtime/Generator.loadBeatmap": {
@@ -7790,7 +8053,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A summary of the loaded beatmap"
       }
     },
     "/runtime/Generator.loadBeatmapFile": {
@@ -7820,7 +8084,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A summary of the loaded beatmap"
       }
     },
     "/runtime/Generator.loadMapset": {
@@ -7850,7 +8115,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The beatmaps loaded from the mapset directory"
       }
     },
     "/runtime/Generator.log": {
@@ -7880,7 +8146,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Generator.logText": {
@@ -7900,7 +8167,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The generator log text"
       }
     },
     "/runtime/Generator.random": {
@@ -7930,7 +8198,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A deterministic random value"
       }
     },
     "/runtime/Generator.randomInt": {
@@ -7960,7 +8229,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "A deterministic random integer in min..max"
       }
     },
     "/runtime/Generator.randomSeed": {
@@ -7980,7 +8250,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The current RNG seed"
       }
     },
     "/runtime/Generator.readMapsetFile": {
@@ -8010,7 +8281,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The mapset file's text contents"
       }
     },
     "/runtime/Generator.readProjectFile": {
@@ -8040,7 +8312,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The project file's text contents"
       }
     },
     "/runtime/Generator.rollbackTransaction": {
@@ -8060,7 +8333,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether a transaction was rolled back"
       }
     },
     "/runtime/Generator.seed": {
@@ -8090,7 +8364,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The applied RNG seed"
       }
     },
     "/runtime/Generator.selectBeatmap": {
@@ -8120,7 +8395,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether a beatmap with the name exists and is now active"
       }
     },
     "/runtime/Generator.setLog": {
@@ -8150,7 +8426,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Generator.spriteCount": {
@@ -8170,7 +8447,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The storyboard sprite count"
       }
     },
     "/runtime/Generator.storyboard": {
@@ -8190,7 +8468,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The built storyboard model"
       }
     },
     "/runtime/Generator.timingPointAt": {
@@ -8220,7 +8499,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active red timing point"
       }
     },
     "/runtime/Generator.timingPoints": {
@@ -8240,7 +8520,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The active beatmap's red timing points"
       }
     },
     "/runtime/Generator.timingTicks": {
@@ -8270,7 +8551,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The timing ticks in the requested range"
       }
     },
     "/runtime/Layer.addIndex": {
@@ -8300,7 +8582,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Layer.changePosition": {
@@ -8330,7 +8613,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Layer.clean": {
@@ -8360,7 +8644,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The number of sprites removed"
       }
     },
     "/runtime/Layer.createAnimation": {
@@ -8390,7 +8675,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new animation handle"
       }
     },
     "/runtime/Layer.createSample": {
@@ -8420,7 +8706,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new sample handle"
       }
     },
     "/runtime/Layer.createSegment": {
@@ -8450,7 +8737,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new segment handle"
       }
     },
     "/runtime/Layer.createSprite": {
@@ -8480,7 +8768,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new sprite handle"
       }
     },
     "/runtime/Layer.discard": {
@@ -8510,7 +8799,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The remaining top-level layer count"
       }
     },
     "/runtime/Layer.discardSprite": {
@@ -8540,7 +8830,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether the sprite was discarded"
       }
     },
     "/runtime/Layer.indexes": {
@@ -8570,7 +8861,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The segment's indexes and bounds"
       }
     },
     "/runtime/Layer.moveToBottom": {
@@ -8600,7 +8892,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Layer.moveToTop": {
@@ -8630,7 +8923,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Layer.reverseDepth": {
@@ -8660,7 +8954,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Layer.samples": {
@@ -8690,7 +8985,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The layer's sound samples"
       }
     },
     "/runtime/Layer.sprites": {
@@ -8720,7 +9016,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The layer's sprites"
       }
     },
     "/runtime/Sample.create": {
@@ -8750,7 +9047,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The new sample handle"
       }
     },
     "/runtime/Sample.info": {
@@ -8780,7 +9078,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sample's state and identity"
       }
     },
     "/runtime/Sample.setExclude": {
@@ -8810,7 +9109,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sample.writeOsb": {
@@ -8840,7 +9140,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sample's `.osb` line"
       }
     },
     "/runtime/Sprite.clearAllCommands": {
@@ -8870,7 +9171,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether any commands were cleared"
       }
     },
     "/runtime/Sprite.clearCommands": {
@@ -8900,7 +9202,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether any commands were cleared"
       }
     },
     "/runtime/Sprite.command": {
@@ -8930,7 +9233,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.commandStats": {
@@ -8960,7 +9264,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite's command counts, costs, bounds and diagnostics"
       }
     },
     "/runtime/Sprite.commands": {
@@ -8990,7 +9295,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite's commands, loops and triggers"
       }
     },
     "/runtime/Sprite.endGroup": {
@@ -9020,7 +9326,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.inScreenBounds": {
@@ -9050,7 +9357,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether the sprite's sampled bounds intersect the screen"
       }
     },
     "/runtime/Sprite.info": {
@@ -9080,7 +9388,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite's initial state"
       }
     },
     "/runtime/Sprite.isActive": {
@@ -9110,7 +9419,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Whether any command is active at the time"
       }
     },
     "/runtime/Sprite.setExclude": {
@@ -9140,7 +9450,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.setInitialState": {
@@ -9170,7 +9481,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The updated sprite state"
       }
     },
     "/runtime/Sprite.setName": {
@@ -9200,7 +9512,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.startLoopGroup": {
@@ -9230,7 +9543,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.startTriggerGroup": {
@@ -9260,7 +9574,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "Acknowledged"
       }
     },
     "/runtime/Sprite.stateAt": {
@@ -9290,7 +9605,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sampled sprite state"
       }
     },
     "/runtime/Sprite.timeRange": {
@@ -9320,7 +9636,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite's command time span"
       }
     },
     "/runtime/Sprite.writeOsb": {
@@ -9350,7 +9667,8 @@
               }
             }
           }
-        }
+        },
+        "summary": "The sprite's `.osb` text"
       }
     }
   },
@@ -10196,7 +10514,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `anchor` value."
           },
           "position": {
             "oneOf": [
@@ -10207,7 +10526,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `position` value."
           },
           "rotation": {
             "oneOf": [
@@ -10218,7 +10538,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `rotation` value."
           },
           "zoom": {
             "oneOf": [
@@ -10229,7 +10550,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `zoom` value."
           }
         }
       },
@@ -10294,7 +10616,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           }
         }
       },
@@ -10353,7 +10676,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           },
           "nearClip": {
             "type": "array",
@@ -10665,7 +10989,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `color` value."
           },
           "component": {
             "type": [
@@ -10727,7 +11052,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `other` value."
           },
           "repeat": {
             "type": [
@@ -10873,7 +11199,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "end": {
             "type": [
@@ -10900,7 +11227,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           },
           "max": {
             "type": [
@@ -11124,7 +11452,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `endValue` value."
           },
           "kind": {
             "type": "string",
@@ -11144,7 +11473,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `parameter` value."
           },
           "sprite": {
             "type": "integer",
@@ -11169,7 +11499,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `startValue` value."
           }
         }
       },
@@ -11535,7 +11866,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `position` value."
           }
         }
       },
@@ -11923,7 +12255,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `a` value."
           },
           "amount": {
             "type": [
@@ -11942,7 +12275,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `b` value."
           },
           "count": {
             "type": [
@@ -11961,7 +12295,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "from": {
             "type": [
@@ -11988,7 +12323,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `inner` value."
           },
           "outer": {
             "oneOf": [
@@ -11999,7 +12335,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `outer` value."
           },
           "segments": {
             "type": [
@@ -12102,7 +12439,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "end": {
             "type": "number",
@@ -12153,7 +12491,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "t": {
             "type": "number",
@@ -12272,7 +12611,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "text": {
             "type": "string",
@@ -12365,7 +12705,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "storyboard": {
             "$ref": "#/components/schemas/Storyboard",
@@ -12512,7 +12853,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "floatingPointValues": {
             "type": [
@@ -12748,7 +13090,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           }
         }
       },
@@ -12902,7 +13245,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "name": {
             "type": [
@@ -12954,7 +13298,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "origin3d": {
             "type": [
@@ -12996,7 +13341,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "floatingPointValues": {
             "type": [
@@ -13308,7 +13654,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `slider` value."
           },
           "stackHeight": {
             "type": "integer",
@@ -13591,7 +13938,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `bevel` value."
           },
           "blur": {
             "type": [
@@ -13626,7 +13974,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `crop` value."
           },
           "dilate": {
             "type": [
@@ -13646,7 +13995,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `dropShadow` value."
           },
           "edge": {
             "type": [
@@ -13695,7 +14045,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `glow` value."
           },
           "gradientMap": {
             "oneOf": [
@@ -13706,7 +14057,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `gradientMap` value."
           },
           "grayscale": {
             "type": [
@@ -13748,7 +14100,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `outline` value."
           },
           "pattern": {
             "oneOf": [
@@ -13759,7 +14112,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `pattern` value."
           },
           "pixelate": {
             "type": [
@@ -14024,7 +14378,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "time": {
             "type": "number",
@@ -14188,7 +14543,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `easing` value."
           },
           "end": {
             "type": [
@@ -14231,7 +14587,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           },
           "max": {
             "description": "The maximum randomization value (number or vec3 array depending on op)."
@@ -14419,7 +14776,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "texturePath": {
             "type": "string",
@@ -14455,7 +14813,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `end` value."
           },
           "origin": {
             "$ref": "#/components/schemas/OsbOrigin",
@@ -14470,7 +14829,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `start` value."
           },
           "texturePath": {
             "type": "string",
@@ -14485,7 +14845,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `thickness` value."
           }
         }
       },
@@ -14759,7 +15120,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `detection` value."
           }
         }
       },
@@ -14934,7 +15296,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "texturePath": {
             "type": [
@@ -15063,7 +15426,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "name": {
             "type": [
@@ -15115,7 +15479,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "line": {
             "oneOf": [
@@ -15126,7 +15491,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `line` value."
           },
           "mesh": {
             "oneOf": [
@@ -15137,7 +15503,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `mesh` value."
           },
           "name": {
             "type": [
@@ -15155,7 +15522,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `sprite` value."
           },
           "timeline": {
             "oneOf": [
@@ -15166,7 +15534,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `timeline` value."
           },
           "transform": {
             "oneOf": [
@@ -15177,7 +15546,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `transform` value."
           },
           "triangle": {
             "oneOf": [
@@ -15188,7 +15558,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `triangle` value."
           }
         }
       },
@@ -15236,7 +15607,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "name": {
             "type": [
@@ -15443,7 +15815,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `kind` value."
           },
           "layer": {
             "oneOf": [
@@ -15454,7 +15827,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "materials": {
             "type": "object",
@@ -15578,7 +15952,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `scene2d` value."
           },
           "sorter": {
             "oneOf": [
@@ -15589,7 +15964,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `sorter` value."
           },
           "sprite": {
             "type": "string",
@@ -15639,7 +16015,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `timeline` value."
           },
           "useDistanceFade": {
             "type": [
@@ -15752,7 +16129,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `upAxis` value."
           }
         }
       },
@@ -16056,7 +16434,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -16171,7 +16550,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "options": {
             "$ref": "#/components/schemas/OptimizeOptionsInput",
@@ -16196,7 +16576,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `controlPoint` value."
           }
         }
       },
@@ -16213,7 +16594,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `point` value."
           }
         }
       },
@@ -16248,7 +16630,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `anchor` value."
           },
           "height": {
             "type": [
@@ -16267,7 +16650,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "originOffset": {
             "oneOf": [
@@ -16278,7 +16662,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `originOffset` value."
           },
           "position": {
             "oneOf": [
@@ -16289,7 +16674,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `position` value."
           },
           "rotation": {
             "type": [
@@ -16308,7 +16694,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `size` value."
           },
           "width": {
             "type": [
@@ -16759,7 +17146,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `background` value."
           },
           "height": {
             "type": "integer",
@@ -16984,7 +17372,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "layer": {
             "type": "integer",
@@ -17059,7 +17448,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `layer` value."
           },
           "name": {
             "type": [
@@ -17121,7 +17511,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `camera` value."
           },
           "endTime": {
             "type": [
@@ -17319,7 +17710,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `camera2d` value."
           },
           "camera3d": {
             "oneOf": [
@@ -17330,7 +17722,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `camera3d` value."
           }
         }
       },
@@ -17373,7 +17766,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `scene2d` value."
           },
           "scene3d": {
             "oneOf": [
@@ -17384,7 +17778,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `scene3d` value."
           }
         }
       },
@@ -17409,7 +17804,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `node2d` value."
           },
           "node3d": {
             "oneOf": [
@@ -17420,7 +17816,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `node3d` value."
           }
         }
       },
@@ -17585,7 +17982,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `booleanOperation` value."
           },
           "cap": {
             "oneOf": [
@@ -17596,7 +17994,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `cap` value."
           },
           "center": {
             "$ref": "#/components/schemas/Vector2",
@@ -17629,7 +18028,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `curveKind` value."
           },
           "dash": {
             "type": [
@@ -17651,7 +18051,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `fill` value."
           },
           "fillGradient": {
             "oneOf": [
@@ -17662,7 +18063,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `fillGradient` value."
           },
           "fillPattern": {
             "oneOf": [
@@ -17673,7 +18075,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `fillPattern` value."
           },
           "join": {
             "oneOf": [
@@ -17684,7 +18087,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `join` value."
           },
           "kind": {
             "$ref": "#/components/schemas/ShapeKind",
@@ -17713,7 +18117,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `stroke` value."
           },
           "strokeWidth": {
             "type": [
@@ -17928,7 +18333,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `bounds` value."
           },
           "layer": {
             "type": "integer",
@@ -17944,7 +18350,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `originOffset` value."
           },
           "size": {
             "$ref": "#/components/schemas/Vector2",
@@ -18316,7 +18723,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `animation` value."
           },
           "color": {
             "$ref": "#/components/schemas/Color4",
@@ -18425,7 +18833,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `color` value."
           },
           "commandSplitThreshold": {
             "type": [
@@ -18485,7 +18894,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "position": {
             "oneOf": [
@@ -18496,7 +18906,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `position` value."
           },
           "rotation": {
             "type": [
@@ -18515,7 +18926,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `scale` value."
           },
           "sprite": {
             "type": "integer",
@@ -18911,7 +19323,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `export` value."
           },
           "layer": {
             "type": "integer",
@@ -19248,7 +19661,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `animation` value."
           },
           "color": {
             "$ref": "#/components/schemas/Color4",
@@ -19673,7 +20087,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `color` value."
           },
           "fallbackAdvance": {
             "type": [
@@ -20050,7 +20465,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `anchor` value."
           },
           "color": {
             "oneOf": [
@@ -20061,7 +20477,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `color` value."
           },
           "opacity": {
             "oneOf": [
@@ -20072,7 +20489,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `opacity` value."
           },
           "position": {
             "oneOf": [
@@ -20083,7 +20501,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `position` value."
           },
           "rotation": {
             "oneOf": [
@@ -20094,7 +20513,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `rotation` value."
           },
           "scale": {
             "oneOf": [
@@ -20105,7 +20525,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `scale` value."
           }
         }
       },
@@ -20216,7 +20637,8 @@
               {
                 "type": "null"
               }
-            ]
+            ],
+            "description": "The `origin` value."
           },
           "texturePath": {
             "type": "string",

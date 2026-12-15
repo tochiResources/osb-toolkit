@@ -63,10 +63,16 @@ import {
  */
 export type SpriteOrientationInput = SpriteOrientationInputOneOf | SpriteOrientationInputOneOf1 | SpriteOrientationInputOneOf2 | SpriteOrientationInputOneOf3 | SpriteOrientationInputOneOf4 | SpriteOrientationInputOneOf5;
 
+/**
+ * Decodes JSON data into `SpriteOrientationInput`.
+ */
 export function SpriteOrientationInputFromJSON(json: any): SpriteOrientationInput {
     return SpriteOrientationInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInput`, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationInput {
     if (json == null) {
         return json;
@@ -95,10 +101,16 @@ export function SpriteOrientationInputFromJSONTyped(json: any, ignoreDiscriminat
     return {} as any;
 }
 
+/**
+ * Encodes `SpriteOrientationInput` as JSON-compatible data.
+ */
 export function SpriteOrientationInputToJSON(json: any): any {
     return SpriteOrientationInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteOrientationInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputToJSONTyped(value?: SpriteOrientationInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -22,7 +22,7 @@ func IsSprite3d(value any) bool {
 	return ok
 }
 
-// Create: A `Sprite3d.create` request.
+// Create: A new 3D sprite node
 //
 // ctx: The request context.
 // options: A `Sprite3d.create` request.

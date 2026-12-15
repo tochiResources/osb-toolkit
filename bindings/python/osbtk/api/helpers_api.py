@@ -53,7 +53,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The shared motion-graphics helper's result
 
 
         :param helper_request: (required)
@@ -119,7 +119,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The shared motion-graphics helper's result
 
 
         :param helper_request: (required)
@@ -185,7 +185,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The shared motion-graphics helper's result
 
 
         :param helper_request: (required)
@@ -323,7 +323,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """commands
+        """The helper's result (a command list or scalar)
 
 
         :param helper_request: (required)
@@ -389,7 +389,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """commands
+        """The helper's result (a command list or scalar)
 
 
         :param helper_request: (required)
@@ -455,7 +455,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """commands
+        """The helper's result (a command list or scalar)
 
 
         :param helper_request: (required)
@@ -593,7 +593,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """keyframes
+        """The helper's result (a keyframe channel or vectors)
 
 
         :param helper_request: (required)
@@ -659,7 +659,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """keyframes
+        """The helper's result (a keyframe channel or vectors)
 
 
         :param helper_request: (required)
@@ -725,7 +725,7 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """keyframes
+        """The helper's result (a keyframe channel or vectors)
 
 
         :param helper_request: (required)

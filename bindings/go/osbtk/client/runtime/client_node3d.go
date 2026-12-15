@@ -22,7 +22,7 @@ func IsNode3d(value any) bool {
 	return ok
 }
 
-// AddChild: A `Node3d.addChild` request.
+// AddChild: The updated 3D node
 //
 // ctx: The request context.
 // options: A `Node3d.addChild` request.
@@ -33,7 +33,7 @@ func (c *Node3d) AddChild(ctx context.Context, options clean.Node3dAddChildOptio
 	return c.api.AddChild(ctx).Node3dAddChildRequest(*body).Execute()
 }
 
-// Create: A `Node3d.create` request: an empty group node.
+// Create: An empty 3D group node
 //
 // ctx: The request context.
 // options: A `Node3d.create` request: an empty group node.
@@ -50,7 +50,7 @@ func (c *Node3d) Create(ctx context.Context, options clean.Node3dCreateOptions) 
 	return c.api.Create(ctx).Node3dCreateRequest(*body).Execute()
 }
 
-// TimeRange: A `Node3d.timeRange` request.
+// TimeRange: The node's keyframed span
 //
 // ctx: The request context.
 // options: A `Node3d.timeRange` request.

@@ -144,7 +144,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The origin helper result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -162,7 +162,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The origin helper result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -181,7 +181,7 @@ public class OriginAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The origin helper result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.getOriginVector helper result
      * 
      * @param originHelperRequest  (required)
      * @return HelperResult
@@ -289,7 +289,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.getOriginVector helper result
      * 
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -308,7 +308,7 @@ public class OriginAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Origin.getOriginVector helper result (asynchronously)
      * 
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -398,7 +398,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.inScreenBounds helper result
      * 
      * @param originHelperRequest  (required)
      * @return HelperResult
@@ -416,7 +416,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.inScreenBounds helper result
      * 
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -435,7 +435,7 @@ public class OriginAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Origin.inScreenBounds helper result (asynchronously)
      * 
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -525,7 +525,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.resolveAnchor helper result
      * 
      * @param originHelperRequest  (required)
      * @return HelperResult
@@ -543,7 +543,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.resolveAnchor helper result
      * 
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -562,7 +562,7 @@ public class OriginAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Origin.resolveAnchor helper result (asynchronously)
      * 
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -652,7 +652,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.resolveAnchor3d helper result
      * 
      * @param originHelperRequest  (required)
      * @return HelperResult
@@ -670,7 +670,7 @@ public class OriginAPI {
     }
 
     /**
-     * 
+     * The Origin.resolveAnchor3d helper result
      * 
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -689,7 +689,7 @@ public class OriginAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Origin.resolveAnchor3d helper result (asynchronously)
      * 
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

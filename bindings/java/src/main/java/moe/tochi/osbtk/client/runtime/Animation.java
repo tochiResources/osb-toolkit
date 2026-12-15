@@ -28,7 +28,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair.
+     * The animation's effective end time in milliseconds
      *
      * @return The animation's effective end time in milliseconds
      */
@@ -39,7 +39,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The active animation frame
      *
      * @param time The sample time in milliseconds.
      *
@@ -50,7 +50,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The active animation frame
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -64,7 +64,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair.
+     * The animation sprite's initial state and animation metadata
      *
      * @return The animation sprite's initial state and animation metadata
      */
@@ -75,7 +75,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair.
+     * The duration of one animation loop in milliseconds
      *
      * @return The duration of one animation loop in milliseconds
      */
@@ -86,7 +86,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The frame-numbered texture path at the time
      *
      * @param time The sample time in milliseconds.
      *
@@ -97,7 +97,7 @@ public final class Animation {
     }
 
     /**
-     * A sprite handle pair plus a sample time.
+     * The frame-numbered texture path at the time
      *
      * @param options A sprite handle pair plus a sample time.
      *

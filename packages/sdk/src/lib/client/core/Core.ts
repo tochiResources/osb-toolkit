@@ -10,14 +10,20 @@ import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, i
  * The clean `Core` client.
  */
 export class Core {
+    /**
+     * Creates a new `Core` client.
+     */
     constructor(private readonly api: CoreAPI) {}
 
+    /**
+     * Returns whether `value` is a `Core` instance.
+     */
     static instanceOf(value: unknown): value is Core {
         return value instanceof Core;
     }
 
     /**
-     * An easing evaluation request.
+     * The eased value
      *
      * @param easing The easing function.
      * @param t The normalized time in `0.0..=1.0`.
@@ -26,13 +32,20 @@ export class Core {
      */
     async applyEasing(easing: Easing, t: number): Promise<number>;
     /**
-     * An easing evaluation request.
+     * The eased value
      *
      * @param options An easing evaluation request.
      *
      * @returns The eased value
      */
     async applyEasing(options: ApplyEasingOptions): Promise<number>;
+    /**
+     * The eased value
+     *
+     * @param options An easing evaluation request.
+     *
+     * @returns The eased value
+     */
     async applyEasing(optionsOrEasing?: ApplyEasingOptions | Easing, t?: number): Promise<number> {
         const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
             ? optionsOrEasing
@@ -41,7 +54,7 @@ export class Core {
     }
 
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
      *
@@ -49,32 +62,39 @@ export class Core {
      */
     async easingValue(t: number): Promise<number>;
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param easing The `easing` value.
      *
      * @returns The eased value (named easing or cubic-bezier)
      */
     async easingValue(t: number, easing: Easing | null): Promise<number>;
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param easing The `easing` value.
      * @param cubicBezier A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
      *
      * @returns The eased value (named easing or cubic-bezier)
      */
     async easingValue(t: number, easing: Easing | null, cubicBezier: number[] | null): Promise<number>;
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param options A named-or-custom easing evaluation request.
      *
      * @returns The eased value (named easing or cubic-bezier)
      */
     async easingValue(options: EasingValueOptions): Promise<number>;
+    /**
+     * The eased value (named easing or cubic-bezier)
+     *
+     * @param options A named-or-custom easing evaluation request.
+     *
+     * @returns The eased value (named easing or cubic-bezier)
+     */
     async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: number[] | null): Promise<number> {
         const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
             ? optionsOrT
@@ -83,7 +103,7 @@ export class Core {
     }
 
     /**
-     * The anchor offset for an origin.
+     * The anchor offset for the origin
      *
      * @param origin The sprite anchor origin.
      * @param width The sprite width.
@@ -93,13 +113,20 @@ export class Core {
      */
     async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
     /**
-     * The anchor offset for an origin.
+     * The anchor offset for the origin
      *
      * @param options The anchor offset for an origin.
      *
      * @returns The anchor offset for the origin
      */
     async getOriginVector(options: GetOriginVectorOptions): Promise<Vector2>;
+    /**
+     * The anchor offset for the origin
+     *
+     * @param options The anchor offset for an origin.
+     *
+     * @returns The anchor offset for the origin
+     */
     async getOriginVector(optionsOrOrigin?: GetOriginVectorOptions | OsbOrigin, width?: number, height?: number): Promise<Vector2> {
         const options: GetOriginVectorOptions = isGetOriginVectorOptions(optionsOrOrigin)
             ? optionsOrOrigin
@@ -108,7 +135,7 @@ export class Core {
     }
 
     /**
-     * Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+     * Whether the sprite's bounds intersect the screen
      *
      * @param position The sprite centre position.
      * @param size The sprite size.
@@ -119,13 +146,20 @@ export class Core {
      */
     async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
     /**
-     * Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+     * Whether the sprite's bounds intersect the screen
      *
      * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
      *
      * @returns Whether the sprite's bounds intersect the screen
      */
     async inScreenBounds(options: InScreenBoundsOptions): Promise<boolean>;
+    /**
+     * Whether the sprite's bounds intersect the screen
+     *
+     * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+     *
+     * @returns Whether the sprite's bounds intersect the screen
+     */
     async inScreenBounds(optionsOrPosition?: InScreenBoundsOptions | Vector2, size?: Vector2, rotation?: number, origin?: Vector2): Promise<boolean> {
         const options: InScreenBoundsOptions = isInScreenBoundsOptions(optionsOrPosition)
             ? optionsOrPosition
@@ -134,7 +168,7 @@ export class Core {
     }
 
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      *
@@ -142,7 +176,7 @@ export class Core {
      */
     async math(name: string): Promise<MathResult>;
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
@@ -151,13 +185,20 @@ export class Core {
      */
     async math(name: string, args: unknown[]): Promise<MathResult>;
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param options A stateless math operation: a function name plus its positional arguments.
      *
      * @returns The stateless math result
      */
     async math(options: MathOptions): Promise<MathResult>;
+    /**
+     * The stateless math result
+     *
+     * @param options A stateless math operation: a function name plus its positional arguments.
+     *
+     * @returns The stateless math result
+     */
     async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
         const options: MathOptions = isMathOptions(optionsOrName)
             ? optionsOrName
@@ -166,7 +207,7 @@ export class Core {
     }
 
     /**
-     * Calls the Core.version bridge operation.
+     * The runtime version
      *
      * @returns The runtime version
      */

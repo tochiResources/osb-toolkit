@@ -47,10 +47,16 @@ export function instanceOfAtlasRequest(value: object): value is AtlasRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `AtlasRequest`.
+ */
 export function AtlasRequestFromJSON(json: any): AtlasRequest {
     return AtlasRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `AtlasRequest`, optionally ignoring discriminators.
+ */
 export function AtlasRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): AtlasRequest {
     if (json == null) {
         return json;
@@ -64,10 +70,16 @@ export function AtlasRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `AtlasRequest` as JSON-compatible data.
+ */
 export function AtlasRequestToJSON(json: any): AtlasRequest {
     return AtlasRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `AtlasRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function AtlasRequestToJSONTyped(value?: AtlasRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -54,10 +54,16 @@ export function instanceOfGeneratorCameraCreateRequest(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratorCameraCreateRequest`.
+ */
 export function GeneratorCameraCreateRequestFromJSON(json: any): GeneratorCameraCreateRequest {
     return GeneratorCameraCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratorCameraCreateRequest`, optionally ignoring discriminators.
+ */
 export function GeneratorCameraCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorCameraCreateRequest {
     if (json == null) {
         return json;
@@ -69,10 +75,16 @@ export function GeneratorCameraCreateRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `GeneratorCameraCreateRequest` as JSON-compatible data.
+ */
 export function GeneratorCameraCreateRequestToJSON(json: any): GeneratorCameraCreateRequest {
     return GeneratorCameraCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratorCameraCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratorCameraCreateRequestToJSONTyped(value?: GeneratorCameraCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

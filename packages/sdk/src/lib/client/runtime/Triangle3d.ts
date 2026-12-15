@@ -7,14 +7,20 @@ import { isTriangle3dCreateOptions } from '../options';
  * The clean `Triangle3d` client.
  */
 export class Triangle3d {
+    /**
+     * Creates a new `Triangle3d` client.
+     */
     constructor(private readonly api: Triangle3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Triangle3d` instance.
+     */
     static instanceOf(value: unknown): value is Triangle3d {
         return value instanceof Triangle3d;
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -22,7 +28,7 @@ export class Triangle3d {
      */
     async create(texturePath: string): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -31,7 +37,7 @@ export class Triangle3d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -41,13 +47,20 @@ export class Triangle3d {
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param options A `Triangle3d.create` request.
      *
      * @returns A new 3D triangle node
      */
     async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D triangle node
+     *
+     * @param options A `Triangle3d.create` request.
+     *
+     * @returns A new 3D triangle node
+     */
     async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath

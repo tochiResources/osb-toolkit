@@ -22,7 +22,7 @@ func IsImageGen(value any) bool {
 	return ok
 }
 
-// PackAtlas: A sprite-atlas packing request.
+// PackAtlas: The packed atlas
 //
 // ctx: The request context.
 // options: A sprite-atlas packing request.
@@ -36,7 +36,7 @@ func (c *ImageGen) PackAtlas(ctx context.Context, options clean.AtlasOptions) (*
 	return c.api.PackAtlas(ctx).AtlasRequest(*body).Execute()
 }
 
-// RenderShapes: A shape-rendering request: a canvas, a background and a shape list.
+// RenderShapes: The rendered image's metadata
 //
 // ctx: The request context.
 // options: A shape-rendering request: a canvas, a background and a shape list.

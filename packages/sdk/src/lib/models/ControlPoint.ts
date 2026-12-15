@@ -98,10 +98,16 @@ export function instanceOfControlPoint(value: object): value is ControlPoint {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ControlPoint`.
+ */
 export function ControlPointFromJSON(json: any): ControlPoint {
     return ControlPointFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ControlPoint`, optionally ignoring discriminators.
+ */
 export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPoint {
     if (json == null) {
         return json;
@@ -123,10 +129,16 @@ export function ControlPointFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ControlPoint` as JSON-compatible data.
+ */
 export function ControlPointToJSON(json: any): ControlPoint {
     return ControlPointToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ControlPoint` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ControlPointToJSONTyped(value?: ControlPoint | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

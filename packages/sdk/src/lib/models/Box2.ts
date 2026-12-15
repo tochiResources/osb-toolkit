@@ -46,10 +46,16 @@ export function instanceOfBox2(value: object): value is Box2 {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Box2`.
+ */
 export function Box2FromJSON(json: any): Box2 {
     return Box2FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Box2`, optionally ignoring discriminators.
+ */
 export function Box2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2 {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Box2FromJSONTyped(json: any, ignoreDiscriminator: boolean): Box2
     };
 }
 
+/**
+ * Encodes `Box2` as JSON-compatible data.
+ */
 export function Box2ToJSON(json: any): Box2 {
     return Box2ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Box2` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Box2ToJSONTyped(value?: Box2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

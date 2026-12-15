@@ -48,10 +48,16 @@ export function instanceOfDifficultyRangeRequest(value: object): value is Diffic
     return true;
 }
 
+/**
+ * Decodes JSON data into `DifficultyRangeRequest`.
+ */
 export function DifficultyRangeRequestFromJSON(json: any): DifficultyRangeRequest {
     return DifficultyRangeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DifficultyRangeRequest`, optionally ignoring discriminators.
+ */
 export function DifficultyRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DifficultyRangeRequest {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function DifficultyRangeRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `DifficultyRangeRequest` as JSON-compatible data.
+ */
 export function DifficultyRangeRequestToJSON(json: any): DifficultyRangeRequest {
     return DifficultyRangeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `DifficultyRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DifficultyRangeRequestToJSONTyped(value?: DifficultyRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

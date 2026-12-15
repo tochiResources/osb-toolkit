@@ -48,10 +48,16 @@ export function instanceOfStartLoopGroupRequest(value: object): value is StartLo
     return true;
 }
 
+/**
+ * Decodes JSON data into `StartLoopGroupRequest`.
+ */
 export function StartLoopGroupRequestFromJSON(json: any): StartLoopGroupRequest {
     return StartLoopGroupRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StartLoopGroupRequest`, optionally ignoring discriminators.
+ */
 export function StartLoopGroupRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StartLoopGroupRequest {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function StartLoopGroupRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `StartLoopGroupRequest` as JSON-compatible data.
+ */
 export function StartLoopGroupRequestToJSON(json: any): StartLoopGroupRequest {
     return StartLoopGroupRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StartLoopGroupRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StartLoopGroupRequestToJSONTyped(value?: StartLoopGroupRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -53,10 +53,16 @@ export function instanceOfGlyphInput(value: object): value is GlyphInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `GlyphInput`.
+ */
 export function GlyphInputFromJSON(json: any): GlyphInput {
     return GlyphInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GlyphInput`, optionally ignoring discriminators.
+ */
 export function GlyphInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): GlyphInput {
     if (json == null) {
         return json;
@@ -72,10 +78,16 @@ export function GlyphInputFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `GlyphInput` as JSON-compatible data.
+ */
 export function GlyphInputToJSON(json: any): GlyphInput {
     return GlyphInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GlyphInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GlyphInputToJSONTyped(value?: GlyphInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

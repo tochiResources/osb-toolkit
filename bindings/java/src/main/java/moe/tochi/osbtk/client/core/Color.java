@@ -25,7 +25,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @return The Color.adjustHue helper result
      */
@@ -34,7 +34,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      *
@@ -45,7 +45,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -57,7 +57,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -70,12 +70,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.adjustHue helper result
      */
@@ -84,12 +84,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.adjustHue helper result
@@ -99,12 +99,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -115,12 +115,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -132,12 +132,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -150,12 +150,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -169,12 +169,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -189,12 +189,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -210,12 +210,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -232,12 +232,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -255,12 +255,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -270,7 +270,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.adjustHue helper result
      */
@@ -279,12 +279,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -294,7 +294,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.adjustHue helper result
@@ -304,12 +304,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -319,7 +319,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -330,12 +330,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -345,7 +345,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -357,12 +357,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -372,7 +372,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -385,12 +385,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -400,7 +400,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -414,12 +414,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -429,7 +429,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -444,12 +444,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -459,7 +459,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -475,12 +475,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -490,7 +490,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -507,7 +507,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @param options A color helper's typed input.
      *
@@ -540,7 +540,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @return The Color.apply helper result
      */
@@ -549,7 +549,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      *
@@ -560,7 +560,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -572,7 +572,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -585,12 +585,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.apply helper result
      */
@@ -599,12 +599,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.apply helper result
@@ -614,12 +614,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -630,12 +630,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -647,12 +647,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -665,12 +665,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -684,12 +684,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -704,12 +704,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -725,12 +725,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -747,12 +747,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -770,12 +770,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -785,7 +785,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.apply helper result
      */
@@ -794,12 +794,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -809,7 +809,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.apply helper result
@@ -819,12 +819,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -834,7 +834,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -845,12 +845,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -860,7 +860,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -872,12 +872,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -887,7 +887,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -900,12 +900,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -915,7 +915,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -929,12 +929,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -944,7 +944,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -959,12 +959,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -974,7 +974,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -990,12 +990,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1005,7 +1005,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1022,7 +1022,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @param options A color helper's typed input.
      *
@@ -1055,7 +1055,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @return The Color.applyChannel helper result
      */
@@ -1064,7 +1064,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      *
@@ -1075,7 +1075,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1087,7 +1087,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1100,12 +1100,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.applyChannel helper result
      */
@@ -1114,12 +1114,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.applyChannel helper result
@@ -1129,12 +1129,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -1145,12 +1145,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1162,12 +1162,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1180,12 +1180,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1199,12 +1199,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1219,12 +1219,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1240,12 +1240,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1262,12 +1262,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1285,12 +1285,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1300,7 +1300,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.applyChannel helper result
      */
@@ -1309,12 +1309,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1324,7 +1324,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.applyChannel helper result
@@ -1334,12 +1334,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1349,7 +1349,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -1360,12 +1360,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1375,7 +1375,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1387,12 +1387,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1402,7 +1402,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1415,12 +1415,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1430,7 +1430,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1444,12 +1444,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1459,7 +1459,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1474,12 +1474,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1489,7 +1489,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1505,12 +1505,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1520,7 +1520,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1537,7 +1537,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @param options A color helper's typed input.
      *
@@ -1570,7 +1570,7 @@ public final class Color {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -1581,7 +1581,7 @@ public final class Color {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -1593,7 +1593,7 @@ public final class Color {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -1606,7 +1606,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @return The Color.complement helper result
      */
@@ -1615,7 +1615,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      *
@@ -1626,7 +1626,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1638,7 +1638,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1651,12 +1651,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.complement helper result
      */
@@ -1665,12 +1665,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.complement helper result
@@ -1680,12 +1680,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -1696,12 +1696,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1713,12 +1713,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1731,12 +1731,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1750,12 +1750,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1770,12 +1770,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1791,12 +1791,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1813,12 +1813,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1836,12 +1836,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1851,7 +1851,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.complement helper result
      */
@@ -1860,12 +1860,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1875,7 +1875,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.complement helper result
@@ -1885,12 +1885,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1900,7 +1900,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -1911,12 +1911,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1926,7 +1926,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1938,12 +1938,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1953,7 +1953,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1966,12 +1966,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -1981,7 +1981,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1995,12 +1995,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2010,7 +2010,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2025,12 +2025,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2040,7 +2040,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2056,12 +2056,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2071,7 +2071,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2088,7 +2088,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @param options A color helper's typed input.
      *
@@ -2121,7 +2121,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @return The Color.darken helper result
      */
@@ -2130,7 +2130,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      *
@@ -2141,7 +2141,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2153,7 +2153,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2166,12 +2166,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.darken helper result
      */
@@ -2180,12 +2180,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.darken helper result
@@ -2195,12 +2195,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -2211,12 +2211,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2228,12 +2228,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2246,12 +2246,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2265,12 +2265,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2285,12 +2285,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2306,12 +2306,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2328,12 +2328,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2351,12 +2351,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2366,7 +2366,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.darken helper result
      */
@@ -2375,12 +2375,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2390,7 +2390,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.darken helper result
@@ -2400,12 +2400,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2415,7 +2415,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -2426,12 +2426,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2441,7 +2441,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2453,12 +2453,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2468,7 +2468,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2481,12 +2481,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2496,7 +2496,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2510,12 +2510,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2525,7 +2525,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2540,12 +2540,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2555,7 +2555,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2571,12 +2571,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2586,7 +2586,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2603,7 +2603,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @param options A color helper's typed input.
      *
@@ -2636,7 +2636,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @return The Color.desaturate helper result
      */
@@ -2645,7 +2645,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      *
@@ -2656,7 +2656,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2668,7 +2668,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2681,12 +2681,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.desaturate helper result
      */
@@ -2695,12 +2695,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.desaturate helper result
@@ -2710,12 +2710,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -2726,12 +2726,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2743,12 +2743,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2761,12 +2761,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2780,12 +2780,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2800,12 +2800,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2821,12 +2821,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2843,12 +2843,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2866,12 +2866,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2881,7 +2881,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.desaturate helper result
      */
@@ -2890,12 +2890,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2905,7 +2905,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.desaturate helper result
@@ -2915,12 +2915,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2930,7 +2930,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -2941,12 +2941,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2956,7 +2956,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2968,12 +2968,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -2983,7 +2983,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2996,12 +2996,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3011,7 +3011,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3025,12 +3025,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3040,7 +3040,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3055,12 +3055,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3070,7 +3070,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3086,12 +3086,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3101,7 +3101,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3118,7 +3118,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @param options A color helper's typed input.
      *
@@ -3151,7 +3151,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @return The Color.fade helper result
      */
@@ -3160,7 +3160,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      *
@@ -3171,7 +3171,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3183,7 +3183,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3196,12 +3196,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.fade helper result
      */
@@ -3210,12 +3210,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.fade helper result
@@ -3225,12 +3225,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -3241,12 +3241,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3258,12 +3258,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3276,12 +3276,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3295,12 +3295,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3315,12 +3315,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3336,12 +3336,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3358,12 +3358,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3381,12 +3381,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3396,7 +3396,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.fade helper result
      */
@@ -3405,12 +3405,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3420,7 +3420,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.fade helper result
@@ -3430,12 +3430,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3445,7 +3445,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -3456,12 +3456,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3471,7 +3471,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3483,12 +3483,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3498,7 +3498,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3511,12 +3511,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3526,7 +3526,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3540,12 +3540,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3555,7 +3555,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3570,12 +3570,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3585,7 +3585,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3601,12 +3601,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3616,7 +3616,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3633,7 +3633,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @param options A color helper's typed input.
      *
@@ -3666,7 +3666,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @return The Color.fadeIn helper result
      */
@@ -3675,7 +3675,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      *
@@ -3686,7 +3686,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3698,7 +3698,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3711,12 +3711,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.fadeIn helper result
      */
@@ -3725,12 +3725,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.fadeIn helper result
@@ -3740,12 +3740,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -3756,12 +3756,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3773,12 +3773,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3791,12 +3791,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3810,12 +3810,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3830,12 +3830,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3851,12 +3851,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3873,12 +3873,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3896,12 +3896,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3911,7 +3911,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.fadeIn helper result
      */
@@ -3920,12 +3920,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3935,7 +3935,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.fadeIn helper result
@@ -3945,12 +3945,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3960,7 +3960,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -3971,12 +3971,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -3986,7 +3986,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3998,12 +3998,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4013,7 +4013,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4026,12 +4026,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4041,7 +4041,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4055,12 +4055,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4070,7 +4070,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4085,12 +4085,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4100,7 +4100,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4116,12 +4116,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4131,7 +4131,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4148,7 +4148,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @param options A color helper's typed input.
      *
@@ -4181,7 +4181,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @return The Color.fadeOut helper result
      */
@@ -4190,7 +4190,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      *
@@ -4201,7 +4201,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4213,7 +4213,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4226,12 +4226,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.fadeOut helper result
      */
@@ -4240,12 +4240,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.fadeOut helper result
@@ -4255,12 +4255,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -4271,12 +4271,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4288,12 +4288,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4306,12 +4306,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4325,12 +4325,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4345,12 +4345,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4366,12 +4366,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4388,12 +4388,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4411,12 +4411,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4426,7 +4426,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.fadeOut helper result
      */
@@ -4435,12 +4435,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4450,7 +4450,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.fadeOut helper result
@@ -4460,12 +4460,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4475,7 +4475,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -4486,12 +4486,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4501,7 +4501,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4513,12 +4513,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4528,7 +4528,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4541,12 +4541,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4556,7 +4556,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4570,12 +4570,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4585,7 +4585,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4600,12 +4600,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4615,7 +4615,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4631,12 +4631,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4646,7 +4646,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4663,7 +4663,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @param options A color helper's typed input.
      *
@@ -4696,7 +4696,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @return The Color.fromSpace helper result
      */
@@ -4705,7 +4705,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      *
@@ -4716,7 +4716,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4728,7 +4728,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4741,12 +4741,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.fromSpace helper result
      */
@@ -4755,12 +4755,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.fromSpace helper result
@@ -4770,12 +4770,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -4786,12 +4786,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4803,12 +4803,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4821,12 +4821,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4840,12 +4840,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4860,12 +4860,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4881,12 +4881,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4903,12 +4903,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4926,12 +4926,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4941,7 +4941,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.fromSpace helper result
      */
@@ -4950,12 +4950,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4965,7 +4965,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.fromSpace helper result
@@ -4975,12 +4975,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -4990,7 +4990,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -5001,12 +5001,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5016,7 +5016,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5028,12 +5028,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5043,7 +5043,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5056,12 +5056,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5071,7 +5071,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5085,12 +5085,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5100,7 +5100,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5115,12 +5115,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5130,7 +5130,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5146,12 +5146,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5161,7 +5161,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5178,7 +5178,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @param options A color helper's typed input.
      *
@@ -5211,7 +5211,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @return The Color.gradient helper result
      */
@@ -5220,7 +5220,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      *
@@ -5231,7 +5231,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5243,7 +5243,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5256,12 +5256,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.gradient helper result
      */
@@ -5270,12 +5270,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.gradient helper result
@@ -5285,12 +5285,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -5301,12 +5301,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5318,12 +5318,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5336,12 +5336,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5355,12 +5355,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5375,12 +5375,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5396,12 +5396,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5418,12 +5418,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5441,12 +5441,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5456,7 +5456,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.gradient helper result
      */
@@ -5465,12 +5465,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5480,7 +5480,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.gradient helper result
@@ -5490,12 +5490,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5505,7 +5505,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -5516,12 +5516,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5531,7 +5531,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5543,12 +5543,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5558,7 +5558,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5571,12 +5571,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5586,7 +5586,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5600,12 +5600,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5615,7 +5615,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5630,12 +5630,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5645,7 +5645,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5661,12 +5661,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5676,7 +5676,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5693,7 +5693,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @param options A color helper's typed input.
      *
@@ -5726,7 +5726,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @return The Color.gradientChannel helper result
      */
@@ -5735,7 +5735,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      *
@@ -5746,7 +5746,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5758,7 +5758,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5771,12 +5771,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.gradientChannel helper result
      */
@@ -5785,12 +5785,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.gradientChannel helper result
@@ -5800,12 +5800,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -5816,12 +5816,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5833,12 +5833,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5851,12 +5851,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5870,12 +5870,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5890,12 +5890,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5911,12 +5911,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5933,12 +5933,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5956,12 +5956,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5971,7 +5971,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.gradientChannel helper result
      */
@@ -5980,12 +5980,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -5995,7 +5995,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.gradientChannel helper result
@@ -6005,12 +6005,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6020,7 +6020,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -6031,12 +6031,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6046,7 +6046,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6058,12 +6058,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6073,7 +6073,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6086,12 +6086,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6101,7 +6101,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6115,12 +6115,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6130,7 +6130,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6145,12 +6145,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6160,7 +6160,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6176,12 +6176,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6191,7 +6191,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6208,7 +6208,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @param options A color helper's typed input.
      *
@@ -6241,7 +6241,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @return The Color.grayscale helper result
      */
@@ -6250,7 +6250,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      *
@@ -6261,7 +6261,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6273,7 +6273,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6286,12 +6286,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.grayscale helper result
      */
@@ -6300,12 +6300,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.grayscale helper result
@@ -6315,12 +6315,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -6331,12 +6331,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6348,12 +6348,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6366,12 +6366,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6385,12 +6385,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6405,12 +6405,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6426,12 +6426,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6448,12 +6448,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6471,12 +6471,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6486,7 +6486,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.grayscale helper result
      */
@@ -6495,12 +6495,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6510,7 +6510,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.grayscale helper result
@@ -6520,12 +6520,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6535,7 +6535,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -6546,12 +6546,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6561,7 +6561,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6573,12 +6573,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6588,7 +6588,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6601,12 +6601,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6616,7 +6616,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6630,12 +6630,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6645,7 +6645,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6660,12 +6660,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6675,7 +6675,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6691,12 +6691,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6706,7 +6706,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6723,7 +6723,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @param options A color helper's typed input.
      *
@@ -6756,7 +6756,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @return The Color.invert helper result
      */
@@ -6765,7 +6765,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      *
@@ -6776,7 +6776,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6788,7 +6788,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6801,12 +6801,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.invert helper result
      */
@@ -6815,12 +6815,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.invert helper result
@@ -6830,12 +6830,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -6846,12 +6846,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6863,12 +6863,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6881,12 +6881,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6900,12 +6900,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6920,12 +6920,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6941,12 +6941,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6963,12 +6963,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -6986,12 +6986,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7001,7 +7001,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.invert helper result
      */
@@ -7010,12 +7010,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7025,7 +7025,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.invert helper result
@@ -7035,12 +7035,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7050,7 +7050,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -7061,12 +7061,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7076,7 +7076,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7088,12 +7088,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7103,7 +7103,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7116,12 +7116,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7131,7 +7131,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7145,12 +7145,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7160,7 +7160,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7175,12 +7175,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7190,7 +7190,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7206,12 +7206,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7221,7 +7221,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7238,7 +7238,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @param options A color helper's typed input.
      *
@@ -7271,7 +7271,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @return The Color.lighten helper result
      */
@@ -7280,7 +7280,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      *
@@ -7291,7 +7291,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7303,7 +7303,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7316,12 +7316,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.lighten helper result
      */
@@ -7330,12 +7330,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.lighten helper result
@@ -7345,12 +7345,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -7361,12 +7361,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7378,12 +7378,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7396,12 +7396,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7415,12 +7415,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7435,12 +7435,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7456,12 +7456,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7478,12 +7478,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7501,12 +7501,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7516,7 +7516,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.lighten helper result
      */
@@ -7525,12 +7525,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7540,7 +7540,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.lighten helper result
@@ -7550,12 +7550,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7565,7 +7565,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -7576,12 +7576,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7591,7 +7591,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7603,12 +7603,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7618,7 +7618,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7631,12 +7631,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7646,7 +7646,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7660,12 +7660,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7675,7 +7675,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7690,12 +7690,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7705,7 +7705,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7721,12 +7721,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7736,7 +7736,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7753,7 +7753,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @param options A color helper's typed input.
      *
@@ -7786,7 +7786,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @return The Color.mix helper result
      */
@@ -7795,7 +7795,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      *
@@ -7806,7 +7806,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7818,7 +7818,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7831,12 +7831,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.mix helper result
      */
@@ -7845,12 +7845,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.mix helper result
@@ -7860,12 +7860,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -7876,12 +7876,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7893,12 +7893,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7911,12 +7911,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7930,12 +7930,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7950,12 +7950,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7971,12 +7971,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -7993,12 +7993,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8016,12 +8016,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8031,7 +8031,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.mix helper result
      */
@@ -8040,12 +8040,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8055,7 +8055,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.mix helper result
@@ -8065,12 +8065,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8080,7 +8080,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -8091,12 +8091,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8106,7 +8106,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8118,12 +8118,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8133,7 +8133,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8146,12 +8146,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8161,7 +8161,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8175,12 +8175,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8190,7 +8190,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8205,12 +8205,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8220,7 +8220,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8236,12 +8236,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8251,7 +8251,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8268,7 +8268,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @param options A color helper's typed input.
      *
@@ -8301,7 +8301,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @return The Color.offset helper result
      */
@@ -8310,7 +8310,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      *
@@ -8321,7 +8321,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8333,7 +8333,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8346,12 +8346,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.offset helper result
      */
@@ -8360,12 +8360,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.offset helper result
@@ -8375,12 +8375,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -8391,12 +8391,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8408,12 +8408,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8426,12 +8426,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8445,12 +8445,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8465,12 +8465,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8486,12 +8486,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8508,12 +8508,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8531,12 +8531,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8546,7 +8546,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.offset helper result
      */
@@ -8555,12 +8555,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8570,7 +8570,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.offset helper result
@@ -8580,12 +8580,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8595,7 +8595,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -8606,12 +8606,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8621,7 +8621,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8633,12 +8633,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8648,7 +8648,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8661,12 +8661,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8676,7 +8676,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8690,12 +8690,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8705,7 +8705,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8720,12 +8720,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8735,7 +8735,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8751,12 +8751,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8766,7 +8766,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8783,7 +8783,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @param options A color helper's typed input.
      *
@@ -8816,7 +8816,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @return The Color.offsetChannel helper result
      */
@@ -8825,7 +8825,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      *
@@ -8836,7 +8836,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8848,7 +8848,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8861,12 +8861,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.offsetChannel helper result
      */
@@ -8875,12 +8875,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.offsetChannel helper result
@@ -8890,12 +8890,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -8906,12 +8906,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8923,12 +8923,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8941,12 +8941,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8960,12 +8960,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -8980,12 +8980,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9001,12 +9001,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9023,12 +9023,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9046,12 +9046,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9061,7 +9061,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.offsetChannel helper result
      */
@@ -9070,12 +9070,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9085,7 +9085,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.offsetChannel helper result
@@ -9095,12 +9095,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9110,7 +9110,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -9121,12 +9121,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9136,7 +9136,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9148,12 +9148,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9163,7 +9163,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9176,12 +9176,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9191,7 +9191,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9205,12 +9205,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9220,7 +9220,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9235,12 +9235,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9250,7 +9250,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9266,12 +9266,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9281,7 +9281,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9298,7 +9298,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @param options A color helper's typed input.
      *
@@ -9331,7 +9331,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @return The Color.opacify helper result
      */
@@ -9340,7 +9340,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      *
@@ -9351,7 +9351,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9363,7 +9363,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9376,12 +9376,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.opacify helper result
      */
@@ -9390,12 +9390,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.opacify helper result
@@ -9405,12 +9405,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -9421,12 +9421,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9438,12 +9438,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9456,12 +9456,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9475,12 +9475,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9495,12 +9495,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9516,12 +9516,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9538,12 +9538,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9561,12 +9561,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9576,7 +9576,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.opacify helper result
      */
@@ -9585,12 +9585,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9600,7 +9600,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.opacify helper result
@@ -9610,12 +9610,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9625,7 +9625,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -9636,12 +9636,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9651,7 +9651,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9663,12 +9663,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9678,7 +9678,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9691,12 +9691,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9706,7 +9706,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9720,12 +9720,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9735,7 +9735,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9750,12 +9750,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9765,7 +9765,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9781,12 +9781,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9796,7 +9796,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9813,7 +9813,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @param options A color helper's typed input.
      *
@@ -9846,7 +9846,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @return The Color.randomize helper result
      */
@@ -9855,7 +9855,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      *
@@ -9866,7 +9866,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9878,7 +9878,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9891,12 +9891,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.randomize helper result
      */
@@ -9905,12 +9905,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.randomize helper result
@@ -9920,12 +9920,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -9936,12 +9936,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9953,12 +9953,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9971,12 +9971,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -9990,12 +9990,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10010,12 +10010,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10031,12 +10031,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10053,12 +10053,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10076,12 +10076,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10091,7 +10091,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.randomize helper result
      */
@@ -10100,12 +10100,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10115,7 +10115,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.randomize helper result
@@ -10125,12 +10125,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10140,7 +10140,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -10151,12 +10151,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10166,7 +10166,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10178,12 +10178,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10193,7 +10193,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10206,12 +10206,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10221,7 +10221,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10235,12 +10235,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10250,7 +10250,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10265,12 +10265,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10280,7 +10280,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10296,12 +10296,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10311,7 +10311,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10328,7 +10328,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @param options A color helper's typed input.
      *
@@ -10361,7 +10361,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @return The Color.randomizeChannel helper result
      */
@@ -10370,7 +10370,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      *
@@ -10381,7 +10381,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10393,7 +10393,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10406,12 +10406,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.randomizeChannel helper result
      */
@@ -10420,12 +10420,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.randomizeChannel helper result
@@ -10435,12 +10435,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -10451,12 +10451,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10468,12 +10468,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10486,12 +10486,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10505,12 +10505,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10525,12 +10525,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10546,12 +10546,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10568,12 +10568,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10591,12 +10591,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10606,7 +10606,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.randomizeChannel helper result
      */
@@ -10615,12 +10615,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10630,7 +10630,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.randomizeChannel helper result
@@ -10640,12 +10640,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10655,7 +10655,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -10666,12 +10666,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10681,7 +10681,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10693,12 +10693,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10708,7 +10708,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10721,12 +10721,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10736,7 +10736,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10750,12 +10750,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10765,7 +10765,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10780,12 +10780,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10795,7 +10795,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10811,12 +10811,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10826,7 +10826,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10843,7 +10843,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @param options A color helper's typed input.
      *
@@ -10876,7 +10876,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @return The Color.rotateHue helper result
      */
@@ -10885,7 +10885,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      *
@@ -10896,7 +10896,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10908,7 +10908,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10921,12 +10921,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.rotateHue helper result
      */
@@ -10935,12 +10935,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.rotateHue helper result
@@ -10950,12 +10950,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -10966,12 +10966,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -10983,12 +10983,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11001,12 +11001,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11020,12 +11020,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11040,12 +11040,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11061,12 +11061,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11083,12 +11083,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11106,12 +11106,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11121,7 +11121,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.rotateHue helper result
      */
@@ -11130,12 +11130,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11145,7 +11145,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.rotateHue helper result
@@ -11155,12 +11155,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11170,7 +11170,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -11181,12 +11181,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11196,7 +11196,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11208,12 +11208,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11223,7 +11223,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11236,12 +11236,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11251,7 +11251,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11265,12 +11265,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11280,7 +11280,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11295,12 +11295,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11310,7 +11310,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11326,12 +11326,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11341,7 +11341,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11358,7 +11358,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @param options A color helper's typed input.
      *
@@ -11391,7 +11391,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @return The Color.saturate helper result
      */
@@ -11400,7 +11400,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      *
@@ -11411,7 +11411,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11423,7 +11423,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11436,12 +11436,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.saturate helper result
      */
@@ -11450,12 +11450,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.saturate helper result
@@ -11465,12 +11465,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -11481,12 +11481,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11498,12 +11498,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11516,12 +11516,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11535,12 +11535,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11555,12 +11555,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11576,12 +11576,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11598,12 +11598,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11621,12 +11621,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11636,7 +11636,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.saturate helper result
      */
@@ -11645,12 +11645,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11660,7 +11660,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.saturate helper result
@@ -11670,12 +11670,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11685,7 +11685,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -11696,12 +11696,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11711,7 +11711,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11723,12 +11723,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11738,7 +11738,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11751,12 +11751,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11766,7 +11766,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11780,12 +11780,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11795,7 +11795,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11810,12 +11810,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11825,7 +11825,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11841,12 +11841,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -11856,7 +11856,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11873,7 +11873,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @param options A color helper's typed input.
      *
@@ -11906,7 +11906,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @return The Color.scale helper result
      */
@@ -11915,7 +11915,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      *
@@ -11926,7 +11926,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11938,7 +11938,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11951,12 +11951,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.scale helper result
      */
@@ -11965,12 +11965,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.scale helper result
@@ -11980,12 +11980,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -11996,12 +11996,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12013,12 +12013,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12031,12 +12031,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12050,12 +12050,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12070,12 +12070,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12091,12 +12091,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12113,12 +12113,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12136,12 +12136,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12151,7 +12151,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.scale helper result
      */
@@ -12160,12 +12160,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12175,7 +12175,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.scale helper result
@@ -12185,12 +12185,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12200,7 +12200,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -12211,12 +12211,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12226,7 +12226,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12238,12 +12238,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12253,7 +12253,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12266,12 +12266,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12281,7 +12281,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12295,12 +12295,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12310,7 +12310,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12325,12 +12325,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12340,7 +12340,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12356,12 +12356,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12371,7 +12371,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12388,7 +12388,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @param options A color helper's typed input.
      *
@@ -12421,7 +12421,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @return The Color.scaleChannel helper result
      */
@@ -12430,7 +12430,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      *
@@ -12441,7 +12441,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12453,7 +12453,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12466,12 +12466,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.scaleChannel helper result
      */
@@ -12480,12 +12480,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.scaleChannel helper result
@@ -12495,12 +12495,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -12511,12 +12511,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12528,12 +12528,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12546,12 +12546,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12565,12 +12565,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12585,12 +12585,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12606,12 +12606,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12628,12 +12628,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12651,12 +12651,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12666,7 +12666,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.scaleChannel helper result
      */
@@ -12675,12 +12675,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12690,7 +12690,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.scaleChannel helper result
@@ -12700,12 +12700,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12715,7 +12715,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -12726,12 +12726,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12741,7 +12741,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12753,12 +12753,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12768,7 +12768,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12781,12 +12781,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12796,7 +12796,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12810,12 +12810,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12825,7 +12825,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12840,12 +12840,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12855,7 +12855,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12871,12 +12871,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -12886,7 +12886,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12903,7 +12903,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @param options A color helper's typed input.
      *
@@ -12936,7 +12936,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @return The Color.setComponent helper result
      */
@@ -12945,7 +12945,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      *
@@ -12956,7 +12956,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12968,7 +12968,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12981,12 +12981,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.setComponent helper result
      */
@@ -12995,12 +12995,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.setComponent helper result
@@ -13010,12 +13010,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -13026,12 +13026,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13043,12 +13043,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13061,12 +13061,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13080,12 +13080,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13100,12 +13100,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13121,12 +13121,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13143,12 +13143,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13166,12 +13166,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13181,7 +13181,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.setComponent helper result
      */
@@ -13190,12 +13190,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13205,7 +13205,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.setComponent helper result
@@ -13215,12 +13215,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13230,7 +13230,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -13241,12 +13241,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13256,7 +13256,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13268,12 +13268,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13283,7 +13283,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13296,12 +13296,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13311,7 +13311,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13325,12 +13325,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13340,7 +13340,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13355,12 +13355,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13370,7 +13370,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13386,12 +13386,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13401,7 +13401,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13418,7 +13418,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @param options A color helper's typed input.
      *
@@ -13451,7 +13451,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @return The Color.shade helper result
      */
@@ -13460,7 +13460,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      *
@@ -13471,7 +13471,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13483,7 +13483,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13496,12 +13496,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.shade helper result
      */
@@ -13510,12 +13510,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.shade helper result
@@ -13525,12 +13525,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -13541,12 +13541,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13558,12 +13558,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13576,12 +13576,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13595,12 +13595,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13615,12 +13615,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13636,12 +13636,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13658,12 +13658,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13681,12 +13681,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13696,7 +13696,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.shade helper result
      */
@@ -13705,12 +13705,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13720,7 +13720,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.shade helper result
@@ -13730,12 +13730,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13745,7 +13745,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -13756,12 +13756,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13771,7 +13771,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13783,12 +13783,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13798,7 +13798,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13811,12 +13811,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13826,7 +13826,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13840,12 +13840,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13855,7 +13855,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13870,12 +13870,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13885,7 +13885,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13901,12 +13901,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -13916,7 +13916,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13933,7 +13933,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @param options A color helper's typed input.
      *
@@ -13966,7 +13966,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @return The Color.tint helper result
      */
@@ -13975,7 +13975,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      *
@@ -13986,7 +13986,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13998,7 +13998,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14011,12 +14011,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.tint helper result
      */
@@ -14025,12 +14025,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.tint helper result
@@ -14040,12 +14040,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -14056,12 +14056,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14073,12 +14073,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14091,12 +14091,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14110,12 +14110,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14130,12 +14130,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14151,12 +14151,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14173,12 +14173,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14196,12 +14196,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14211,7 +14211,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.tint helper result
      */
@@ -14220,12 +14220,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14235,7 +14235,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.tint helper result
@@ -14245,12 +14245,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14260,7 +14260,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -14271,12 +14271,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14286,7 +14286,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14298,12 +14298,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14313,7 +14313,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14326,12 +14326,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14341,7 +14341,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14355,12 +14355,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14370,7 +14370,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14385,12 +14385,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14400,7 +14400,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14416,12 +14416,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14431,7 +14431,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14448,7 +14448,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @param options A color helper's typed input.
      *
@@ -14481,7 +14481,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @return The Color.toSpace helper result
      */
@@ -14490,7 +14490,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      *
@@ -14501,7 +14501,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14513,7 +14513,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14526,12 +14526,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.toSpace helper result
      */
@@ -14540,12 +14540,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.toSpace helper result
@@ -14555,12 +14555,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -14571,12 +14571,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14588,12 +14588,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14606,12 +14606,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14625,12 +14625,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14645,12 +14645,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14666,12 +14666,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14688,12 +14688,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14711,12 +14711,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14726,7 +14726,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.toSpace helper result
      */
@@ -14735,12 +14735,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14750,7 +14750,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.toSpace helper result
@@ -14760,12 +14760,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14775,7 +14775,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -14786,12 +14786,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14801,7 +14801,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14813,12 +14813,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14828,7 +14828,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14841,12 +14841,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14856,7 +14856,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14870,12 +14870,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14885,7 +14885,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14900,12 +14900,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14915,7 +14915,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14931,12 +14931,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -14946,7 +14946,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14963,7 +14963,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @param options A color helper's typed input.
      *
@@ -14996,7 +14996,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @return The Color.transparentize helper result
      */
@@ -15005,7 +15005,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      *
@@ -15016,7 +15016,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15028,7 +15028,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15041,12 +15041,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.transparentize helper result
      */
@@ -15055,12 +15055,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.transparentize helper result
@@ -15070,12 +15070,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -15086,12 +15086,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15103,12 +15103,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15121,12 +15121,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15140,12 +15140,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15160,12 +15160,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15181,12 +15181,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15203,12 +15203,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15226,12 +15226,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15241,7 +15241,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.transparentize helper result
      */
@@ -15250,12 +15250,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15265,7 +15265,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.transparentize helper result
@@ -15275,12 +15275,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15290,7 +15290,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -15301,12 +15301,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15316,7 +15316,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15328,12 +15328,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15343,7 +15343,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15356,12 +15356,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15371,7 +15371,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15385,12 +15385,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15400,7 +15400,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15415,12 +15415,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15430,7 +15430,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15446,12 +15446,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15461,7 +15461,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15478,7 +15478,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @param options A color helper's typed input.
      *
@@ -15511,7 +15511,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @return The Color.withAlpha helper result
      */
@@ -15520,7 +15520,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      *
@@ -15531,7 +15531,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15543,7 +15543,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15556,12 +15556,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      *
      * @return The Color.withAlpha helper result
      */
@@ -15570,12 +15570,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      *
      * @return The Color.withAlpha helper result
@@ -15585,12 +15585,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      *
@@ -15601,12 +15601,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15618,12 +15618,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15636,12 +15636,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15655,12 +15655,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15675,12 +15675,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15696,12 +15696,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15718,12 +15718,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15741,12 +15741,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15756,7 +15756,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      *
      * @return The Color.withAlpha helper result
      */
@@ -15765,12 +15765,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15780,7 +15780,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      *
      * @return The Color.withAlpha helper result
@@ -15790,12 +15790,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15805,7 +15805,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      *
@@ -15816,12 +15816,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15831,7 +15831,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15843,12 +15843,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15858,7 +15858,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15871,12 +15871,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15886,7 +15886,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15900,12 +15900,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15915,7 +15915,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15930,12 +15930,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15945,7 +15945,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15961,12 +15961,12 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
      * @param channel A color keyframe channel.
-     * @param color The input color.
+     * @param color The `color` value.
      * @param component The component index for setComponent.
      * @param count The gradient channel sample count.
      * @param degrees The hue rotation in degrees.
@@ -15976,7 +15976,7 @@ public final class Color {
      * @param max The maximum vec4 for randomize.
      * @param min The minimum vec4 for randomize.
      * @param op The named color operation for `apply`/`applyChannel`.
-     * @param other The second color for mixing.
+     * @param other The `other` value.
      * @param repeat Whether gradients repeat.
      * @param seed The randomization seed.
      * @param space The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15993,7 +15993,7 @@ public final class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @param options A color helper's typed input.
      *

@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 3D camera value
+
 ```ts
 create(): Camera3dInput
 create(kind: Camera3dKind | null): Camera3dInput
@@ -20,9 +22,11 @@ A `Camera3d.create` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
+| `kind` | `Camera3dKind | null` | no | The `kind` value. |
 
 ### `linearizeZ`
+
+The linearized depth
 
 ```ts
 linearizeZ(camera: Camera3dState, z: number): number
@@ -40,6 +44,8 @@ A `Camera3d.linearizeZ` request.
 
 ### `opacityAt`
 
+The distance fade opacity
+
 ```ts
 opacityAt(camera: Camera3dState, distance: number): number
 opacityAt(options: Camera3dOpacityAtOptions): number
@@ -56,6 +62,8 @@ A `Camera3d.opacityAt` request.
 
 ### `stateAt`
 
+The sampled 3D camera
+
 ```ts
 stateAt(camera: Camera3dInput, time: number): Camera3dState
 stateAt(options: Camera3dStateOptions): Camera3dState
@@ -71,6 +79,8 @@ A request to sample a 3D camera.
 | `time` | `number` | yes | The sample time in milliseconds. |
 
 ### `toScreenSpace`
+
+The projected screen-space point `(x, y, depth, w)`
 
 ```ts
 toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Vector4

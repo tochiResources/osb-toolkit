@@ -32,7 +32,7 @@ export interface SpriteOrientationInputOneOf4 {
      */
     kind?: BillboardKindInput;
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteOrientationInputOneOf4ModeEnum;
 }
@@ -44,6 +44,9 @@ export interface SpriteOrientationInputOneOf4 {
 export const SpriteOrientationInputOneOf4ModeEnum = {
     Billboard: 'billboard',
 } as const;
+/**
+ * The `SpriteOrientationInputOneOf4ModeEnum` string enum alias.
+ */
 export type SpriteOrientationInputOneOf4ModeEnum = typeof SpriteOrientationInputOneOf4ModeEnum[keyof typeof SpriteOrientationInputOneOf4ModeEnum];
 
 
@@ -57,10 +60,16 @@ export function instanceOfSpriteOrientationInputOneOf4(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf4`.
+ */
 export function SpriteOrientationInputOneOf4FromJSON(json: any): SpriteOrientationInputOneOf4 {
     return SpriteOrientationInputOneOf4FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf4`, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf4FromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationInputOneOf4 {
     if (json == null) {
         return json;
@@ -72,10 +81,16 @@ export function SpriteOrientationInputOneOf4FromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf4` as JSON-compatible data.
+ */
 export function SpriteOrientationInputOneOf4ToJSON(json: any): SpriteOrientationInputOneOf4 {
     return SpriteOrientationInputOneOf4ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf4` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf4ToJSONTyped(value?: SpriteOrientationInputOneOf4 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

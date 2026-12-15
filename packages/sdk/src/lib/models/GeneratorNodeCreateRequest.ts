@@ -58,10 +58,16 @@ export function instanceOfGeneratorNodeCreateRequest(value: object): value is Ge
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratorNodeCreateRequest`.
+ */
 export function GeneratorNodeCreateRequestFromJSON(json: any): GeneratorNodeCreateRequest {
     return GeneratorNodeCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratorNodeCreateRequest`, optionally ignoring discriminators.
+ */
 export function GeneratorNodeCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorNodeCreateRequest {
     if (json == null) {
         return json;
@@ -74,10 +80,16 @@ export function GeneratorNodeCreateRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `GeneratorNodeCreateRequest` as JSON-compatible data.
+ */
 export function GeneratorNodeCreateRequestToJSON(json: any): GeneratorNodeCreateRequest {
     return GeneratorNodeCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratorNodeCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratorNodeCreateRequestToJSONTyped(value?: GeneratorNodeCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -46,10 +46,16 @@ export function instanceOfColorStopInput(value: object): value is ColorStopInput
     return true;
 }
 
+/**
+ * Decodes JSON data into `ColorStopInput`.
+ */
 export function ColorStopInputFromJSON(json: any): ColorStopInput {
     return ColorStopInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ColorStopInput`, optionally ignoring discriminators.
+ */
 export function ColorStopInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorStopInput {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function ColorStopInputFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `ColorStopInput` as JSON-compatible data.
+ */
 export function ColorStopInputToJSON(json: any): ColorStopInput {
     return ColorStopInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ColorStopInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ColorStopInputToJSONTyped(value?: ColorStopInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

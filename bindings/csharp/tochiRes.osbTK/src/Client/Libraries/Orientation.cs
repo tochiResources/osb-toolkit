@@ -13,15 +13,21 @@ public sealed class Orientation
 {
     private readonly OrientationAPI api;
 
+    /// <summary>
+    /// Creates a new `Orientation` client.
+    /// </summary>
     public Orientation(OrientationAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Orientation` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Orientation;
 
     /// <summary>
-    /// An `Orientation.resolve` request.
+    /// The resolved screen rotation and scale
     /// </summary>
     /// <param name="Context">The projected sprite context.</param>
     /// <param name="Orientation">The orientation algorithm.</param>
@@ -30,7 +36,7 @@ public sealed class Orientation
         this.Resolve(new OrientationResolveOptions { Context = Context, Orientation = Orientation });
 
     /// <summary>
-    /// An `Orientation.resolve` request.
+    /// The resolved screen rotation and scale
     /// </summary>
     /// <param name="options">An `Orientation.resolve` request.</param>
     /// <returns>The resolved screen rotation and scale</returns>

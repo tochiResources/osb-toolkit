@@ -46,10 +46,16 @@ export function instanceOfNode3dCreateRequest(value: object): value is Node3dCre
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node3dCreateRequest`.
+ */
 export function Node3dCreateRequestFromJSON(json: any): Node3dCreateRequest {
     return Node3dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node3dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Node3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dCreateRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Node3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `Node3dCreateRequest` as JSON-compatible data.
+ */
 export function Node3dCreateRequestToJSON(json: any): Node3dCreateRequest {
     return Node3dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node3dCreateRequestToJSONTyped(value?: Node3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

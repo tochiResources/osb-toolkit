@@ -288,6 +288,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.adjustHue helper result
      */
     protected async _adjustHueRaw(requestParameters: ApiColorAPIAdjustHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._adjustHueRequestOpts(requestParameters);
@@ -297,6 +298,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.adjustHue helper result
      */
     async adjustHue(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._adjustHueRaw({ colorRequest: colorRequest }, initOverrides);
@@ -333,6 +335,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.apply helper result
      */
     protected async _applyRaw(requestParameters: ApiColorAPIApplyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._applyRequestOpts(requestParameters);
@@ -342,6 +345,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.apply helper result
      */
     async apply(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._applyRaw({ colorRequest: colorRequest }, initOverrides);
@@ -378,6 +382,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.applyChannel helper result
      */
     protected async _applyChannelRaw(requestParameters: ApiColorAPIApplyChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._applyChannelRequestOpts(requestParameters);
@@ -387,6 +392,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.applyChannel helper result
      */
     async applyChannel(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._applyChannelRaw({ colorRequest: colorRequest }, initOverrides);
@@ -423,6 +429,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The color helper result
      */
     protected async _callRaw(requestParameters: ApiColorAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -432,6 +439,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The color helper result
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -468,6 +476,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.complement helper result
      */
     protected async _complementRaw(requestParameters: ApiColorAPIComplementRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._complementRequestOpts(requestParameters);
@@ -477,6 +486,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.complement helper result
      */
     async complement(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._complementRaw({ colorRequest: colorRequest }, initOverrides);
@@ -513,6 +523,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.darken helper result
      */
     protected async _darkenRaw(requestParameters: ApiColorAPIDarkenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._darkenRequestOpts(requestParameters);
@@ -522,6 +533,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.darken helper result
      */
     async darken(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._darkenRaw({ colorRequest: colorRequest }, initOverrides);
@@ -558,6 +570,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.desaturate helper result
      */
     protected async _desaturateRaw(requestParameters: ApiColorAPIDesaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._desaturateRequestOpts(requestParameters);
@@ -567,6 +580,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.desaturate helper result
      */
     async desaturate(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._desaturateRaw({ colorRequest: colorRequest }, initOverrides);
@@ -603,6 +617,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fade helper result
      */
     protected async _fadeRaw(requestParameters: ApiColorAPIFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._fadeRequestOpts(requestParameters);
@@ -612,6 +627,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fade helper result
      */
     async fade(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._fadeRaw({ colorRequest: colorRequest }, initOverrides);
@@ -648,6 +664,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fadeIn helper result
      */
     protected async _fadeInRaw(requestParameters: ApiColorAPIFadeInRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._fadeInRequestOpts(requestParameters);
@@ -657,6 +674,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fadeIn helper result
      */
     async fadeIn(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._fadeInRaw({ colorRequest: colorRequest }, initOverrides);
@@ -693,6 +711,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fadeOut helper result
      */
     protected async _fadeOutRaw(requestParameters: ApiColorAPIFadeOutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._fadeOutRequestOpts(requestParameters);
@@ -702,6 +721,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fadeOut helper result
      */
     async fadeOut(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._fadeOutRaw({ colorRequest: colorRequest }, initOverrides);
@@ -738,6 +758,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fromSpace helper result
      */
     protected async _fromSpaceRaw(requestParameters: ApiColorAPIFromSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._fromSpaceRequestOpts(requestParameters);
@@ -747,6 +768,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.fromSpace helper result
      */
     async fromSpace(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._fromSpaceRaw({ colorRequest: colorRequest }, initOverrides);
@@ -783,6 +805,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.gradient helper result
      */
     protected async _gradientRaw(requestParameters: ApiColorAPIGradientRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._gradientRequestOpts(requestParameters);
@@ -792,6 +815,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.gradient helper result
      */
     async gradient(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._gradientRaw({ colorRequest: colorRequest }, initOverrides);
@@ -828,6 +852,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.gradientChannel helper result
      */
     protected async _gradientChannelRaw(requestParameters: ApiColorAPIGradientChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._gradientChannelRequestOpts(requestParameters);
@@ -837,6 +862,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.gradientChannel helper result
      */
     async gradientChannel(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._gradientChannelRaw({ colorRequest: colorRequest }, initOverrides);
@@ -873,6 +899,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.grayscale helper result
      */
     protected async _grayscaleRaw(requestParameters: ApiColorAPIGrayscaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._grayscaleRequestOpts(requestParameters);
@@ -882,6 +909,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.grayscale helper result
      */
     async grayscale(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._grayscaleRaw({ colorRequest: colorRequest }, initOverrides);
@@ -918,6 +946,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.invert helper result
      */
     protected async _invertRaw(requestParameters: ApiColorAPIInvertRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._invertRequestOpts(requestParameters);
@@ -927,6 +956,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.invert helper result
      */
     async invert(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._invertRaw({ colorRequest: colorRequest }, initOverrides);
@@ -963,6 +993,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.lighten helper result
      */
     protected async _lightenRaw(requestParameters: ApiColorAPILightenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._lightenRequestOpts(requestParameters);
@@ -972,6 +1003,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.lighten helper result
      */
     async lighten(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._lightenRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1008,6 +1040,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.mix helper result
      */
     protected async _mixRaw(requestParameters: ApiColorAPIMixRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mixRequestOpts(requestParameters);
@@ -1017,6 +1050,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.mix helper result
      */
     async mix(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mixRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1053,6 +1087,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.offset helper result
      */
     protected async _offsetRaw(requestParameters: ApiColorAPIOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._offsetRequestOpts(requestParameters);
@@ -1062,6 +1097,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.offset helper result
      */
     async offset(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._offsetRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1098,6 +1134,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.offsetChannel helper result
      */
     protected async _offsetChannelRaw(requestParameters: ApiColorAPIOffsetChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._offsetChannelRequestOpts(requestParameters);
@@ -1107,6 +1144,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.offsetChannel helper result
      */
     async offsetChannel(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._offsetChannelRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1143,6 +1181,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.opacify helper result
      */
     protected async _opacifyRaw(requestParameters: ApiColorAPIOpacifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._opacifyRequestOpts(requestParameters);
@@ -1152,6 +1191,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.opacify helper result
      */
     async opacify(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._opacifyRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1188,6 +1228,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.randomize helper result
      */
     protected async _randomizeRaw(requestParameters: ApiColorAPIRandomizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._randomizeRequestOpts(requestParameters);
@@ -1197,6 +1238,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.randomize helper result
      */
     async randomize(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._randomizeRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1233,6 +1275,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.randomizeChannel helper result
      */
     protected async _randomizeChannelRaw(requestParameters: ApiColorAPIRandomizeChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._randomizeChannelRequestOpts(requestParameters);
@@ -1242,6 +1285,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.randomizeChannel helper result
      */
     async randomizeChannel(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._randomizeChannelRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1278,6 +1322,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.rotateHue helper result
      */
     protected async _rotateHueRaw(requestParameters: ApiColorAPIRotateHueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._rotateHueRequestOpts(requestParameters);
@@ -1287,6 +1332,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.rotateHue helper result
      */
     async rotateHue(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._rotateHueRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1323,6 +1369,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.saturate helper result
      */
     protected async _saturateRaw(requestParameters: ApiColorAPISaturateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._saturateRequestOpts(requestParameters);
@@ -1332,6 +1379,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.saturate helper result
      */
     async saturate(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._saturateRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1368,6 +1416,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.scale helper result
      */
     protected async _scaleRaw(requestParameters: ApiColorAPIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scaleRequestOpts(requestParameters);
@@ -1377,6 +1426,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.scale helper result
      */
     async scale(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scaleRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1413,6 +1463,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.scaleChannel helper result
      */
     protected async _scaleChannelRaw(requestParameters: ApiColorAPIScaleChannelRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scaleChannelRequestOpts(requestParameters);
@@ -1422,6 +1473,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.scaleChannel helper result
      */
     async scaleChannel(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scaleChannelRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1458,6 +1510,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.setComponent helper result
      */
     protected async _setComponentRaw(requestParameters: ApiColorAPISetComponentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._setComponentRequestOpts(requestParameters);
@@ -1467,6 +1520,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.setComponent helper result
      */
     async setComponent(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._setComponentRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1503,6 +1557,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.shade helper result
      */
     protected async _shadeRaw(requestParameters: ApiColorAPIShadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._shadeRequestOpts(requestParameters);
@@ -1512,6 +1567,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.shade helper result
      */
     async shade(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._shadeRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1548,6 +1604,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.tint helper result
      */
     protected async _tintRaw(requestParameters: ApiColorAPITintRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._tintRequestOpts(requestParameters);
@@ -1557,6 +1614,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.tint helper result
      */
     async tint(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._tintRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1593,6 +1651,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.toSpace helper result
      */
     protected async _toSpaceRaw(requestParameters: ApiColorAPIToSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._toSpaceRequestOpts(requestParameters);
@@ -1602,6 +1661,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.toSpace helper result
      */
     async toSpace(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._toSpaceRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1638,6 +1698,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.transparentize helper result
      */
     protected async _transparentizeRaw(requestParameters: ApiColorAPITransparentizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._transparentizeRequestOpts(requestParameters);
@@ -1647,6 +1708,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.transparentize helper result
      */
     async transparentize(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._transparentizeRaw({ colorRequest: colorRequest }, initOverrides);
@@ -1683,6 +1745,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.withAlpha helper result
      */
     protected async _withAlphaRaw(requestParameters: ApiColorAPIWithAlphaRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._withAlphaRequestOpts(requestParameters);
@@ -1692,6 +1755,7 @@ export class ColorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Color.withAlpha helper result
      */
     async withAlpha(colorRequest: ColorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._withAlphaRaw({ colorRequest: colorRequest }, initOverrides);

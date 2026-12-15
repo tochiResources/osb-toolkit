@@ -38,10 +38,16 @@ export function instanceOfOszImportRequest(value: object): value is OszImportReq
     return true;
 }
 
+/**
+ * Decodes JSON data into `OszImportRequest`.
+ */
 export function OszImportRequestFromJSON(json: any): OszImportRequest {
     return OszImportRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OszImportRequest`, optionally ignoring discriminators.
+ */
 export function OszImportRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OszImportRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function OszImportRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `OszImportRequest` as JSON-compatible data.
+ */
 export function OszImportRequestToJSON(json: any): OszImportRequest {
     return OszImportRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OszImportRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OszImportRequestToJSONTyped(value?: OszImportRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

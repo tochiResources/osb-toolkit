@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// Points along a circular arc
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="arcRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Arc(ArcRequest arcRequest);
 
         /// <summary>
-        /// 
+        /// Points along a circular arc
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="arcRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The resulting contours
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="booleanRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         ContourListResult Boolean(BooleanRequest booleanRequest);
 
         /// <summary>
-        /// 
+        /// The resulting contours
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="booleanRequest"></param>
         /// <returns>ApiResponse of ContourListResult</returns>
         /// <summary>
-        /// 
+        /// The curve&#39;s axis-aligned bounding box
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         Box2 BoundingBox(CurveRequest curveRequest);
 
         /// <summary>
-        /// 
+        /// The curve&#39;s axis-aligned bounding box
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveRequest"></param>
         /// <returns>ApiResponse of Box2</returns>
         /// <summary>
-        /// 
+        /// The curvature at &#x60;t&#x60;
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult Curvature(CurvePointRequest curvePointRequest);
 
         /// <summary>
-        /// 
+        /// The curvature at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curvePointRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The distance from a point to the curve
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveDistanceRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult DistanceTo(CurveDistanceRequest curveDistanceRequest);
 
         /// <summary>
-        /// 
+        /// The distance from a point to the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveDistanceRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// Points around an ellipse
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ellipseRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Ellipse(EllipseRequest ellipseRequest);
 
         /// <summary>
-        /// 
+        /// Points around an ellipse
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="ellipseRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The fitted cubic Bézier segments
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fitRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         FitResult Fit(FitRequest fitRequest);
 
         /// <summary>
-        /// 
+        /// The fitted cubic Bézier segments
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="fitRequest"></param>
         /// <returns>ApiResponse of FitResult</returns>
         /// <summary>
-        /// 
+        /// The flattened polyline
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Flatten(CurveRequest curveRequest);
 
         /// <summary>
-        /// 
+        /// The flattened polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The curve&#39;s arc length
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult Length(CurveRequest curveRequest);
 
         /// <summary>
-        /// 
+        /// The curve&#39;s arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The intersection point, or null
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lineIntersectRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         OptionalPointResult LineIntersect(LineIntersectRequest lineIntersectRequest);
 
         /// <summary>
-        /// 
+        /// The intersection point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="lineIntersectRequest"></param>
         /// <returns>ApiResponse of OptionalPointResult</returns>
         /// <summary>
-        /// 
+        /// The unit normal at &#x60;t&#x60;
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         Vector2 Normal(CurvePointRequest curvePointRequest);
 
         /// <summary>
-        /// 
+        /// The unit normal at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curvePointRequest"></param>
         /// <returns>ApiResponse of Vector2</returns>
         /// <summary>
-        /// 
+        /// The polyline offset along the curve&#39;s normal
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveOffsetRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Offset(CurveOffsetRequest curveOffsetRequest);
 
         /// <summary>
-        /// 
+        /// The polyline offset along the curve&#39;s normal
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveOffsetRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The point at &#x60;t&#x60;, parametrically or by arc length
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         Vector2 Point(CurvePointRequest curvePointRequest);
 
         /// <summary>
-        /// 
+        /// The point at &#x60;t&#x60;, parametrically or by arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curvePointRequest"></param>
         /// <returns>ApiResponse of Vector2</returns>
         /// <summary>
-        /// 
+        /// &#x60;count&#x60; points along the curve
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveSampleRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Sample(CurveSampleRequest curveSampleRequest);
 
         /// <summary>
-        /// 
+        /// &#x60;count&#x60; points along the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="curveSampleRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The closed stroke outline
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="strokeRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         PointListResult Stroke(StrokeRequest strokeRequest);
 
         /// <summary>
-        /// 
+        /// The closed stroke outline
         /// </summary>
         /// <remarks>
         /// 
@@ -285,7 +285,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="strokeRequest"></param>
         /// <returns>ApiResponse of PointListResult</returns>
         /// <summary>
-        /// 
+        /// The unit tangent at &#x60;t&#x60;
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -293,7 +293,7 @@ namespace tochiRes.osbTK.Api
         Vector2 Tangent(CurvePointRequest curvePointRequest);
 
         /// <summary>
-        /// 
+        /// The unit tangent at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -311,7 +311,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// Points along a circular arc
         /// </summary>
         /// <remarks>
         /// 
@@ -323,7 +323,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> ArcAsync(ArcRequest arcRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Points along a circular arc
         /// </summary>
         /// <remarks>
         /// 
@@ -333,7 +333,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The resulting contours
         /// </summary>
         /// <remarks>
         /// 
@@ -345,7 +345,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ContourListResult> BooleanAsync(BooleanRequest booleanRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The resulting contours
         /// </summary>
         /// <remarks>
         /// 
@@ -355,7 +355,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ContourListResult)</returns>
         /// <summary>
-        /// 
+        /// The curve&#39;s axis-aligned bounding box
         /// </summary>
         /// <remarks>
         /// 
@@ -367,7 +367,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Box2> BoundingBoxAsync(CurveRequest curveRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The curve&#39;s axis-aligned bounding box
         /// </summary>
         /// <remarks>
         /// 
@@ -377,7 +377,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Box2)</returns>
         /// <summary>
-        /// 
+        /// The curvature at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -389,7 +389,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> CurvatureAsync(CurvePointRequest curvePointRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The curvature at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -399,7 +399,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The distance from a point to the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -411,7 +411,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> DistanceToAsync(CurveDistanceRequest curveDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The distance from a point to the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -421,7 +421,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// Points around an ellipse
         /// </summary>
         /// <remarks>
         /// 
@@ -433,7 +433,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> EllipseAsync(EllipseRequest ellipseRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Points around an ellipse
         /// </summary>
         /// <remarks>
         /// 
@@ -443,7 +443,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The fitted cubic Bézier segments
         /// </summary>
         /// <remarks>
         /// 
@@ -455,7 +455,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FitResult> FitAsync(FitRequest fitRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The fitted cubic Bézier segments
         /// </summary>
         /// <remarks>
         /// 
@@ -465,7 +465,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FitResult)</returns>
         /// <summary>
-        /// 
+        /// The flattened polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -477,7 +477,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> FlattenAsync(CurveRequest curveRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The flattened polyline
         /// </summary>
         /// <remarks>
         /// 
@@ -487,7 +487,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The curve&#39;s arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -499,7 +499,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> LengthAsync(CurveRequest curveRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The curve&#39;s arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -509,7 +509,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The intersection point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -521,7 +521,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OptionalPointResult> LineIntersectAsync(LineIntersectRequest lineIntersectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The intersection point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -531,7 +531,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptionalPointResult)</returns>
         /// <summary>
-        /// 
+        /// The unit normal at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -543,7 +543,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Vector2> NormalAsync(CurvePointRequest curvePointRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The unit normal at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -553,7 +553,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2)</returns>
         /// <summary>
-        /// 
+        /// The polyline offset along the curve&#39;s normal
         /// </summary>
         /// <remarks>
         /// 
@@ -565,7 +565,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> OffsetAsync(CurveOffsetRequest curveOffsetRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The polyline offset along the curve&#39;s normal
         /// </summary>
         /// <remarks>
         /// 
@@ -575,7 +575,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The point at &#x60;t&#x60;, parametrically or by arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -587,7 +587,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Vector2> PointAsync(CurvePointRequest curvePointRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The point at &#x60;t&#x60;, parametrically or by arc length
         /// </summary>
         /// <remarks>
         /// 
@@ -597,7 +597,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2)</returns>
         /// <summary>
-        /// 
+        /// &#x60;count&#x60; points along the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -609,7 +609,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> SampleAsync(CurveSampleRequest curveSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// &#x60;count&#x60; points along the curve
         /// </summary>
         /// <remarks>
         /// 
@@ -619,7 +619,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The closed stroke outline
         /// </summary>
         /// <remarks>
         /// 
@@ -631,7 +631,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> StrokeAsync(StrokeRequest strokeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The closed stroke outline
         /// </summary>
         /// <remarks>
         /// 
@@ -641,7 +641,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (PointListResult)</returns>
         /// <summary>
-        /// 
+        /// The unit tangent at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -653,7 +653,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Vector2> TangentAsync(CurvePointRequest curvePointRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The unit tangent at &#x60;t&#x60;
         /// </summary>
         /// <remarks>
         /// 
@@ -876,7 +876,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points along a circular arc 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="arcRequest"></param>
@@ -888,7 +888,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points along a circular arc 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="arcRequest"></param>
@@ -932,7 +932,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points along a circular arc 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="arcRequest"></param>
@@ -945,7 +945,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points along a circular arc 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="arcRequest"></param>
@@ -993,7 +993,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resulting contours 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="booleanRequest"></param>
@@ -1005,7 +1005,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resulting contours 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="booleanRequest"></param>
@@ -1049,7 +1049,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resulting contours 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="booleanRequest"></param>
@@ -1062,7 +1062,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resulting contours 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="booleanRequest"></param>
@@ -1110,7 +1110,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s axis-aligned bounding box 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1122,7 +1122,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s axis-aligned bounding box 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1166,7 +1166,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s axis-aligned bounding box 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1179,7 +1179,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s axis-aligned bounding box 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1227,7 +1227,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curvature at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -1239,7 +1239,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curvature at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -1283,7 +1283,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curvature at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -1296,7 +1296,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curvature at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -1344,7 +1344,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The distance from a point to the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveDistanceRequest"></param>
@@ -1356,7 +1356,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The distance from a point to the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveDistanceRequest"></param>
@@ -1400,7 +1400,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The distance from a point to the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveDistanceRequest"></param>
@@ -1413,7 +1413,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The distance from a point to the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveDistanceRequest"></param>
@@ -1461,7 +1461,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points around an ellipse 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ellipseRequest"></param>
@@ -1473,7 +1473,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points around an ellipse 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ellipseRequest"></param>
@@ -1517,7 +1517,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points around an ellipse 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ellipseRequest"></param>
@@ -1530,7 +1530,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Points around an ellipse 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ellipseRequest"></param>
@@ -1578,7 +1578,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The fitted cubic Bézier segments 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fitRequest"></param>
@@ -1590,7 +1590,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The fitted cubic Bézier segments 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fitRequest"></param>
@@ -1634,7 +1634,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The fitted cubic Bézier segments 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fitRequest"></param>
@@ -1647,7 +1647,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The fitted cubic Bézier segments 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fitRequest"></param>
@@ -1695,7 +1695,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The flattened polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1707,7 +1707,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The flattened polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1751,7 +1751,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The flattened polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1764,7 +1764,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The flattened polyline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1812,7 +1812,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1824,7 +1824,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1868,7 +1868,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1881,7 +1881,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The curve&#39;s arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveRequest"></param>
@@ -1929,7 +1929,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The intersection point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lineIntersectRequest"></param>
@@ -1941,7 +1941,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The intersection point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lineIntersectRequest"></param>
@@ -1985,7 +1985,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The intersection point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lineIntersectRequest"></param>
@@ -1998,7 +1998,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The intersection point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="lineIntersectRequest"></param>
@@ -2046,7 +2046,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit normal at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2058,7 +2058,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit normal at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2102,7 +2102,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit normal at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2115,7 +2115,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit normal at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2163,7 +2163,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The polyline offset along the curve&#39;s normal 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveOffsetRequest"></param>
@@ -2175,7 +2175,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The polyline offset along the curve&#39;s normal 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveOffsetRequest"></param>
@@ -2219,7 +2219,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The polyline offset along the curve&#39;s normal 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveOffsetRequest"></param>
@@ -2232,7 +2232,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The polyline offset along the curve&#39;s normal 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveOffsetRequest"></param>
@@ -2280,7 +2280,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The point at &#x60;t&#x60;, parametrically or by arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2292,7 +2292,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The point at &#x60;t&#x60;, parametrically or by arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2336,7 +2336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The point at &#x60;t&#x60;, parametrically or by arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2349,7 +2349,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The point at &#x60;t&#x60;, parametrically or by arc length 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2397,7 +2397,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// &#x60;count&#x60; points along the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveSampleRequest"></param>
@@ -2409,7 +2409,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// &#x60;count&#x60; points along the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveSampleRequest"></param>
@@ -2453,7 +2453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// &#x60;count&#x60; points along the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveSampleRequest"></param>
@@ -2466,7 +2466,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// &#x60;count&#x60; points along the curve 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curveSampleRequest"></param>
@@ -2514,7 +2514,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The closed stroke outline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="strokeRequest"></param>
@@ -2526,7 +2526,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The closed stroke outline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="strokeRequest"></param>
@@ -2570,7 +2570,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The closed stroke outline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="strokeRequest"></param>
@@ -2583,7 +2583,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The closed stroke outline 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="strokeRequest"></param>
@@ -2631,7 +2631,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit tangent at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2643,7 +2643,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit tangent at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2687,7 +2687,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit tangent at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>
@@ -2700,7 +2700,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The unit tangent at &#x60;t&#x60; 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="curvePointRequest"></param>

@@ -46,10 +46,16 @@ export function instanceOfOptimizeResult(value: object): value is OptimizeResult
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptimizeResult`.
+ */
 export function OptimizeResultFromJSON(json: any): OptimizeResult {
     return OptimizeResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptimizeResult`, optionally ignoring discriminators.
+ */
 export function OptimizeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeResult {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function OptimizeResultFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `OptimizeResult` as JSON-compatible data.
+ */
 export function OptimizeResultToJSON(json: any): OptimizeResult {
     return OptimizeResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptimizeResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptimizeResultToJSONTyped(value?: OptimizeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

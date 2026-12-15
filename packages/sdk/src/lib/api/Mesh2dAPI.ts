@@ -66,6 +66,7 @@ export class Mesh2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D mesh node
      */
     protected async _createRaw(requestParameters: ApiMesh2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class Mesh2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D mesh node
      */
     async create(mesh2dCreateRequest: Mesh2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ mesh2dCreateRequest: mesh2dCreateRequest }, initOverrides);

@@ -57,10 +57,16 @@ export function instanceOfTextLayoutRequest(value: object): value is TextLayoutR
     return true;
 }
 
+/**
+ * Decodes JSON data into `TextLayoutRequest`.
+ */
 export function TextLayoutRequestFromJSON(json: any): TextLayoutRequest {
     return TextLayoutRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TextLayoutRequest`, optionally ignoring discriminators.
+ */
 export function TextLayoutRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextLayoutRequest {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function TextLayoutRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `TextLayoutRequest` as JSON-compatible data.
+ */
 export function TextLayoutRequestToJSON(json: any): TextLayoutRequest {
     return TextLayoutRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TextLayoutRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TextLayoutRequestToJSONTyped(value?: TextLayoutRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

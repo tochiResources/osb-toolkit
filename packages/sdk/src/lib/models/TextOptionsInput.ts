@@ -60,10 +60,16 @@ export function instanceOfTextOptionsInput(value: object): value is TextOptionsI
     return true;
 }
 
+/**
+ * Decodes JSON data into `TextOptionsInput`.
+ */
 export function TextOptionsInputFromJSON(json: any): TextOptionsInput {
     return TextOptionsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TextOptionsInput`, optionally ignoring discriminators.
+ */
 export function TextOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextOptionsInput {
     if (json == null) {
         return json;
@@ -79,10 +85,16 @@ export function TextOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `TextOptionsInput` as JSON-compatible data.
+ */
 export function TextOptionsInputToJSON(json: any): TextOptionsInput {
     return TextOptionsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TextOptionsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TextOptionsInputToJSONTyped(value?: TextOptionsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

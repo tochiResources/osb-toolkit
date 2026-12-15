@@ -63,10 +63,16 @@ export function instanceOfCurveSpec(value: object): value is CurveSpec {
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurveSpec`.
+ */
 export function CurveSpecFromJSON(json: any): CurveSpec {
     return CurveSpecFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveSpec`, optionally ignoring discriminators.
+ */
 export function CurveSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveSpec {
     if (json == null) {
         return json;
@@ -80,10 +86,16 @@ export function CurveSpecFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `CurveSpec` as JSON-compatible data.
+ */
 export function CurveSpecToJSON(json: any): CurveSpec {
     return CurveSpecToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurveSpec` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveSpecToJSONTyped(value?: CurveSpec | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

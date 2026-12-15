@@ -33,10 +33,16 @@ export function instanceOfExportOsuResult(value: object): value is ExportOsuResu
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExportOsuResult`.
+ */
 export function ExportOsuResultFromJSON(json: any): ExportOsuResult {
     return ExportOsuResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExportOsuResult`, optionally ignoring discriminators.
+ */
 export function ExportOsuResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsuResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function ExportOsuResultFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `ExportOsuResult` as JSON-compatible data.
+ */
 export function ExportOsuResultToJSON(json: any): ExportOsuResult {
     return ExportOsuResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExportOsuResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExportOsuResultToJSONTyped(value?: ExportOsuResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

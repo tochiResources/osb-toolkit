@@ -22,7 +22,7 @@ func IsLine3d(value any) bool {
 	return ok
 }
 
-// Create: A `Line3d.create` request.
+// Create: A new 3D line node
 //
 // ctx: The request context.
 // options: A `Line3d.create` request.
@@ -39,7 +39,7 @@ func (c *Line3d) Create(ctx context.Context, options clean.Line3dCreateOptions) 
 	return c.api.Create(ctx).Line3dCreateRequest(*body).Execute()
 }
 
-// CreateEx: A `Line3d.createEx` request (extended line with separate start/end thickness).
+// CreateEx: A new extended 3D line node
 //
 // ctx: The request context.
 // options: A `Line3d.createEx` request (extended line with separate start/end thickness).

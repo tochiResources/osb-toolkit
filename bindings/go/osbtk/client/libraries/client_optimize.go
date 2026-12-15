@@ -22,7 +22,7 @@ func IsOptimize(value any) bool {
 	return ok
 }
 
-// ExportOsb: A direct `.osb` export request from raw text.
+// ExportOsb: The exported `.osb` text
 //
 // ctx: The request context.
 // options: A direct `.osb` export request from raw text.
@@ -40,7 +40,7 @@ func (c *Optimize) ExportOsb(ctx context.Context, options clean.ExportOsbOptions
 	return value.Value, resp, nil
 }
 
-// ExportStoryboard: A direct `.osb` export request from a storyboard model.
+// ExportStoryboard: The exported `.osb` text
 //
 // ctx: The request context.
 // options: A direct `.osb` export request from a storyboard model.
@@ -58,7 +58,7 @@ func (c *Optimize) ExportStoryboard(ctx context.Context, options clean.ExportSto
 	return value.Value, resp, nil
 }
 
-// OptimizeOsb: An `.osb` optimization request.
+// OptimizeOsb: The optimized `.osb` text and stats
 //
 // ctx: The request context.
 // options: An `.osb` optimization request.
@@ -72,7 +72,7 @@ func (c *Optimize) OptimizeOsb(ctx context.Context, options clean.OptimizeOption
 	return c.api.OptimizeOsb(ctx).OptimizeRequest(*body).Execute()
 }
 
-// OptimizeOsu: An `.osu` optimization request.
+// OptimizeOsu: The optimized `.osu` text and stats
 //
 // ctx: The request context.
 // options: An `.osu` optimization request.
@@ -83,7 +83,7 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options clean.OptimizeOsuOpt
 	return c.api.OptimizeOsu(ctx).OptimizeOsuRequest(*body).Execute()
 }
 
-// OptimizeStoryboard: A live-model optimization/export request.
+// OptimizeStoryboard: The optimized `.osb` text and stats
 //
 // ctx: The request context.
 // options: A live-model optimization/export request.

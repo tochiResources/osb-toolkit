@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `generate`
 
+The generated sprite manifest
+
 ```ts
 generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): SpriteManifestResult
 generate(options: SpriteGenerateOptions): SpriteManifestResult

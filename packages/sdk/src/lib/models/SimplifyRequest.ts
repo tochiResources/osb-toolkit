@@ -46,10 +46,16 @@ export function instanceOfSimplifyRequest(value: object): value is SimplifyReque
     return true;
 }
 
+/**
+ * Decodes JSON data into `SimplifyRequest`.
+ */
 export function SimplifyRequestFromJSON(json: any): SimplifyRequest {
     return SimplifyRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SimplifyRequest`, optionally ignoring discriminators.
+ */
 export function SimplifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SimplifyRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function SimplifyRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `SimplifyRequest` as JSON-compatible data.
+ */
 export function SimplifyRequestToJSON(json: any): SimplifyRequest {
     return SimplifyRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SimplifyRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SimplifyRequestToJSONTyped(value?: SimplifyRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

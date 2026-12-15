@@ -33,10 +33,16 @@ export function instanceOfSegmentDiscardResult(value: object): value is SegmentD
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentDiscardResult`.
+ */
 export function SegmentDiscardResultFromJSON(json: any): SegmentDiscardResult {
     return SegmentDiscardResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentDiscardResult`, optionally ignoring discriminators.
+ */
 export function SegmentDiscardResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentDiscardResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function SegmentDiscardResultFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SegmentDiscardResult` as JSON-compatible data.
+ */
 export function SegmentDiscardResultToJSON(json: any): SegmentDiscardResult {
     return SegmentDiscardResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentDiscardResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentDiscardResultToJSONTyped(value?: SegmentDiscardResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -190,6 +190,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.alignCommands helper result
      */
     protected async _alignCommandsRaw(requestParameters: ApiCommandAPIAlignCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._alignCommandsRequestOpts(requestParameters);
@@ -199,6 +200,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.alignCommands helper result
      */
     async alignCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._alignCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -235,6 +237,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.applyBezier helper result
      */
     protected async _applyBezierRaw(requestParameters: ApiCommandAPIApplyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._applyBezierRequestOpts(requestParameters);
@@ -244,6 +247,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.applyBezier helper result
      */
     async applyBezier(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._applyBezierRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -280,6 +284,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.applyEasing helper result
      */
     protected async _applyEasingRaw(requestParameters: ApiCommandAPIApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._applyEasingRequestOpts(requestParameters);
@@ -289,6 +294,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.applyEasing helper result
      */
     async applyEasing(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._applyEasingRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -325,6 +331,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The command helper result
      */
     protected async _callRaw(requestParameters: ApiCommandAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -334,6 +341,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The command helper result
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -370,6 +378,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.duplicateCommands helper result
      */
     protected async _duplicateCommandsRaw(requestParameters: ApiCommandAPIDuplicateCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._duplicateCommandsRequestOpts(requestParameters);
@@ -379,6 +388,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.duplicateCommands helper result
      */
     async duplicateCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._duplicateCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -415,6 +425,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.filterCommands helper result
      */
     protected async _filterCommandsRaw(requestParameters: ApiCommandAPIFilterCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._filterCommandsRequestOpts(requestParameters);
@@ -424,6 +435,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.filterCommands helper result
      */
     async filterCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._filterCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -460,6 +472,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.flattenCommands helper result
      */
     protected async _flattenCommandsRaw(requestParameters: ApiCommandAPIFlattenCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._flattenCommandsRequestOpts(requestParameters);
@@ -469,6 +482,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.flattenCommands helper result
      */
     async flattenCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._flattenCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -505,6 +519,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.mapCommands helper result
      */
     protected async _mapCommandsRaw(requestParameters: ApiCommandAPIMapCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mapCommandsRequestOpts(requestParameters);
@@ -514,6 +529,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.mapCommands helper result
      */
     async mapCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mapCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -550,6 +566,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.mergeCommands helper result
      */
     protected async _mergeCommandsRaw(requestParameters: ApiCommandAPIMergeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mergeCommandsRequestOpts(requestParameters);
@@ -559,6 +576,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.mergeCommands helper result
      */
     async mergeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mergeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -595,6 +613,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.quantizeCommands helper result
      */
     protected async _quantizeCommandsRaw(requestParameters: ApiCommandAPIQuantizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._quantizeCommandsRequestOpts(requestParameters);
@@ -604,6 +623,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.quantizeCommands helper result
      */
     async quantizeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._quantizeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -640,6 +660,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.randomizeCommands helper result
      */
     protected async _randomizeCommandsRaw(requestParameters: ApiCommandAPIRandomizeCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._randomizeCommandsRequestOpts(requestParameters);
@@ -649,6 +670,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.randomizeCommands helper result
      */
     async randomizeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._randomizeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -685,6 +707,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.removeCommands helper result
      */
     protected async _removeCommandsRaw(requestParameters: ApiCommandAPIRemoveCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._removeCommandsRequestOpts(requestParameters);
@@ -694,6 +717,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.removeCommands helper result
      */
     async removeCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._removeCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -730,6 +754,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.reverseCommands helper result
      */
     protected async _reverseCommandsRaw(requestParameters: ApiCommandAPIReverseCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._reverseCommandsRequestOpts(requestParameters);
@@ -739,6 +764,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.reverseCommands helper result
      */
     async reverseCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._reverseCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -775,6 +801,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.scaleCommands helper result
      */
     protected async _scaleCommandsRaw(requestParameters: ApiCommandAPIScaleCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scaleCommandsRequestOpts(requestParameters);
@@ -784,6 +811,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.scaleCommands helper result
      */
     async scaleCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scaleCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -820,6 +848,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.selectCommands helper result
      */
     protected async _selectCommandsRaw(requestParameters: ApiCommandAPISelectCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._selectCommandsRequestOpts(requestParameters);
@@ -829,6 +858,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.selectCommands helper result
      */
     async selectCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._selectCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -865,6 +895,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.setEasing helper result
      */
     protected async _setEasingRaw(requestParameters: ApiCommandAPISetEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._setEasingRequestOpts(requestParameters);
@@ -874,6 +905,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.setEasing helper result
      */
     async setEasing(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._setEasingRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -910,6 +942,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.shiftCommands helper result
      */
     protected async _shiftCommandsRaw(requestParameters: ApiCommandAPIShiftCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._shiftCommandsRequestOpts(requestParameters);
@@ -919,6 +952,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.shiftCommands helper result
      */
     async shiftCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._shiftCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);
@@ -955,6 +989,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.splitCommands helper result
      */
     protected async _splitCommandsRaw(requestParameters: ApiCommandAPISplitCommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._splitCommandsRequestOpts(requestParameters);
@@ -964,6 +999,7 @@ export class CommandAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Command.splitCommands helper result
      */
     async splitCommands(commandHelperRequest: CommandHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._splitCommandsRaw({ commandHelperRequest: commandHelperRequest }, initOverrides);

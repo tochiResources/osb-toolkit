@@ -19,6 +19,9 @@ import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions,
  * The clean `Layer` client.
  */
 export class Layer {
+    /**
+     * Creates a new `Layer` client.
+     */
     constructor(
         private readonly api: LayerAPI,
         private readonly spriteApi: SpriteAPI,
@@ -27,12 +30,15 @@ export class Layer {
         private readonly handle: number
     ) {}
 
+    /**
+     * Returns whether `value` is a `Layer` instance.
+     */
     static instanceOf(value: unknown): value is Layer {
         return value instanceof Layer;
     }
 
     /**
-     * Record a depth index on a segment.
+     * Acknowledged
      *
      * @param index The index to record.
      *
@@ -40,13 +46,20 @@ export class Layer {
      */
     async addIndex(index: number): Promise<void>;
     /**
-     * Record a depth index on a segment.
+     * Acknowledged
      *
      * @param options Record a depth index on a segment.
      *
      * @returns Acknowledged
      */
     async addIndex(options: SegmentAddIndexOptions): Promise<void>;
+    /**
+     * Acknowledged
+     *
+     * @param options Record a depth index on a segment.
+     *
+     * @returns Acknowledged
+     */
     async addIndex(optionsOrIndex?: SegmentAddIndexOptions | number): Promise<void> {
         const options: SegmentAddIndexOptions = isSegmentAddIndexOptions(optionsOrIndex)
             ? optionsOrIndex
@@ -55,7 +68,7 @@ export class Layer {
     }
 
     /**
-     * Move a segment to another osu! layer (`ChangePosition`).
+     * Acknowledged
      *
      * @param osbLayer The destination osu! layer.
      *
@@ -63,13 +76,20 @@ export class Layer {
      */
     async changePosition(osbLayer: OsbLayer): Promise<void>;
     /**
-     * Move a segment to another osu! layer (`ChangePosition`).
+     * Acknowledged
      *
      * @param options Move a segment to another osu! layer (`ChangePosition`).
      *
      * @returns Acknowledged
      */
     async changePosition(options: SegmentChangePositionOptions): Promise<void>;
+    /**
+     * Acknowledged
+     *
+     * @param options Move a segment to another osu! layer (`ChangePosition`).
+     *
+     * @returns Acknowledged
+     */
     async changePosition(optionsOrOsbLayer?: SegmentChangePositionOptions | OsbLayer): Promise<void> {
         const options: SegmentChangePositionOptions = isSegmentChangePositionOptions(optionsOrOsbLayer)
             ? optionsOrOsbLayer
@@ -78,7 +98,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The number of sprites removed
      *
      * @returns The number of sprites removed
      */
@@ -87,7 +107,7 @@ export class Layer {
     }
 
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -100,7 +120,7 @@ export class Layer {
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -114,13 +134,20 @@ export class Layer {
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param options Create an animation sprite.
      *
      * @returns The new animation handle
      */
     async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
+    /**
+     * The new animation handle
+     *
+     * @param options Create an animation sprite.
+     *
+     * @returns The new animation handle
+     */
     async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
         const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
             ? optionsOrPath
@@ -130,7 +157,7 @@ export class Layer {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -139,7 +166,7 @@ export class Layer {
      */
     async createSample(path: string, time: number): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -149,7 +176,7 @@ export class Layer {
      */
     async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -160,13 +187,20 @@ export class Layer {
      */
     async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param options Create a sound sample on a layer.
      *
      * @returns The new sample handle
      */
     async createSample(options: CreateSampleOptions): Promise<Sample>;
+    /**
+     * The new sample handle
+     *
+     * @param options Create a sound sample on a layer.
+     *
+     * @returns The new sample handle
+     */
     async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
@@ -176,7 +210,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The new segment handle
      *
      * @returns The new segment handle
      */
@@ -186,7 +220,7 @@ export class Layer {
     }
 
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -195,34 +229,41 @@ export class Layer {
      */
     async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The initial position; omitted means the sprite's default.
+     * @param position The `position` value.
      *
      * @returns The new sprite handle
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The initial position; omitted means the sprite's default.
+     * @param position The `position` value.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
      * @returns The new sprite handle
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param options Create a sprite.
      *
      * @returns The new sprite handle
      */
     async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
+    /**
+     * The new sprite handle
+     *
+     * @param options Create a sprite.
+     *
+     * @returns The new sprite handle
+     */
     async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<Sprite> {
         const options: CreateSpriteOptions = isCreateSpriteOptions(optionsOrPath)
             ? optionsOrPath
@@ -232,7 +273,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The remaining top-level layer count
      *
      * @returns The remaining top-level layer count
      */
@@ -241,7 +282,7 @@ export class Layer {
     }
 
     /**
-     * A sprite handle pair.
+     * Whether the sprite was discarded
      *
      * @param sprite The sprite handle.
      *
@@ -252,7 +293,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The segment's indexes and bounds
      *
      * @returns The segment's indexes and bounds
      */
@@ -261,7 +302,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * Acknowledged
      *
      * @returns Acknowledged
      */
@@ -270,7 +311,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * Acknowledged
      *
      * @returns Acknowledged
      */
@@ -279,7 +320,7 @@ export class Layer {
     }
 
     /**
-     * Set a segment's reverse-depth flag.
+     * Acknowledged
      *
      * @param value Whether children are emitted in reverse order.
      *
@@ -287,13 +328,20 @@ export class Layer {
      */
     async reverseDepth(value: boolean): Promise<void>;
     /**
-     * Set a segment's reverse-depth flag.
+     * Acknowledged
      *
      * @param options Set a segment's reverse-depth flag.
      *
      * @returns Acknowledged
      */
     async reverseDepth(options: SegmentReverseDepthOptions): Promise<void>;
+    /**
+     * Acknowledged
+     *
+     * @param options Set a segment's reverse-depth flag.
+     *
+     * @returns Acknowledged
+     */
     async reverseDepth(optionsOrValue?: SegmentReverseDepthOptions | boolean): Promise<void> {
         const options: SegmentReverseDepthOptions = isSegmentReverseDepthOptions(optionsOrValue)
             ? optionsOrValue
@@ -302,7 +350,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The layer's sound samples
      *
      * @returns The layer's sound samples
      */
@@ -311,7 +359,7 @@ export class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The layer's sprites
      *
      * @returns The layer's sprites
      */

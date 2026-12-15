@@ -158,7 +158,7 @@ public sealed class Camera2dStateOptions
 public sealed class Camera3dCreateOptions
 {
     /// <summary>
-    /// The camera projection (default perspective).
+    /// The `kind` value.
     /// </summary>
     public Camera3dKind? Kind { get; set; }
 }
@@ -253,7 +253,7 @@ public sealed class ColorOptions
     public object Channel { get; set; }
 
     /// <summary>
-    /// The input color.
+    /// The `color` value.
     /// </summary>
     public Color4 Color { get; set; }
 
@@ -303,7 +303,7 @@ public sealed class ColorOptions
     public string Op { get; set; }
 
     /// <summary>
-    /// The second color for mixing.
+    /// The `other` value.
     /// </summary>
     public Color4 Other { get; set; }
 
@@ -384,7 +384,7 @@ public sealed class CommandHelperOptions
     public double? Delta { get; set; }
 
     /// <summary>
-    /// The easing function.
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -399,7 +399,7 @@ public sealed class CommandHelperOptions
     public double? Factor { get; set; }
 
     /// <summary>
-    /// A command kind filter or target.
+    /// The `kind` value.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -516,7 +516,7 @@ public sealed class CommandOptions
     public double EndTime { get; set; }
 
     /// <summary>
-    /// A typed end value (preferred over the legacy raw `end` field).
+    /// The `endValue` value.
     /// </summary>
     public CommandValue EndValue { get; set; }
 
@@ -528,7 +528,7 @@ public sealed class CommandOptions
     public string Kind { get; set; }
 
     /// <summary>
-    /// The parameter kind for a `parameter` command.
+    /// The `parameter` value.
     /// </summary>
     public ParameterType? Parameter { get; set; }
 
@@ -543,7 +543,7 @@ public sealed class CommandOptions
     public double StartTime { get; set; }
 
     /// <summary>
-    /// A typed start value (preferred over the legacy raw `start` field).
+    /// The `startValue` value.
     /// </summary>
     public CommandValue StartValue { get; set; }
 }
@@ -647,7 +647,7 @@ public sealed class CreateSpriteOptions
     public string Path { get; set; }
 
     /// <summary>
-    /// The initial position; omitted means the sprite's default.
+    /// The `position` value.
     /// </summary>
     public Vector2 Position { get; set; }
 }
@@ -791,7 +791,7 @@ public sealed class DifficultyRangeOptions
 public sealed class EasingHelperOptions
 {
     /// <summary>
-    /// The first easing for blendEasing.
+    /// The `a` value.
     /// </summary>
     public Easing? A { get; set; }
 
@@ -801,7 +801,7 @@ public sealed class EasingHelperOptions
     public double? Amount { get; set; }
 
     /// <summary>
-    /// The second easing for blendEasing.
+    /// The `b` value.
     /// </summary>
     public Easing? B { get; set; }
 
@@ -811,7 +811,7 @@ public sealed class EasingHelperOptions
     public int? Count { get; set; }
 
     /// <summary>
-    /// The primary easing function.
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -826,12 +826,12 @@ public sealed class EasingHelperOptions
     public int? Index { get; set; }
 
     /// <summary>
-    /// The inner easing for composeEasing.
+    /// The `inner` value.
     /// </summary>
     public Easing? Inner { get; set; }
 
     /// <summary>
-    /// The outer easing for composeEasing.
+    /// The `outer` value.
     /// </summary>
     public Easing? Outer { get; set; }
 
@@ -887,7 +887,7 @@ public sealed class EasingValueOptions
     public List<double> CubicBezier { get; set; }
 
     /// <summary>
-    /// A named easing (used when `cubicBezier` is absent).
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -965,7 +965,7 @@ public sealed class EncodeVideoOptions
 public sealed class ExportOsbOptions
 {
     /// <summary>
-    /// Optional writer/export settings.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 
@@ -992,7 +992,7 @@ public sealed class ExportOsuOptions
 public sealed class ExportStoryboardOptions
 {
     /// <summary>
-    /// Optional writer/export settings.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 
@@ -1096,7 +1096,7 @@ public sealed class FftOptions
     public double? Cutoff { get; set; }
 
     /// <summary>
-    /// The easing applied across the bins.
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -1168,7 +1168,7 @@ public sealed class GeneratorCameraCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The 3D projection kind (ignored for 2D cameras).
+    /// The `kind` value.
     /// </summary>
     public Camera3dKind? Kind { get; set; }
 }
@@ -1225,7 +1225,7 @@ public sealed class GeneratorNodeCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The osu! layer.
+    /// The `layer` value.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -1262,7 +1262,7 @@ public sealed class GeneratorSpriteCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
-    /// The 2D anchor origin (used for `scene2d`).
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -1288,7 +1288,7 @@ public sealed class GetFftOptions
     public double? Cutoff { get; set; }
 
     /// <summary>
-    /// The easing applied across the bins.
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -1485,7 +1485,7 @@ public sealed class KeyframeOptions
     public double? Duration { get; set; }
 
     /// <summary>
-    /// The easing function.
+    /// The `easing` value.
     /// </summary>
     public Easing? Easing { get; set; }
 
@@ -1510,7 +1510,7 @@ public sealed class KeyframeOptions
     public int? Index { get; set; }
 
     /// <summary>
-    /// The command kind for command-based transforms.
+    /// The `kind` value.
     /// </summary>
     public StoryboardCommandKind? Kind { get; set; }
 
@@ -1622,7 +1622,7 @@ public sealed class Line2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The line anchor origin.
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -1803,7 +1803,7 @@ public sealed class Mesh2dCreateOptions
     public string Name { get; set; }
 
     /// <summary>
-    /// The texture anchor origin.
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
@@ -1846,7 +1846,7 @@ public sealed class Node2dAddChildOptions
 public sealed class Node2dCreateOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The `layer` value.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -1889,7 +1889,7 @@ public sealed class Node3dAddChildOptions
 public sealed class Node3dCreateOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The `layer` value.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -1975,7 +1975,7 @@ public sealed class OptimizeOsuOptions
 public sealed class OptimizeOptions
 {
     /// <summary>
-    /// Optional writer/export settings for the optimized `.osb` text.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 
@@ -1996,7 +1996,7 @@ public sealed class OptimizeOptions
 public sealed class OptimizeStoryboardOptions
 {
     /// <summary>
-    /// Optional writer/export settings for the optimized `.osb` text.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 
@@ -2033,7 +2033,7 @@ public sealed class OrientationResolveOptions
 public sealed class OriginHelperOptions
 {
     /// <summary>
-    /// The anchor offset (2D or 3D) in texture pixels.
+    /// The `anchor` value.
     /// </summary>
     public Vector3 Anchor { get; set; }
 
@@ -2043,17 +2043,17 @@ public sealed class OriginHelperOptions
     public double? Height { get; set; }
 
     /// <summary>
-    /// The anchor origin enum.
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
     /// <summary>
-    /// The resolved origin vector for inScreenBounds.
+    /// The `originOffset` value.
     /// </summary>
     public Vector2 OriginOffset { get; set; }
 
     /// <summary>
-    /// The sprite centre for inScreenBounds.
+    /// The `position` value.
     /// </summary>
     public Vector2 Position { get; set; }
 
@@ -2063,7 +2063,7 @@ public sealed class OriginHelperOptions
     public double? Rotation { get; set; }
 
     /// <summary>
-    /// The sprite size for inScreenBounds.
+    /// The `size` value.
     /// </summary>
     public Vector2 Size { get; set; }
 
@@ -2197,7 +2197,7 @@ public sealed class RandomSeedOptions
 public sealed class RenderShapesOptions
 {
     /// <summary>
-    /// The background colour (default transparent).
+    /// The `background` value.
     /// </summary>
     public RgbaColor Background { get; set; }
 
@@ -2244,7 +2244,7 @@ public sealed class SampleExcludeOptions
 public sealed class SampleWriteOsbOptions
 {
     /// <summary>
-    /// Optional writer/export settings.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 }
@@ -2271,7 +2271,7 @@ public sealed class Scene2dAddChildOptions
 public sealed class Scene2dCreateNodeOptions
 {
     /// <summary>
-    /// The osu! layer this node writes to.
+    /// The `layer` value.
     /// </summary>
     public OsbLayer? Layer { get; set; }
 
@@ -2481,12 +2481,12 @@ public sealed class Sprite3dCreateOptions
 public sealed class SpriteBoundsOptions
 {
     /// <summary>
-    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
+    /// The `bounds` value.
     /// </summary>
     public Box2 Bounds { get; set; }
 
     /// <summary>
-    /// An additional origin offset in texture pixels.
+    /// The `originOffset` value.
     /// </summary>
     public Vector2 OriginOffset { get; set; }
 
@@ -2606,7 +2606,7 @@ public sealed class SpriteInitialStateOptions
     public bool? Additive { get; set; }
 
     /// <summary>
-    /// The new initial color.
+    /// The `color` value.
     /// </summary>
     public Color4 Color { get; set; }
 
@@ -2641,12 +2641,12 @@ public sealed class SpriteInitialStateOptions
     public double? Opacity { get; set; }
 
     /// <summary>
-    /// The new anchor origin.
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 
     /// <summary>
-    /// The new initial position.
+    /// The `position` value.
     /// </summary>
     public Vector2 Position { get; set; }
 
@@ -2656,7 +2656,7 @@ public sealed class SpriteInitialStateOptions
     public double? Rotation { get; set; }
 
     /// <summary>
-    /// The new initial scale.
+    /// The `scale` value.
     /// </summary>
     public Vector2 Scale { get; set; }
 
@@ -2694,7 +2694,7 @@ public sealed class SpriteTimeOptions
 public sealed class SpriteWriteOsbOptions
 {
     /// <summary>
-    /// Optional writer/export settings.
+    /// The `export` value.
     /// </summary>
     public ExportSettingsInput Export { get; set; }
 }
@@ -3026,7 +3026,7 @@ public sealed class Triangle2dCreateOptions
     public List<double> BitmapSize { get; set; }
 
     /// <summary>
-    /// The triangle anchor origin.
+    /// The `origin` value.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
 

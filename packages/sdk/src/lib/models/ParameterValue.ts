@@ -42,10 +42,16 @@ import {
  */
 export type ParameterValue = ParameterValueOneOf | ParameterValueOneOf1 | ParameterValueOneOf2;
 
+/**
+ * Decodes JSON data into `ParameterValue`.
+ */
 export function ParameterValueFromJSON(json: any): ParameterValue {
     return ParameterValueFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParameterValue`, optionally ignoring discriminators.
+ */
 export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValue {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: bool
     return {} as any;
 }
 
+/**
+ * Encodes `ParameterValue` as JSON-compatible data.
+ */
 export function ParameterValueToJSON(json: any): any {
     return ParameterValueToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ParameterValue` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParameterValueToJSONTyped(value?: ParameterValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

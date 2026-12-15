@@ -9,14 +9,20 @@ import { isNode3dAddChildOptions, isObject3dRotationFlipOptions, isObject3dState
  * The clean `Object3d` client.
  */
 export class Object3d {
+    /**
+     * Creates a new `Object3d` client.
+     */
     constructor(private readonly api: Object3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Object3d` instance.
+     */
     static instanceOf(value: unknown): value is Object3d {
         return value instanceof Object3d;
     }
 
     /**
-     * A `Node3d.addChild` request.
+     * The updated 3D node
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -25,13 +31,20 @@ export class Object3d {
      */
     async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
     /**
-     * A `Node3d.addChild` request.
+     * The updated 3D node
      *
      * @param options A `Node3d.addChild` request.
      *
      * @returns The updated 3D node
      */
     async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
+    /**
+     * The updated 3D node
+     *
+     * @param options A `Node3d.addChild` request.
+     *
+     * @returns The updated 3D node
+     */
     async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dInput, node?: Node3dInput): Promise<Node3dInput> {
         const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
@@ -40,7 +53,7 @@ export class Object3d {
     }
 
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param bytes The file bytes.
      *
@@ -48,7 +61,7 @@ export class Object3d {
      */
     async parseGltf(bytes: number[]): Promise<Node3dInput>;
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -57,13 +70,20 @@ export class Object3d {
      */
     async parseGltf(bytes: number[], parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param options A binary STL/GLB parsing request.
      *
      * @returns The parsed mesh node
      */
     async parseGltf(options: ParseBytesOptions): Promise<Node3dInput>;
+    /**
+     * The parsed mesh node
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
     async parseGltf(optionsOrBytes?: ParseBytesOptions | number[], parseOptions?: ObjParseOptionsInput): Promise<Node3dInput> {
         const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
             ? optionsOrBytes
@@ -72,7 +92,7 @@ export class Object3d {
     }
 
     /**
-     * A text-based OBJ parsing request.
+     * The parsed mesh node
      *
      * @param text The OBJ text.
      *
@@ -80,7 +100,7 @@ export class Object3d {
      */
     async parseObj(text: string): Promise<Node3dInput>;
     /**
-     * A text-based OBJ parsing request.
+     * The parsed mesh node
      *
      * @param text The OBJ text.
      * @param parseOptions Parsing/material options.
@@ -89,13 +109,20 @@ export class Object3d {
      */
     async parseObj(text: string, parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * A text-based OBJ parsing request.
+     * The parsed mesh node
      *
      * @param options A text-based OBJ parsing request.
      *
      * @returns The parsed mesh node
      */
     async parseObj(options: ParseObjOptions): Promise<Node3dInput>;
+    /**
+     * The parsed mesh node
+     *
+     * @param options A text-based OBJ parsing request.
+     *
+     * @returns The parsed mesh node
+     */
     async parseObj(optionsOrText?: ParseObjOptions | string, parseOptions?: ObjParseOptionsInput): Promise<Node3dInput> {
         const options: ParseObjOptions = isParseObjOptions(optionsOrText)
             ? optionsOrText
@@ -104,7 +131,7 @@ export class Object3d {
     }
 
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param bytes The file bytes.
      *
@@ -112,7 +139,7 @@ export class Object3d {
      */
     async parseStl(bytes: number[]): Promise<Node3dInput>;
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -121,13 +148,20 @@ export class Object3d {
      */
     async parseStl(bytes: number[], parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * A binary STL/GLB parsing request.
+     * The parsed mesh node
      *
      * @param options A binary STL/GLB parsing request.
      *
      * @returns The parsed mesh node
      */
     async parseStl(options: ParseBytesOptions): Promise<Node3dInput>;
+    /**
+     * The parsed mesh node
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
     async parseStl(optionsOrBytes?: ParseBytesOptions | number[], parseOptions?: ObjParseOptionsInput): Promise<Node3dInput> {
         const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
             ? optionsOrBytes
@@ -136,7 +170,7 @@ export class Object3d {
     }
 
     /**
-     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     * The updated 3D object state
      *
      * @param state The state to update.
      *
@@ -144,7 +178,7 @@ export class Object3d {
      */
     async rotationFlip(state: Object3dState): Promise<Object3dState>;
     /**
-     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     * The updated 3D object state
      *
      * @param state The state to update.
      * @param flip Whether to negate the rotation.
@@ -153,13 +187,20 @@ export class Object3d {
      */
     async rotationFlip(state: Object3dState, flip: boolean | null): Promise<Object3dState>;
     /**
-     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     * The updated 3D object state
      *
      * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
      *
      * @returns The updated 3D object state
      */
     async rotationFlip(options: Object3dRotationFlipOptions): Promise<Object3dState>;
+    /**
+     * The updated 3D object state
+     *
+     * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @returns The updated 3D object state
+     */
     async rotationFlip(optionsOrState?: Object3dRotationFlipOptions | Object3dState, flip?: boolean | null): Promise<Object3dState> {
         const options: Object3dRotationFlipOptions = isObject3dRotationFlipOptions(optionsOrState)
             ? optionsOrState
@@ -168,7 +209,7 @@ export class Object3d {
     }
 
     /**
-     * A request to sample a 3D node.
+     * The sampled 3D object state
      *
      * @param node The node to sample.
      * @param time The sample time in milliseconds.
@@ -177,13 +218,20 @@ export class Object3d {
      */
     async stateAt(node: Node3dInput, time: number): Promise<Object3dState>;
     /**
-     * A request to sample a 3D node.
+     * The sampled 3D object state
      *
      * @param options A request to sample a 3D node.
      *
      * @returns The sampled 3D object state
      */
     async stateAt(options: Object3dStateOptions): Promise<Object3dState>;
+    /**
+     * The sampled 3D object state
+     *
+     * @param options A request to sample a 3D node.
+     *
+     * @returns The sampled 3D object state
+     */
     async stateAt(optionsOrNode?: Object3dStateOptions | Node3dInput, time?: number): Promise<Object3dState> {
         const options: Object3dStateOptions = isObject3dStateOptions(optionsOrNode)
             ? optionsOrNode

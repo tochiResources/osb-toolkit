@@ -36,7 +36,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.addChild` request: append a node to a scene's root.
+     * The updated scene
      *
      * @param child The node to append.
      * @param scene The scene to update.
@@ -48,7 +48,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.addChild` request: append a node to a scene's root.
+     * The updated scene
      *
      * @param options A `Scene2d.addChild` request: append a node to a scene's root.
      *
@@ -61,7 +61,7 @@ public final class Scene2d {
     }
 
     /**
-     * Calls the Scene2d.createCamera bridge operation.
+     * A new 2D camera value
      *
      * @return A new 2D camera value
      */
@@ -70,7 +70,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createNode` request: an empty group node.
+     * A new group node
      *
      * @return A new group node
      */
@@ -79,9 +79,9 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createNode` request: an empty group node.
+     * A new group node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      *
      * @return A new group node
      */
@@ -90,9 +90,9 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createNode` request: an empty group node.
+     * A new group node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      * @param name A label for debugging.
      *
      * @return A new group node
@@ -102,7 +102,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createNode` request: an empty group node.
+     * A new group node
      *
      * @param options A `Scene2d.createNode` request: an empty group node.
      *
@@ -115,7 +115,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -127,7 +127,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -140,7 +140,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new sprite node
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *
@@ -154,7 +154,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.generate` request: a plain 2D scene.
+     * The baked 2D storyboard
      *
      * @param input The 2D scene.
      *
@@ -165,7 +165,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.generate` request: a plain 2D scene.
+     * The baked 2D storyboard
      *
      * @param options A `Scene2d.generate` request: a plain 2D scene.
      *
@@ -177,7 +177,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param scene The scene to inspect.
      *
@@ -188,7 +188,7 @@ public final class Scene2d {
     }
 
     /**
-     * A `Scene2d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param options A `Scene2d.timeRange` request: read a scene's keyframed span.
      *

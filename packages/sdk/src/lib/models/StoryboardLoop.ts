@@ -70,10 +70,16 @@ export function instanceOfStoryboardLoop(value: object): value is StoryboardLoop
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardLoop`.
+ */
 export function StoryboardLoopFromJSON(json: any): StoryboardLoop {
     return StoryboardLoopFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardLoop`, optionally ignoring discriminators.
+ */
 export function StoryboardLoopFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardLoop {
     if (json == null) {
         return json;
@@ -88,10 +94,16 @@ export function StoryboardLoopFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `StoryboardLoop` as JSON-compatible data.
+ */
 export function StoryboardLoopToJSON(json: any): StoryboardLoop {
     return StoryboardLoopToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardLoop` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardLoopToJSONTyped(value?: StoryboardLoop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

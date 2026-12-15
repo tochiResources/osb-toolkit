@@ -45,10 +45,16 @@ export function instanceOfExportOsbRequest(value: object): value is ExportOsbReq
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExportOsbRequest`.
+ */
 export function ExportOsbRequestFromJSON(json: any): ExportOsbRequest {
     return ExportOsbRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExportOsbRequest`, optionally ignoring discriminators.
+ */
 export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsbRequest {
     if (json == null) {
         return json;
@@ -60,10 +66,16 @@ export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `ExportOsbRequest` as JSON-compatible data.
+ */
 export function ExportOsbRequestToJSON(json: any): ExportOsbRequest {
     return ExportOsbRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExportOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExportOsbRequestToJSONTyped(value?: ExportOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

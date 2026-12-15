@@ -52,10 +52,16 @@ export function instanceOfKeyframe2d(value: object): value is Keyframe2d {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Keyframe2d`.
+ */
 export function Keyframe2dFromJSON(json: any): Keyframe2d {
     return Keyframe2dFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Keyframe2d`, optionally ignoring discriminators.
+ */
 export function Keyframe2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Keyframe2d {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function Keyframe2dFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `Keyframe2d` as JSON-compatible data.
+ */
 export function Keyframe2dToJSON(json: any): Keyframe2d {
     return Keyframe2dToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Keyframe2d` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Keyframe2dToJSONTyped(value?: Keyframe2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

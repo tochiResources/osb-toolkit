@@ -33,10 +33,16 @@ export function instanceOfSpriteCountResult(value: object): value is SpriteCount
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteCountResult`.
+ */
 export function SpriteCountResultFromJSON(json: any): SpriteCountResult {
     return SpriteCountResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteCountResult`, optionally ignoring discriminators.
+ */
 export function SpriteCountResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteCountResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function SpriteCountResultFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `SpriteCountResult` as JSON-compatible data.
+ */
 export function SpriteCountResultToJSON(json: any): SpriteCountResult {
     return SpriteCountResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteCountResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteCountResultToJSONTyped(value?: SpriteCountResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

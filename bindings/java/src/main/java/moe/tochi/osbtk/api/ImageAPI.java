@@ -144,7 +144,7 @@ public class ImageAPI {
     }
 
     /**
-     * 
+     * The image&#39;s metadata
      * 
      * @param pathRequest  (required)
      * @return ImageInfo
@@ -162,7 +162,7 @@ public class ImageAPI {
     }
 
     /**
-     * 
+     * The image&#39;s metadata
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
@@ -181,7 +181,7 @@ public class ImageAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The image&#39;s metadata (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class ImageAPI {
     }
 
     /**
-     * 
+     * The processed image&#39;s metadata
      * 
      * @param imageProcessRequest  (required)
      * @return ImageInfo
@@ -289,7 +289,7 @@ public class ImageAPI {
     }
 
     /**
-     * 
+     * The processed image&#39;s metadata
      * 
      * @param imageProcessRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
@@ -308,7 +308,7 @@ public class ImageAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The processed image&#39;s metadata (asynchronously)
      * 
      * @param imageProcessRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

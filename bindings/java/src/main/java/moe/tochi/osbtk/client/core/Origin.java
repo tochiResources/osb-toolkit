@@ -26,7 +26,7 @@ public final class Origin {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -37,7 +37,7 @@ public final class Origin {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -49,7 +49,7 @@ public final class Origin {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -62,7 +62,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -71,9 +71,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -82,9 +82,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
      *
      * @return The Origin.getOriginVector helper result
@@ -94,11 +94,11 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
+     * @param origin The `origin` value.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -107,12 +107,12 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -121,13 +121,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -136,13 +136,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
      *
      * @return The Origin.getOriginVector helper result
@@ -152,15 +152,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -169,15 +169,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      * @param width The image width.
      *
      * @return The Origin.getOriginVector helper result
@@ -187,7 +187,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
      * @param options An origin helper's typed input.
      *
@@ -206,7 +206,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -215,9 +215,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -226,9 +226,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
      *
      * @return The Origin.inScreenBounds helper result
@@ -238,11 +238,11 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
+     * @param origin The `origin` value.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -251,12 +251,12 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -265,13 +265,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -280,13 +280,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
      *
      * @return The Origin.inScreenBounds helper result
@@ -296,15 +296,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -313,15 +313,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      * @param width The image width.
      *
      * @return The Origin.inScreenBounds helper result
@@ -331,7 +331,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
      * @param options An origin helper's typed input.
      *
@@ -350,7 +350,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -359,9 +359,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -370,9 +370,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
      *
      * @return The Origin.resolveAnchor helper result
@@ -382,11 +382,11 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
+     * @param origin The `origin` value.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -395,12 +395,12 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -409,13 +409,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -424,13 +424,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
      *
      * @return The Origin.resolveAnchor helper result
@@ -440,15 +440,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -457,15 +457,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      * @param width The image width.
      *
      * @return The Origin.resolveAnchor helper result
@@ -475,7 +475,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
      * @param options An origin helper's typed input.
      *
@@ -494,7 +494,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -503,9 +503,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -514,9 +514,9 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
      *
      * @return The Origin.resolveAnchor3d helper result
@@ -526,11 +526,11 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
+     * @param origin The `origin` value.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -539,12 +539,12 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -553,13 +553,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -568,13 +568,13 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
      *
      * @return The Origin.resolveAnchor3d helper result
@@ -584,15 +584,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -601,15 +601,15 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
-     * @param anchor The anchor offset (2D or 3D) in texture pixels.
+     * @param anchor The `anchor` value.
      * @param height The image height.
-     * @param origin The anchor origin enum.
-     * @param originOffset The resolved origin vector for inScreenBounds.
-     * @param position The sprite centre for inScreenBounds.
+     * @param origin The `origin` value.
+     * @param originOffset The `originOffset` value.
+     * @param position The `position` value.
      * @param rotation The rotation in radians for inScreenBounds.
-     * @param size The sprite size for inScreenBounds.
+     * @param size The `size` value.
      * @param width The image width.
      *
      * @return The Origin.resolveAnchor3d helper result
@@ -619,7 +619,7 @@ public final class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
      * @param options An origin helper's typed input.
      *

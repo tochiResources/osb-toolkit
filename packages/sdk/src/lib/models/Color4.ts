@@ -48,10 +48,16 @@ export function instanceOfColor4(value: object): value is Color4 {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Color4`.
+ */
 export function Color4FromJSON(json: any): Color4 {
     return Color4FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Color4`, optionally ignoring discriminators.
+ */
 export function Color4FromJSONTyped(json: any, ignoreDiscriminator: boolean): Color4 {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function Color4FromJSONTyped(json: any, ignoreDiscriminator: boolean): Co
     };
 }
 
+/**
+ * Encodes `Color4` as JSON-compatible data.
+ */
 export function Color4ToJSON(json: any): Color4 {
     return Color4ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Color4` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Color4ToJSONTyped(value?: Color4 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

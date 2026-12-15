@@ -58,7 +58,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -124,7 +124,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -190,7 +190,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -328,7 +328,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """parse_gltf
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -394,7 +394,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """parse_gltf
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -460,7 +460,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_gltf
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -598,7 +598,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """parse_obj
+        """The parsed mesh node
 
 
         :param parse_obj_request: (required)
@@ -664,7 +664,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """parse_obj
+        """The parsed mesh node
 
 
         :param parse_obj_request: (required)
@@ -730,7 +730,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_obj
+        """The parsed mesh node
 
 
         :param parse_obj_request: (required)
@@ -868,7 +868,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """parse_stl
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -934,7 +934,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """parse_stl
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -1000,7 +1000,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """parse_stl
+        """The parsed mesh node
 
 
         :param parse_bytes_request: (required)
@@ -1138,7 +1138,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Object3dState:
-        """rotation_flip
+        """The updated 3D object state
 
 
         :param object3d_rotation_flip_request: (required)
@@ -1204,7 +1204,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Object3dState]:
-        """rotation_flip
+        """The updated 3D object state
 
 
         :param object3d_rotation_flip_request: (required)
@@ -1270,7 +1270,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """rotation_flip
+        """The updated 3D object state
 
 
         :param object3d_rotation_flip_request: (required)
@@ -1408,7 +1408,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Object3dState:
-        """state_at
+        """The sampled 3D object state
 
 
         :param object3d_state_request: (required)
@@ -1474,7 +1474,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Object3dState]:
-        """state_at
+        """The sampled 3D object state
 
 
         :param object3d_state_request: (required)
@@ -1540,7 +1540,7 @@ class Object3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """state_at
+        """The sampled 3D object state
 
 
         :param object3d_state_request: (required)

@@ -26,7 +26,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      *
@@ -37,7 +37,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -49,7 +49,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -62,7 +62,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -76,7 +76,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -91,7 +91,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -107,7 +107,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -115,7 +115,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.alignCommands helper result
      */
@@ -124,7 +124,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -132,7 +132,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.alignCommands helper result
@@ -142,7 +142,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -150,7 +150,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -161,7 +161,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -169,10 +169,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.alignCommands helper result
      */
@@ -181,7 +181,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -189,10 +189,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.alignCommands helper result
@@ -202,7 +202,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -210,10 +210,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -224,7 +224,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -232,10 +232,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -247,7 +247,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -255,10 +255,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -271,7 +271,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -279,10 +279,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -296,7 +296,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -304,10 +304,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -322,7 +322,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -330,10 +330,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -349,7 +349,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -357,10 +357,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -377,7 +377,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -385,10 +385,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -406,7 +406,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -414,10 +414,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -436,7 +436,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -444,10 +444,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -467,7 +467,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -475,10 +475,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -499,7 +499,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -507,10 +507,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -532,7 +532,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -540,10 +540,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -566,7 +566,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -574,10 +574,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -601,7 +601,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -609,10 +609,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -637,7 +637,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -645,10 +645,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -674,7 +674,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -712,7 +712,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      *
@@ -723,7 +723,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -735,7 +735,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -748,7 +748,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -762,7 +762,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -777,7 +777,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -793,7 +793,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -801,7 +801,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.applyBezier helper result
      */
@@ -810,7 +810,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -818,7 +818,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.applyBezier helper result
@@ -828,7 +828,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -836,7 +836,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -847,7 +847,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -855,10 +855,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.applyBezier helper result
      */
@@ -867,7 +867,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -875,10 +875,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.applyBezier helper result
@@ -888,7 +888,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -896,10 +896,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -910,7 +910,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -918,10 +918,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -933,7 +933,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -941,10 +941,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -957,7 +957,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -965,10 +965,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -982,7 +982,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -990,10 +990,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1008,7 +1008,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1016,10 +1016,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1035,7 +1035,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1043,10 +1043,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1063,7 +1063,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1071,10 +1071,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1092,7 +1092,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1100,10 +1100,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1122,7 +1122,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1130,10 +1130,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1153,7 +1153,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1161,10 +1161,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1185,7 +1185,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1193,10 +1193,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1218,7 +1218,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1226,10 +1226,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1252,7 +1252,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1260,10 +1260,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1287,7 +1287,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1295,10 +1295,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1323,7 +1323,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1331,10 +1331,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1360,7 +1360,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -1398,7 +1398,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      *
@@ -1409,7 +1409,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1421,7 +1421,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1434,7 +1434,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1448,7 +1448,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1463,7 +1463,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1479,7 +1479,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1487,7 +1487,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.applyEasing helper result
      */
@@ -1496,7 +1496,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1504,7 +1504,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.applyEasing helper result
@@ -1514,7 +1514,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1522,7 +1522,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -1533,7 +1533,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1541,10 +1541,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.applyEasing helper result
      */
@@ -1553,7 +1553,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1561,10 +1561,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.applyEasing helper result
@@ -1574,7 +1574,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1582,10 +1582,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -1596,7 +1596,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1604,10 +1604,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1619,7 +1619,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1627,10 +1627,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1643,7 +1643,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1651,10 +1651,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1668,7 +1668,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1676,10 +1676,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1694,7 +1694,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1702,10 +1702,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1721,7 +1721,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1729,10 +1729,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1749,7 +1749,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1757,10 +1757,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1778,7 +1778,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1786,10 +1786,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1808,7 +1808,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1816,10 +1816,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1839,7 +1839,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1847,10 +1847,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1871,7 +1871,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1879,10 +1879,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1904,7 +1904,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1912,10 +1912,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1938,7 +1938,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1946,10 +1946,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -1973,7 +1973,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1981,10 +1981,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2009,7 +2009,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2017,10 +2017,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2046,7 +2046,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -2084,7 +2084,7 @@ public final class Command {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -2095,7 +2095,7 @@ public final class Command {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -2107,7 +2107,7 @@ public final class Command {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -2120,7 +2120,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      *
@@ -2131,7 +2131,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2143,7 +2143,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2156,7 +2156,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2170,7 +2170,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2185,7 +2185,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2201,7 +2201,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2209,7 +2209,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.duplicateCommands helper result
      */
@@ -2218,7 +2218,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2226,7 +2226,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.duplicateCommands helper result
@@ -2236,7 +2236,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2244,7 +2244,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -2255,7 +2255,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2263,10 +2263,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.duplicateCommands helper result
      */
@@ -2275,7 +2275,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2283,10 +2283,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.duplicateCommands helper result
@@ -2296,7 +2296,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2304,10 +2304,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -2318,7 +2318,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2326,10 +2326,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2341,7 +2341,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2349,10 +2349,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2365,7 +2365,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2373,10 +2373,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2390,7 +2390,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2398,10 +2398,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2416,7 +2416,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2424,10 +2424,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2443,7 +2443,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2451,10 +2451,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2471,7 +2471,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2479,10 +2479,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2500,7 +2500,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2508,10 +2508,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2530,7 +2530,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2538,10 +2538,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2561,7 +2561,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2569,10 +2569,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2593,7 +2593,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2601,10 +2601,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2626,7 +2626,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2634,10 +2634,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2660,7 +2660,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2668,10 +2668,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2695,7 +2695,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2703,10 +2703,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2731,7 +2731,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2739,10 +2739,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -2768,7 +2768,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -2806,7 +2806,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      *
@@ -2817,7 +2817,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2829,7 +2829,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2842,7 +2842,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2856,7 +2856,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2871,7 +2871,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2887,7 +2887,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2895,7 +2895,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.filterCommands helper result
      */
@@ -2904,7 +2904,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2912,7 +2912,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.filterCommands helper result
@@ -2922,7 +2922,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2930,7 +2930,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -2941,7 +2941,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2949,10 +2949,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.filterCommands helper result
      */
@@ -2961,7 +2961,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2969,10 +2969,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.filterCommands helper result
@@ -2982,7 +2982,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2990,10 +2990,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -3004,7 +3004,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3012,10 +3012,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3027,7 +3027,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3035,10 +3035,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3051,7 +3051,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3059,10 +3059,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3076,7 +3076,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3084,10 +3084,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3102,7 +3102,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3110,10 +3110,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3129,7 +3129,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3137,10 +3137,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3157,7 +3157,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3165,10 +3165,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3186,7 +3186,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3194,10 +3194,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3216,7 +3216,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3224,10 +3224,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3247,7 +3247,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3255,10 +3255,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3279,7 +3279,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3287,10 +3287,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3312,7 +3312,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3320,10 +3320,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3346,7 +3346,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3354,10 +3354,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3381,7 +3381,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3389,10 +3389,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3417,7 +3417,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3425,10 +3425,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3454,7 +3454,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -3492,7 +3492,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      *
@@ -3503,7 +3503,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3515,7 +3515,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3528,7 +3528,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3542,7 +3542,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3557,7 +3557,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3573,7 +3573,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3581,7 +3581,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.flattenCommands helper result
      */
@@ -3590,7 +3590,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3598,7 +3598,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.flattenCommands helper result
@@ -3608,7 +3608,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3616,7 +3616,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -3627,7 +3627,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3635,10 +3635,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.flattenCommands helper result
      */
@@ -3647,7 +3647,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3655,10 +3655,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.flattenCommands helper result
@@ -3668,7 +3668,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3676,10 +3676,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -3690,7 +3690,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3698,10 +3698,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3713,7 +3713,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3721,10 +3721,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3737,7 +3737,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3745,10 +3745,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3762,7 +3762,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3770,10 +3770,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3788,7 +3788,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3796,10 +3796,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3815,7 +3815,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3823,10 +3823,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3843,7 +3843,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3851,10 +3851,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3872,7 +3872,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3880,10 +3880,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3902,7 +3902,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3910,10 +3910,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3933,7 +3933,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3941,10 +3941,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3965,7 +3965,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3973,10 +3973,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -3998,7 +3998,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4006,10 +4006,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4032,7 +4032,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4040,10 +4040,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4067,7 +4067,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4075,10 +4075,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4103,7 +4103,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4111,10 +4111,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4140,7 +4140,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -4178,7 +4178,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      *
@@ -4189,7 +4189,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4201,7 +4201,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4214,7 +4214,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4228,7 +4228,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4243,7 +4243,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4259,7 +4259,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4267,7 +4267,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.mapCommands helper result
      */
@@ -4276,7 +4276,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4284,7 +4284,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.mapCommands helper result
@@ -4294,7 +4294,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4302,7 +4302,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -4313,7 +4313,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4321,10 +4321,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.mapCommands helper result
      */
@@ -4333,7 +4333,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4341,10 +4341,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.mapCommands helper result
@@ -4354,7 +4354,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4362,10 +4362,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -4376,7 +4376,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4384,10 +4384,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4399,7 +4399,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4407,10 +4407,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4423,7 +4423,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4431,10 +4431,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4448,7 +4448,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4456,10 +4456,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4474,7 +4474,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4482,10 +4482,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4501,7 +4501,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4509,10 +4509,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4529,7 +4529,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4537,10 +4537,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4558,7 +4558,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4566,10 +4566,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4588,7 +4588,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4596,10 +4596,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4619,7 +4619,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4627,10 +4627,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4651,7 +4651,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4659,10 +4659,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4684,7 +4684,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4692,10 +4692,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4718,7 +4718,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4726,10 +4726,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4753,7 +4753,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4761,10 +4761,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4789,7 +4789,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4797,10 +4797,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -4826,7 +4826,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -4864,7 +4864,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      *
@@ -4875,7 +4875,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4887,7 +4887,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4900,7 +4900,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4914,7 +4914,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4929,7 +4929,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4945,7 +4945,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4953,7 +4953,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.mergeCommands helper result
      */
@@ -4962,7 +4962,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4970,7 +4970,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.mergeCommands helper result
@@ -4980,7 +4980,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4988,7 +4988,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -4999,7 +4999,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5007,10 +5007,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.mergeCommands helper result
      */
@@ -5019,7 +5019,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5027,10 +5027,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.mergeCommands helper result
@@ -5040,7 +5040,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5048,10 +5048,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -5062,7 +5062,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5070,10 +5070,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5085,7 +5085,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5093,10 +5093,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5109,7 +5109,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5117,10 +5117,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5134,7 +5134,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5142,10 +5142,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5160,7 +5160,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5168,10 +5168,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5187,7 +5187,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5195,10 +5195,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5215,7 +5215,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5223,10 +5223,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5244,7 +5244,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5252,10 +5252,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5274,7 +5274,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5282,10 +5282,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5305,7 +5305,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5313,10 +5313,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5337,7 +5337,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5345,10 +5345,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5370,7 +5370,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5378,10 +5378,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5404,7 +5404,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5412,10 +5412,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5439,7 +5439,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5447,10 +5447,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5475,7 +5475,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5483,10 +5483,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5512,7 +5512,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -5550,7 +5550,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      *
@@ -5561,7 +5561,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5573,7 +5573,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5586,7 +5586,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5600,7 +5600,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5615,7 +5615,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5631,7 +5631,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5639,7 +5639,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.quantizeCommands helper result
      */
@@ -5648,7 +5648,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5656,7 +5656,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.quantizeCommands helper result
@@ -5666,7 +5666,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5674,7 +5674,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -5685,7 +5685,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5693,10 +5693,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.quantizeCommands helper result
      */
@@ -5705,7 +5705,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5713,10 +5713,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.quantizeCommands helper result
@@ -5726,7 +5726,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5734,10 +5734,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -5748,7 +5748,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5756,10 +5756,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5771,7 +5771,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5779,10 +5779,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5795,7 +5795,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5803,10 +5803,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5820,7 +5820,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5828,10 +5828,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5846,7 +5846,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5854,10 +5854,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5873,7 +5873,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5881,10 +5881,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5901,7 +5901,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5909,10 +5909,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5930,7 +5930,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5938,10 +5938,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5960,7 +5960,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5968,10 +5968,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -5991,7 +5991,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5999,10 +5999,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6023,7 +6023,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6031,10 +6031,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6056,7 +6056,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6064,10 +6064,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6090,7 +6090,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6098,10 +6098,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6125,7 +6125,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6133,10 +6133,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6161,7 +6161,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6169,10 +6169,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6198,7 +6198,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -6236,7 +6236,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      *
@@ -6247,7 +6247,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6259,7 +6259,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6272,7 +6272,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6286,7 +6286,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6301,7 +6301,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6317,7 +6317,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6325,7 +6325,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.randomizeCommands helper result
      */
@@ -6334,7 +6334,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6342,7 +6342,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.randomizeCommands helper result
@@ -6352,7 +6352,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6360,7 +6360,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -6371,7 +6371,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6379,10 +6379,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.randomizeCommands helper result
      */
@@ -6391,7 +6391,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6399,10 +6399,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.randomizeCommands helper result
@@ -6412,7 +6412,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6420,10 +6420,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -6434,7 +6434,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6442,10 +6442,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6457,7 +6457,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6465,10 +6465,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6481,7 +6481,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6489,10 +6489,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6506,7 +6506,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6514,10 +6514,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6532,7 +6532,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6540,10 +6540,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6559,7 +6559,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6567,10 +6567,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6587,7 +6587,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6595,10 +6595,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6616,7 +6616,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6624,10 +6624,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6646,7 +6646,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6654,10 +6654,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6677,7 +6677,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6685,10 +6685,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6709,7 +6709,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6717,10 +6717,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6742,7 +6742,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6750,10 +6750,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6776,7 +6776,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6784,10 +6784,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6811,7 +6811,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6819,10 +6819,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6847,7 +6847,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6855,10 +6855,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -6884,7 +6884,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -6922,7 +6922,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      *
@@ -6933,7 +6933,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6945,7 +6945,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6958,7 +6958,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6972,7 +6972,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6987,7 +6987,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7003,7 +7003,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7011,7 +7011,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.removeCommands helper result
      */
@@ -7020,7 +7020,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7028,7 +7028,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.removeCommands helper result
@@ -7038,7 +7038,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7046,7 +7046,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -7057,7 +7057,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7065,10 +7065,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.removeCommands helper result
      */
@@ -7077,7 +7077,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7085,10 +7085,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.removeCommands helper result
@@ -7098,7 +7098,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7106,10 +7106,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -7120,7 +7120,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7128,10 +7128,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7143,7 +7143,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7151,10 +7151,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7167,7 +7167,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7175,10 +7175,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7192,7 +7192,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7200,10 +7200,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7218,7 +7218,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7226,10 +7226,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7245,7 +7245,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7253,10 +7253,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7273,7 +7273,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7281,10 +7281,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7302,7 +7302,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7310,10 +7310,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7332,7 +7332,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7340,10 +7340,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7363,7 +7363,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7371,10 +7371,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7395,7 +7395,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7403,10 +7403,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7428,7 +7428,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7436,10 +7436,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7462,7 +7462,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7470,10 +7470,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7497,7 +7497,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7505,10 +7505,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7533,7 +7533,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7541,10 +7541,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7570,7 +7570,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -7608,7 +7608,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      *
@@ -7619,7 +7619,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7631,7 +7631,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7644,7 +7644,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7658,7 +7658,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7673,7 +7673,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7689,7 +7689,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7697,7 +7697,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.reverseCommands helper result
      */
@@ -7706,7 +7706,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7714,7 +7714,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.reverseCommands helper result
@@ -7724,7 +7724,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7732,7 +7732,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -7743,7 +7743,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7751,10 +7751,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.reverseCommands helper result
      */
@@ -7763,7 +7763,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7771,10 +7771,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.reverseCommands helper result
@@ -7784,7 +7784,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7792,10 +7792,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -7806,7 +7806,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7814,10 +7814,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7829,7 +7829,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7837,10 +7837,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7853,7 +7853,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7861,10 +7861,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7878,7 +7878,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7886,10 +7886,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7904,7 +7904,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7912,10 +7912,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7931,7 +7931,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7939,10 +7939,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7959,7 +7959,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7967,10 +7967,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -7988,7 +7988,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7996,10 +7996,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8018,7 +8018,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8026,10 +8026,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8049,7 +8049,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8057,10 +8057,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8081,7 +8081,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8089,10 +8089,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8114,7 +8114,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8122,10 +8122,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8148,7 +8148,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8156,10 +8156,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8183,7 +8183,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8191,10 +8191,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8219,7 +8219,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8227,10 +8227,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8256,7 +8256,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -8294,7 +8294,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      *
@@ -8305,7 +8305,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8317,7 +8317,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8330,7 +8330,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8344,7 +8344,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8359,7 +8359,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8375,7 +8375,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8383,7 +8383,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.scaleCommands helper result
      */
@@ -8392,7 +8392,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8400,7 +8400,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.scaleCommands helper result
@@ -8410,7 +8410,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8418,7 +8418,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -8429,7 +8429,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8437,10 +8437,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.scaleCommands helper result
      */
@@ -8449,7 +8449,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8457,10 +8457,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.scaleCommands helper result
@@ -8470,7 +8470,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8478,10 +8478,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -8492,7 +8492,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8500,10 +8500,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8515,7 +8515,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8523,10 +8523,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8539,7 +8539,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8547,10 +8547,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8564,7 +8564,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8572,10 +8572,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8590,7 +8590,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8598,10 +8598,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8617,7 +8617,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8625,10 +8625,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8645,7 +8645,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8653,10 +8653,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8674,7 +8674,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8682,10 +8682,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8704,7 +8704,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8712,10 +8712,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8735,7 +8735,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8743,10 +8743,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8767,7 +8767,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8775,10 +8775,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8800,7 +8800,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8808,10 +8808,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8834,7 +8834,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8842,10 +8842,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8869,7 +8869,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8877,10 +8877,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8905,7 +8905,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8913,10 +8913,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -8942,7 +8942,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -8980,7 +8980,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      *
@@ -8991,7 +8991,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9003,7 +9003,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9016,7 +9016,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9030,7 +9030,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9045,7 +9045,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9061,7 +9061,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9069,7 +9069,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.selectCommands helper result
      */
@@ -9078,7 +9078,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9086,7 +9086,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.selectCommands helper result
@@ -9096,7 +9096,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9104,7 +9104,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -9115,7 +9115,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9123,10 +9123,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.selectCommands helper result
      */
@@ -9135,7 +9135,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9143,10 +9143,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.selectCommands helper result
@@ -9156,7 +9156,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9164,10 +9164,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -9178,7 +9178,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9186,10 +9186,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9201,7 +9201,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9209,10 +9209,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9225,7 +9225,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9233,10 +9233,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9250,7 +9250,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9258,10 +9258,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9276,7 +9276,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9284,10 +9284,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9303,7 +9303,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9311,10 +9311,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9331,7 +9331,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9339,10 +9339,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9360,7 +9360,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9368,10 +9368,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9390,7 +9390,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9398,10 +9398,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9421,7 +9421,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9429,10 +9429,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9453,7 +9453,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9461,10 +9461,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9486,7 +9486,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9494,10 +9494,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9520,7 +9520,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9528,10 +9528,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9555,7 +9555,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9563,10 +9563,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9591,7 +9591,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9599,10 +9599,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9628,7 +9628,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -9666,7 +9666,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      *
@@ -9677,7 +9677,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9689,7 +9689,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9702,7 +9702,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9716,7 +9716,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9731,7 +9731,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9747,7 +9747,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9755,7 +9755,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.setEasing helper result
      */
@@ -9764,7 +9764,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9772,7 +9772,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.setEasing helper result
@@ -9782,7 +9782,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9790,7 +9790,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -9801,7 +9801,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9809,10 +9809,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.setEasing helper result
      */
@@ -9821,7 +9821,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9829,10 +9829,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.setEasing helper result
@@ -9842,7 +9842,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9850,10 +9850,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -9864,7 +9864,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9872,10 +9872,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9887,7 +9887,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9895,10 +9895,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9911,7 +9911,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9919,10 +9919,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9936,7 +9936,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9944,10 +9944,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9962,7 +9962,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9970,10 +9970,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -9989,7 +9989,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9997,10 +9997,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10017,7 +10017,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10025,10 +10025,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10046,7 +10046,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10054,10 +10054,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10076,7 +10076,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10084,10 +10084,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10107,7 +10107,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10115,10 +10115,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10139,7 +10139,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10147,10 +10147,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10172,7 +10172,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10180,10 +10180,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10206,7 +10206,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10214,10 +10214,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10241,7 +10241,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10249,10 +10249,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10277,7 +10277,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10285,10 +10285,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10314,7 +10314,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -10352,7 +10352,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      *
@@ -10363,7 +10363,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10375,7 +10375,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10388,7 +10388,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10402,7 +10402,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10417,7 +10417,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10433,7 +10433,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10441,7 +10441,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.shiftCommands helper result
      */
@@ -10450,7 +10450,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10458,7 +10458,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.shiftCommands helper result
@@ -10468,7 +10468,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10476,7 +10476,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -10487,7 +10487,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10495,10 +10495,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.shiftCommands helper result
      */
@@ -10507,7 +10507,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10515,10 +10515,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.shiftCommands helper result
@@ -10528,7 +10528,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10536,10 +10536,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -10550,7 +10550,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10558,10 +10558,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10573,7 +10573,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10581,10 +10581,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10597,7 +10597,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10605,10 +10605,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10622,7 +10622,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10630,10 +10630,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10648,7 +10648,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10656,10 +10656,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10675,7 +10675,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10683,10 +10683,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10703,7 +10703,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10711,10 +10711,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10732,7 +10732,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10740,10 +10740,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10762,7 +10762,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10770,10 +10770,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10793,7 +10793,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10801,10 +10801,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10825,7 +10825,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10833,10 +10833,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10858,7 +10858,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10866,10 +10866,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10892,7 +10892,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10900,10 +10900,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10927,7 +10927,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10935,10 +10935,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -10963,7 +10963,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10971,10 +10971,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11000,7 +11000,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *
@@ -11038,7 +11038,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      *
@@ -11049,7 +11049,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11061,7 +11061,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11074,7 +11074,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11088,7 +11088,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11103,7 +11103,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11119,7 +11119,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11127,7 +11127,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Command.splitCommands helper result
      */
@@ -11136,7 +11136,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11144,7 +11144,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Command.splitCommands helper result
@@ -11154,7 +11154,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11162,7 +11162,7 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -11173,7 +11173,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11181,10 +11181,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      *
      * @return The Command.splitCommands helper result
      */
@@ -11193,7 +11193,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11201,10 +11201,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      *
      * @return The Command.splitCommands helper result
@@ -11214,7 +11214,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11222,10 +11222,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      *
@@ -11236,7 +11236,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11244,10 +11244,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11259,7 +11259,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11267,10 +11267,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11283,7 +11283,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11291,10 +11291,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11308,7 +11308,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11316,10 +11316,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11334,7 +11334,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11342,10 +11342,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11361,7 +11361,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11369,10 +11369,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11389,7 +11389,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11397,10 +11397,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11418,7 +11418,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11426,10 +11426,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11448,7 +11448,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11456,10 +11456,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11479,7 +11479,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11487,10 +11487,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11511,7 +11511,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11519,10 +11519,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11544,7 +11544,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11552,10 +11552,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11578,7 +11578,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11586,10 +11586,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11613,7 +11613,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11621,10 +11621,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11649,7 +11649,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11657,10 +11657,10 @@ public final class Command {
      * @param beat The alignment beat duration.
      * @param count The duplication count.
      * @param delta The shift delta.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
-     * @param kind A command kind filter or target.
+     * @param kind The `kind` value.
      * @param max The randomization maximum.
      * @param min The randomization minimum.
      * @param mode The flatten mode.
@@ -11686,7 +11686,7 @@ public final class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @param options A 2D command helper's typed input.
      *

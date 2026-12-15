@@ -7,20 +7,26 @@ import { isMesh3dCreateOptions } from '../options';
  * The clean `Mesh3d` client.
  */
 export class Mesh3d {
+    /**
+     * Creates a new `Mesh3d` client.
+     */
     constructor(private readonly api: Mesh3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Mesh3d` instance.
+     */
     static instanceOf(value: unknown): value is Mesh3d {
         return value instanceof Mesh3d;
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @returns A new 3D mesh node
      */
     async create(): Promise<Node3dInput>;
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param name A label for debugging.
      *
@@ -28,13 +34,20 @@ export class Mesh3d {
      */
     async create(name: string | null): Promise<Node3dInput>;
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param options A `Mesh3d.create` request.
      *
      * @returns A new 3D mesh node
      */
     async create(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D mesh node
+     *
+     * @param options A `Mesh3d.create` request.
+     *
+     * @returns A new 3D mesh node
+     */
     async create(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName

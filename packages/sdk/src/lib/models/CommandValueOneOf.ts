@@ -28,7 +28,7 @@ import {
  */
 export interface CommandValueOneOf {
     /**
-     * 
+     * The `kind` property.
      */
     kind: CommandValueOneOfKindEnum;
     /**
@@ -44,6 +44,9 @@ export interface CommandValueOneOf {
 export const CommandValueOneOfKindEnum = {
     Color: 'color',
 } as const;
+/**
+ * The `CommandValueOneOfKindEnum` string enum alias.
+ */
 export type CommandValueOneOfKindEnum = typeof CommandValueOneOfKindEnum[keyof typeof CommandValueOneOfKindEnum];
 
 
@@ -58,10 +61,16 @@ export function instanceOfCommandValueOneOf(value: object): value is CommandValu
     return true;
 }
 
+/**
+ * Decodes JSON data into `CommandValueOneOf`.
+ */
 export function CommandValueOneOfFromJSON(json: any): CommandValueOneOf {
     return CommandValueOneOfFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandValueOneOf`, optionally ignoring discriminators.
+ */
 export function CommandValueOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueOneOf {
     if (json == null) {
         return json;
@@ -73,10 +82,16 @@ export function CommandValueOneOfFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `CommandValueOneOf` as JSON-compatible data.
+ */
 export function CommandValueOneOfToJSON(json: any): CommandValueOneOf {
     return CommandValueOneOfToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandValueOneOf` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandValueOneOfToJSONTyped(value?: CommandValueOneOf | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

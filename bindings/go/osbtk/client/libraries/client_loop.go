@@ -22,7 +22,7 @@ func IsLoop(value any) bool {
 	return ok
 }
 
-// Detect: A `Loop.detect` request.
+// Detect: The detected loop period, if any
 //
 // ctx: The request context.
 // options: A `Loop.detect` request.

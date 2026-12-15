@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `add`
 
+The Timeline.add helper result
+
 ```ts
 add(): unknown
 add(anchor: number | null): unknown
@@ -45,6 +47,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `allClips`
+
+The Timeline.allClips helper result
 
 ```ts
 allClips(): unknown
@@ -84,6 +88,8 @@ A timeline helper's typed input.
 
 ### `call`
 
+The timeline helper result
+
 ```ts
 call(name: string): unknown
 call(name: string, input: unknown): unknown
@@ -100,6 +106,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `childCount`
+
+The Timeline.childCount helper result
 
 ```ts
 childCount(): unknown
@@ -139,6 +147,8 @@ A timeline helper's typed input.
 
 ### `clipCount`
 
+The Timeline.clipCount helper result
+
 ```ts
 clipCount(): unknown
 clipCount(anchor: number | null): unknown
@@ -176,6 +186,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `duration`
+
+The Timeline.duration helper result
 
 ```ts
 duration(): unknown
@@ -215,6 +227,8 @@ A timeline helper's typed input.
 
 ### `flush`
 
+The Timeline.flush helper result
+
 ```ts
 flush(): unknown
 flush(anchor: number | null): unknown
@@ -252,6 +266,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `group`
+
+The Timeline.group helper result
 
 ```ts
 group(): unknown
@@ -291,6 +307,8 @@ A timeline helper's typed input.
 
 ### `merge`
 
+The Timeline.merge helper result
+
 ```ts
 merge(): unknown
 merge(anchor: number | null): unknown
@@ -328,6 +346,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `new`
+
+The Timeline.new helper result
 
 ```ts
 new(): unknown
@@ -367,6 +387,8 @@ A timeline helper's typed input.
 
 ### `repeat`
 
+The Timeline.repeat helper result
+
 ```ts
 repeat(): unknown
 repeat(anchor: number | null): unknown
@@ -404,6 +426,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `reverse`
+
+The Timeline.reverse helper result
 
 ```ts
 reverse(): unknown
@@ -443,6 +467,8 @@ A timeline helper's typed input.
 
 ### `scale`
 
+The Timeline.scale helper result
+
 ```ts
 scale(): unknown
 scale(anchor: number | null): unknown
@@ -480,6 +506,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `shift`
+
+The Timeline.shift helper result
 
 ```ts
 shift(): unknown
@@ -519,6 +547,8 @@ A timeline helper's typed input.
 
 ### `slice`
 
+The Timeline.slice helper result
+
 ```ts
 slice(): unknown
 slice(anchor: number | null): unknown
@@ -557,6 +587,8 @@ A timeline helper's typed input.
 
 ### `stagger`
 
+The Timeline.stagger helper result
+
 ```ts
 stagger(): unknown
 stagger(anchor: number | null): unknown
@@ -594,6 +626,8 @@ A timeline helper's typed input.
 | `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `timeRange`
+
+The Timeline.timeRange helper result
 
 ```ts
 timeRange(): unknown

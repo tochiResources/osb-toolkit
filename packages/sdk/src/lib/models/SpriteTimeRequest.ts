@@ -43,10 +43,16 @@ export function instanceOfSpriteTimeRequest(value: object): value is SpriteTimeR
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteTimeRequest`.
+ */
 export function SpriteTimeRequestFromJSON(json: any): SpriteTimeRequest {
     return SpriteTimeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteTimeRequest`, optionally ignoring discriminators.
+ */
 export function SpriteTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteTimeRequest {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function SpriteTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `SpriteTimeRequest` as JSON-compatible data.
+ */
 export function SpriteTimeRequestToJSON(json: any): SpriteTimeRequest {
     return SpriteTimeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteTimeRequestToJSONTyped(value?: SpriteTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

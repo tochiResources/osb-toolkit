@@ -13,15 +13,21 @@ public sealed class Image
 {
     private readonly ImageAPI api;
 
+    /// <summary>
+    /// Creates a new `Image` client.
+    /// </summary>
     public Image(ImageAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Image` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Image;
 
     /// <summary>
-    /// A request carrying a single file path.
+    /// The image's metadata
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The image's metadata</returns>
@@ -29,14 +35,14 @@ public sealed class Image
         this.Info(new PathOptions { Path = Path });
 
     /// <summary>
-    /// A request carrying a single file path.
+    /// The image's metadata
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The image's metadata</returns>
     public Model.ImageInfo Info(PathOptions options) => api.Info(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// An image processing request: read `path`, apply `options`, write `output`.
+    /// The processed image's metadata
     /// </summary>
     /// <param name="Options">The processing options.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
@@ -46,7 +52,7 @@ public sealed class Image
         this.Process(new ImageProcessOptions { Options = Options, Output = Output, Path = Path });
 
     /// <summary>
-    /// An image processing request: read `path`, apply `options`, write `output`.
+    /// The processed image's metadata
     /// </summary>
     /// <param name="options">An image processing request: read `path`, apply `options`, write `output`.</param>
     /// <returns>The processed image's metadata</returns>

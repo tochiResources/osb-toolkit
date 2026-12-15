@@ -41,10 +41,16 @@ export function instanceOfDiagnoseBeatmapRequest(value: object): value is Diagno
     return true;
 }
 
+/**
+ * Decodes JSON data into `DiagnoseBeatmapRequest`.
+ */
 export function DiagnoseBeatmapRequestFromJSON(json: any): DiagnoseBeatmapRequest {
     return DiagnoseBeatmapRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DiagnoseBeatmapRequest`, optionally ignoring discriminators.
+ */
 export function DiagnoseBeatmapRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnoseBeatmapRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function DiagnoseBeatmapRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `DiagnoseBeatmapRequest` as JSON-compatible data.
+ */
 export function DiagnoseBeatmapRequestToJSON(json: any): DiagnoseBeatmapRequest {
     return DiagnoseBeatmapRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `DiagnoseBeatmapRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DiagnoseBeatmapRequestToJSONTyped(value?: DiagnoseBeatmapRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

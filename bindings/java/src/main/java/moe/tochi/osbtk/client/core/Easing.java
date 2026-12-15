@@ -24,7 +24,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.amplifyBezier helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -52,7 +52,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.amplifyEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -80,7 +80,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.bezierValue helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -108,7 +108,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.blendEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -136,7 +136,7 @@ public final class Easing {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -147,7 +147,7 @@ public final class Easing {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -159,7 +159,7 @@ public final class Easing {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -172,7 +172,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.composeEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -200,7 +200,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.mirrorEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -228,7 +228,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.pingPongEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -256,7 +256,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.remapEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -284,7 +284,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.repeatEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -312,7 +312,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.reverseEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -340,7 +340,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.sampleBezier helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -368,7 +368,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.sampleEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -396,7 +396,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.staggerEasing helper result
      *
      * @param options An easing helper's typed input.
      *
@@ -424,7 +424,7 @@ public final class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.stretchEasing helper result
      *
      * @param options An easing helper's typed input.
      *

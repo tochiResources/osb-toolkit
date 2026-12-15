@@ -56,7 +56,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -122,7 +122,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -188,7 +188,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_child
+        """The updated 3D node
 
 
         :param node3d_add_child_request: (required)
@@ -326,7 +326,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create
+        """An empty 3D group node
 
 
         :param node3d_create_request: (required)
@@ -392,7 +392,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create
+        """An empty 3D group node
 
 
         :param node3d_create_request: (required)
@@ -458,7 +458,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """An empty 3D group node
 
 
         :param node3d_create_request: (required)
@@ -596,7 +596,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimeRangeResult:
-        """time_range
+        """The node's keyframed span
 
 
         :param node3d_time_range_request: (required)
@@ -662,7 +662,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimeRangeResult]:
-        """time_range
+        """The node's keyframed span
 
 
         :param node3d_time_range_request: (required)
@@ -728,7 +728,7 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """time_range
+        """The node's keyframed span
 
 
         :param node3d_time_range_request: (required)

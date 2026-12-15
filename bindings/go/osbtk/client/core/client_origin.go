@@ -22,7 +22,7 @@ func IsOrigin(value any) bool {
 	return ok
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The origin helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -40,7 +40,7 @@ func (c *Origin) Call(ctx context.Context, options clean.HelperOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// GetOriginVector: An origin helper's typed input.
+// GetOriginVector: The Origin.getOriginVector helper result
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -79,7 +79,7 @@ func (c *Origin) GetOriginVector(ctx context.Context, options clean.OriginHelper
 	return value.Value, resp, nil
 }
 
-// InScreenBounds: An origin helper's typed input.
+// InScreenBounds: The Origin.inScreenBounds helper result
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -118,7 +118,7 @@ func (c *Origin) InScreenBounds(ctx context.Context, options clean.OriginHelperO
 	return value.Value, resp, nil
 }
 
-// ResolveAnchor: An origin helper's typed input.
+// ResolveAnchor: The Origin.resolveAnchor helper result
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -157,7 +157,7 @@ func (c *Origin) ResolveAnchor(ctx context.Context, options clean.OriginHelperOp
 	return value.Value, resp, nil
 }
 
-// ResolveAnchor3d: An origin helper's typed input.
+// ResolveAnchor3d: The Origin.resolveAnchor3d helper result
 //
 // ctx: The request context.
 // options: An origin helper's typed input.

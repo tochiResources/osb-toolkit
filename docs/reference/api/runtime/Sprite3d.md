@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 3D sprite node
+
 ```ts
 create(texturePath: string): Node3dInput
 create(texturePath: string, additive: boolean | null): Node3dInput

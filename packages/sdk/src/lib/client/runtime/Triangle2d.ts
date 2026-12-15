@@ -8,14 +8,20 @@ import { isTriangle2dCreateOptions } from '../options';
  * The clean `Triangle2d` client.
  */
 export class Triangle2d {
+    /**
+     * Creates a new `Triangle2d` client.
+     */
     constructor(private readonly api: Triangle2dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Triangle2d` instance.
+     */
     static instanceOf(value: unknown): value is Triangle2d {
         return value instanceof Triangle2d;
     }
 
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -23,7 +29,7 @@ export class Triangle2d {
      */
     async create(texturePath: string): Promise<Node2dInput>;
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -32,23 +38,30 @@ export class Triangle2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
+     * @param origin The `origin` value.
      *
      * @returns A new 2D triangle node
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param options A `Triangle2d.create` request.
      *
      * @returns A new 2D triangle node
      */
     async create(options: Triangle2dCreateOptions): Promise<Node2dInput>;
+    /**
+     * A new 2D triangle node
+     *
+     * @param options A `Triangle2d.create` request.
+     *
+     * @returns A new 2D triangle node
+     */
     async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath

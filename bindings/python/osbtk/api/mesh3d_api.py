@@ -53,7 +53,7 @@ class Mesh3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -119,7 +119,7 @@ class Mesh3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -185,7 +185,7 @@ class Mesh3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)

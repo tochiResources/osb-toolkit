@@ -13,7 +13,7 @@ public final class GeneratorCameraCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The 3D projection kind (ignored for 2D cameras).
+     * The `kind` value.
      */
     public final Camera3dKind kind;
 

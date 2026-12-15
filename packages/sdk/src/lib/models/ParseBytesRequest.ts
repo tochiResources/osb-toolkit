@@ -45,10 +45,16 @@ export function instanceOfParseBytesRequest(value: object): value is ParseBytesR
     return true;
 }
 
+/**
+ * Decodes JSON data into `ParseBytesRequest`.
+ */
 export function ParseBytesRequestFromJSON(json: any): ParseBytesRequest {
     return ParseBytesRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParseBytesRequest`, optionally ignoring discriminators.
+ */
 export function ParseBytesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParseBytesRequest {
     if (json == null) {
         return json;
@@ -60,10 +66,16 @@ export function ParseBytesRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `ParseBytesRequest` as JSON-compatible data.
+ */
 export function ParseBytesRequestToJSON(json: any): ParseBytesRequest {
     return ParseBytesRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ParseBytesRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParseBytesRequestToJSONTyped(value?: ParseBytesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -22,9 +22,15 @@ export const LegacyAxisInput = {
     UnitX: 'unitX',
     UnitY: 'unitY',
 } as const;
+/**
+ * The `LegacyAxisInput` string enum alias.
+ */
 export type LegacyAxisInput = typeof LegacyAxisInput[keyof typeof LegacyAxisInput];
 
 
+/**
+ * Type guard that checks whether `value` matches `LegacyAxisInput`.
+ */
 export function instanceOfLegacyAxisInput(value: any): boolean {
     for (const key in LegacyAxisInput) {
         if (Object.prototype.hasOwnProperty.call(LegacyAxisInput, key)) {
@@ -36,18 +42,30 @@ export function instanceOfLegacyAxisInput(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `LegacyAxisInput`.
+ */
 export function LegacyAxisInputFromJSON(json: any): LegacyAxisInput {
     return LegacyAxisInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LegacyAxisInput`, optionally ignoring discriminators.
+ */
 export function LegacyAxisInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): LegacyAxisInput {
     return json as LegacyAxisInput;
 }
 
+/**
+ * Encodes `LegacyAxisInput` as JSON-compatible data.
+ */
 export function LegacyAxisInputToJSON(value?: LegacyAxisInput | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `LegacyAxisInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LegacyAxisInputToJSONTyped(value: any, ignoreDiscriminator: boolean): LegacyAxisInput {
     return value as LegacyAxisInput;
 }

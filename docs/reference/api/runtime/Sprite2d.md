@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 2D sprite node
+
 ```ts
 create(origin: OsbOrigin, texturePath: string): Node2dInput
 create(origin: OsbOrigin, texturePath: string, additive: boolean | null): Node2dInput

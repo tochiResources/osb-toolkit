@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `amplifyBezier`
 
+The Easing.amplifyBezier helper result
+
 ```ts
 amplifyBezier(): unknown
 amplifyBezier(a: Easing | null): unknown
@@ -36,15 +38,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -55,6 +57,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `amplifyEasing`
+
+The Easing.amplifyEasing helper result
 
 ```ts
 amplifyEasing(): unknown
@@ -84,15 +88,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -103,6 +107,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `bezierValue`
+
+The Easing.bezierValue helper result
 
 ```ts
 bezierValue(): unknown
@@ -132,15 +138,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -151,6 +157,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `blendEasing`
+
+The Easing.blendEasing helper result
 
 ```ts
 blendEasing(): unknown
@@ -180,15 +188,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -199,6 +207,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `call`
+
+The easing helper result
 
 ```ts
 call(name: string): unknown
@@ -216,6 +226,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `composeEasing`
+
+The Easing.composeEasing helper result
 
 ```ts
 composeEasing(): unknown
@@ -245,15 +257,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -264,6 +276,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `mirrorEasing`
+
+The Easing.mirrorEasing helper result
 
 ```ts
 mirrorEasing(): unknown
@@ -293,15 +307,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -312,6 +326,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `pingPongEasing`
+
+The Easing.pingPongEasing helper result
 
 ```ts
 pingPongEasing(): unknown
@@ -341,15 +357,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -360,6 +376,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `remapEasing`
+
+The Easing.remapEasing helper result
 
 ```ts
 remapEasing(): unknown
@@ -389,15 +407,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -408,6 +426,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `repeatEasing`
+
+The Easing.repeatEasing helper result
 
 ```ts
 repeatEasing(): unknown
@@ -437,15 +457,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -456,6 +476,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `reverseEasing`
+
+The Easing.reverseEasing helper result
 
 ```ts
 reverseEasing(): unknown
@@ -485,15 +507,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -504,6 +526,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `sampleBezier`
+
+The Easing.sampleBezier helper result
 
 ```ts
 sampleBezier(): unknown
@@ -533,15 +557,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -552,6 +576,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `sampleEasing`
+
+The Easing.sampleEasing helper result
 
 ```ts
 sampleEasing(): unknown
@@ -581,15 +607,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -600,6 +626,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `staggerEasing`
+
+The Easing.staggerEasing helper result
 
 ```ts
 staggerEasing(): unknown
@@ -629,15 +657,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |
@@ -648,6 +676,8 @@ An easing helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `stretchEasing`
+
+The Easing.stretchEasing helper result
 
 ```ts
 stretchEasing(): unknown
@@ -677,15 +707,15 @@ An easing helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The first easing for blendEasing. |
+| `a` | `Easing | null` | no | The `a` value. |
 | `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The second easing for blendEasing. |
+| `b` | `Easing | null` | no | The `b` value. |
 | `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The primary easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `from` | `number | null` | no | The remap range start. |
 | `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The inner easing for composeEasing. |
-| `outer` | `Easing | null` | no | The outer easing for composeEasing. |
+| `inner` | `Easing | null` | no | The `inner` value. |
+| `outer` | `Easing | null` | no | The `outer` value. |
 | `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
 | `step` | `number | null` | no | The stagger step. |
 | `t` | `number | null` | no | The normalized time. |

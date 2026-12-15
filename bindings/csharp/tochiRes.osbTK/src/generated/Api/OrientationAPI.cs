@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The resolved screen rotation and scale
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         ResolvedSpriteOutput Resolve(OrientationResolveRequest orientationResolveRequest);
 
         /// <summary>
-        /// 
+        /// The resolved screen rotation and scale
         /// </summary>
         /// <remarks>
         /// 
@@ -56,7 +56,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The resolved screen rotation and scale
         /// </summary>
         /// <remarks>
         /// 
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ResolvedSpriteOutput> ResolveAsync(OrientationResolveRequest orientationResolveRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The resolved screen rotation and scale
         /// </summary>
         /// <remarks>
         /// 
@@ -291,7 +291,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resolved screen rotation and scale 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resolved screen rotation and scale 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -347,7 +347,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resolved screen rotation and scale 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The resolved screen rotation and scale 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>

@@ -41,10 +41,16 @@ export function instanceOfChannel2d(value: object): value is Channel2d {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Channel2d`.
+ */
 export function Channel2dFromJSON(json: any): Channel2d {
     return Channel2dFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Channel2d`, optionally ignoring discriminators.
+ */
 export function Channel2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): Channel2d {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Channel2dFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `Channel2d` as JSON-compatible data.
+ */
 export function Channel2dToJSON(json: any): Channel2d {
     return Channel2dToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Channel2d` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Channel2dToJSONTyped(value?: Channel2d | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

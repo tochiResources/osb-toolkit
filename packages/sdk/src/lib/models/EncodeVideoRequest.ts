@@ -55,10 +55,16 @@ export function instanceOfEncodeVideoRequest(value: object): value is EncodeVide
     return true;
 }
 
+/**
+ * Decodes JSON data into `EncodeVideoRequest`.
+ */
 export function EncodeVideoRequestFromJSON(json: any): EncodeVideoRequest {
     return EncodeVideoRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `EncodeVideoRequest`, optionally ignoring discriminators.
+ */
 export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EncodeVideoRequest {
     if (json == null) {
         return json;
@@ -74,10 +80,16 @@ export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `EncodeVideoRequest` as JSON-compatible data.
+ */
 export function EncodeVideoRequestToJSON(json: any): EncodeVideoRequest {
     return EncodeVideoRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `EncodeVideoRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EncodeVideoRequestToJSONTyped(value?: EncodeVideoRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

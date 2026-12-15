@@ -48,10 +48,16 @@ export function instanceOfSegmentChangePositionRequest(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentChangePositionRequest`.
+ */
 export function SegmentChangePositionRequestFromJSON(json: any): SegmentChangePositionRequest {
     return SegmentChangePositionRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentChangePositionRequest`, optionally ignoring discriminators.
+ */
 export function SegmentChangePositionRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentChangePositionRequest {
     if (json == null) {
         return json;
@@ -63,10 +69,16 @@ export function SegmentChangePositionRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `SegmentChangePositionRequest` as JSON-compatible data.
+ */
 export function SegmentChangePositionRequestToJSON(json: any): SegmentChangePositionRequest {
     return SegmentChangePositionRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentChangePositionRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentChangePositionRequestToJSONTyped(value?: SegmentChangePositionRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

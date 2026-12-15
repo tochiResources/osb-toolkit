@@ -143,7 +143,7 @@ public class OrientationAPI {
     }
 
     /**
-     * 
+     * The resolved screen rotation and scale
      * 
      * @param orientationResolveRequest  (required)
      * @return ResolvedSpriteOutput
@@ -161,7 +161,7 @@ public class OrientationAPI {
     }
 
     /**
-     * 
+     * The resolved screen rotation and scale
      * 
      * @param orientationResolveRequest  (required)
      * @return ApiResponse&lt;ResolvedSpriteOutput&gt;
@@ -180,7 +180,7 @@ public class OrientationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The resolved screen rotation and scale (asynchronously)
      * 
      * @param orientationResolveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

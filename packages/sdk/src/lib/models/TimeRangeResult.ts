@@ -36,10 +36,16 @@ export function instanceOfTimeRangeResult(value: object): value is TimeRangeResu
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimeRangeResult`.
+ */
 export function TimeRangeResultFromJSON(json: any): TimeRangeResult {
     return TimeRangeResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimeRangeResult`, optionally ignoring discriminators.
+ */
 export function TimeRangeResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimeRangeResult {
     if (json == null) {
         return json;
@@ -51,10 +57,16 @@ export function TimeRangeResultFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `TimeRangeResult` as JSON-compatible data.
+ */
 export function TimeRangeResultToJSON(json: any): TimeRangeResult {
     return TimeRangeResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimeRangeResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimeRangeResultToJSONTyped(value?: TimeRangeResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

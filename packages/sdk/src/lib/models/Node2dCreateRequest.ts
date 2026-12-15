@@ -46,10 +46,16 @@ export function instanceOfNode2dCreateRequest(value: object): value is Node2dCre
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node2dCreateRequest`.
+ */
 export function Node2dCreateRequestFromJSON(json: any): Node2dCreateRequest {
     return Node2dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node2dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Node2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dCreateRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Node2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `Node2dCreateRequest` as JSON-compatible data.
+ */
 export function Node2dCreateRequestToJSON(json: any): Node2dCreateRequest {
     return Node2dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node2dCreateRequestToJSONTyped(value?: Node2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

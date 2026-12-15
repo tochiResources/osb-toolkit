@@ -24,7 +24,7 @@ class Diagnostics:
 
     @overload
     def diagnose_beatmap(self, beatmap: Beatmap) -> DiagnosticReport:
-        """A diagnostics request for the beatmap model.
+        """Diagnostics for the beatmap model
 
         Args:
             beatmap: The beatmap model.
@@ -36,7 +36,7 @@ class Diagnostics:
 
     @overload
     def diagnose_beatmap(self, options: DiagnoseBeatmapOptions) -> DiagnosticReport:
-        """A diagnostics request for the beatmap model.
+        """Diagnostics for the beatmap model
 
         Args:
             options: A diagnostics request for the beatmap model.
@@ -47,7 +47,7 @@ class Diagnostics:
         ...
 
     def diagnose_beatmap(self, *args: object, **kwargs: object) -> DiagnosticReport:
-        """A diagnostics request for the beatmap model.
+        """Diagnostics for the beatmap model
 
         Returns:
             Diagnostics for the beatmap model
@@ -57,7 +57,7 @@ class Diagnostics:
 
     @overload
     def diagnose_osb(self, text: str) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osb` storyboard
 
         Args:
             text: The text payload.
@@ -69,7 +69,7 @@ class Diagnostics:
 
     @overload
     def diagnose_osb(self, options: TextOptions) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osb` storyboard
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -80,7 +80,7 @@ class Diagnostics:
         ...
 
     def diagnose_osb(self, *args: object, **kwargs: object) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osb` storyboard
 
         Returns:
             Diagnostics for an `.osb` storyboard
@@ -90,7 +90,7 @@ class Diagnostics:
 
     @overload
     def diagnose_osu(self, text: str) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osu` beatmap
 
         Args:
             text: The text payload.
@@ -102,7 +102,7 @@ class Diagnostics:
 
     @overload
     def diagnose_osu(self, options: TextOptions) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osu` beatmap
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -113,7 +113,7 @@ class Diagnostics:
         ...
 
     def diagnose_osu(self, *args: object, **kwargs: object) -> DiagnosticReport:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """Diagnostics for an `.osu` beatmap
 
         Returns:
             Diagnostics for an `.osu` beatmap
@@ -123,7 +123,7 @@ class Diagnostics:
 
     @overload
     def diagnose_storyboard(self, storyboard: Storyboard) -> DiagnosticReport:
-        """A diagnostics request for the storyboard model.
+        """Diagnostics for the storyboard model
 
         Args:
             storyboard: The storyboard model.
@@ -135,7 +135,7 @@ class Diagnostics:
 
     @overload
     def diagnose_storyboard(self, options: DiagnoseStoryboardOptions) -> DiagnosticReport:
-        """A diagnostics request for the storyboard model.
+        """Diagnostics for the storyboard model
 
         Args:
             options: A diagnostics request for the storyboard model.
@@ -146,7 +146,7 @@ class Diagnostics:
         ...
 
     def diagnose_storyboard(self, *args: object, **kwargs: object) -> DiagnosticReport:
-        """A diagnostics request for the storyboard model.
+        """Diagnostics for the storyboard model
 
         Returns:
             Diagnostics for the storyboard model

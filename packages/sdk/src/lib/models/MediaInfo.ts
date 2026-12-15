@@ -56,10 +56,16 @@ export function instanceOfMediaInfo(value: object): value is MediaInfo {
     return true;
 }
 
+/**
+ * Decodes JSON data into `MediaInfo`.
+ */
 export function MediaInfoFromJSON(json: any): MediaInfo {
     return MediaInfoFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `MediaInfo`, optionally ignoring discriminators.
+ */
 export function MediaInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): MediaInfo {
     if (json == null) {
         return json;
@@ -75,10 +81,16 @@ export function MediaInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `MediaInfo` as JSON-compatible data.
+ */
 export function MediaInfoToJSON(json: any): MediaInfo {
     return MediaInfoToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `MediaInfo` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function MediaInfoToJSONTyped(value?: MediaInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

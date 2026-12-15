@@ -244,6 +244,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _addIndexRaw(requestParameters: ApiLayerAPIAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._addIndexRequestOpts(requestParameters);
@@ -253,6 +254,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async addIndex(segmentAddIndexRequest: SegmentAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._addIndexRaw({ segmentAddIndexRequest: segmentAddIndexRequest }, initOverrides);
@@ -289,6 +291,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _changePositionRaw(requestParameters: ApiLayerAPIChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._changePositionRequestOpts(requestParameters);
@@ -298,6 +301,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async changePosition(segmentChangePositionRequest: SegmentChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._changePositionRaw({ segmentChangePositionRequest: segmentChangePositionRequest }, initOverrides);
@@ -334,6 +338,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The number of sprites removed
      */
     protected async _cleanRaw(requestParameters: ApiLayerAPICleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentCleanResult>> {
         const requestOptions = await this._cleanRequestOpts(requestParameters);
@@ -343,6 +348,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The number of sprites removed
      */
     async clean(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentCleanResult> {
         const response = await this._cleanRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -379,6 +385,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new animation handle
      */
     protected async _createAnimationRaw(requestParameters: ApiLayerAPICreateAnimationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
         const requestOptions = await this._createAnimationRequestOpts(requestParameters);
@@ -388,6 +395,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new animation handle
      */
     async createAnimation(createAnimationRequest: CreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
         const response = await this._createAnimationRaw({ createAnimationRequest: createAnimationRequest }, initOverrides);
@@ -424,6 +432,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sample handle
      */
     protected async _createSampleRaw(requestParameters: ApiLayerAPICreateSampleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createSampleRequestOpts(requestParameters);
@@ -433,6 +442,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sample handle
      */
     async createSample(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
         const response = await this._createSampleRaw({ createSampleRequest: createSampleRequest }, initOverrides);
@@ -469,6 +479,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new segment handle
      */
     protected async _createSegmentRaw(requestParameters: ApiLayerAPICreateSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._createSegmentRequestOpts(requestParameters);
@@ -478,6 +489,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new segment handle
      */
     async createSegment(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._createSegmentRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -514,6 +526,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sprite handle
      */
     protected async _createSpriteRaw(requestParameters: ApiLayerAPICreateSpriteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
@@ -523,6 +536,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The new sprite handle
      */
     async createSprite(createSpriteRequest: CreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
         const response = await this._createSpriteRaw({ createSpriteRequest: createSpriteRequest }, initOverrides);
@@ -559,6 +573,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The remaining top-level layer count
      */
     protected async _discardRaw(requestParameters: ApiLayerAPIDiscardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentDiscardResult>> {
         const requestOptions = await this._discardRequestOpts(requestParameters);
@@ -568,6 +583,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The remaining top-level layer count
      */
     async discard(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentDiscardResult> {
         const response = await this._discardRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -604,6 +620,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite was discarded
      */
     protected async _discardSpriteRaw(requestParameters: ApiLayerAPIDiscardSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._discardSpriteRequestOpts(requestParameters);
@@ -613,6 +630,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite was discarded
      */
     async discardSprite(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._discardSpriteRaw({ handleRequest: handleRequest }, initOverrides);
@@ -649,6 +667,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The segment\'s indexes and bounds
      */
     protected async _indexesRaw(requestParameters: ApiLayerAPIIndexesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentIndexesResult>> {
         const requestOptions = await this._indexesRequestOpts(requestParameters);
@@ -658,6 +677,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The segment\'s indexes and bounds
      */
     async indexes(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentIndexesResult> {
         const response = await this._indexesRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -694,6 +714,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _moveToBottomRaw(requestParameters: ApiLayerAPIMoveToBottomRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._moveToBottomRequestOpts(requestParameters);
@@ -703,6 +724,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async moveToBottom(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._moveToBottomRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -739,6 +761,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _moveToTopRaw(requestParameters: ApiLayerAPIMoveToTopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._moveToTopRequestOpts(requestParameters);
@@ -748,6 +771,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async moveToTop(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._moveToTopRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -784,6 +808,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     protected async _reverseDepthRaw(requestParameters: ApiLayerAPIReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._reverseDepthRequestOpts(requestParameters);
@@ -793,6 +818,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Acknowledged
      */
     async reverseDepth(segmentReverseDepthRequest: SegmentReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._reverseDepthRaw({ segmentReverseDepthRequest: segmentReverseDepthRequest }, initOverrides);
@@ -829,6 +855,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The layer\'s sound samples
      */
     protected async _samplesRaw(requestParameters: ApiLayerAPISamplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SamplesResult>> {
         const requestOptions = await this._samplesRequestOpts(requestParameters);
@@ -838,6 +865,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The layer\'s sound samples
      */
     async samples(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SamplesResult> {
         const response = await this._samplesRaw({ segmentRequest: segmentRequest }, initOverrides);
@@ -874,6 +902,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The layer\'s sprites
      */
     protected async _spritesRaw(requestParameters: ApiLayerAPISpritesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpritesResult>> {
         const requestOptions = await this._spritesRequestOpts(requestParameters);
@@ -883,6 +912,7 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The layer\'s sprites
      */
     async sprites(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpritesResult> {
         const response = await this._spritesRaw({ segmentRequest: segmentRequest }, initOverrides);

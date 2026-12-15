@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The beat duration at the time
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult BeatDurationAt(BeatmapTimeRequest beatmapTimeRequest);
 
         /// <summary>
-        /// 
+        /// The beat duration at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The BPM at the time
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult BpmAt(BeatmapTimeRequest beatmapTimeRequest);
 
         /// <summary>
-        /// 
+        /// The BPM at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The active control point, if any
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         OptionalControlPointResult ControlPointAt(BeatmapTimeRequest beatmapTimeRequest);
 
         /// <summary>
-        /// 
+        /// The active control point, if any
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <returns>ApiResponse of OptionalControlPointResult</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s control points
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         ControlPointsResult ControlPoints(BeatmapValueRequest beatmapValueRequest);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of ControlPointsResult</returns>
         /// <summary>
-        /// 
+        /// The scaled difficulty value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="difficultyRangeRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult DifficultyRange(DifficultyRangeRequest difficultyRangeRequest);
 
         /// <summary>
-        /// 
+        /// The scaled difficulty value
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="difficultyRangeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The number of hit objects
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult HitObjectCount(BeatmapValueRequest beatmapValueRequest);
 
         /// <summary>
-        /// 
+        /// The number of hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s hit objects
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         HitObjectsResult HitObjects(BeatmapValueRequest beatmapValueRequest);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of HitObjectsResult</returns>
         /// <summary>
-        /// 
+        /// The beatmap model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         Beatmap Info(BeatmapValueRequest beatmapValueRequest);
 
         /// <summary>
-        /// 
+        /// The beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         ControlPoint TimingPointAt(BeatmapTimeRequest beatmapTimeRequest);
 
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <returns>ApiResponse of ControlPoint</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s red timing points
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         TimingPointsResult TimingPoints(BeatmapValueRequest beatmapValueRequest);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapValueRequest"></param>
         /// <returns>ApiResponse of TimingPointsResult</returns>
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         TimingTicksResult TimingTicks(TimingTickRequest timingTickRequest);
 
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -226,7 +226,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The beat duration at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -238,7 +238,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> BeatDurationAtAsync(BeatmapTimeRequest beatmapTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beat duration at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -248,7 +248,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The BPM at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -260,7 +260,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> BpmAtAsync(BeatmapTimeRequest beatmapTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The BPM at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -270,7 +270,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The active control point, if any
         /// </summary>
         /// <remarks>
         /// 
@@ -282,7 +282,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OptionalControlPointResult> ControlPointAtAsync(BeatmapTimeRequest beatmapTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active control point, if any
         /// </summary>
         /// <remarks>
         /// 
@@ -292,7 +292,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptionalControlPointResult)</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -304,7 +304,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ControlPointsResult> ControlPointsAsync(BeatmapValueRequest beatmapValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -314,7 +314,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPointsResult)</returns>
         /// <summary>
-        /// 
+        /// The scaled difficulty value
         /// </summary>
         /// <remarks>
         /// 
@@ -326,7 +326,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> DifficultyRangeAsync(DifficultyRangeRequest difficultyRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The scaled difficulty value
         /// </summary>
         /// <remarks>
         /// 
@@ -336,7 +336,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The number of hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -348,7 +348,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> HitObjectCountAsync(BeatmapValueRequest beatmapValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The number of hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -358,7 +358,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -370,7 +370,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HitObjectsResult> HitObjectsAsync(BeatmapValueRequest beatmapValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -380,7 +380,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HitObjectsResult)</returns>
         /// <summary>
-        /// 
+        /// The beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -392,7 +392,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> InfoAsync(BeatmapValueRequest beatmapValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beatmap model
         /// </summary>
         /// <remarks>
         /// 
@@ -402,7 +402,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -414,7 +414,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ControlPoint> TimingPointAtAsync(BeatmapTimeRequest beatmapTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -424,7 +424,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPoint)</returns>
         /// <summary>
-        /// 
+        /// The beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -436,7 +436,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimingPointsResult> TimingPointsAsync(BeatmapValueRequest beatmapValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -446,7 +446,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimingPointsResult)</returns>
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -458,7 +458,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimingTicksResult> TimingTicksAsync(TimingTickRequest timingTickRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -681,7 +681,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beat duration at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -693,7 +693,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beat duration at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -737,7 +737,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beat duration at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -750,7 +750,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beat duration at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -798,7 +798,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The BPM at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -810,7 +810,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The BPM at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -854,7 +854,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The BPM at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -867,7 +867,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The BPM at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -915,7 +915,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, if any 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -927,7 +927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, if any 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -971,7 +971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, if any 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -984,7 +984,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, if any 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -1032,7 +1032,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1044,7 +1044,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1088,7 +1088,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1101,7 +1101,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1149,7 +1149,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scaled difficulty value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="difficultyRangeRequest"></param>
@@ -1161,7 +1161,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scaled difficulty value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="difficultyRangeRequest"></param>
@@ -1205,7 +1205,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scaled difficulty value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="difficultyRangeRequest"></param>
@@ -1218,7 +1218,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The scaled difficulty value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="difficultyRangeRequest"></param>
@@ -1266,7 +1266,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1278,7 +1278,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1322,7 +1322,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1335,7 +1335,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1383,7 +1383,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1395,7 +1395,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1439,7 +1439,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1452,7 +1452,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1500,7 +1500,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1512,7 +1512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1556,7 +1556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1569,7 +1569,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1617,7 +1617,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -1629,7 +1629,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -1673,7 +1673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -1686,7 +1686,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapTimeRequest"></param>
@@ -1734,7 +1734,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1746,7 +1746,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1790,7 +1790,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1803,7 +1803,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapValueRequest"></param>
@@ -1851,7 +1851,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickRequest"></param>
@@ -1863,7 +1863,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickRequest"></param>
@@ -1907,7 +1907,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickRequest"></param>
@@ -1920,7 +1920,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickRequest"></param>

@@ -336,10 +336,16 @@ export function instanceOfNode3dInput(value: object): value is Node3dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node3dInput`.
+ */
 export function Node3dInputFromJSON(json: any): Node3dInput {
     return Node3dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node3dInput`, optionally ignoring discriminators.
+ */
 export function Node3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node3dInput {
     if (json == null) {
         return json;
@@ -405,10 +411,16 @@ export function Node3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `Node3dInput` as JSON-compatible data.
+ */
 export function Node3dInputToJSON(json: any): Node3dInput {
     return Node3dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node3dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node3dInputToJSONTyped(value?: Node3dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

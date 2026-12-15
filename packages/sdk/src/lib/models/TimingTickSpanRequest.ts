@@ -43,10 +43,16 @@ export function instanceOfTimingTickSpanRequest(value: object): value is TimingT
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimingTickSpanRequest`.
+ */
 export function TimingTickSpanRequestFromJSON(json: any): TimingTickSpanRequest {
     return TimingTickSpanRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimingTickSpanRequest`, optionally ignoring discriminators.
+ */
 export function TimingTickSpanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTickSpanRequest {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function TimingTickSpanRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `TimingTickSpanRequest` as JSON-compatible data.
+ */
 export function TimingTickSpanRequestToJSON(json: any): TimingTickSpanRequest {
     return TimingTickSpanRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimingTickSpanRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimingTickSpanRequestToJSONTyped(value?: TimingTickSpanRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

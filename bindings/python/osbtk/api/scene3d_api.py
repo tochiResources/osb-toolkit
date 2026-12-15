@@ -65,7 +65,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Scene3dInput:
-        """add_child
+        """The updated scene
 
 
         :param scene3d_add_child_request: (required)
@@ -131,7 +131,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Scene3dInput]:
-        """add_child
+        """The updated scene
 
 
         :param scene3d_add_child_request: (required)
@@ -197,7 +197,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_child
+        """The updated scene
 
 
         :param scene3d_add_child_request: (required)
@@ -335,7 +335,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera3dInput:
-        """create_camera
+        """A new 3D camera value
 
 
         :param camera3d_create_request: (required)
@@ -401,7 +401,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera3dInput]:
-        """create_camera
+        """A new 3D camera value
 
 
         :param camera3d_create_request: (required)
@@ -467,7 +467,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_camera
+        """A new 3D camera value
 
 
         :param camera3d_create_request: (required)
@@ -605,7 +605,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -671,7 +671,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -737,7 +737,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -875,7 +875,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -941,7 +941,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -1007,7 +1007,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -1145,7 +1145,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_node
+        """A new 3D node
 
 
         :param node3d_create_request: (required)
@@ -1211,7 +1211,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_node
+        """A new 3D node
 
 
         :param node3d_create_request: (required)
@@ -1277,7 +1277,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_node
+        """A new 3D node
 
 
         :param node3d_create_request: (required)
@@ -1415,7 +1415,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_sprite
+        """A new 3D sprite node
 
 
         :param scene3d_create_sprite_request: (required)
@@ -1481,7 +1481,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_sprite
+        """A new 3D sprite node
 
 
         :param scene3d_create_sprite_request: (required)
@@ -1547,7 +1547,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_sprite
+        """A new 3D sprite node
 
 
         :param scene3d_create_sprite_request: (required)
@@ -1685,7 +1685,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -1751,7 +1751,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -1817,7 +1817,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -1955,7 +1955,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BakedStoryboard:
-        """generate
+        """Baked command spans
 
 
         :param scene3d_generate_request: (required)
@@ -2021,7 +2021,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BakedStoryboard]:
-        """generate
+        """Baked command spans
 
 
         :param scene3d_generate_request: (required)
@@ -2087,7 +2087,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """generate
+        """Baked command spans
 
 
         :param scene3d_generate_request: (required)
@@ -2225,7 +2225,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Scene3dTimeRangeResult:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene3d_time_range_request: (required)
@@ -2291,7 +2291,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Scene3dTimeRangeResult]:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene3d_time_range_request: (required)
@@ -2357,7 +2357,7 @@ class Scene3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene3d_time_range_request: (required)

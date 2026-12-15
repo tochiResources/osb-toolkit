@@ -50,10 +50,16 @@ export function instanceOfSpriteWriteOsbRequest(value: object): value is SpriteW
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteWriteOsbRequest`.
+ */
 export function SpriteWriteOsbRequestFromJSON(json: any): SpriteWriteOsbRequest {
     return SpriteWriteOsbRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteWriteOsbRequest`, optionally ignoring discriminators.
+ */
 export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteWriteOsbRequest {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `SpriteWriteOsbRequest` as JSON-compatible data.
+ */
 export function SpriteWriteOsbRequestToJSON(json: any): SpriteWriteOsbRequest {
     return SpriteWriteOsbRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteWriteOsbRequestToJSONTyped(value?: SpriteWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

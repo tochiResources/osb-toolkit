@@ -52,10 +52,16 @@ export function instanceOfCamera2dInput(value: object): value is Camera2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera2dInput`.
+ */
 export function Camera2dInputFromJSON(json: any): Camera2dInput {
     return Camera2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera2dInput`, optionally ignoring discriminators.
+ */
 export function Camera2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera2dInput {
     if (json == null) {
         return json;
@@ -69,10 +75,16 @@ export function Camera2dInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `Camera2dInput` as JSON-compatible data.
+ */
 export function Camera2dInputToJSON(json: any): Camera2dInput {
     return Camera2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera2dInputToJSONTyped(value?: Camera2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

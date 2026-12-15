@@ -44,10 +44,16 @@ export function instanceOfTimelineClipInput(value: object): value is TimelineCli
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimelineClipInput`.
+ */
 export function TimelineClipInputFromJSON(json: any): TimelineClipInput {
     return TimelineClipInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimelineClipInput`, optionally ignoring discriminators.
+ */
 export function TimelineClipInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineClipInput {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function TimelineClipInputFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `TimelineClipInput` as JSON-compatible data.
+ */
 export function TimelineClipInputToJSON(json: any): TimelineClipInput {
     return TimelineClipInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimelineClipInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimelineClipInputToJSONTyped(value?: TimelineClipInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

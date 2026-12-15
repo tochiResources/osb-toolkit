@@ -54,7 +54,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TextLayoutResult:
-        """layout
+        """The laid-out glyphs
 
 
         :param text_layout_request: (required)
@@ -120,7 +120,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TextLayoutResult]:
-        """layout
+        """The laid-out glyphs
 
 
         :param text_layout_request: (required)
@@ -186,7 +186,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """layout
+        """The laid-out glyphs
 
 
         :param text_layout_request: (required)
@@ -324,7 +324,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """plane
+        """A text node ready for a scene
 
 
         :param text_layout_request: (required)
@@ -390,7 +390,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """plane
+        """A text node ready for a scene
 
 
         :param text_layout_request: (required)
@@ -456,7 +456,7 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """plane
+        """A text node ready for a scene
 
 
         :param text_layout_request: (required)

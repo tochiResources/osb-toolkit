@@ -51,10 +51,16 @@ export function instanceOfSceneCameraValue(value: object): value is SceneCameraV
     return true;
 }
 
+/**
+ * Decodes JSON data into `SceneCameraValue`.
+ */
 export function SceneCameraValueFromJSON(json: any): SceneCameraValue {
     return SceneCameraValueFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SceneCameraValue`, optionally ignoring discriminators.
+ */
 export function SceneCameraValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCameraValue {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function SceneCameraValueFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `SceneCameraValue` as JSON-compatible data.
+ */
 export function SceneCameraValueToJSON(json: any): SceneCameraValue {
     return SceneCameraValueToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SceneCameraValue` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SceneCameraValueToJSONTyped(value?: SceneCameraValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

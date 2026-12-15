@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 2D mesh node
+
 ```ts
 create(): Node2dInput
 create(bitmapSize: number[] | null): Node2dInput
@@ -25,5 +27,5 @@ A `Mesh2d.create` request.
 | --- | --- | --- | --- |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
 | `name` | `string | null` | no | A label for debugging. |
-| `origin` | `OsbOrigin | null` | no | The texture anchor origin. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |
 | `texturePath` | `string | null` | no | The default texture path. |

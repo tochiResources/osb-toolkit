@@ -8,14 +8,20 @@ import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, is
  * The clean `Media` client.
  */
 export class Media {
+    /**
+     * Creates a new `Media` client.
+     */
     constructor(private readonly api: MediaAPI) {}
 
+    /**
+     * Returns whether `value` is a `Media` instance.
+     */
     static instanceOf(value: unknown): value is Media {
         return value instanceof Media;
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -25,7 +31,7 @@ export class Media {
      */
     async encodeVideo(inputPattern: string, output: string, fps: number): Promise<MediaInfo>;
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -36,7 +42,7 @@ export class Media {
      */
     async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): Promise<MediaInfo>;
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -48,7 +54,7 @@ export class Media {
      */
     async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null): Promise<MediaInfo>;
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -61,13 +67,20 @@ export class Media {
      */
     async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): Promise<MediaInfo>;
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param options An image-sequence encoding request (frames -> video).
      *
      * @returns The encoded video's metadata
      */
     async encodeVideo(options: EncodeVideoOptions): Promise<MediaInfo>;
+    /**
+     * The encoded video's metadata
+     *
+     * @param options An image-sequence encoding request (frames -> video).
+     *
+     * @returns The encoded video's metadata
+     */
     async encodeVideo(optionsOrInputPattern?: EncodeVideoOptions | string, output?: string, fps?: number, codec?: string | null, crf?: number | null, pixelFormat?: string | null): Promise<MediaInfo> {
         const options: EncodeVideoOptions = isEncodeVideoOptions(optionsOrInputPattern)
             ? optionsOrInputPattern
@@ -76,7 +89,7 @@ export class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -88,7 +101,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -101,7 +114,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -115,7 +128,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -130,7 +143,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -146,7 +159,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -163,7 +176,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -181,7 +194,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -200,7 +213,7 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -220,13 +233,20 @@ export class Media {
      */
     async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): Promise<MediaInfo>;
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param options A storyboard-to-video export request.
      *
      * @returns The exported video's metadata
      */
     async exportStoryboard(options: StoryboardVideoOptions): Promise<MediaInfo>;
+    /**
+     * The exported video's metadata
+     *
+     * @param options A storyboard-to-video export request.
+     *
+     * @returns The exported video's metadata
+     */
     async exportStoryboard(optionsOrHeight?: StoryboardVideoOptions | number, output?: string, resourceDir?: string, text?: string, width?: number, audioPath?: string | null, crf?: number | null, end?: number | null, fps?: number | null, pixelFormat?: string | null, resolutionX?: number | null, resolutionY?: number | null, start?: number | null): Promise<MediaInfo> {
         const options: StoryboardVideoOptions = isStoryboardVideoOptions(optionsOrHeight)
             ? optionsOrHeight
@@ -235,7 +255,7 @@ export class Media {
     }
 
     /**
-     * An audio-extraction request (media -> audio file).
+     * Acknowledged
      *
      * @param input The input media path.
      * @param output The output audio path (its extension selects the format).
@@ -244,13 +264,20 @@ export class Media {
      */
     async extractAudio(input: string, output: string): Promise<void>;
     /**
-     * An audio-extraction request (media -> audio file).
+     * Acknowledged
      *
      * @param options An audio-extraction request (media -> audio file).
      *
      * @returns Acknowledged
      */
     async extractAudio(options: ExtractAudioOptions): Promise<void>;
+    /**
+     * Acknowledged
+     *
+     * @param options An audio-extraction request (media -> audio file).
+     *
+     * @returns Acknowledged
+     */
     async extractAudio(optionsOrInput?: ExtractAudioOptions | string, output?: string): Promise<void> {
         const options: ExtractAudioOptions = isExtractAudioOptions(optionsOrInput)
             ? optionsOrInput
@@ -259,7 +286,7 @@ export class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -268,7 +295,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -278,7 +305,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -289,7 +316,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -301,7 +328,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -314,7 +341,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -328,7 +355,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -343,7 +370,7 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -359,13 +386,20 @@ export class Media {
      */
     async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): Promise<FrameResult>;
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param options A frame-extraction request (video -> image sequence).
      *
      * @returns The extracted frame count
      */
     async extractFrames(options: ExtractFramesOptions): Promise<FrameResult>;
+    /**
+     * The extracted frame count
+     *
+     * @param options A frame-extraction request (video -> image sequence).
+     *
+     * @returns The extracted frame count
+     */
     async extractFrames(optionsOrInput?: ExtractFramesOptions | string, outputDir?: string, count?: number | null, end?: number | null, fps?: number | null, height?: number | null, pixelFormat?: string | null, start?: number | null, width?: number | null): Promise<FrameResult> {
         const options: ExtractFramesOptions = isExtractFramesOptions(optionsOrInput)
             ? optionsOrInput
@@ -374,7 +408,7 @@ export class Media {
     }
 
     /**
-     * A request carrying a single file path.
+     * The media metadata
      *
      * @param path The input file path.
      *
@@ -382,13 +416,20 @@ export class Media {
      */
     async info(path: string): Promise<MediaInfo>;
     /**
-     * A request carrying a single file path.
+     * The media metadata
      *
      * @param options A request carrying a single file path.
      *
      * @returns The media metadata
      */
     async info(options: PathOptions): Promise<MediaInfo>;
+    /**
+     * The media metadata
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The media metadata
+     */
     async info(optionsOrPath?: PathOptions | string): Promise<MediaInfo> {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath

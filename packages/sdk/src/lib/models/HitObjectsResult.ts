@@ -41,10 +41,16 @@ export function instanceOfHitObjectsResult(value: object): value is HitObjectsRe
     return true;
 }
 
+/**
+ * Decodes JSON data into `HitObjectsResult`.
+ */
 export function HitObjectsResultFromJSON(json: any): HitObjectsResult {
     return HitObjectsResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `HitObjectsResult`, optionally ignoring discriminators.
+ */
 export function HitObjectsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObjectsResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function HitObjectsResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `HitObjectsResult` as JSON-compatible data.
+ */
 export function HitObjectsResultToJSON(json: any): HitObjectsResult {
     return HitObjectsResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `HitObjectsResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HitObjectsResultToJSONTyped(value?: HitObjectsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

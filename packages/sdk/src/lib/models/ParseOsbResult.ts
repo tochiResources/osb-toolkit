@@ -38,10 +38,16 @@ export function instanceOfParseOsbResult(value: object): value is ParseOsbResult
     return true;
 }
 
+/**
+ * Decodes JSON data into `ParseOsbResult`.
+ */
 export function ParseOsbResultFromJSON(json: any): ParseOsbResult {
     return ParseOsbResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParseOsbResult`, optionally ignoring discriminators.
+ */
 export function ParseOsbResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParseOsbResult {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function ParseOsbResultFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `ParseOsbResult` as JSON-compatible data.
+ */
 export function ParseOsbResultToJSON(json: any): ParseOsbResult {
     return ParseOsbResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ParseOsbResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParseOsbResultToJSONTyped(value?: ParseOsbResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

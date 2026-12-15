@@ -10,14 +10,20 @@ import { isTextLayoutOptions } from '../options';
  * The clean `Text` client.
  */
 export class Text {
+    /**
+     * Creates a new `Text` client.
+     */
     constructor(private readonly api: TextAPI) {}
 
+    /**
+     * Returns whether `value` is a `Text` instance.
+     */
     static instanceOf(value: unknown): value is Text {
         return value instanceof Text;
     }
 
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -26,7 +32,7 @@ export class Text {
      */
     async layout(atlas: GlyphAtlasInput, text: string): Promise<TextLayoutResult>;
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -36,13 +42,20 @@ export class Text {
      */
     async layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<TextLayoutResult>;
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param options A text layout/plane request.
      *
      * @returns The laid-out glyphs
      */
     async layout(options: TextLayoutOptions): Promise<TextLayoutResult>;
+    /**
+     * The laid-out glyphs
+     *
+     * @param options A text layout/plane request.
+     *
+     * @returns The laid-out glyphs
+     */
     async layout(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<TextLayoutResult> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
@@ -51,7 +64,7 @@ export class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -60,7 +73,7 @@ export class Text {
      */
     async plane(atlas: GlyphAtlasInput, text: string): Promise<Node3dInput>;
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -70,13 +83,20 @@ export class Text {
      */
     async plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<Node3dInput>;
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param options A text layout/plane request.
      *
      * @returns A text node ready for a scene
      */
     async plane(options: TextLayoutOptions): Promise<Node3dInput>;
+    /**
+     * A text node ready for a scene
+     *
+     * @param options A text layout/plane request.
+     *
+     * @returns A text node ready for a scene
+     */
     async plane(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<Node3dInput> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas

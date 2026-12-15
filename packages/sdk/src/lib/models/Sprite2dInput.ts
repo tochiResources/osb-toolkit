@@ -63,10 +63,16 @@ export function instanceOfSprite2dInput(value: object): value is Sprite2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Sprite2dInput`.
+ */
 export function Sprite2dInputFromJSON(json: any): Sprite2dInput {
     return Sprite2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Sprite2dInput`, optionally ignoring discriminators.
+ */
 export function Sprite2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sprite2dInput {
     if (json == null) {
         return json;
@@ -80,10 +86,16 @@ export function Sprite2dInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `Sprite2dInput` as JSON-compatible data.
+ */
 export function Sprite2dInputToJSON(json: any): Sprite2dInput {
     return Sprite2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Sprite2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Sprite2dInputToJSONTyped(value?: Sprite2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

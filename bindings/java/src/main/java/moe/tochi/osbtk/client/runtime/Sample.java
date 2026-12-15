@@ -28,7 +28,7 @@ public final class Sample {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -38,7 +38,7 @@ public final class Sample {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -49,7 +49,7 @@ public final class Sample {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -61,7 +61,7 @@ public final class Sample {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param options Create a sound sample on a layer.
      */
@@ -75,7 +75,7 @@ public final class Sample {
     }
 
     /**
-     * A sound-sample handle pair.
+     * The sample's state and identity
      *
      * @return The sample's state and identity
      */
@@ -86,7 +86,7 @@ public final class Sample {
     }
 
     /**
-     * Set a sample's excluded flag.
+     * Acknowledged
      *
      * @param exclude Whether the sample is excluded from output.
      */
@@ -95,7 +95,7 @@ public final class Sample {
     }
 
     /**
-     * Set a sample's excluded flag.
+     * Acknowledged
      *
      * @param options Set a sample's excluded flag.
      */
@@ -107,7 +107,7 @@ public final class Sample {
     }
 
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
      * @return The sample's `.osb` line
      */
@@ -116,9 +116,9 @@ public final class Sample {
     }
 
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
-     * @param export Optional writer/export settings.
+     * @param export The `export` value.
      *
      * @return The sample's `.osb` line
      */
@@ -127,7 +127,7 @@ public final class Sample {
     }
 
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
      * @param options Write one sample to its `.osb` text line with writer settings.
      *

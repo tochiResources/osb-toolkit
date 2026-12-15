@@ -57,10 +57,16 @@ export function instanceOfOptimizeRequest(value: object): value is OptimizeReque
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptimizeRequest`.
+ */
 export function OptimizeRequestFromJSON(json: any): OptimizeRequest {
     return OptimizeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptimizeRequest`, optionally ignoring discriminators.
+ */
 export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeRequest {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `OptimizeRequest` as JSON-compatible data.
+ */
 export function OptimizeRequestToJSON(json: any): OptimizeRequest {
     return OptimizeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptimizeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptimizeRequestToJSONTyped(value?: OptimizeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -13,22 +13,28 @@ public sealed class Mesh3d
 {
     private readonly Mesh3dAPI api;
 
+    /// <summary>
+    /// Creates a new `Mesh3d` client.
+    /// </summary>
     public Mesh3d(Mesh3dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Mesh3d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Mesh3d;
 
     /// <summary>
-    /// A `Mesh3d.create` request.
+    /// A new 3D mesh node
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput Create() =>
         this.Create(new Mesh3dCreateOptions {  });
 
     /// <summary>
-    /// A `Mesh3d.create` request.
+    /// A new 3D mesh node
     /// </summary>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
@@ -36,7 +42,7 @@ public sealed class Mesh3d
         this.Create(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
-    /// A `Mesh3d.create` request.
+    /// A new 3D mesh node
     /// </summary>
     /// <param name="options">A `Mesh3d.create` request.</param>
     /// <returns>A new 3D mesh node</returns>

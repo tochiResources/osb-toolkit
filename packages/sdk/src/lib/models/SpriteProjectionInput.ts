@@ -49,10 +49,16 @@ import {
  */
 export type SpriteProjectionInput = SpriteProjectionInputOneOf | SpriteProjectionInputOneOf1 | SpriteProjectionInputOneOf2 | SpriteProjectionInputOneOf3;
 
+/**
+ * Decodes JSON data into `SpriteProjectionInput`.
+ */
 export function SpriteProjectionInputFromJSON(json: any): SpriteProjectionInput {
     return SpriteProjectionInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteProjectionInput`, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionInput {
     if (json == null) {
         return json;
@@ -75,10 +81,16 @@ export function SpriteProjectionInputFromJSONTyped(json: any, ignoreDiscriminato
     return {} as any;
 }
 
+/**
+ * Encodes `SpriteProjectionInput` as JSON-compatible data.
+ */
 export function SpriteProjectionInputToJSON(json: any): any {
     return SpriteProjectionInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteProjectionInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputToJSONTyped(value?: SpriteProjectionInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

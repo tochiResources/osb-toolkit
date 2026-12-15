@@ -53,10 +53,16 @@ export function instanceOfScene3dAddChildRequest(value: object): value is Scene3
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene3dAddChildRequest`.
+ */
 export function Scene3dAddChildRequestFromJSON(json: any): Scene3dAddChildRequest {
     return Scene3dAddChildRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene3dAddChildRequest`, optionally ignoring discriminators.
+ */
 export function Scene3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dAddChildRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function Scene3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `Scene3dAddChildRequest` as JSON-compatible data.
+ */
 export function Scene3dAddChildRequestToJSON(json: any): Scene3dAddChildRequest {
     return Scene3dAddChildRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene3dAddChildRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene3dAddChildRequestToJSONTyped(value?: Scene3dAddChildRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

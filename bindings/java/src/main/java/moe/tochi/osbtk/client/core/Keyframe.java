@@ -26,7 +26,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @return The Keyframe.alignKeyframes helper result
      */
@@ -35,7 +35,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -46,7 +46,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -58,7 +58,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -71,7 +71,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -85,7 +85,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -100,7 +100,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -116,7 +116,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -133,7 +133,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -151,7 +151,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -170,7 +170,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -190,7 +190,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -211,7 +211,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -233,7 +233,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -247,7 +247,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.alignKeyframes helper result
      */
@@ -256,7 +256,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -270,7 +270,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.alignKeyframes helper result
@@ -280,7 +280,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -294,7 +294,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -305,7 +305,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -319,7 +319,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -331,7 +331,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -345,7 +345,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -358,7 +358,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -372,12 +372,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.alignKeyframes helper result
      */
@@ -386,7 +386,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -400,12 +400,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.alignKeyframes helper result
@@ -415,7 +415,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -429,12 +429,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -445,7 +445,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -459,12 +459,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -476,7 +476,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -490,12 +490,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -508,7 +508,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -522,12 +522,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -541,7 +541,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -555,12 +555,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -575,7 +575,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -589,12 +589,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -610,7 +610,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -624,12 +624,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -646,7 +646,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -660,12 +660,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -683,7 +683,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -697,12 +697,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -721,7 +721,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -735,12 +735,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -760,7 +760,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -774,12 +774,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -800,7 +800,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -814,12 +814,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -841,7 +841,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -855,12 +855,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -883,7 +883,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -897,12 +897,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -926,7 +926,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -940,12 +940,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -970,7 +970,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -984,12 +984,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1015,7 +1015,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -1061,7 +1061,7 @@ public final class Keyframe {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -1072,7 +1072,7 @@ public final class Keyframe {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -1084,7 +1084,7 @@ public final class Keyframe {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -1097,7 +1097,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @return The Keyframe.easeKeyframes helper result
      */
@@ -1106,7 +1106,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -1117,7 +1117,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1129,7 +1129,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1142,7 +1142,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1156,7 +1156,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1171,7 +1171,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1187,7 +1187,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1204,7 +1204,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1222,7 +1222,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1241,7 +1241,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1261,7 +1261,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1282,7 +1282,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1304,7 +1304,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1318,7 +1318,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.easeKeyframes helper result
      */
@@ -1327,7 +1327,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1341,7 +1341,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.easeKeyframes helper result
@@ -1351,7 +1351,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1365,7 +1365,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -1376,7 +1376,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1390,7 +1390,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -1402,7 +1402,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1416,7 +1416,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -1429,7 +1429,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1443,12 +1443,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.easeKeyframes helper result
      */
@@ -1457,7 +1457,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1471,12 +1471,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.easeKeyframes helper result
@@ -1486,7 +1486,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1500,12 +1500,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -1516,7 +1516,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1530,12 +1530,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1547,7 +1547,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1561,12 +1561,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1579,7 +1579,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1593,12 +1593,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1612,7 +1612,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1626,12 +1626,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1646,7 +1646,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1660,12 +1660,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1681,7 +1681,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1695,12 +1695,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1717,7 +1717,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1731,12 +1731,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1754,7 +1754,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1768,12 +1768,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1792,7 +1792,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1806,12 +1806,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1831,7 +1831,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1845,12 +1845,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1871,7 +1871,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1885,12 +1885,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1912,7 +1912,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1926,12 +1926,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1954,7 +1954,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1968,12 +1968,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1997,7 +1997,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2011,12 +2011,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2041,7 +2041,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2055,12 +2055,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2086,7 +2086,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -2132,7 +2132,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @return The Keyframe.flatten helper result
      */
@@ -2141,7 +2141,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -2152,7 +2152,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2164,7 +2164,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2177,7 +2177,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2191,7 +2191,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2206,7 +2206,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2222,7 +2222,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2239,7 +2239,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2257,7 +2257,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2276,7 +2276,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2296,7 +2296,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2317,7 +2317,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2339,7 +2339,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2353,7 +2353,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.flatten helper result
      */
@@ -2362,7 +2362,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2376,7 +2376,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.flatten helper result
@@ -2386,7 +2386,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2400,7 +2400,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -2411,7 +2411,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2425,7 +2425,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -2437,7 +2437,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2451,7 +2451,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -2464,7 +2464,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2478,12 +2478,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.flatten helper result
      */
@@ -2492,7 +2492,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2506,12 +2506,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.flatten helper result
@@ -2521,7 +2521,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2535,12 +2535,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -2551,7 +2551,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2565,12 +2565,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2582,7 +2582,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2596,12 +2596,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2614,7 +2614,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2628,12 +2628,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2647,7 +2647,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2661,12 +2661,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2681,7 +2681,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2695,12 +2695,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2716,7 +2716,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2730,12 +2730,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2752,7 +2752,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2766,12 +2766,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2789,7 +2789,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2803,12 +2803,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2827,7 +2827,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2841,12 +2841,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2866,7 +2866,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2880,12 +2880,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2906,7 +2906,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2920,12 +2920,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2947,7 +2947,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2961,12 +2961,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2989,7 +2989,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3003,12 +3003,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3032,7 +3032,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3046,12 +3046,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3076,7 +3076,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3090,12 +3090,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3121,7 +3121,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -3167,7 +3167,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @return The Keyframe.loopKeyframes helper result
      */
@@ -3176,7 +3176,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -3187,7 +3187,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3199,7 +3199,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3212,7 +3212,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3226,7 +3226,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3241,7 +3241,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3257,7 +3257,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3274,7 +3274,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3292,7 +3292,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3311,7 +3311,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3331,7 +3331,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3352,7 +3352,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3374,7 +3374,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3388,7 +3388,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.loopKeyframes helper result
      */
@@ -3397,7 +3397,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3411,7 +3411,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.loopKeyframes helper result
@@ -3421,7 +3421,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3435,7 +3435,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -3446,7 +3446,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3460,7 +3460,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -3472,7 +3472,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3486,7 +3486,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -3499,7 +3499,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3513,12 +3513,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.loopKeyframes helper result
      */
@@ -3527,7 +3527,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3541,12 +3541,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.loopKeyframes helper result
@@ -3556,7 +3556,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3570,12 +3570,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -3586,7 +3586,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3600,12 +3600,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3617,7 +3617,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3631,12 +3631,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3649,7 +3649,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3663,12 +3663,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3682,7 +3682,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3696,12 +3696,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3716,7 +3716,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3730,12 +3730,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3751,7 +3751,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3765,12 +3765,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3787,7 +3787,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3801,12 +3801,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3824,7 +3824,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3838,12 +3838,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3862,7 +3862,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3876,12 +3876,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3901,7 +3901,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3915,12 +3915,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3941,7 +3941,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3955,12 +3955,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3982,7 +3982,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3996,12 +3996,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4024,7 +4024,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4038,12 +4038,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4067,7 +4067,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4081,12 +4081,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4111,7 +4111,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4125,12 +4125,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4156,7 +4156,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -4202,7 +4202,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
@@ -4211,7 +4211,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -4222,7 +4222,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4234,7 +4234,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4247,7 +4247,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4261,7 +4261,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4276,7 +4276,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4292,7 +4292,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4309,7 +4309,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4327,7 +4327,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4346,7 +4346,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4366,7 +4366,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4387,7 +4387,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4409,7 +4409,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4423,7 +4423,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
@@ -4432,7 +4432,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4446,7 +4446,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.mergeKeyframes helper result
@@ -4456,7 +4456,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4470,7 +4470,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -4481,7 +4481,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4495,7 +4495,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -4507,7 +4507,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4521,7 +4521,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -4534,7 +4534,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4548,12 +4548,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
@@ -4562,7 +4562,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4576,12 +4576,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.mergeKeyframes helper result
@@ -4591,7 +4591,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4605,12 +4605,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -4621,7 +4621,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4635,12 +4635,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4652,7 +4652,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4666,12 +4666,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4684,7 +4684,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4698,12 +4698,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4717,7 +4717,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4731,12 +4731,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4751,7 +4751,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4765,12 +4765,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4786,7 +4786,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4800,12 +4800,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4822,7 +4822,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4836,12 +4836,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4859,7 +4859,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4873,12 +4873,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4897,7 +4897,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4911,12 +4911,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4936,7 +4936,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4950,12 +4950,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4976,7 +4976,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4990,12 +4990,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5017,7 +5017,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5031,12 +5031,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5059,7 +5059,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5073,12 +5073,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5102,7 +5102,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5116,12 +5116,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5146,7 +5146,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5160,12 +5160,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5191,7 +5191,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -5237,7 +5237,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @return The Keyframe.mirror helper result
      */
@@ -5246,7 +5246,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -5257,7 +5257,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5269,7 +5269,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5282,7 +5282,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5296,7 +5296,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5311,7 +5311,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5327,7 +5327,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5344,7 +5344,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5362,7 +5362,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5381,7 +5381,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5401,7 +5401,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5422,7 +5422,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5444,7 +5444,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5458,7 +5458,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.mirror helper result
      */
@@ -5467,7 +5467,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5481,7 +5481,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.mirror helper result
@@ -5491,7 +5491,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5505,7 +5505,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -5516,7 +5516,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5530,7 +5530,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -5542,7 +5542,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5556,7 +5556,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -5569,7 +5569,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5583,12 +5583,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.mirror helper result
      */
@@ -5597,7 +5597,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5611,12 +5611,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.mirror helper result
@@ -5626,7 +5626,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5640,12 +5640,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -5656,7 +5656,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5670,12 +5670,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5687,7 +5687,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5701,12 +5701,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5719,7 +5719,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5733,12 +5733,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5752,7 +5752,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5766,12 +5766,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5786,7 +5786,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5800,12 +5800,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5821,7 +5821,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5835,12 +5835,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5857,7 +5857,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5871,12 +5871,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5894,7 +5894,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5908,12 +5908,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5932,7 +5932,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5946,12 +5946,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5971,7 +5971,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5985,12 +5985,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6011,7 +6011,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6025,12 +6025,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6052,7 +6052,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6066,12 +6066,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6094,7 +6094,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6108,12 +6108,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6137,7 +6137,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6151,12 +6151,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6181,7 +6181,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6195,12 +6195,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6226,7 +6226,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -6272,7 +6272,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
@@ -6281,7 +6281,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -6292,7 +6292,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6304,7 +6304,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6317,7 +6317,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6331,7 +6331,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6346,7 +6346,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6362,7 +6362,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6379,7 +6379,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6397,7 +6397,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6416,7 +6416,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6436,7 +6436,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6457,7 +6457,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6479,7 +6479,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6493,7 +6493,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
@@ -6502,7 +6502,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6516,7 +6516,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.offsetKeyframes helper result
@@ -6526,7 +6526,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6540,7 +6540,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -6551,7 +6551,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6565,7 +6565,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -6577,7 +6577,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6591,7 +6591,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -6604,7 +6604,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6618,12 +6618,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
@@ -6632,7 +6632,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6646,12 +6646,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.offsetKeyframes helper result
@@ -6661,7 +6661,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6675,12 +6675,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -6691,7 +6691,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6705,12 +6705,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6722,7 +6722,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6736,12 +6736,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6754,7 +6754,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6768,12 +6768,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6787,7 +6787,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6801,12 +6801,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6821,7 +6821,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6835,12 +6835,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6856,7 +6856,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6870,12 +6870,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6892,7 +6892,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6906,12 +6906,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6929,7 +6929,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6943,12 +6943,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6967,7 +6967,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6981,12 +6981,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7006,7 +7006,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7020,12 +7020,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7046,7 +7046,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7060,12 +7060,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7087,7 +7087,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7101,12 +7101,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7129,7 +7129,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7143,12 +7143,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7172,7 +7172,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7186,12 +7186,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7216,7 +7216,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7230,12 +7230,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7261,7 +7261,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -7307,7 +7307,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @return The Keyframe.pulse helper result
      */
@@ -7316,7 +7316,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -7327,7 +7327,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7339,7 +7339,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7352,7 +7352,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7366,7 +7366,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7381,7 +7381,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7397,7 +7397,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7414,7 +7414,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7432,7 +7432,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7451,7 +7451,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7471,7 +7471,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7492,7 +7492,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7514,7 +7514,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7528,7 +7528,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.pulse helper result
      */
@@ -7537,7 +7537,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7551,7 +7551,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.pulse helper result
@@ -7561,7 +7561,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7575,7 +7575,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -7586,7 +7586,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7600,7 +7600,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -7612,7 +7612,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7626,7 +7626,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -7639,7 +7639,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7653,12 +7653,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.pulse helper result
      */
@@ -7667,7 +7667,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7681,12 +7681,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.pulse helper result
@@ -7696,7 +7696,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7710,12 +7710,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -7726,7 +7726,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7740,12 +7740,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7757,7 +7757,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7771,12 +7771,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7789,7 +7789,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7803,12 +7803,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7822,7 +7822,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7836,12 +7836,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7856,7 +7856,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7870,12 +7870,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7891,7 +7891,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7905,12 +7905,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7927,7 +7927,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7941,12 +7941,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7964,7 +7964,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7978,12 +7978,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8002,7 +8002,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8016,12 +8016,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8041,7 +8041,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8055,12 +8055,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8081,7 +8081,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8095,12 +8095,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8122,7 +8122,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8136,12 +8136,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8164,7 +8164,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8178,12 +8178,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8207,7 +8207,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8221,12 +8221,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8251,7 +8251,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8265,12 +8265,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8296,7 +8296,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -8342,7 +8342,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @return The Keyframe.randomize helper result
      */
@@ -8351,7 +8351,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -8362,7 +8362,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8374,7 +8374,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8387,7 +8387,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8401,7 +8401,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8416,7 +8416,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8432,7 +8432,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8449,7 +8449,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8467,7 +8467,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8486,7 +8486,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8506,7 +8506,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8527,7 +8527,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8549,7 +8549,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8563,7 +8563,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.randomize helper result
      */
@@ -8572,7 +8572,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8586,7 +8586,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.randomize helper result
@@ -8596,7 +8596,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8610,7 +8610,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -8621,7 +8621,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8635,7 +8635,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -8647,7 +8647,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8661,7 +8661,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -8674,7 +8674,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8688,12 +8688,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.randomize helper result
      */
@@ -8702,7 +8702,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8716,12 +8716,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.randomize helper result
@@ -8731,7 +8731,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8745,12 +8745,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -8761,7 +8761,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8775,12 +8775,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8792,7 +8792,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8806,12 +8806,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8824,7 +8824,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8838,12 +8838,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8857,7 +8857,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8871,12 +8871,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8891,7 +8891,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8905,12 +8905,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8926,7 +8926,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8940,12 +8940,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8962,7 +8962,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8976,12 +8976,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8999,7 +8999,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9013,12 +9013,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9037,7 +9037,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9051,12 +9051,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9076,7 +9076,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9090,12 +9090,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9116,7 +9116,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9130,12 +9130,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9157,7 +9157,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9171,12 +9171,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9199,7 +9199,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9213,12 +9213,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9242,7 +9242,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9256,12 +9256,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9286,7 +9286,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9300,12 +9300,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9331,7 +9331,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -9377,7 +9377,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
@@ -9386,7 +9386,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -9397,7 +9397,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9409,7 +9409,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9422,7 +9422,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9436,7 +9436,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9451,7 +9451,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9467,7 +9467,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9484,7 +9484,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9502,7 +9502,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9521,7 +9521,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9541,7 +9541,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9562,7 +9562,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9584,7 +9584,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9598,7 +9598,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
@@ -9607,7 +9607,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9621,7 +9621,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.repeatKeyframes helper result
@@ -9631,7 +9631,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9645,7 +9645,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -9656,7 +9656,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9670,7 +9670,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -9682,7 +9682,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9696,7 +9696,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -9709,7 +9709,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9723,12 +9723,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
@@ -9737,7 +9737,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9751,12 +9751,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.repeatKeyframes helper result
@@ -9766,7 +9766,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9780,12 +9780,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -9796,7 +9796,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9810,12 +9810,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9827,7 +9827,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9841,12 +9841,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9859,7 +9859,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9873,12 +9873,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9892,7 +9892,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9906,12 +9906,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9926,7 +9926,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9940,12 +9940,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9961,7 +9961,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9975,12 +9975,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9997,7 +9997,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10011,12 +10011,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10034,7 +10034,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10048,12 +10048,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10072,7 +10072,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10086,12 +10086,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10111,7 +10111,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10125,12 +10125,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10151,7 +10151,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10165,12 +10165,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10192,7 +10192,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10206,12 +10206,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10234,7 +10234,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10248,12 +10248,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10277,7 +10277,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10291,12 +10291,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10321,7 +10321,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10335,12 +10335,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10366,7 +10366,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -10412,7 +10412,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
@@ -10421,7 +10421,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -10432,7 +10432,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10444,7 +10444,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10457,7 +10457,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10471,7 +10471,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10486,7 +10486,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10502,7 +10502,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10519,7 +10519,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10537,7 +10537,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10556,7 +10556,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10576,7 +10576,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10597,7 +10597,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10619,7 +10619,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10633,7 +10633,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
@@ -10642,7 +10642,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10656,7 +10656,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.resampleKeyframes helper result
@@ -10666,7 +10666,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10680,7 +10680,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -10691,7 +10691,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10705,7 +10705,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -10717,7 +10717,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10731,7 +10731,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -10744,7 +10744,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10758,12 +10758,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
@@ -10772,7 +10772,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10786,12 +10786,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.resampleKeyframes helper result
@@ -10801,7 +10801,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10815,12 +10815,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -10831,7 +10831,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10845,12 +10845,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10862,7 +10862,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10876,12 +10876,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10894,7 +10894,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10908,12 +10908,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10927,7 +10927,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10941,12 +10941,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10961,7 +10961,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10975,12 +10975,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10996,7 +10996,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11010,12 +11010,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11032,7 +11032,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11046,12 +11046,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11069,7 +11069,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11083,12 +11083,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11107,7 +11107,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11121,12 +11121,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11146,7 +11146,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11160,12 +11160,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11186,7 +11186,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11200,12 +11200,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11227,7 +11227,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11241,12 +11241,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11269,7 +11269,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11283,12 +11283,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11312,7 +11312,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11326,12 +11326,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11356,7 +11356,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11370,12 +11370,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11401,7 +11401,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -11447,7 +11447,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
@@ -11456,7 +11456,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -11467,7 +11467,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11479,7 +11479,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11492,7 +11492,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11506,7 +11506,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11521,7 +11521,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11537,7 +11537,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11554,7 +11554,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11572,7 +11572,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11591,7 +11591,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11611,7 +11611,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11632,7 +11632,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11654,7 +11654,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11668,7 +11668,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
@@ -11677,7 +11677,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11691,7 +11691,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.reverseKeyframes helper result
@@ -11701,7 +11701,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11715,7 +11715,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -11726,7 +11726,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11740,7 +11740,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -11752,7 +11752,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11766,7 +11766,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -11779,7 +11779,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11793,12 +11793,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
@@ -11807,7 +11807,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11821,12 +11821,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.reverseKeyframes helper result
@@ -11836,7 +11836,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11850,12 +11850,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -11866,7 +11866,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11880,12 +11880,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11897,7 +11897,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11911,12 +11911,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11929,7 +11929,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11943,12 +11943,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11962,7 +11962,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11976,12 +11976,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11996,7 +11996,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12010,12 +12010,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12031,7 +12031,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12045,12 +12045,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12067,7 +12067,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12081,12 +12081,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12104,7 +12104,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12118,12 +12118,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12142,7 +12142,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12156,12 +12156,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12181,7 +12181,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12195,12 +12195,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12221,7 +12221,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12235,12 +12235,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12262,7 +12262,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12276,12 +12276,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12304,7 +12304,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12318,12 +12318,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12347,7 +12347,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12361,12 +12361,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12391,7 +12391,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12405,12 +12405,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12436,7 +12436,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -12482,7 +12482,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
@@ -12491,7 +12491,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -12502,7 +12502,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12514,7 +12514,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12527,7 +12527,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12541,7 +12541,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12556,7 +12556,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12572,7 +12572,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12589,7 +12589,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12607,7 +12607,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12626,7 +12626,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12646,7 +12646,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12667,7 +12667,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12689,7 +12689,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12703,7 +12703,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
@@ -12712,7 +12712,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12726,7 +12726,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.scaleKeyframes helper result
@@ -12736,7 +12736,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12750,7 +12750,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -12761,7 +12761,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12775,7 +12775,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -12787,7 +12787,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12801,7 +12801,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -12814,7 +12814,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12828,12 +12828,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
@@ -12842,7 +12842,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12856,12 +12856,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.scaleKeyframes helper result
@@ -12871,7 +12871,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12885,12 +12885,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -12901,7 +12901,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12915,12 +12915,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12932,7 +12932,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12946,12 +12946,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12964,7 +12964,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12978,12 +12978,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12997,7 +12997,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13011,12 +13011,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13031,7 +13031,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13045,12 +13045,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13066,7 +13066,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13080,12 +13080,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13102,7 +13102,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13116,12 +13116,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13139,7 +13139,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13153,12 +13153,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13177,7 +13177,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13191,12 +13191,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13216,7 +13216,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13230,12 +13230,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13256,7 +13256,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13270,12 +13270,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13297,7 +13297,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13311,12 +13311,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13339,7 +13339,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13353,12 +13353,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13382,7 +13382,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13396,12 +13396,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13426,7 +13426,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13440,12 +13440,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13471,7 +13471,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -13517,7 +13517,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @return The Keyframe.scatter helper result
      */
@@ -13526,7 +13526,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -13537,7 +13537,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13549,7 +13549,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13562,7 +13562,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13576,7 +13576,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13591,7 +13591,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13607,7 +13607,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13624,7 +13624,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13642,7 +13642,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13661,7 +13661,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13681,7 +13681,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13702,7 +13702,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13724,7 +13724,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13738,7 +13738,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.scatter helper result
      */
@@ -13747,7 +13747,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13761,7 +13761,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.scatter helper result
@@ -13771,7 +13771,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13785,7 +13785,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -13796,7 +13796,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13810,7 +13810,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -13822,7 +13822,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13836,7 +13836,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -13849,7 +13849,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13863,12 +13863,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.scatter helper result
      */
@@ -13877,7 +13877,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13891,12 +13891,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.scatter helper result
@@ -13906,7 +13906,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13920,12 +13920,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -13936,7 +13936,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13950,12 +13950,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13967,7 +13967,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13981,12 +13981,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13999,7 +13999,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14013,12 +14013,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14032,7 +14032,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14046,12 +14046,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14066,7 +14066,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14080,12 +14080,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14101,7 +14101,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14115,12 +14115,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14137,7 +14137,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14151,12 +14151,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14174,7 +14174,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14188,12 +14188,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14212,7 +14212,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14226,12 +14226,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14251,7 +14251,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14265,12 +14265,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14291,7 +14291,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14305,12 +14305,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14332,7 +14332,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14346,12 +14346,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14374,7 +14374,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14388,12 +14388,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14417,7 +14417,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14431,12 +14431,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14461,7 +14461,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14475,12 +14475,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14506,7 +14506,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -14552,7 +14552,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
@@ -14561,7 +14561,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -14572,7 +14572,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14584,7 +14584,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14597,7 +14597,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14611,7 +14611,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14626,7 +14626,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14642,7 +14642,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14659,7 +14659,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14677,7 +14677,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14696,7 +14696,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14716,7 +14716,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14737,7 +14737,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14759,7 +14759,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14773,7 +14773,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
@@ -14782,7 +14782,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14796,7 +14796,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.simplifyKeyframes helper result
@@ -14806,7 +14806,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14820,7 +14820,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -14831,7 +14831,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14845,7 +14845,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -14857,7 +14857,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14871,7 +14871,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -14884,7 +14884,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14898,12 +14898,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
@@ -14912,7 +14912,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14926,12 +14926,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.simplifyKeyframes helper result
@@ -14941,7 +14941,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14955,12 +14955,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -14971,7 +14971,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14985,12 +14985,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15002,7 +15002,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15016,12 +15016,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15034,7 +15034,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15048,12 +15048,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15067,7 +15067,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15081,12 +15081,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15101,7 +15101,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15115,12 +15115,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15136,7 +15136,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15150,12 +15150,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15172,7 +15172,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15186,12 +15186,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15209,7 +15209,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15223,12 +15223,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15247,7 +15247,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15261,12 +15261,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15286,7 +15286,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15300,12 +15300,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15326,7 +15326,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15340,12 +15340,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15367,7 +15367,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15381,12 +15381,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15409,7 +15409,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15423,12 +15423,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15452,7 +15452,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15466,12 +15466,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15496,7 +15496,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15510,12 +15510,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15541,7 +15541,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -15587,7 +15587,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
@@ -15596,7 +15596,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -15607,7 +15607,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15619,7 +15619,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15632,7 +15632,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15646,7 +15646,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15661,7 +15661,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15677,7 +15677,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15694,7 +15694,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15712,7 +15712,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15731,7 +15731,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15751,7 +15751,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15772,7 +15772,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15794,7 +15794,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15808,7 +15808,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
@@ -15817,7 +15817,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15831,7 +15831,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.smoothKeyframes helper result
@@ -15841,7 +15841,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15855,7 +15855,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -15866,7 +15866,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15880,7 +15880,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -15892,7 +15892,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15906,7 +15906,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -15919,7 +15919,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15933,12 +15933,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
@@ -15947,7 +15947,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15961,12 +15961,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.smoothKeyframes helper result
@@ -15976,7 +15976,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15990,12 +15990,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -16006,7 +16006,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16020,12 +16020,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16037,7 +16037,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16051,12 +16051,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16069,7 +16069,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16083,12 +16083,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16102,7 +16102,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16116,12 +16116,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16136,7 +16136,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16150,12 +16150,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16171,7 +16171,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16185,12 +16185,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16207,7 +16207,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16221,12 +16221,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16244,7 +16244,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16258,12 +16258,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16282,7 +16282,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16296,12 +16296,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16321,7 +16321,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16335,12 +16335,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16361,7 +16361,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16375,12 +16375,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16402,7 +16402,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16416,12 +16416,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16444,7 +16444,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16458,12 +16458,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16487,7 +16487,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16501,12 +16501,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16531,7 +16531,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16545,12 +16545,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16576,7 +16576,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -16622,7 +16622,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @return The Keyframe.stagger helper result
      */
@@ -16631,7 +16631,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      *
@@ -16642,7 +16642,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16654,7 +16654,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16667,7 +16667,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16681,7 +16681,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16696,7 +16696,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16712,7 +16712,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16729,7 +16729,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16747,7 +16747,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16766,7 +16766,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16786,7 +16786,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16807,7 +16807,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16829,7 +16829,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16843,7 +16843,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      *
      * @return The Keyframe.stagger helper result
      */
@@ -16852,7 +16852,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16866,7 +16866,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      *
      * @return The Keyframe.stagger helper result
@@ -16876,7 +16876,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16890,7 +16890,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      *
@@ -16901,7 +16901,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16915,7 +16915,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -16927,7 +16927,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16941,7 +16941,7 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
@@ -16954,7 +16954,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16968,12 +16968,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      *
      * @return The Keyframe.stagger helper result
      */
@@ -16982,7 +16982,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16996,12 +16996,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      *
      * @return The Keyframe.stagger helper result
@@ -17011,7 +17011,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17025,12 +17025,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      *
@@ -17041,7 +17041,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17055,12 +17055,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17072,7 +17072,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17086,12 +17086,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17104,7 +17104,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17118,12 +17118,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17137,7 +17137,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17151,12 +17151,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17171,7 +17171,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17185,12 +17185,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17206,7 +17206,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17220,12 +17220,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17242,7 +17242,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17256,12 +17256,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17279,7 +17279,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17293,12 +17293,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17317,7 +17317,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17331,12 +17331,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17356,7 +17356,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17370,12 +17370,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17396,7 +17396,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17410,12 +17410,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17437,7 +17437,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17451,12 +17451,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17479,7 +17479,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17493,12 +17493,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17522,7 +17522,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17536,12 +17536,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17566,7 +17566,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17580,12 +17580,12 @@ public final class Keyframe {
      * @param delta The offset delta.
      * @param deltaChannel A delta channel for offsetKeyframes.
      * @param duration The pulse duration.
-     * @param easing The easing function.
+     * @param easing The `easing` value.
      * @param end The range end time.
      * @param factor The scaling factor.
      * @param frequency The pulse frequency.
      * @param index The stagger index.
-     * @param kind The command kind for command-based transforms.
+     * @param kind The `kind` value.
      * @param max The maximum randomization value (number or vec3 array depending on op).
      * @param min The minimum randomization value (number or vec3 array depending on op).
      * @param mode The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17611,7 +17611,7 @@ public final class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *

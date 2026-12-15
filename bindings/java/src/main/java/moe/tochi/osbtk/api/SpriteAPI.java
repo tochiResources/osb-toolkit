@@ -161,7 +161,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any commands were cleared
      * 
      * @param spriteClearRequest  (required)
      * @return BoolResult
@@ -179,7 +179,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any commands were cleared
      * 
      * @param spriteClearRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -198,7 +198,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether any commands were cleared (asynchronously)
      * 
      * @param spriteClearRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -288,7 +288,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any commands were cleared
      * 
      * @param spriteClearCommandsRequest  (required)
      * @return BoolResult
@@ -306,7 +306,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any commands were cleared
      * 
      * @param spriteClearCommandsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -325,7 +325,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether any commands were cleared (asynchronously)
      * 
      * @param spriteClearCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -415,7 +415,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param commandRequest  (required)
      * @return OkResult
@@ -433,7 +433,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param commandRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -452,7 +452,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param commandRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -542,7 +542,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s command counts, costs, bounds and diagnostics
      * 
      * @param handleRequest  (required)
      * @return SpriteCommandStats
@@ -560,7 +560,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s command counts, costs, bounds and diagnostics
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteCommandStats&gt;
@@ -579,7 +579,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite&#39;s command counts, costs, bounds and diagnostics (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -669,7 +669,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s commands, loops and triggers
      * 
      * @param handleRequest  (required)
      * @return SpriteCommandsResult
@@ -687,7 +687,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s commands, loops and triggers
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteCommandsResult&gt;
@@ -706,7 +706,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite&#39;s commands, loops and triggers (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -796,7 +796,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param handleRequest  (required)
      * @return OkResult
@@ -814,7 +814,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -833,7 +833,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -923,7 +923,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether the sprite&#39;s sampled bounds intersect the screen
      * 
      * @param spriteBoundsRequest  (required)
      * @return BoolResult
@@ -941,7 +941,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether the sprite&#39;s sampled bounds intersect the screen
      * 
      * @param spriteBoundsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -960,7 +960,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether the sprite&#39;s sampled bounds intersect the screen (asynchronously)
      * 
      * @param spriteBoundsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1050,7 +1050,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s initial state
      * 
      * @param handleRequest  (required)
      * @return SpriteInfo
@@ -1068,7 +1068,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s initial state
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
@@ -1087,7 +1087,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite&#39;s initial state (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1177,7 +1177,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any command is active at the time
      * 
      * @param spriteTimeRequest  (required)
      * @return BoolResult
@@ -1195,7 +1195,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Whether any command is active at the time
      * 
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -1214,7 +1214,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether any command is active at the time (asynchronously)
      * 
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1304,7 +1304,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param spriteExcludeRequest  (required)
      * @return OkResult
@@ -1322,7 +1322,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param spriteExcludeRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1341,7 +1341,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param spriteExcludeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1431,7 +1431,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The updated sprite state
      * 
      * @param spriteInitialStateRequest  (required)
      * @return SpriteInfo
@@ -1449,7 +1449,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The updated sprite state
      * 
      * @param spriteInitialStateRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
@@ -1468,7 +1468,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated sprite state (asynchronously)
      * 
      * @param spriteInitialStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1558,7 +1558,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param spriteNameRequest  (required)
      * @return OkResult
@@ -1576,7 +1576,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param spriteNameRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1595,7 +1595,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param spriteNameRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1685,7 +1685,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param startLoopGroupRequest  (required)
      * @return OkResult
@@ -1703,7 +1703,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param startLoopGroupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1722,7 +1722,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param startLoopGroupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1812,7 +1812,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param startTriggerGroupRequest  (required)
      * @return OkResult
@@ -1830,7 +1830,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param startTriggerGroupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1849,7 +1849,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param startTriggerGroupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1939,7 +1939,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sampled sprite state
      * 
      * @param spriteTimeRequest  (required)
      * @return SpriteState
@@ -1957,7 +1957,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sampled sprite state
      * 
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;SpriteState&gt;
@@ -1976,7 +1976,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sampled sprite state (asynchronously)
      * 
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2066,7 +2066,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s command time span
      * 
      * @param handleRequest  (required)
      * @return TimeRangeResult
@@ -2084,7 +2084,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s command time span
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
@@ -2103,7 +2103,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite&#39;s command time span (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2193,7 +2193,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s &#x60;.osb&#x60; text
      * 
      * @param spriteWriteOsbRequest  (required)
      * @return StringResult
@@ -2211,7 +2211,7 @@ public class SpriteAPI {
     }
 
     /**
-     * 
+     * The sprite&#39;s &#x60;.osb&#x60; text
      * 
      * @param spriteWriteOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -2230,7 +2230,7 @@ public class SpriteAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite&#39;s &#x60;.osb&#x60; text (asynchronously)
      * 
      * @param spriteWriteOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

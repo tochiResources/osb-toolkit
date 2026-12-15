@@ -61,10 +61,16 @@ export function instanceOfStoryboardTrigger(value: object): value is StoryboardT
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardTrigger`.
+ */
 export function StoryboardTriggerFromJSON(json: any): StoryboardTrigger {
     return StoryboardTriggerFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardTrigger`, optionally ignoring discriminators.
+ */
 export function StoryboardTriggerFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardTrigger {
     if (json == null) {
         return json;
@@ -79,10 +85,16 @@ export function StoryboardTriggerFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `StoryboardTrigger` as JSON-compatible data.
+ */
 export function StoryboardTriggerToJSON(json: any): StoryboardTrigger {
     return StoryboardTriggerToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardTrigger` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardTriggerToJSONTyped(value?: StoryboardTrigger | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -37,7 +37,7 @@ func (r ImageGenAPIPackAtlasRequest) Execute() (*AtlasResult, *http.Response, er
 }
 
 /*
-PackAtlas Method for PackAtlas
+PackAtlas The packed atlas
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageGenAPIPackAtlasRequest
@@ -146,7 +146,7 @@ func (r ImageGenAPIRenderShapesRequest) Execute() (*ImageInfo, *http.Response, e
 }
 
 /*
-RenderShapes Method for RenderShapes
+RenderShapes The rendered image's metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageGenAPIRenderShapesRequest

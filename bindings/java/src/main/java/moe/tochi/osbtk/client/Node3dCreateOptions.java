@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class Node3dCreateOptions {
     /**
-     * The osu! layer this node writes to.
+     * The `layer` value.
      */
     public final OsbLayer layer;
     /**

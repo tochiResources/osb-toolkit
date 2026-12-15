@@ -58,10 +58,16 @@ export function instanceOfObjParseOptionsInput(value: object): value is ObjParse
     return true;
 }
 
+/**
+ * Decodes JSON data into `ObjParseOptionsInput`.
+ */
 export function ObjParseOptionsInputFromJSON(json: any): ObjParseOptionsInput {
     return ObjParseOptionsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ObjParseOptionsInput`, optionally ignoring discriminators.
+ */
 export function ObjParseOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ObjParseOptionsInput {
     if (json == null) {
         return json;
@@ -76,10 +82,16 @@ export function ObjParseOptionsInputFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `ObjParseOptionsInput` as JSON-compatible data.
+ */
 export function ObjParseOptionsInputToJSON(json: any): ObjParseOptionsInput {
     return ObjParseOptionsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ObjParseOptionsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ObjParseOptionsInputToJSONTyped(value?: ObjParseOptionsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

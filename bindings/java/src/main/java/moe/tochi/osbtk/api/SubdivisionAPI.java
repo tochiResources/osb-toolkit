@@ -143,7 +143,7 @@ public class SubdivisionAPI {
     }
 
     /**
-     * 
+     * The subdivision cells
      * 
      * @param subdivisionRequest  (required)
      * @return SubdivisionResult
@@ -161,7 +161,7 @@ public class SubdivisionAPI {
     }
 
     /**
-     * 
+     * The subdivision cells
      * 
      * @param subdivisionRequest  (required)
      * @return ApiResponse&lt;SubdivisionResult&gt;
@@ -180,7 +180,7 @@ public class SubdivisionAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The subdivision cells (asynchronously)
      * 
      * @param subdivisionRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

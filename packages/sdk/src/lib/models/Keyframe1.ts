@@ -38,10 +38,16 @@ export function instanceOfKeyframe1(value: object): value is Keyframe1 {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Keyframe1`.
+ */
 export function Keyframe1FromJSON(json: any): Keyframe1 {
     return Keyframe1FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Keyframe1`, optionally ignoring discriminators.
+ */
 export function Keyframe1FromJSONTyped(json: any, ignoreDiscriminator: boolean): Keyframe1 {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function Keyframe1FromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `Keyframe1` as JSON-compatible data.
+ */
 export function Keyframe1ToJSON(json: any): Keyframe1 {
     return Keyframe1ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Keyframe1` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Keyframe1ToJSONTyped(value?: Keyframe1 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

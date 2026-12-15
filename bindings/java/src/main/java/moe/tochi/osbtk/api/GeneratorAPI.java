@@ -189,7 +189,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param pathRequest  (required)
      * @return OkResult
@@ -207,7 +207,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -226,7 +226,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -309,7 +309,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration in milliseconds
      * 
      * @return AudioDurationResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -326,7 +326,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration in milliseconds
      * 
      * @return ApiResponse&lt;AudioDurationResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -344,7 +344,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The loaded audio duration in milliseconds (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -426,7 +426,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded beatmap, or null
      * 
      * @return Beatmap
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -443,7 +443,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded beatmap, or null
      * 
      * @return ApiResponse&lt;Beatmap&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -461,7 +461,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The loaded beatmap, or null (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -543,7 +543,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The number of loaded beatmaps
      * 
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -560,7 +560,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The number of loaded beatmaps
      * 
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -578,7 +578,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The number of loaded beatmaps (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -660,7 +660,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded beatmaps
      * 
      * @return BeatmapsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -677,7 +677,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded beatmaps
      * 
      * @return ApiResponse&lt;BeatmapsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -695,7 +695,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The loaded beatmaps (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -777,7 +777,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -794,7 +794,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -812,7 +812,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -894,7 +894,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a transaction was committed
      * 
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -911,7 +911,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a transaction was committed
      * 
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -929,7 +929,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether a transaction was committed (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1018,7 +1018,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The updated generator context metadata
      * 
      * @param generatorContextRequest  (required)
      * @return GeneratorContextInfo
@@ -1036,7 +1036,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The updated generator context metadata
      * 
      * @param generatorContextRequest  (required)
      * @return ApiResponse&lt;GeneratorContextInfo&gt;
@@ -1055,7 +1055,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated generator context metadata (asynchronously)
      * 
      * @param generatorContextRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1138,7 +1138,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The generator context metadata
      * 
      * @return GeneratorContextInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1155,7 +1155,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The generator context metadata
      * 
      * @return ApiResponse&lt;GeneratorContextInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1173,7 +1173,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The generator context metadata (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1262,7 +1262,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active control point, or null
      * 
      * @param timeRequest  (required)
      * @return ControlPoint
@@ -1280,7 +1280,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active control point, or null
      * 
      * @param timeRequest  (required)
      * @return ApiResponse&lt;ControlPoint&gt;
@@ -1299,7 +1299,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active control point, or null (asynchronously)
      * 
      * @param timeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1382,7 +1382,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s control points
      * 
      * @return ControlPointsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1399,7 +1399,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s control points
      * 
      * @return ApiResponse&lt;ControlPointsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1417,7 +1417,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active beatmap&#39;s control points (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1506,7 +1506,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D camera value
      * 
      * @param generatorCameraCreateRequest  (required)
      * @return SceneCameraValue
@@ -1524,7 +1524,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D camera value
      * 
      * @param generatorCameraCreateRequest  (required)
      * @return ApiResponse&lt;SceneCameraValue&gt;
@@ -1543,7 +1543,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D or 3D camera value (asynchronously)
      * 
      * @param generatorCameraCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1633,7 +1633,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return LayerHandle
@@ -1651,7 +1651,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return ApiResponse&lt;LayerHandle&gt;
@@ -1670,7 +1670,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The layer handle (asynchronously)
      * 
      * @param layerHandleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1760,7 +1760,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return Node3dInput
@@ -1778,7 +1778,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D line node
      * 
      * @param line3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -1797,7 +1797,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D line node (asynchronously)
      * 
      * @param line3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1887,7 +1887,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return Node3dInput
@@ -1905,7 +1905,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D mesh node
      * 
      * @param mesh3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -1924,7 +1924,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D mesh node (asynchronously)
      * 
      * @param mesh3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2014,7 +2014,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D node value
      * 
      * @param generatorNodeCreateRequest  (required)
      * @return SceneNodeValue
@@ -2032,7 +2032,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D node value
      * 
      * @param generatorNodeCreateRequest  (required)
      * @return ApiResponse&lt;SceneNodeValue&gt;
@@ -2051,7 +2051,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D or 3D node value (asynchronously)
      * 
      * @param generatorNodeCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2141,7 +2141,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * An empty scene value
      * 
      * @param sceneCreateRequest  (required)
      * @return SceneInput
@@ -2159,7 +2159,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * An empty scene value
      * 
      * @param sceneCreateRequest  (required)
      * @return ApiResponse&lt;SceneInput&gt;
@@ -2178,7 +2178,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * An empty scene value (asynchronously)
      * 
      * @param sceneCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2268,7 +2268,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The new segment handle
      * 
      * @param generatorSegmentRequest  (required)
      * @return LayerHandle
@@ -2286,7 +2286,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The new segment handle
      * 
      * @param generatorSegmentRequest  (required)
      * @return ApiResponse&lt;LayerHandle&gt;
@@ -2305,7 +2305,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new segment handle (asynchronously)
      * 
      * @param generatorSegmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2395,7 +2395,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D sprite node value
      * 
      * @param generatorSpriteCreateRequest  (required)
      * @return SceneNodeValue
@@ -2413,7 +2413,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 2D or 3D sprite node value
      * 
      * @param generatorSpriteCreateRequest  (required)
      * @return ApiResponse&lt;SceneNodeValue&gt;
@@ -2432,7 +2432,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 2D or 3D sprite node value (asynchronously)
      * 
      * @param generatorSpriteCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2522,7 +2522,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D triangle node
      * 
      * @param triangle3dCreateRequest  (required)
      * @return Node3dInput
@@ -2540,7 +2540,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A new 3D triangle node
      * 
      * @param triangle3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -2559,7 +2559,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D triangle node (asynchronously)
      * 
      * @param triangle3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2649,7 +2649,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * An empty world value
      * 
      * @param sceneCreateRequest  (required)
      * @return SceneInput
@@ -2667,7 +2667,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * An empty world value
      * 
      * @param sceneCreateRequest  (required)
      * @return ApiResponse&lt;SceneInput&gt;
@@ -2686,7 +2686,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * An empty world value (asynchronously)
      * 
      * @param sceneCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2769,7 +2769,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The built storyboard model
      * 
      * @return Storyboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2786,7 +2786,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The built storyboard model
      * 
      * @return ApiResponse&lt;Storyboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2804,7 +2804,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The built storyboard model (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2893,7 +2893,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The baked storyboard model
      * 
      * @param sceneGenerateRequest  (required)
      * @return Storyboard
@@ -2911,7 +2911,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The baked storyboard model
      * 
      * @param sceneGenerateRequest  (required)
      * @return ApiResponse&lt;Storyboard&gt;
@@ -2930,7 +2930,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The baked storyboard model (asynchronously)
      * 
      * @param sceneGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3020,7 +3020,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The named beatmap, or null
      * 
      * @param beatmapNameRequest  (required)
      * @return Beatmap
@@ -3038,7 +3038,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The named beatmap, or null
      * 
      * @param beatmapNameRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
@@ -3057,7 +3057,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The named beatmap, or null (asynchronously)
      * 
      * @param beatmapNameRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3147,7 +3147,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The image dimensions at an arbitrary path
      * 
      * @param pathRequest  (required)
      * @return BitmapInfo
@@ -3165,7 +3165,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The image dimensions at an arbitrary path
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;BitmapInfo&gt;
@@ -3184,7 +3184,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The image dimensions at an arbitrary path (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3274,7 +3274,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param getFftRequest  (required)
      * @return FftResult
@@ -3292,7 +3292,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param getFftRequest  (required)
      * @return ApiResponse&lt;FftResult&gt;
@@ -3311,7 +3311,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The FFT magnitudes (asynchronously)
      * 
      * @param getFftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3401,7 +3401,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The FFT frequency in hertz
      * 
      * @param fftFrequencyRequest  (required)
      * @return ScalarResult
@@ -3419,7 +3419,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The FFT frequency in hertz
      * 
      * @param fftFrequencyRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -3438,7 +3438,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The FFT frequency in hertz (asynchronously)
      * 
      * @param fftFrequencyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3528,7 +3528,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return LayerHandle
@@ -3546,7 +3546,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return ApiResponse&lt;LayerHandle&gt;
@@ -3565,7 +3565,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The layer handle (asynchronously)
      * 
      * @param layerHandleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3655,7 +3655,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The mapset image dimensions
      * 
      * @param pathRequest  (required)
      * @return BitmapInfo
@@ -3673,7 +3673,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The mapset image dimensions
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;BitmapInfo&gt;
@@ -3692,7 +3692,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The mapset image dimensions (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3782,7 +3782,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The project image dimensions
      * 
      * @param pathRequest  (required)
      * @return BitmapInfo
@@ -3800,7 +3800,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The project image dimensions
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;BitmapInfo&gt;
@@ -3819,7 +3819,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The project image dimensions (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -3902,7 +3902,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s hit objects
      * 
      * @return HitObjectsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3919,7 +3919,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s hit objects
      * 
      * @return ApiResponse&lt;HitObjectsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3937,7 +3937,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active beatmap&#39;s hit objects (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4026,7 +4026,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The sprite count after import
      * 
      * @param textRequest  (required)
      * @return ImportOsbResult
@@ -4044,7 +4044,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The sprite count after import
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;ImportOsbResult&gt;
@@ -4063,7 +4063,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sprite count after import (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4153,7 +4153,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether the path is a registered dependency
      * 
      * @param pathRequest  (required)
      * @return BoolResult
@@ -4171,7 +4171,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether the path is a registered dependency
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -4190,7 +4190,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether the path is a registered dependency (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4280,7 +4280,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return LayerHandle
@@ -4298,7 +4298,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The layer handle
      * 
      * @param layerHandleRequest  (required)
      * @return ApiResponse&lt;LayerHandle&gt;
@@ -4317,7 +4317,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The layer handle (asynchronously)
      * 
      * @param layerHandleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4407,7 +4407,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration in milliseconds
      * 
      * @param pathRequest  (required)
      * @return AudioDurationResult
@@ -4425,7 +4425,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration in milliseconds
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;AudioDurationResult&gt;
@@ -4444,7 +4444,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The loaded audio duration in milliseconds (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4534,7 +4534,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A summary of the loaded beatmap
      * 
      * @param textRequest  (required)
      * @return LoadBeatmapResult
@@ -4552,7 +4552,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A summary of the loaded beatmap
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;LoadBeatmapResult&gt;
@@ -4571,7 +4571,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A summary of the loaded beatmap (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4661,7 +4661,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A summary of the loaded beatmap
      * 
      * @param pathRequest  (required)
      * @return LoadBeatmapResult
@@ -4679,7 +4679,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A summary of the loaded beatmap
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;LoadBeatmapResult&gt;
@@ -4698,7 +4698,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A summary of the loaded beatmap (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4788,7 +4788,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The beatmaps loaded from the mapset directory
      * 
      * @param pathRequest  (required)
      * @return BeatmapsResult
@@ -4806,7 +4806,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The beatmaps loaded from the mapset directory
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;BeatmapsResult&gt;
@@ -4825,7 +4825,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beatmaps loaded from the mapset directory (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -4915,7 +4915,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param textRequest  (required)
      * @return OkResult
@@ -4933,7 +4933,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -4952,7 +4952,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5035,7 +5035,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The generator log text
      * 
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5052,7 +5052,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The generator log text
      * 
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5070,7 +5070,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The generator log text (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5159,7 +5159,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A deterministic random value
      * 
      * @param randomRequest  (required)
      * @return RandomResult
@@ -5177,7 +5177,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A deterministic random value
      * 
      * @param randomRequest  (required)
      * @return ApiResponse&lt;RandomResult&gt;
@@ -5196,7 +5196,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A deterministic random value (asynchronously)
      * 
      * @param randomRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5286,7 +5286,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A deterministic random integer in min..max
      * 
      * @param randomIntRequest  (required)
      * @return IntResult
@@ -5304,7 +5304,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * A deterministic random integer in min..max
      * 
      * @param randomIntRequest  (required)
      * @return ApiResponse&lt;IntResult&gt;
@@ -5323,7 +5323,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A deterministic random integer in min..max (asynchronously)
      * 
      * @param randomIntRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5406,7 +5406,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The current RNG seed
      * 
      * @return SeedResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5423,7 +5423,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The current RNG seed
      * 
      * @return ApiResponse&lt;SeedResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5441,7 +5441,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The current RNG seed (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5530,7 +5530,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The mapset file&#39;s text contents
      * 
      * @param pathRequest  (required)
      * @return StringResult
@@ -5548,7 +5548,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The mapset file&#39;s text contents
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -5567,7 +5567,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The mapset file&#39;s text contents (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5657,7 +5657,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The project file&#39;s text contents
      * 
      * @param pathRequest  (required)
      * @return StringResult
@@ -5675,7 +5675,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The project file&#39;s text contents
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -5694,7 +5694,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The project file&#39;s text contents (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -5777,7 +5777,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a transaction was rolled back
      * 
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5794,7 +5794,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a transaction was rolled back
      * 
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -5812,7 +5812,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether a transaction was rolled back (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -5901,7 +5901,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The applied RNG seed
      * 
      * @param randomSeedRequest  (required)
      * @return SeedResult
@@ -5919,7 +5919,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The applied RNG seed
      * 
      * @param randomSeedRequest  (required)
      * @return ApiResponse&lt;SeedResult&gt;
@@ -5938,7 +5938,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The applied RNG seed (asynchronously)
      * 
      * @param randomSeedRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6028,7 +6028,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a beatmap with the name exists and is now active
      * 
      * @param beatmapNameRequest  (required)
      * @return BoolResult
@@ -6046,7 +6046,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Whether a beatmap with the name exists and is now active
      * 
      * @param beatmapNameRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -6065,7 +6065,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether a beatmap with the name exists and is now active (asynchronously)
      * 
      * @param beatmapNameRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6155,7 +6155,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param textRequest  (required)
      * @return OkResult
@@ -6173,7 +6173,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -6192,7 +6192,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6275,7 +6275,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The storyboard sprite count
      * 
      * @return SpriteCountResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6292,7 +6292,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The storyboard sprite count
      * 
      * @return ApiResponse&lt;SpriteCountResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6310,7 +6310,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The storyboard sprite count (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -6392,7 +6392,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The built storyboard model
      * 
      * @return Storyboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6409,7 +6409,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The built storyboard model
      * 
      * @return ApiResponse&lt;Storyboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6427,7 +6427,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The built storyboard model (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -6516,7 +6516,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active red timing point
      * 
      * @param timeRequest  (required)
      * @return ControlPoint
@@ -6534,7 +6534,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active red timing point
      * 
      * @param timeRequest  (required)
      * @return ApiResponse&lt;ControlPoint&gt;
@@ -6553,7 +6553,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active red timing point (asynchronously)
      * 
      * @param timeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -6636,7 +6636,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s red timing points
      * 
      * @return TimingPointsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6653,7 +6653,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The active beatmap&#39;s red timing points
      * 
      * @return ApiResponse&lt;TimingPointsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -6671,7 +6671,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active beatmap&#39;s red timing points (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -6760,7 +6760,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The timing ticks in the requested range
      * 
      * @param timingTickSpanRequest  (required)
      * @return TimingTicksResult
@@ -6778,7 +6778,7 @@ public class GeneratorAPI {
     }
 
     /**
-     * 
+     * The timing ticks in the requested range
      * 
      * @param timingTickSpanRequest  (required)
      * @return ApiResponse&lt;TimingTicksResult&gt;
@@ -6797,7 +6797,7 @@ public class GeneratorAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The timing ticks in the requested range (asynchronously)
      * 
      * @param timingTickSpanRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

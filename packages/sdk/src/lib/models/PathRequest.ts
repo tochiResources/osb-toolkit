@@ -33,10 +33,16 @@ export function instanceOfPathRequest(value: object): value is PathRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `PathRequest`.
+ */
 export function PathRequestFromJSON(json: any): PathRequest {
     return PathRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `PathRequest`, optionally ignoring discriminators.
+ */
 export function PathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): PathRequest {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function PathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `PathRequest` as JSON-compatible data.
+ */
 export function PathRequestToJSON(json: any): PathRequest {
     return PathRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `PathRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function PathRequestToJSONTyped(value?: PathRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

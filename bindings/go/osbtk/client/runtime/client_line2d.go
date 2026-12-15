@@ -22,7 +22,7 @@ func IsLine2d(value any) bool {
 	return ok
 }
 
-// Create: A `Line2d.create` request.
+// Create: A new 2D line node
 //
 // ctx: The request context.
 // options: A `Line2d.create` request.

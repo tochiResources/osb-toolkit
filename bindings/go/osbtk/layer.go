@@ -37,7 +37,7 @@ func (r LayerAPIAddIndexRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-AddIndex Method for AddIndex
+AddIndex Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIAddIndexRequest
@@ -146,7 +146,7 @@ func (r LayerAPIChangePositionRequest) Execute() (*OkResult, *http.Response, err
 }
 
 /*
-ChangePosition Method for ChangePosition
+ChangePosition Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIChangePositionRequest
@@ -255,7 +255,7 @@ func (r LayerAPICleanRequest) Execute() (*SegmentCleanResult, *http.Response, er
 }
 
 /*
-Clean Method for Clean
+Clean The number of sprites removed
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICleanRequest
@@ -364,7 +364,7 @@ func (r LayerAPICreateAnimationRequest) Execute() (*Handle, *http.Response, erro
 }
 
 /*
-CreateAnimation Method for CreateAnimation
+CreateAnimation The new animation handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateAnimationRequest
@@ -473,7 +473,7 @@ func (r LayerAPICreateSampleRequest) Execute() (*SampleHandle, *http.Response, e
 }
 
 /*
-CreateSample Method for CreateSample
+CreateSample The new sample handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateSampleRequest
@@ -582,7 +582,7 @@ func (r LayerAPICreateSegmentRequest) Execute() (*LayerHandle, *http.Response, e
 }
 
 /*
-CreateSegment Method for CreateSegment
+CreateSegment The new segment handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateSegmentRequest
@@ -691,7 +691,7 @@ func (r LayerAPICreateSpriteRequest) Execute() (*Handle, *http.Response, error) 
 }
 
 /*
-CreateSprite Method for CreateSprite
+CreateSprite The new sprite handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateSpriteRequest
@@ -800,7 +800,7 @@ func (r LayerAPIDiscardRequest) Execute() (*SegmentDiscardResult, *http.Response
 }
 
 /*
-Discard Method for Discard
+Discard The remaining top-level layer count
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIDiscardRequest
@@ -909,7 +909,7 @@ func (r LayerAPIDiscardSpriteRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-DiscardSprite Method for DiscardSprite
+DiscardSprite Whether the sprite was discarded
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIDiscardSpriteRequest
@@ -1018,7 +1018,7 @@ func (r LayerAPIIndexesRequest) Execute() (*SegmentIndexesResult, *http.Response
 }
 
 /*
-Indexes Method for Indexes
+Indexes The segment's indexes and bounds
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIIndexesRequest
@@ -1127,7 +1127,7 @@ func (r LayerAPIMoveToBottomRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-MoveToBottom Method for MoveToBottom
+MoveToBottom Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIMoveToBottomRequest
@@ -1236,7 +1236,7 @@ func (r LayerAPIMoveToTopRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-MoveToTop Method for MoveToTop
+MoveToTop Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIMoveToTopRequest
@@ -1345,7 +1345,7 @@ func (r LayerAPIReverseDepthRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-ReverseDepth Method for ReverseDepth
+ReverseDepth Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIReverseDepthRequest
@@ -1454,7 +1454,7 @@ func (r LayerAPISamplesRequest) Execute() (*SamplesResult, *http.Response, error
 }
 
 /*
-Samples Method for Samples
+Samples The layer's sound samples
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPISamplesRequest
@@ -1563,7 +1563,7 @@ func (r LayerAPISpritesRequest) Execute() (*SpritesResult, *http.Response, error
 }
 
 /*
-Sprites Method for Sprites
+Sprites The layer's sprites
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPISpritesRequest

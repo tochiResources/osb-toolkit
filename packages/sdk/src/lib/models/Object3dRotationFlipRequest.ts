@@ -45,10 +45,16 @@ export function instanceOfObject3dRotationFlipRequest(value: object): value is O
     return true;
 }
 
+/**
+ * Decodes JSON data into `Object3dRotationFlipRequest`.
+ */
 export function Object3dRotationFlipRequestFromJSON(json: any): Object3dRotationFlipRequest {
     return Object3dRotationFlipRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Object3dRotationFlipRequest`, optionally ignoring discriminators.
+ */
 export function Object3dRotationFlipRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dRotationFlipRequest {
     if (json == null) {
         return json;
@@ -60,10 +66,16 @@ export function Object3dRotationFlipRequestFromJSONTyped(json: any, ignoreDiscri
     };
 }
 
+/**
+ * Encodes `Object3dRotationFlipRequest` as JSON-compatible data.
+ */
 export function Object3dRotationFlipRequestToJSON(json: any): Object3dRotationFlipRequest {
     return Object3dRotationFlipRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Object3dRotationFlipRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Object3dRotationFlipRequestToJSONTyped(value?: Object3dRotationFlipRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

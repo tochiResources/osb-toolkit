@@ -46,10 +46,16 @@ export function instanceOfCurveOffsetRequest(value: object): value is CurveOffse
     return true;
 }
 
+/**
+ * Decodes JSON data into `CurveOffsetRequest`.
+ */
 export function CurveOffsetRequestFromJSON(json: any): CurveOffsetRequest {
     return CurveOffsetRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveOffsetRequest`, optionally ignoring discriminators.
+ */
 export function CurveOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveOffsetRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function CurveOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `CurveOffsetRequest` as JSON-compatible data.
+ */
 export function CurveOffsetRequestToJSON(json: any): CurveOffsetRequest {
     return CurveOffsetRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CurveOffsetRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveOffsetRequestToJSONTyped(value?: CurveOffsetRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

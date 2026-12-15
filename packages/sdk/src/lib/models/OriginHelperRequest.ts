@@ -84,10 +84,16 @@ export function instanceOfOriginHelperRequest(value: object): value is OriginHel
     return true;
 }
 
+/**
+ * Decodes JSON data into `OriginHelperRequest`.
+ */
 export function OriginHelperRequestFromJSON(json: any): OriginHelperRequest {
     return OriginHelperRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OriginHelperRequest`, optionally ignoring discriminators.
+ */
 export function OriginHelperRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OriginHelperRequest {
     if (json == null) {
         return json;
@@ -105,10 +111,16 @@ export function OriginHelperRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `OriginHelperRequest` as JSON-compatible data.
+ */
 export function OriginHelperRequestToJSON(json: any): OriginHelperRequest {
     return OriginHelperRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OriginHelperRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OriginHelperRequestToJSONTyped(value?: OriginHelperRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

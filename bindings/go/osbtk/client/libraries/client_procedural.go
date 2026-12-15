@@ -22,7 +22,7 @@ func IsProcedural(value any) bool {
 	return ok
 }
 
-// Generate: A `Procedural.generate` request.
+// Generate: The generated sprite manifest
 //
 // ctx: The request context.
 // options: A `Procedural.generate` request.

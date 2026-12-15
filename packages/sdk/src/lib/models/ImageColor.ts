@@ -48,10 +48,16 @@ export function instanceOfImageColor(value: object): value is ImageColor {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageColor`.
+ */
 export function ImageColorFromJSON(json: any): ImageColor {
     return ImageColorFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageColor`, optionally ignoring discriminators.
+ */
 export function ImageColorFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageColor {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function ImageColorFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `ImageColor` as JSON-compatible data.
+ */
 export function ImageColorToJSON(json: any): ImageColor {
     return ImageColorToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageColor` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageColorToJSONTyped(value?: ImageColor | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

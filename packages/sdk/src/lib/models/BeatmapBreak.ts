@@ -38,10 +38,16 @@ export function instanceOfBeatmapBreak(value: object): value is BeatmapBreak {
     return true;
 }
 
+/**
+ * Decodes JSON data into `BeatmapBreak`.
+ */
 export function BeatmapBreakFromJSON(json: any): BeatmapBreak {
     return BeatmapBreakFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BeatmapBreak`, optionally ignoring discriminators.
+ */
 export function BeatmapBreakFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapBreak {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function BeatmapBreakFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `BeatmapBreak` as JSON-compatible data.
+ */
 export function BeatmapBreakToJSON(json: any): BeatmapBreak {
     return BeatmapBreakToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BeatmapBreak` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BeatmapBreakToJSONTyped(value?: BeatmapBreak | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

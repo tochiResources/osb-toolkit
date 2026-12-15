@@ -12,14 +12,20 @@ import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptio
  * The clean `Parsing` client.
  */
 export class Parsing {
+    /**
+     * Creates a new `Parsing` client.
+     */
     constructor(private readonly api: ParsingAPI) {}
 
+    /**
+     * Returns whether `value` is a `Parsing` instance.
+     */
     static instanceOf(value: unknown): value is Parsing {
         return value instanceof Parsing;
     }
 
     /**
-     * A request to export a beatmap as `.osu` text.
+     * The serialized .osu text
      *
      * @param beatmap The beatmap to serialize.
      *
@@ -27,13 +33,20 @@ export class Parsing {
      */
     async exportOsu(beatmap: Beatmap): Promise<ExportOsuResult>;
     /**
-     * A request to export a beatmap as `.osu` text.
+     * The serialized .osu text
      *
      * @param options A request to export a beatmap as `.osu` text.
      *
      * @returns The serialized .osu text
      */
     async exportOsu(options: ExportOsuOptions): Promise<ExportOsuResult>;
+    /**
+     * The serialized .osu text
+     *
+     * @param options A request to export a beatmap as `.osu` text.
+     *
+     * @returns The serialized .osu text
+     */
     async exportOsu(optionsOrBeatmap?: ExportOsuOptions | Beatmap): Promise<ExportOsuResult> {
         const options: ExportOsuOptions = isExportOsuOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
@@ -42,7 +55,7 @@ export class Parsing {
     }
 
     /**
-     * An `.osz` export request.
+     * The written archive manifest
      *
      * @param files The files to pack (they are stored under their base names).
      * @param output The output `.osz` path.
@@ -51,13 +64,20 @@ export class Parsing {
      */
     async exportOsz(files: string[], output: string): Promise<OszManifest>;
     /**
-     * An `.osz` export request.
+     * The written archive manifest
      *
      * @param options An `.osz` export request.
      *
      * @returns The written archive manifest
      */
     async exportOsz(options: OszExportOptions): Promise<OszManifest>;
+    /**
+     * The written archive manifest
+     *
+     * @param options An `.osz` export request.
+     *
+     * @returns The written archive manifest
+     */
     async exportOsz(optionsOrFiles?: OszExportOptions | string[], output?: string): Promise<OszManifest> {
         const options: OszExportOptions = isOszExportOptions(optionsOrFiles)
             ? optionsOrFiles
@@ -66,7 +86,7 @@ export class Parsing {
     }
 
     /**
-     * An `.osz` import request.
+     * The extracted archive manifest
      *
      * @param outputDir The directory to extract into.
      * @param path The `.osz` path.
@@ -75,13 +95,20 @@ export class Parsing {
      */
     async importOsz(outputDir: string, path: string): Promise<OszManifest>;
     /**
-     * An `.osz` import request.
+     * The extracted archive manifest
      *
      * @param options An `.osz` import request.
      *
      * @returns The extracted archive manifest
      */
     async importOsz(options: OszImportOptions): Promise<OszManifest>;
+    /**
+     * The extracted archive manifest
+     *
+     * @param options An `.osz` import request.
+     *
+     * @returns The extracted archive manifest
+     */
     async importOsz(optionsOrOutputDir?: OszImportOptions | string, path?: string): Promise<OszManifest> {
         const options: OszImportOptions = isOszImportOptions(optionsOrOutputDir)
             ? optionsOrOutputDir
@@ -90,7 +117,7 @@ export class Parsing {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The storyboard summary
      *
      * @param text The text payload.
      *
@@ -98,13 +125,20 @@ export class Parsing {
      */
     async parseOsb(text: string): Promise<ParseOsbResult>;
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The storyboard summary
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
      * @returns The storyboard summary
      */
     async parseOsb(options: TextOptions): Promise<ParseOsbResult>;
+    /**
+     * The storyboard summary
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns The storyboard summary
+     */
     async parseOsb(optionsOrText?: TextOptions | string): Promise<ParseOsbResult> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
@@ -113,7 +147,7 @@ export class Parsing {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The parsed beatmap
      *
      * @param text The text payload.
      *
@@ -121,13 +155,20 @@ export class Parsing {
      */
     async parseOsu(text: string): Promise<Beatmap>;
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The parsed beatmap
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
      * @returns The parsed beatmap
      */
     async parseOsu(options: TextOptions): Promise<Beatmap>;
+    /**
+     * The parsed beatmap
+     *
+     * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     *
+     * @returns The parsed beatmap
+     */
     async parseOsu(optionsOrText?: TextOptions | string): Promise<Beatmap> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
@@ -136,7 +177,7 @@ export class Parsing {
     }
 
     /**
-     * A request carrying a single file path.
+     * The parsed beatmap
      *
      * @param path The input file path.
      *
@@ -144,13 +185,20 @@ export class Parsing {
      */
     async parseOsuFile(path: string): Promise<Beatmap>;
     /**
-     * A request carrying a single file path.
+     * The parsed beatmap
      *
      * @param options A request carrying a single file path.
      *
      * @returns The parsed beatmap
      */
     async parseOsuFile(options: PathOptions): Promise<Beatmap>;
+    /**
+     * The parsed beatmap
+     *
+     * @param options A request carrying a single file path.
+     *
+     * @returns The parsed beatmap
+     */
     async parseOsuFile(optionsOrPath?: PathOptions | string): Promise<Beatmap> {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
@@ -159,7 +207,7 @@ export class Parsing {
     }
 
     /**
-     * A Douglas-Peucker simplification request.
+     * The simplified polyline
      *
      * @param points The polyline to simplify.
      * @param tolerance The maximum deviation to allow.
@@ -168,13 +216,20 @@ export class Parsing {
      */
     async simplify(points: Vector2[], tolerance: number): Promise<PointListResult>;
     /**
-     * A Douglas-Peucker simplification request.
+     * The simplified polyline
      *
      * @param options A Douglas-Peucker simplification request.
      *
      * @returns The simplified polyline
      */
     async simplify(options: SimplifyOptions): Promise<PointListResult>;
+    /**
+     * The simplified polyline
+     *
+     * @param options A Douglas-Peucker simplification request.
+     *
+     * @returns The simplified polyline
+     */
     async simplify(optionsOrPoints?: SimplifyOptions | Vector2[], tolerance?: number): Promise<PointListResult> {
         const options: SimplifyOptions = isSimplifyOptions(optionsOrPoints)
             ? optionsOrPoints

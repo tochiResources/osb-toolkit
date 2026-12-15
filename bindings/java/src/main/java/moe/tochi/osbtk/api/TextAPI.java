@@ -144,7 +144,7 @@ public class TextAPI {
     }
 
     /**
-     * 
+     * The laid-out glyphs
      * 
      * @param textLayoutRequest  (required)
      * @return TextLayoutResult
@@ -162,7 +162,7 @@ public class TextAPI {
     }
 
     /**
-     * 
+     * The laid-out glyphs
      * 
      * @param textLayoutRequest  (required)
      * @return ApiResponse&lt;TextLayoutResult&gt;
@@ -181,7 +181,7 @@ public class TextAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The laid-out glyphs (asynchronously)
      * 
      * @param textLayoutRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class TextAPI {
     }
 
     /**
-     * 
+     * A text node ready for a scene
      * 
      * @param textLayoutRequest  (required)
      * @return Node3dInput
@@ -289,7 +289,7 @@ public class TextAPI {
     }
 
     /**
-     * 
+     * A text node ready for a scene
      * 
      * @param textLayoutRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -308,7 +308,7 @@ public class TextAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A text node ready for a scene (asynchronously)
      * 
      * @param textLayoutRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

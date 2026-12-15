@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `applyEasing`
 
+The eased value
+
 ```ts
 applyEasing(easing: Easing, t: number): number
 applyEasing(options: ApplyEasingOptions): number
@@ -24,6 +26,8 @@ An easing evaluation request.
 
 ### `easingValue`
 
+The eased value (named easing or cubic-bezier)
+
 ```ts
 easingValue(t: number): number
 easingValue(t: number, easing: Easing | null): number
@@ -38,10 +42,12 @@ A named-or-custom easing evaluation request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
-| `easing` | `Easing | null` | no | A named easing (used when `cubicBezier` is absent). |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `cubicBezier` | `number[] | null` | no | A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`. |
 
 ### `getOriginVector`
+
+The anchor offset for the origin
 
 ```ts
 getOriginVector(origin: OsbOrigin, width: number, height: number): Vector2
@@ -59,6 +65,8 @@ The anchor offset for an origin.
 | `height` | `number` | yes | The sprite height. |
 
 ### `inScreenBounds`
+
+Whether the sprite's bounds intersect the screen
 
 ```ts
 inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): boolean
@@ -79,6 +87,8 @@ storyboard area.
 
 ### `math`
 
+The stateless math result
+
 ```ts
 math(name: string): MathResult
 math(name: string, args: unknown[]): MathResult
@@ -95,6 +105,8 @@ A stateless math operation: a function name plus its positional arguments.
 | `args` | `unknown[]` | no | The positional arguments (numbers, vectors, matrices, quaternions, ...). |
 
 ### `version`
+
+The runtime version
 
 ```ts
 version(): string

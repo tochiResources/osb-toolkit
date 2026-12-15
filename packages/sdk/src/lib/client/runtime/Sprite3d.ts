@@ -7,14 +7,20 @@ import { isSprite3dCreateOptions } from '../options';
  * The clean `Sprite3d` client.
  */
 export class Sprite3d {
+    /**
+     * Creates a new `Sprite3d` client.
+     */
     constructor(private readonly api: Sprite3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Sprite3d` instance.
+     */
     static instanceOf(value: unknown): value is Sprite3d {
         return value instanceof Sprite3d;
     }
 
     /**
-     * A `Sprite3d.create` request.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      *
@@ -22,7 +28,7 @@ export class Sprite3d {
      */
     async create(texturePath: string): Promise<Node3dInput>;
     /**
-     * A `Sprite3d.create` request.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -31,7 +37,7 @@ export class Sprite3d {
      */
     async create(texturePath: string, additive: boolean | null): Promise<Node3dInput>;
     /**
-     * A `Sprite3d.create` request.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -41,13 +47,20 @@ export class Sprite3d {
      */
     async create(texturePath: string, additive: boolean | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A `Sprite3d.create` request.
+     * A new 3D sprite node
      *
      * @param options A `Sprite3d.create` request.
      *
      * @returns A new 3D sprite node
      */
     async create(options: Sprite3dCreateOptions): Promise<Node3dInput>;
+    /**
+     * A new 3D sprite node
+     *
+     * @param options A `Sprite3d.create` request.
+     *
+     * @returns A new 3D sprite node
+     */
     async create(optionsOrTexturePath?: Sprite3dCreateOptions | string, additive?: boolean | null, origin?: number | null): Promise<Node3dInput> {
         const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath

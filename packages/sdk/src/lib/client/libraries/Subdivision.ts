@@ -10,14 +10,20 @@ import { isSubdivisionOptions } from '../options';
  * The clean `Subdivision` client.
  */
 export class Subdivision {
+    /**
+     * Creates a new `Subdivision` client.
+     */
     constructor(private readonly api: SubdivisionAPI) {}
 
+    /**
+     * Returns whether `value` is a `Subdivision` instance.
+     */
     static instanceOf(value: unknown): value is Subdivision {
         return value instanceof Subdivision;
     }
 
     /**
-     * A `Subdivision.sprite` request.
+     * The subdivision cells
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -28,13 +34,20 @@ export class Subdivision {
      */
     async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): Promise<SubdivisionResult>;
     /**
-     * A `Subdivision.sprite` request.
+     * The subdivision cells
      *
      * @param options A `Subdivision.sprite` request.
      *
      * @returns The subdivision cells
      */
     async sprite(options: SubdivisionOptions): Promise<SubdivisionResult>;
+    /**
+     * The subdivision cells
+     *
+     * @param options A `Subdivision.sprite` request.
+     *
+     * @returns The subdivision cells
+     */
     async sprite(optionsOrAnchor?: SubdivisionOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, projection?: SpriteProjectionInput): Promise<SubdivisionResult> {
         const options: SubdivisionOptions = isSubdivisionOptions(optionsOrAnchor)
             ? optionsOrAnchor

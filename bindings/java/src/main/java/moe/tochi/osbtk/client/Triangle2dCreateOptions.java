@@ -12,7 +12,7 @@ public final class Triangle2dCreateOptions {
      */
     public final List<Double> bitmapSize;
     /**
-     * The triangle anchor origin.
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**

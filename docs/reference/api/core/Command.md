@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `alignCommands`
 
+The Command.alignCommands helper result
+
 ```ts
 alignCommands(commands: StoryboardCommand[]): unknown
 alignCommands(commands: StoryboardCommand[], anchor: number | null): unknown
@@ -51,10 +53,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -74,6 +76,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `applyBezier`
+
+The Command.applyBezier helper result
 
 ```ts
 applyBezier(commands: StoryboardCommand[]): unknown
@@ -118,10 +122,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -141,6 +145,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `applyEasing`
+
+The Command.applyEasing helper result
 
 ```ts
 applyEasing(commands: StoryboardCommand[]): unknown
@@ -185,10 +191,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -209,6 +215,8 @@ A 2D command helper's typed input.
 
 ### `call`
 
+The command helper result
+
 ```ts
 call(name: string): unknown
 call(name: string, input: unknown): unknown
@@ -225,6 +233,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `duplicateCommands`
+
+The Command.duplicateCommands helper result
 
 ```ts
 duplicateCommands(commands: StoryboardCommand[]): unknown
@@ -269,10 +279,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -292,6 +302,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `filterCommands`
+
+The Command.filterCommands helper result
 
 ```ts
 filterCommands(commands: StoryboardCommand[]): unknown
@@ -336,10 +348,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -359,6 +371,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `flattenCommands`
+
+The Command.flattenCommands helper result
 
 ```ts
 flattenCommands(commands: StoryboardCommand[]): unknown
@@ -403,10 +417,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -426,6 +440,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `mapCommands`
+
+The Command.mapCommands helper result
 
 ```ts
 mapCommands(commands: StoryboardCommand[]): unknown
@@ -470,10 +486,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -493,6 +509,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `mergeCommands`
+
+The Command.mergeCommands helper result
 
 ```ts
 mergeCommands(commands: StoryboardCommand[]): unknown
@@ -537,10 +555,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -560,6 +578,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `quantizeCommands`
+
+The Command.quantizeCommands helper result
 
 ```ts
 quantizeCommands(commands: StoryboardCommand[]): unknown
@@ -604,10 +624,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -627,6 +647,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `randomizeCommands`
+
+The Command.randomizeCommands helper result
 
 ```ts
 randomizeCommands(commands: StoryboardCommand[]): unknown
@@ -671,10 +693,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -694,6 +716,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `removeCommands`
+
+The Command.removeCommands helper result
 
 ```ts
 removeCommands(commands: StoryboardCommand[]): unknown
@@ -738,10 +762,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -761,6 +785,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `reverseCommands`
+
+The Command.reverseCommands helper result
 
 ```ts
 reverseCommands(commands: StoryboardCommand[]): unknown
@@ -805,10 +831,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -828,6 +854,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `scaleCommands`
+
+The Command.scaleCommands helper result
 
 ```ts
 scaleCommands(commands: StoryboardCommand[]): unknown
@@ -872,10 +900,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -895,6 +923,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `selectCommands`
+
+The Command.selectCommands helper result
 
 ```ts
 selectCommands(commands: StoryboardCommand[]): unknown
@@ -939,10 +969,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -962,6 +992,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `setEasing`
+
+The Command.setEasing helper result
 
 ```ts
 setEasing(commands: StoryboardCommand[]): unknown
@@ -1006,10 +1038,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -1029,6 +1061,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `shiftCommands`
+
+The Command.shiftCommands helper result
 
 ```ts
 shiftCommands(commands: StoryboardCommand[]): unknown
@@ -1073,10 +1107,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
@@ -1096,6 +1130,8 @@ A 2D command helper's typed input.
 | `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `splitCommands`
+
+The Command.splitCommands helper result
 
 ```ts
 splitCommands(commands: StoryboardCommand[]): unknown
@@ -1140,10 +1176,10 @@ A 2D command helper's typed input.
 | `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
 | `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The easing function. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
 | `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | A command kind filter or target. |
+| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |

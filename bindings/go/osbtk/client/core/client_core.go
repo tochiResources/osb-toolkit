@@ -22,7 +22,7 @@ func IsCore(value any) bool {
 	return ok
 }
 
-// ApplyEasing: An easing evaluation request.
+// ApplyEasing: The eased value
 //
 // ctx: The request context.
 // options: An easing evaluation request.
@@ -37,7 +37,7 @@ func (c *Core) ApplyEasing(ctx context.Context, options clean.ApplyEasingOptions
 	return value.Value, resp, nil
 }
 
-// EasingValue: A named-or-custom easing evaluation request.
+// EasingValue: The eased value (named easing or cubic-bezier)
 //
 // ctx: The request context.
 // options: A named-or-custom easing evaluation request.
@@ -58,7 +58,7 @@ func (c *Core) EasingValue(ctx context.Context, options clean.EasingValueOptions
 	return value.Value, resp, nil
 }
 
-// GetOriginVector: The anchor offset for an origin.
+// GetOriginVector: The anchor offset for the origin
 //
 // ctx: The request context.
 // options: The anchor offset for an origin.
@@ -69,7 +69,7 @@ func (c *Core) GetOriginVector(ctx context.Context, options clean.GetOriginVecto
 	return c.api.GetOriginVector(ctx).GetOriginVectorRequest(*body).Execute()
 }
 
-// InScreenBounds: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+// InScreenBounds: Whether the sprite's bounds intersect the screen
 //
 // ctx: The request context.
 // options: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
@@ -84,7 +84,7 @@ func (c *Core) InScreenBounds(ctx context.Context, options clean.InScreenBoundsO
 	return value.Value, resp, nil
 }
 
-// Math: A stateless math operation: a function name plus its positional arguments.
+// Math: The stateless math result
 //
 // ctx: The request context.
 // options: A stateless math operation: a function name plus its positional arguments.
@@ -98,7 +98,7 @@ func (c *Core) Math(ctx context.Context, options clean.MathOptions) (*osbtk.Math
 	return c.api.Math(ctx).MathRequest(*body).Execute()
 }
 
-// Version: Calls the Core.version bridge operation.
+// Version: The runtime version
 //
 // ctx: The request context.
 //

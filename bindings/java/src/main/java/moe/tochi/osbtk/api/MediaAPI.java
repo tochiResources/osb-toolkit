@@ -149,7 +149,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The encoded video&#39;s metadata
      * 
      * @param encodeVideoRequest  (required)
      * @return MediaInfo
@@ -167,7 +167,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The encoded video&#39;s metadata
      * 
      * @param encodeVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
@@ -186,7 +186,7 @@ public class MediaAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The encoded video&#39;s metadata (asynchronously)
      * 
      * @param encodeVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -276,7 +276,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The exported video&#39;s metadata
      * 
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
@@ -294,7 +294,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The exported video&#39;s metadata
      * 
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
@@ -313,7 +313,7 @@ public class MediaAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The exported video&#39;s metadata (asynchronously)
      * 
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -403,7 +403,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param extractAudioRequest  (required)
      * @return OkResult
@@ -421,7 +421,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param extractAudioRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -440,7 +440,7 @@ public class MediaAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param extractAudioRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -530,7 +530,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The extracted frame count
      * 
      * @param extractFramesRequest  (required)
      * @return FrameResult
@@ -548,7 +548,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The extracted frame count
      * 
      * @param extractFramesRequest  (required)
      * @return ApiResponse&lt;FrameResult&gt;
@@ -567,7 +567,7 @@ public class MediaAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The extracted frame count (asynchronously)
      * 
      * @param extractFramesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -657,7 +657,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The media metadata
      * 
      * @param pathRequest  (required)
      * @return MediaInfo
@@ -675,7 +675,7 @@ public class MediaAPI {
     }
 
     /**
-     * 
+     * The media metadata
      * 
      * @param pathRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
@@ -694,7 +694,7 @@ public class MediaAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The media metadata (asynchronously)
      * 
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

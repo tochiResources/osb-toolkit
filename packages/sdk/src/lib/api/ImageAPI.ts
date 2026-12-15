@@ -78,6 +78,7 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The image\'s metadata
      */
     protected async _infoRaw(requestParameters: ApiImageAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -87,6 +88,7 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The image\'s metadata
      */
     async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
         const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);
@@ -123,6 +125,7 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The processed image\'s metadata
      */
     protected async _processRaw(requestParameters: ApiImageAPIProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._processRequestOpts(requestParameters);
@@ -132,6 +135,7 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The processed image\'s metadata
      */
     async process(imageProcessRequest: ImageProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
         const response = await this._processRaw({ imageProcessRequest: imageProcessRequest }, initOverrides);

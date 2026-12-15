@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated 2D node
+
 ```ts
 addChild(child: Node2dInput, node: Node2dInput): Node2dInput
 addChild(options: Node2dAddChildOptions): Node2dInput
@@ -24,6 +26,8 @@ A `Node2d.addChild` request.
 
 ### `create`
 
+An empty 2D group node
+
 ```ts
 create(): Node2dInput
 create(layer: OsbLayer | null): Node2dInput
@@ -37,10 +41,12 @@ A `Node2d.create` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `OsbLayer | null` | no | The `layer` value. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `timeRange`
+
+The node's keyframed span
 
 ```ts
 timeRange(node: Node2dInput): TimeRangeResult

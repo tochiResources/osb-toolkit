@@ -40,10 +40,16 @@ export function instanceOfLoopDetectResult(value: object): value is LoopDetectRe
     return true;
 }
 
+/**
+ * Decodes JSON data into `LoopDetectResult`.
+ */
 export function LoopDetectResultFromJSON(json: any): LoopDetectResult {
     return LoopDetectResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LoopDetectResult`, optionally ignoring discriminators.
+ */
 export function LoopDetectResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoopDetectResult {
     if (json == null) {
         return json;
@@ -54,10 +60,16 @@ export function LoopDetectResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `LoopDetectResult` as JSON-compatible data.
+ */
 export function LoopDetectResultToJSON(json: any): LoopDetectResult {
     return LoopDetectResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LoopDetectResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LoopDetectResultToJSONTyped(value?: LoopDetectResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

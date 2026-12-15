@@ -22,7 +22,7 @@ func IsScene2d(value any) bool {
 	return ok
 }
 
-// AddChild: A `Scene2d.addChild` request: append a node to a scene's root.
+// AddChild: The updated scene
 //
 // ctx: The request context.
 // options: A `Scene2d.addChild` request: append a node to a scene's root.
@@ -33,7 +33,7 @@ func (c *Scene2d) AddChild(ctx context.Context, options clean.Scene2dAddChildOpt
 	return c.api.AddChild(ctx).Scene2dAddChildRequest(*body).Execute()
 }
 
-// CreateCamera: Calls the Scene2d.createCamera bridge operation.
+// CreateCamera: A new 2D camera value
 //
 // ctx: The request context.
 //
@@ -42,7 +42,7 @@ func (c *Scene2d) CreateCamera(ctx context.Context) (*osbtk.Camera2dInput, *http
 	return c.api.CreateCamera(ctx).Execute()
 }
 
-// CreateNode: A `Scene2d.createNode` request: an empty group node.
+// CreateNode: A new group node
 //
 // ctx: The request context.
 // options: A `Scene2d.createNode` request: an empty group node.
@@ -59,7 +59,7 @@ func (c *Scene2d) CreateNode(ctx context.Context, options clean.Scene2dCreateNod
 	return c.api.CreateNode(ctx).Scene2dCreateNodeRequest(*body).Execute()
 }
 
-// CreateSprite: A `Scene2d.createSprite` request: a sprite leaf.
+// CreateSprite: A new sprite node
 //
 // ctx: The request context.
 // options: A `Scene2d.createSprite` request: a sprite leaf.
@@ -73,7 +73,7 @@ func (c *Scene2d) CreateSprite(ctx context.Context, options clean.Scene2dCreateS
 	return c.api.CreateSprite(ctx).Scene2dCreateSpriteRequest(*body).Execute()
 }
 
-// Generate: A `Scene2d.generate` request: a plain 2D scene.
+// Generate: The baked 2D storyboard
 //
 // ctx: The request context.
 // options: A `Scene2d.generate` request: a plain 2D scene.
@@ -84,7 +84,7 @@ func (c *Scene2d) Generate(ctx context.Context, options clean.Scene2dGenerateOpt
 	return c.api.Generate(ctx).Scene2dGenerateRequest(*body).Execute()
 }
 
-// TimeRange: A `Scene2d.timeRange` request: read a scene's keyframed span.
+// TimeRange: The scene's keyframed span
 //
 // ctx: The request context.
 // options: A `Scene2d.timeRange` request: read a scene's keyframed span.

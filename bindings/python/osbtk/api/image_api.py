@@ -54,7 +54,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """info
+        """The image's metadata
 
 
         :param path_request: (required)
@@ -120,7 +120,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """info
+        """The image's metadata
 
 
         :param path_request: (required)
@@ -186,7 +186,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """info
+        """The image's metadata
 
 
         :param path_request: (required)
@@ -324,7 +324,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """process
+        """The processed image's metadata
 
 
         :param image_process_request: (required)
@@ -390,7 +390,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """process
+        """The processed image's metadata
 
 
         :param image_process_request: (required)
@@ -456,7 +456,7 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """process
+        """The processed image's metadata
 
 
         :param image_process_request: (required)

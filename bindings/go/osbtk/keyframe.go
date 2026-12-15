@@ -37,7 +37,7 @@ func (r KeyframeAPIAlignKeyframesRequest) Execute() (*HelperResult, *http.Respon
 }
 
 /*
-AlignKeyframes Method for AlignKeyframes
+AlignKeyframes The Keyframe.alignKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIAlignKeyframesRequest
@@ -146,7 +146,7 @@ func (r KeyframeAPICallRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-Call Method for Call
+Call The keyframe helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPICallRequest
@@ -255,7 +255,7 @@ func (r KeyframeAPIEaseKeyframesRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-EaseKeyframes Method for EaseKeyframes
+EaseKeyframes The Keyframe.easeKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIEaseKeyframesRequest
@@ -364,7 +364,7 @@ func (r KeyframeAPIFlattenRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Flatten Method for Flatten
+Flatten The Keyframe.flatten helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIFlattenRequest
@@ -473,7 +473,7 @@ func (r KeyframeAPILoopKeyframesRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-LoopKeyframes Method for LoopKeyframes
+LoopKeyframes The Keyframe.loopKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPILoopKeyframesRequest
@@ -582,7 +582,7 @@ func (r KeyframeAPIMergeKeyframesRequest) Execute() (*HelperResult, *http.Respon
 }
 
 /*
-MergeKeyframes Method for MergeKeyframes
+MergeKeyframes The Keyframe.mergeKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIMergeKeyframesRequest
@@ -691,7 +691,7 @@ func (r KeyframeAPIMirrorRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-Mirror Method for Mirror
+Mirror The Keyframe.mirror helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIMirrorRequest
@@ -800,7 +800,7 @@ func (r KeyframeAPIOffsetKeyframesRequest) Execute() (*HelperResult, *http.Respo
 }
 
 /*
-OffsetKeyframes Method for OffsetKeyframes
+OffsetKeyframes The Keyframe.offsetKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIOffsetKeyframesRequest
@@ -909,7 +909,7 @@ func (r KeyframeAPIPulseRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Pulse Method for Pulse
+Pulse The Keyframe.pulse helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIPulseRequest
@@ -1018,7 +1018,7 @@ func (r KeyframeAPIRandomizeRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-Randomize Method for Randomize
+Randomize The Keyframe.randomize helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIRandomizeRequest
@@ -1127,7 +1127,7 @@ func (r KeyframeAPIRepeatKeyframesRequest) Execute() (*HelperResult, *http.Respo
 }
 
 /*
-RepeatKeyframes Method for RepeatKeyframes
+RepeatKeyframes The Keyframe.repeatKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIRepeatKeyframesRequest
@@ -1236,7 +1236,7 @@ func (r KeyframeAPIResampleKeyframesRequest) Execute() (*HelperResult, *http.Res
 }
 
 /*
-ResampleKeyframes Method for ResampleKeyframes
+ResampleKeyframes The Keyframe.resampleKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIResampleKeyframesRequest
@@ -1345,7 +1345,7 @@ func (r KeyframeAPIReverseKeyframesRequest) Execute() (*HelperResult, *http.Resp
 }
 
 /*
-ReverseKeyframes Method for ReverseKeyframes
+ReverseKeyframes The Keyframe.reverseKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIReverseKeyframesRequest
@@ -1454,7 +1454,7 @@ func (r KeyframeAPIScaleKeyframesRequest) Execute() (*HelperResult, *http.Respon
 }
 
 /*
-ScaleKeyframes Method for ScaleKeyframes
+ScaleKeyframes The Keyframe.scaleKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIScaleKeyframesRequest
@@ -1563,7 +1563,7 @@ func (r KeyframeAPIScatterRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Scatter Method for Scatter
+Scatter The Keyframe.scatter helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIScatterRequest
@@ -1672,7 +1672,7 @@ func (r KeyframeAPISimplifyKeyframesRequest) Execute() (*HelperResult, *http.Res
 }
 
 /*
-SimplifyKeyframes Method for SimplifyKeyframes
+SimplifyKeyframes The Keyframe.simplifyKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPISimplifyKeyframesRequest
@@ -1781,7 +1781,7 @@ func (r KeyframeAPISmoothKeyframesRequest) Execute() (*HelperResult, *http.Respo
 }
 
 /*
-SmoothKeyframes Method for SmoothKeyframes
+SmoothKeyframes The Keyframe.smoothKeyframes helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPISmoothKeyframesRequest
@@ -1890,7 +1890,7 @@ func (r KeyframeAPIStaggerRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Stagger Method for Stagger
+Stagger The Keyframe.stagger helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return KeyframeAPIStaggerRequest

@@ -43,10 +43,16 @@ export function instanceOfSceneCreateRequest(value: object): value is SceneCreat
     return true;
 }
 
+/**
+ * Decodes JSON data into `SceneCreateRequest`.
+ */
 export function SceneCreateRequestFromJSON(json: any): SceneCreateRequest {
     return SceneCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SceneCreateRequest`, optionally ignoring discriminators.
+ */
 export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneCreateRequest {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `SceneCreateRequest` as JSON-compatible data.
+ */
 export function SceneCreateRequestToJSON(json: any): SceneCreateRequest {
     return SceneCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SceneCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SceneCreateRequestToJSONTyped(value?: SceneCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

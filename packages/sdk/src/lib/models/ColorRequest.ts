@@ -131,10 +131,16 @@ export function instanceOfColorRequest(value: object): value is ColorRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ColorRequest`.
+ */
 export function ColorRequestFromJSON(json: any): ColorRequest {
     return ColorRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ColorRequest`, optionally ignoring discriminators.
+ */
 export function ColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ColorRequest {
     if (json == null) {
         return json;
@@ -166,10 +172,16 @@ export function ColorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ColorRequest` as JSON-compatible data.
+ */
 export function ColorRequestToJSON(json: any): ColorRequest {
     return ColorRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ColorRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ColorRequestToJSONTyped(value?: ColorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

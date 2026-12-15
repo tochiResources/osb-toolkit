@@ -66,6 +66,7 @@ export class LoopAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The detected loop period, if any
      */
     protected async _detectRaw(requestParameters: ApiLoopAPIDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoopDetectResult>> {
         const requestOptions = await this._detectRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class LoopAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The detected loop period, if any
      */
     async detect(loopDetectRequest: LoopDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoopDetectResult> {
         const response = await this._detectRaw({ loopDetectRequest: loopDetectRequest }, initOverrides);

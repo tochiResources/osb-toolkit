@@ -25,7 +25,7 @@ public final class Image {
     }
 
     /**
-     * A request carrying a single file path.
+     * The image's metadata
      *
      * @param path The input file path.
      *
@@ -36,7 +36,7 @@ public final class Image {
     }
 
     /**
-     * A request carrying a single file path.
+     * The image's metadata
      *
      * @param options A request carrying a single file path.
      *
@@ -48,7 +48,7 @@ public final class Image {
     }
 
     /**
-     * An image processing request: read `path`, apply `options`, write `output`.
+     * The processed image's metadata
      *
      * @param options The processing options.
      * @param output The output file path (its extension selects the format).
@@ -61,7 +61,7 @@ public final class Image {
     }
 
     /**
-     * An image processing request: read `path`, apply `options`, write `output`.
+     * The processed image's metadata
      *
      * @param options An image processing request: read `path`, apply `options`, write `output`.
      *

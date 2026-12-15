@@ -13,15 +13,21 @@ public sealed class ImageGen
 {
     private readonly ImageGenAPI api;
 
+    /// <summary>
+    /// Creates a new `ImageGen` client.
+    /// </summary>
     public ImageGen(ImageGenAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `ImageGen` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is ImageGen;
 
     /// <summary>
-    /// A sprite-atlas packing request.
+    /// The packed atlas
     /// </summary>
     /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
     /// <param name="Output">The atlas output path.</param>
@@ -31,7 +37,7 @@ public sealed class ImageGen
         this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
 
     /// <summary>
-    /// A sprite-atlas packing request.
+    /// The packed atlas
     /// </summary>
     /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
     /// <param name="Output">The atlas output path.</param>
@@ -42,14 +48,14 @@ public sealed class ImageGen
         this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
 
     /// <summary>
-    /// A sprite-atlas packing request.
+    /// The packed atlas
     /// </summary>
     /// <param name="options">A sprite-atlas packing request.</param>
     /// <returns>The packed atlas</returns>
     public Model.AtlasResult PackAtlas(AtlasOptions options) => api.PackAtlas(new Model.AtlasRequest(options.MaxWidth, options.Output, options.Padding, options.Paths));
 
     /// <summary>
-    /// A shape-rendering request: a canvas, a background and a shape list.
+    /// The rendered image's metadata
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
@@ -60,32 +66,32 @@ public sealed class ImageGen
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
 
     /// <summary>
-    /// A shape-rendering request: a canvas, a background and a shape list.
+    /// The rendered image's metadata
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
     /// <param name="Shapes">The shapes to draw, in order.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The background colour (default transparent).</param>
+    /// <param name="Background">The `background` value.</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background) =>
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
 
     /// <summary>
-    /// A shape-rendering request: a canvas, a background and a shape list.
+    /// The rendered image's metadata
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
     /// <param name="Shapes">The shapes to draw, in order.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
-    /// <param name="Background">The background colour (default transparent).</param>
+    /// <param name="Background">The `background` value.</param>
     /// <param name="Supersample">Render at `n`x and downsample for anti-aliasing (default `1`).</param>
     /// <returns>The rendered image's metadata</returns>
     public Model.ImageInfo RenderShapes(int Width, int Height, List<Model.Shape> Shapes, string Output, Model.RgbaColor Background, int? Supersample) =>
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
 
     /// <summary>
-    /// A shape-rendering request: a canvas, a background and a shape list.
+    /// The rendered image's metadata
     /// </summary>
     /// <param name="options">A shape-rendering request: a canvas, a background and a shape list.</param>
     /// <returns>The rendered image's metadata</returns>

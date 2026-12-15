@@ -21,7 +21,7 @@ public final class ControlPoint {
     }
 
     /**
-     * A `ControlPoint.*` value query.
+     * The BPM for the control point
      *
      * @param options A `ControlPoint.*` value query.
      *
@@ -33,7 +33,7 @@ public final class ControlPoint {
     }
 
     /**
-     * A `ControlPoint.*` value query.
+     * Whether the control point is inherited
      *
      * @param options A `ControlPoint.*` value query.
      *

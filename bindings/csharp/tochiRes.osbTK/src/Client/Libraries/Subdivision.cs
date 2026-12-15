@@ -13,15 +13,21 @@ public sealed class Subdivision
 {
     private readonly SubdivisionAPI api;
 
+    /// <summary>
+    /// Creates a new `Subdivision` client.
+    /// </summary>
     public Subdivision(SubdivisionAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Subdivision` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Subdivision;
 
     /// <summary>
-    /// A `Subdivision.sprite` request.
+    /// The subdivision cells
     /// </summary>
     /// <param name="Anchor">The sprite anchor in local `0..1` space.</param>
     /// <param name="BitmapSize">The source bitmap size.</param>
@@ -32,7 +38,7 @@ public sealed class Subdivision
         this.Sprite(new SubdivisionOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, Projection = Projection });
 
     /// <summary>
-    /// A `Subdivision.sprite` request.
+    /// The subdivision cells
     /// </summary>
     /// <param name="options">A `Subdivision.sprite` request.</param>
     /// <returns>The subdivision cells</returns>

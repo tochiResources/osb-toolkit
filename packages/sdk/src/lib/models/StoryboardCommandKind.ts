@@ -30,9 +30,15 @@ export const StoryboardCommandKind = {
     Parameter: 'parameter',
     Anchor: 'anchor',
 } as const;
+/**
+ * The `StoryboardCommandKind` string enum alias.
+ */
 export type StoryboardCommandKind = typeof StoryboardCommandKind[keyof typeof StoryboardCommandKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `StoryboardCommandKind`.
+ */
 export function instanceOfStoryboardCommandKind(value: any): boolean {
     for (const key in StoryboardCommandKind) {
         if (Object.prototype.hasOwnProperty.call(StoryboardCommandKind, key)) {
@@ -44,18 +50,30 @@ export function instanceOfStoryboardCommandKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `StoryboardCommandKind`.
+ */
 export function StoryboardCommandKindFromJSON(json: any): StoryboardCommandKind {
     return StoryboardCommandKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardCommandKind`, optionally ignoring discriminators.
+ */
 export function StoryboardCommandKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
     return json as StoryboardCommandKind;
 }
 
+/**
+ * Encodes `StoryboardCommandKind` as JSON-compatible data.
+ */
 export function StoryboardCommandKindToJSON(value?: StoryboardCommandKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `StoryboardCommandKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardCommandKindToJSONTyped(value: any, ignoreDiscriminator: boolean): StoryboardCommandKind {
     return value as StoryboardCommandKind;
 }

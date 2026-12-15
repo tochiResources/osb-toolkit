@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The Color.adjustHue helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult AdjustHue(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.adjustHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.apply helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Apply(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.apply helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.applyChannel helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ApplyChannel(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.applyChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The color helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The color helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.complement helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Complement(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.complement helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.darken helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Darken(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.darken helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.desaturate helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Desaturate(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.desaturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.fade helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Fade(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.fade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.fadeIn helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         HelperResult FadeIn(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.fadeIn helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.fadeOut helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         HelperResult FadeOut(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.fadeOut helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.fromSpace helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         HelperResult FromSpace(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.fromSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.gradient helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Gradient(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.gradient helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.gradientChannel helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         HelperResult GradientChannel(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.gradientChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.grayscale helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Grayscale(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.grayscale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.invert helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Invert(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.invert helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -285,7 +285,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.lighten helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -293,7 +293,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Lighten(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.lighten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.mix helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -310,7 +310,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Mix(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.mix helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -319,7 +319,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.offset helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -327,7 +327,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Offset(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.offset helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -336,7 +336,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.offsetChannel helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -344,7 +344,7 @@ namespace tochiRes.osbTK.Api
         HelperResult OffsetChannel(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.offsetChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -353,7 +353,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.opacify helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -361,7 +361,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Opacify(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.opacify helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -370,7 +370,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.randomize helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -378,7 +378,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Randomize(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -387,7 +387,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.randomizeChannel helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -395,7 +395,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RandomizeChannel(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.randomizeChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -404,7 +404,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.rotateHue helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -412,7 +412,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RotateHue(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.rotateHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -421,7 +421,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.saturate helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -429,7 +429,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Saturate(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.saturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.scale helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -446,7 +446,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Scale(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.scale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -455,7 +455,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.scaleChannel helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -463,7 +463,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ScaleChannel(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.scaleChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -472,7 +472,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.setComponent helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -480,7 +480,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SetComponent(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.setComponent helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -489,7 +489,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.shade helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -497,7 +497,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Shade(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.shade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -506,7 +506,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.tint helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -514,7 +514,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Tint(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.tint helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -523,7 +523,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.toSpace helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -531,7 +531,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ToSpace(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.toSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -540,7 +540,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.transparentize helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -548,7 +548,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Transparentize(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.transparentize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -557,7 +557,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="colorRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Color.withAlpha helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -565,7 +565,7 @@ namespace tochiRes.osbTK.Api
         HelperResult WithAlpha(ColorRequest colorRequest);
 
         /// <summary>
-        /// 
+        /// The Color.withAlpha helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -583,7 +583,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The Color.adjustHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -595,7 +595,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AdjustHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.adjustHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -605,7 +605,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.apply helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -617,7 +617,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ApplyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.apply helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -627,7 +627,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.applyChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -639,7 +639,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ApplyChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.applyChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -649,7 +649,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The color helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -661,7 +661,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The color helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -671,7 +671,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.complement helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -683,7 +683,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ComplementAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.complement helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -693,7 +693,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.darken helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -705,7 +705,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> DarkenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.darken helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -715,7 +715,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.desaturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -727,7 +727,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> DesaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.desaturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -737,7 +737,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.fade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -749,7 +749,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.fade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -759,7 +759,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.fadeIn helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -771,7 +771,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FadeInAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.fadeIn helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -781,7 +781,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.fadeOut helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -793,7 +793,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FadeOutAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.fadeOut helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -803,7 +803,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.fromSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -815,7 +815,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FromSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.fromSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -825,7 +825,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.gradient helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -837,7 +837,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GradientAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.gradient helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -847,7 +847,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.gradientChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -859,7 +859,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GradientChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.gradientChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -869,7 +869,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.grayscale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -881,7 +881,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GrayscaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.grayscale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -891,7 +891,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.invert helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -903,7 +903,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> InvertAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.invert helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -913,7 +913,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.lighten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -925,7 +925,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> LightenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.lighten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -935,7 +935,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.mix helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -947,7 +947,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MixAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.mix helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -957,7 +957,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.offset helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -969,7 +969,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> OffsetAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.offset helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -979,7 +979,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.offsetChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -991,7 +991,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> OffsetChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.offsetChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1001,7 +1001,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.opacify helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1013,7 +1013,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> OpacifyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.opacify helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1035,7 +1035,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RandomizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1045,7 +1045,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.randomizeChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1057,7 +1057,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RandomizeChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.randomizeChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1067,7 +1067,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.rotateHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1079,7 +1079,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RotateHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.rotateHue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1089,7 +1089,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.saturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1101,7 +1101,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.saturate helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1111,7 +1111,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.scale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1123,7 +1123,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.scale helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1133,7 +1133,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.scaleChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1145,7 +1145,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScaleChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.scaleChannel helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1155,7 +1155,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.setComponent helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1167,7 +1167,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SetComponentAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.setComponent helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1177,7 +1177,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.shade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1189,7 +1189,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ShadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.shade helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1199,7 +1199,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.tint helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1211,7 +1211,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> TintAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.tint helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1221,7 +1221,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.toSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1233,7 +1233,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ToSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.toSpace helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1243,7 +1243,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.transparentize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1255,7 +1255,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> TransparentizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.transparentize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1265,7 +1265,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Color.withAlpha helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1277,7 +1277,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> WithAlphaAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Color.withAlpha helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -1500,7 +1500,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.adjustHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1512,7 +1512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.adjustHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1556,7 +1556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.adjustHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1569,7 +1569,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.adjustHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1617,7 +1617,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.apply helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1629,7 +1629,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.apply helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1673,7 +1673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.apply helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1686,7 +1686,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.apply helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1734,7 +1734,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.applyChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1746,7 +1746,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.applyChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1790,7 +1790,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.applyChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1803,7 +1803,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.applyChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1851,7 +1851,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The color helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1863,7 +1863,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The color helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1907,7 +1907,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The color helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1920,7 +1920,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The color helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1968,7 +1968,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.complement helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -1980,7 +1980,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.complement helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2024,7 +2024,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.complement helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2037,7 +2037,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.complement helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2085,7 +2085,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.darken helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2097,7 +2097,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.darken helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2141,7 +2141,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.darken helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2154,7 +2154,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.darken helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2202,7 +2202,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.desaturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2214,7 +2214,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.desaturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2258,7 +2258,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.desaturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2271,7 +2271,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.desaturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2319,7 +2319,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2331,7 +2331,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2375,7 +2375,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2388,7 +2388,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2436,7 +2436,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeIn helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2448,7 +2448,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeIn helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2492,7 +2492,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeIn helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2505,7 +2505,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeIn helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2553,7 +2553,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeOut helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2565,7 +2565,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeOut helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2609,7 +2609,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeOut helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2622,7 +2622,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fadeOut helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2670,7 +2670,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fromSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2682,7 +2682,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fromSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2726,7 +2726,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fromSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2739,7 +2739,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.fromSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2787,7 +2787,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradient helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2799,7 +2799,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradient helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2843,7 +2843,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradient helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2856,7 +2856,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradient helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2904,7 +2904,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradientChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2916,7 +2916,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradientChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2960,7 +2960,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradientChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -2973,7 +2973,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.gradientChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3021,7 +3021,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.grayscale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3033,7 +3033,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.grayscale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3077,7 +3077,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.grayscale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3090,7 +3090,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.grayscale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3138,7 +3138,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.invert helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3150,7 +3150,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.invert helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3194,7 +3194,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.invert helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3207,7 +3207,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.invert helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3255,7 +3255,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.lighten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3267,7 +3267,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.lighten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3311,7 +3311,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.lighten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3324,7 +3324,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.lighten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3372,7 +3372,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.mix helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3384,7 +3384,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.mix helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3428,7 +3428,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.mix helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3441,7 +3441,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.mix helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3489,7 +3489,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offset helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3501,7 +3501,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offset helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3545,7 +3545,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offset helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3558,7 +3558,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offset helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3606,7 +3606,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offsetChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3618,7 +3618,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offsetChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3662,7 +3662,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offsetChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3675,7 +3675,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.offsetChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3723,7 +3723,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.opacify helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3735,7 +3735,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.opacify helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3779,7 +3779,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.opacify helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3792,7 +3792,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.opacify helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3840,7 +3840,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3852,7 +3852,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3896,7 +3896,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3909,7 +3909,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3957,7 +3957,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomizeChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -3969,7 +3969,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomizeChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4013,7 +4013,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomizeChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4026,7 +4026,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.randomizeChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4074,7 +4074,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.rotateHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4086,7 +4086,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.rotateHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4130,7 +4130,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.rotateHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4143,7 +4143,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.rotateHue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4191,7 +4191,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.saturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4203,7 +4203,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.saturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4247,7 +4247,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.saturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4260,7 +4260,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.saturate helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4308,7 +4308,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4320,7 +4320,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4364,7 +4364,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4377,7 +4377,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scale helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4425,7 +4425,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scaleChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4437,7 +4437,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scaleChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4481,7 +4481,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scaleChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4494,7 +4494,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.scaleChannel helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4542,7 +4542,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.setComponent helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4554,7 +4554,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.setComponent helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4598,7 +4598,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.setComponent helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4611,7 +4611,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.setComponent helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4659,7 +4659,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.shade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4671,7 +4671,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.shade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4715,7 +4715,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.shade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4728,7 +4728,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.shade helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4776,7 +4776,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.tint helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4788,7 +4788,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.tint helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4832,7 +4832,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.tint helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4845,7 +4845,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.tint helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4893,7 +4893,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.toSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4905,7 +4905,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.toSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4949,7 +4949,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.toSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -4962,7 +4962,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.toSpace helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5010,7 +5010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.transparentize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5022,7 +5022,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.transparentize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5066,7 +5066,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.transparentize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5079,7 +5079,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.transparentize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5127,7 +5127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.withAlpha helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5139,7 +5139,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.withAlpha helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5183,7 +5183,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.withAlpha helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>
@@ -5196,7 +5196,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Color.withAlpha helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="colorRequest"></param>

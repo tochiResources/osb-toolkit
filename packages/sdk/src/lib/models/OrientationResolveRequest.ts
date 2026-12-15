@@ -53,10 +53,16 @@ export function instanceOfOrientationResolveRequest(value: object): value is Ori
     return true;
 }
 
+/**
+ * Decodes JSON data into `OrientationResolveRequest`.
+ */
 export function OrientationResolveRequestFromJSON(json: any): OrientationResolveRequest {
     return OrientationResolveRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OrientationResolveRequest`, optionally ignoring discriminators.
+ */
 export function OrientationResolveRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OrientationResolveRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function OrientationResolveRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
+/**
+ * Encodes `OrientationResolveRequest` as JSON-compatible data.
+ */
 export function OrientationResolveRequestToJSON(json: any): OrientationResolveRequest {
     return OrientationResolveRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OrientationResolveRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OrientationResolveRequestToJSONTyped(value?: OrientationResolveRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

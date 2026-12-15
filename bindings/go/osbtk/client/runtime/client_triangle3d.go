@@ -22,7 +22,7 @@ func IsTriangle3d(value any) bool {
 	return ok
 }
 
-// Create: A `Triangle3d.create` request.
+// Create: A new 3D triangle node
 //
 // ctx: The request context.
 // options: A `Triangle3d.create` request.

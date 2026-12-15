@@ -30,7 +30,7 @@ class Parsing:
 
     @overload
     def export_osu(self, beatmap: Beatmap) -> ExportOsuResult:
-        """A request to export a beatmap as `.osu` text.
+        """The serialized .osu text
 
         Args:
             beatmap: The beatmap to serialize.
@@ -42,7 +42,7 @@ class Parsing:
 
     @overload
     def export_osu(self, options: ExportOsuOptions) -> ExportOsuResult:
-        """A request to export a beatmap as `.osu` text.
+        """The serialized .osu text
 
         Args:
             options: A request to export a beatmap as `.osu` text.
@@ -53,7 +53,7 @@ class Parsing:
         ...
 
     def export_osu(self, *args: object, **kwargs: object) -> ExportOsuResult:
-        """A request to export a beatmap as `.osu` text.
+        """The serialized .osu text
 
         Returns:
             The serialized .osu text
@@ -63,7 +63,7 @@ class Parsing:
 
     @overload
     def export_osz(self, files: List[str], output: str) -> OszManifest:
-        """An `.osz` export request.
+        """The written archive manifest
 
         Args:
             files: The files to pack (they are stored under their base names).
@@ -76,7 +76,7 @@ class Parsing:
 
     @overload
     def export_osz(self, options: OszExportOptions) -> OszManifest:
-        """An `.osz` export request.
+        """The written archive manifest
 
         Args:
             options: An `.osz` export request.
@@ -87,7 +87,7 @@ class Parsing:
         ...
 
     def export_osz(self, *args: object, **kwargs: object) -> OszManifest:
-        """An `.osz` export request.
+        """The written archive manifest
 
         Returns:
             The written archive manifest
@@ -97,7 +97,7 @@ class Parsing:
 
     @overload
     def import_osz(self, outputDir: str, path: str) -> OszManifest:
-        """An `.osz` import request.
+        """The extracted archive manifest
 
         Args:
             outputDir: The directory to extract into.
@@ -110,7 +110,7 @@ class Parsing:
 
     @overload
     def import_osz(self, options: OszImportOptions) -> OszManifest:
-        """An `.osz` import request.
+        """The extracted archive manifest
 
         Args:
             options: An `.osz` import request.
@@ -121,7 +121,7 @@ class Parsing:
         ...
 
     def import_osz(self, *args: object, **kwargs: object) -> OszManifest:
-        """An `.osz` import request.
+        """The extracted archive manifest
 
         Returns:
             The extracted archive manifest
@@ -131,7 +131,7 @@ class Parsing:
 
     @overload
     def parse_osb(self, text: str) -> ParseOsbResult:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The storyboard summary
 
         Args:
             text: The text payload.
@@ -143,7 +143,7 @@ class Parsing:
 
     @overload
     def parse_osb(self, options: TextOptions) -> ParseOsbResult:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The storyboard summary
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -154,7 +154,7 @@ class Parsing:
         ...
 
     def parse_osb(self, *args: object, **kwargs: object) -> ParseOsbResult:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The storyboard summary
 
         Returns:
             The storyboard summary
@@ -164,7 +164,7 @@ class Parsing:
 
     @overload
     def parse_osu(self, text: str) -> Beatmap:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The parsed beatmap
 
         Args:
             text: The text payload.
@@ -176,7 +176,7 @@ class Parsing:
 
     @overload
     def parse_osu(self, options: TextOptions) -> Beatmap:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The parsed beatmap
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -187,7 +187,7 @@ class Parsing:
         ...
 
     def parse_osu(self, *args: object, **kwargs: object) -> Beatmap:
-        """A request carrying a block of text (an effect script, `.osu` or `.osb`).
+        """The parsed beatmap
 
         Returns:
             The parsed beatmap
@@ -197,7 +197,7 @@ class Parsing:
 
     @overload
     def parse_osu_file(self, path: str) -> Beatmap:
-        """A request carrying a single file path.
+        """The parsed beatmap
 
         Args:
             path: The input file path.
@@ -209,7 +209,7 @@ class Parsing:
 
     @overload
     def parse_osu_file(self, options: PathOptions) -> Beatmap:
-        """A request carrying a single file path.
+        """The parsed beatmap
 
         Args:
             options: A request carrying a single file path.
@@ -220,7 +220,7 @@ class Parsing:
         ...
 
     def parse_osu_file(self, *args: object, **kwargs: object) -> Beatmap:
-        """A request carrying a single file path.
+        """The parsed beatmap
 
         Returns:
             The parsed beatmap
@@ -230,7 +230,7 @@ class Parsing:
 
     @overload
     def simplify(self, points: List[Vector2], tolerance: float) -> PointListResult:
-        """A Douglas-Peucker simplification request.
+        """The simplified polyline
 
         Args:
             points: The polyline to simplify.
@@ -243,7 +243,7 @@ class Parsing:
 
     @overload
     def simplify(self, options: SimplifyOptions) -> PointListResult:
-        """A Douglas-Peucker simplification request.
+        """The simplified polyline
 
         Args:
             options: A Douglas-Peucker simplification request.
@@ -254,7 +254,7 @@ class Parsing:
         ...
 
     def simplify(self, *args: object, **kwargs: object) -> PointListResult:
-        """A Douglas-Peucker simplification request.
+        """The simplified polyline
 
         Returns:
             The simplified polyline

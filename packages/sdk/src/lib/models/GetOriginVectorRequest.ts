@@ -53,10 +53,16 @@ export function instanceOfGetOriginVectorRequest(value: object): value is GetOri
     return true;
 }
 
+/**
+ * Decodes JSON data into `GetOriginVectorRequest`.
+ */
 export function GetOriginVectorRequestFromJSON(json: any): GetOriginVectorRequest {
     return GetOriginVectorRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GetOriginVectorRequest`, optionally ignoring discriminators.
+ */
 export function GetOriginVectorRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GetOriginVectorRequest {
     if (json == null) {
         return json;
@@ -69,10 +75,16 @@ export function GetOriginVectorRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `GetOriginVectorRequest` as JSON-compatible data.
+ */
 export function GetOriginVectorRequestToJSON(json: any): GetOriginVectorRequest {
     return GetOriginVectorRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GetOriginVectorRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GetOriginVectorRequestToJSONTyped(value?: GetOriginVectorRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

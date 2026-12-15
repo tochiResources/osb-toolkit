@@ -23,7 +23,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -35,7 +35,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -48,7 +48,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -62,7 +62,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -77,7 +77,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -93,7 +93,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -110,7 +110,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -119,7 +119,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.alignCommands helper result
@@ -128,7 +128,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -137,7 +137,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -147,7 +147,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -156,7 +156,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -167,7 +167,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -176,10 +176,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.alignCommands helper result
@@ -188,7 +188,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -197,10 +197,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -210,7 +210,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -219,10 +219,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -233,7 +233,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -242,10 +242,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -257,7 +257,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -266,10 +266,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -282,7 +282,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -291,10 +291,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -308,7 +308,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -317,10 +317,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -335,7 +335,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -344,10 +344,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -363,7 +363,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -372,10 +372,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -392,7 +392,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -401,10 +401,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -422,7 +422,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -431,10 +431,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -453,7 +453,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -462,10 +462,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -485,7 +485,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -494,10 +494,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -518,7 +518,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -527,10 +527,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -552,7 +552,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -561,10 +561,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -587,7 +587,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -596,10 +596,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -623,7 +623,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -632,10 +632,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -660,7 +660,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             commands: The input commands.
@@ -669,10 +669,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -698,7 +698,7 @@ class Command:
 
     @overload
     def align_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -709,7 +709,7 @@ class Command:
         ...
 
     def align_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.alignCommands helper result
 
         Returns:
             The Command.alignCommands helper result
@@ -719,7 +719,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -731,7 +731,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -744,7 +744,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -758,7 +758,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -773,7 +773,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -789,7 +789,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -806,7 +806,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -815,7 +815,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.applyBezier helper result
@@ -824,7 +824,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -833,7 +833,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -843,7 +843,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -852,7 +852,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -863,7 +863,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -872,10 +872,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.applyBezier helper result
@@ -884,7 +884,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -893,10 +893,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -906,7 +906,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -915,10 +915,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -929,7 +929,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -938,10 +938,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -953,7 +953,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -962,10 +962,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -978,7 +978,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -987,10 +987,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1004,7 +1004,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1013,10 +1013,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1031,7 +1031,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1040,10 +1040,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1059,7 +1059,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1068,10 +1068,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1088,7 +1088,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1097,10 +1097,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1118,7 +1118,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1127,10 +1127,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1149,7 +1149,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1158,10 +1158,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1181,7 +1181,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1190,10 +1190,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1214,7 +1214,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1223,10 +1223,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1248,7 +1248,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1257,10 +1257,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1283,7 +1283,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1292,10 +1292,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1319,7 +1319,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1328,10 +1328,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1356,7 +1356,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             commands: The input commands.
@@ -1365,10 +1365,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1394,7 +1394,7 @@ class Command:
 
     @overload
     def apply_bezier(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -1405,7 +1405,7 @@ class Command:
         ...
 
     def apply_bezier(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyBezier helper result
 
         Returns:
             The Command.applyBezier helper result
@@ -1415,7 +1415,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1427,7 +1427,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1440,7 +1440,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1454,7 +1454,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1469,7 +1469,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1485,7 +1485,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1502,7 +1502,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1511,7 +1511,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.applyEasing helper result
@@ -1520,7 +1520,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1529,7 +1529,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -1539,7 +1539,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1548,7 +1548,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -1559,7 +1559,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1568,10 +1568,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.applyEasing helper result
@@ -1580,7 +1580,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1589,10 +1589,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -1602,7 +1602,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1611,10 +1611,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -1625,7 +1625,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1634,10 +1634,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1649,7 +1649,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1658,10 +1658,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1674,7 +1674,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1683,10 +1683,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1700,7 +1700,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1709,10 +1709,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1727,7 +1727,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1736,10 +1736,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1755,7 +1755,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1764,10 +1764,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1784,7 +1784,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1793,10 +1793,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1814,7 +1814,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1823,10 +1823,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1845,7 +1845,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1854,10 +1854,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1877,7 +1877,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1886,10 +1886,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1910,7 +1910,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1919,10 +1919,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1944,7 +1944,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1953,10 +1953,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -1979,7 +1979,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -1988,10 +1988,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2015,7 +2015,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -2024,10 +2024,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2052,7 +2052,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             commands: The input commands.
@@ -2061,10 +2061,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2090,7 +2090,7 @@ class Command:
 
     @overload
     def apply_easing(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -2101,7 +2101,7 @@ class Command:
         ...
 
     def apply_easing(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.applyEasing helper result
 
         Returns:
             The Command.applyEasing helper result
@@ -2111,7 +2111,7 @@ class Command:
 
     @overload
     def call(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The command helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -2123,7 +2123,7 @@ class Command:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The command helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -2136,7 +2136,7 @@ class Command:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The command helper result
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -2147,7 +2147,7 @@ class Command:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The command helper result
 
         Returns:
             The command helper result
@@ -2157,7 +2157,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2169,7 +2169,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2182,7 +2182,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2196,7 +2196,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2211,7 +2211,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2227,7 +2227,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2244,7 +2244,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2253,7 +2253,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.duplicateCommands helper result
@@ -2262,7 +2262,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2271,7 +2271,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -2281,7 +2281,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2290,7 +2290,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -2301,7 +2301,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2310,10 +2310,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.duplicateCommands helper result
@@ -2322,7 +2322,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2331,10 +2331,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -2344,7 +2344,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2353,10 +2353,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -2367,7 +2367,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2376,10 +2376,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2391,7 +2391,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2400,10 +2400,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2416,7 +2416,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2425,10 +2425,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2442,7 +2442,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2451,10 +2451,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2469,7 +2469,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2478,10 +2478,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2497,7 +2497,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2506,10 +2506,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2526,7 +2526,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2535,10 +2535,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2556,7 +2556,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2565,10 +2565,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2587,7 +2587,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2596,10 +2596,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2619,7 +2619,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2628,10 +2628,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2652,7 +2652,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2661,10 +2661,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2686,7 +2686,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2695,10 +2695,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2721,7 +2721,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2730,10 +2730,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2757,7 +2757,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2766,10 +2766,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2794,7 +2794,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             commands: The input commands.
@@ -2803,10 +2803,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -2832,7 +2832,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -2843,7 +2843,7 @@ class Command:
         ...
 
     def duplicate_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.duplicateCommands helper result
 
         Returns:
             The Command.duplicateCommands helper result
@@ -2853,7 +2853,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2865,7 +2865,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2878,7 +2878,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2892,7 +2892,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2907,7 +2907,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2923,7 +2923,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2940,7 +2940,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2949,7 +2949,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.filterCommands helper result
@@ -2958,7 +2958,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2967,7 +2967,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -2977,7 +2977,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -2986,7 +2986,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -2997,7 +2997,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3006,10 +3006,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.filterCommands helper result
@@ -3018,7 +3018,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3027,10 +3027,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -3040,7 +3040,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3049,10 +3049,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -3063,7 +3063,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3072,10 +3072,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3087,7 +3087,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3096,10 +3096,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3112,7 +3112,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3121,10 +3121,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3138,7 +3138,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3147,10 +3147,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3165,7 +3165,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3174,10 +3174,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3193,7 +3193,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3202,10 +3202,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3222,7 +3222,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3231,10 +3231,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3252,7 +3252,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3261,10 +3261,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3283,7 +3283,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3292,10 +3292,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3315,7 +3315,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3324,10 +3324,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3348,7 +3348,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3357,10 +3357,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3382,7 +3382,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3391,10 +3391,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3417,7 +3417,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3426,10 +3426,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3453,7 +3453,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3462,10 +3462,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3490,7 +3490,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             commands: The input commands.
@@ -3499,10 +3499,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3528,7 +3528,7 @@ class Command:
 
     @overload
     def filter_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -3539,7 +3539,7 @@ class Command:
         ...
 
     def filter_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.filterCommands helper result
 
         Returns:
             The Command.filterCommands helper result
@@ -3549,7 +3549,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3561,7 +3561,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3574,7 +3574,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3588,7 +3588,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3603,7 +3603,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3619,7 +3619,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3636,7 +3636,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3645,7 +3645,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.flattenCommands helper result
@@ -3654,7 +3654,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3663,7 +3663,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -3673,7 +3673,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3682,7 +3682,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -3693,7 +3693,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3702,10 +3702,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.flattenCommands helper result
@@ -3714,7 +3714,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3723,10 +3723,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -3736,7 +3736,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3745,10 +3745,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -3759,7 +3759,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3768,10 +3768,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3783,7 +3783,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3792,10 +3792,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3808,7 +3808,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3817,10 +3817,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3834,7 +3834,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3843,10 +3843,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3861,7 +3861,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3870,10 +3870,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3889,7 +3889,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3898,10 +3898,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3918,7 +3918,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3927,10 +3927,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3948,7 +3948,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3957,10 +3957,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -3979,7 +3979,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -3988,10 +3988,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4011,7 +4011,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4020,10 +4020,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4044,7 +4044,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4053,10 +4053,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4078,7 +4078,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4087,10 +4087,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4113,7 +4113,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4122,10 +4122,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4149,7 +4149,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4158,10 +4158,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4186,7 +4186,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             commands: The input commands.
@@ -4195,10 +4195,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4224,7 +4224,7 @@ class Command:
 
     @overload
     def flatten_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -4235,7 +4235,7 @@ class Command:
         ...
 
     def flatten_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.flattenCommands helper result
 
         Returns:
             The Command.flattenCommands helper result
@@ -4245,7 +4245,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4257,7 +4257,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4270,7 +4270,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4284,7 +4284,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4299,7 +4299,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4315,7 +4315,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4332,7 +4332,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4341,7 +4341,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.mapCommands helper result
@@ -4350,7 +4350,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4359,7 +4359,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -4369,7 +4369,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4378,7 +4378,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -4389,7 +4389,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4398,10 +4398,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.mapCommands helper result
@@ -4410,7 +4410,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4419,10 +4419,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -4432,7 +4432,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4441,10 +4441,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -4455,7 +4455,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4464,10 +4464,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4479,7 +4479,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4488,10 +4488,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4504,7 +4504,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4513,10 +4513,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4530,7 +4530,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4539,10 +4539,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4557,7 +4557,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4566,10 +4566,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4585,7 +4585,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4594,10 +4594,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4614,7 +4614,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4623,10 +4623,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4644,7 +4644,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4653,10 +4653,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4675,7 +4675,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4684,10 +4684,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4707,7 +4707,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4716,10 +4716,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4740,7 +4740,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4749,10 +4749,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4774,7 +4774,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4783,10 +4783,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4809,7 +4809,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4818,10 +4818,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4845,7 +4845,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4854,10 +4854,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4882,7 +4882,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             commands: The input commands.
@@ -4891,10 +4891,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -4920,7 +4920,7 @@ class Command:
 
     @overload
     def map_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -4931,7 +4931,7 @@ class Command:
         ...
 
     def map_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mapCommands helper result
 
         Returns:
             The Command.mapCommands helper result
@@ -4941,7 +4941,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -4953,7 +4953,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -4966,7 +4966,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -4980,7 +4980,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -4995,7 +4995,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5011,7 +5011,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5028,7 +5028,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5037,7 +5037,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.mergeCommands helper result
@@ -5046,7 +5046,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5055,7 +5055,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -5065,7 +5065,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5074,7 +5074,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -5085,7 +5085,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5094,10 +5094,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.mergeCommands helper result
@@ -5106,7 +5106,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5115,10 +5115,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -5128,7 +5128,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5137,10 +5137,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -5151,7 +5151,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5160,10 +5160,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5175,7 +5175,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5184,10 +5184,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5200,7 +5200,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5209,10 +5209,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5226,7 +5226,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5235,10 +5235,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5253,7 +5253,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5262,10 +5262,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5281,7 +5281,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5290,10 +5290,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5310,7 +5310,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5319,10 +5319,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5340,7 +5340,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5349,10 +5349,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5371,7 +5371,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5380,10 +5380,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5403,7 +5403,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5412,10 +5412,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5436,7 +5436,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5445,10 +5445,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5470,7 +5470,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5479,10 +5479,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5505,7 +5505,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5514,10 +5514,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5541,7 +5541,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5550,10 +5550,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5578,7 +5578,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5587,10 +5587,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5616,7 +5616,7 @@ class Command:
 
     @overload
     def merge_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -5627,7 +5627,7 @@ class Command:
         ...
 
     def merge_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.mergeCommands helper result
 
         Returns:
             The Command.mergeCommands helper result
@@ -5637,7 +5637,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5649,7 +5649,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5662,7 +5662,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5676,7 +5676,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5691,7 +5691,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5707,7 +5707,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5724,7 +5724,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5733,7 +5733,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.quantizeCommands helper result
@@ -5742,7 +5742,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5751,7 +5751,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -5761,7 +5761,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5770,7 +5770,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -5781,7 +5781,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5790,10 +5790,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.quantizeCommands helper result
@@ -5802,7 +5802,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5811,10 +5811,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -5824,7 +5824,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5833,10 +5833,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -5847,7 +5847,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5856,10 +5856,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5871,7 +5871,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5880,10 +5880,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5896,7 +5896,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5905,10 +5905,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5922,7 +5922,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5931,10 +5931,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5949,7 +5949,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5958,10 +5958,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -5977,7 +5977,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -5986,10 +5986,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6006,7 +6006,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6015,10 +6015,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6036,7 +6036,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6045,10 +6045,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6067,7 +6067,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6076,10 +6076,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6099,7 +6099,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6108,10 +6108,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6132,7 +6132,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6141,10 +6141,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6166,7 +6166,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6175,10 +6175,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6201,7 +6201,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6210,10 +6210,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6237,7 +6237,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6246,10 +6246,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6274,7 +6274,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6283,10 +6283,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6312,7 +6312,7 @@ class Command:
 
     @overload
     def quantize_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -6323,7 +6323,7 @@ class Command:
         ...
 
     def quantize_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.quantizeCommands helper result
 
         Returns:
             The Command.quantizeCommands helper result
@@ -6333,7 +6333,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6345,7 +6345,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6358,7 +6358,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6372,7 +6372,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6387,7 +6387,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6403,7 +6403,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6420,7 +6420,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6429,7 +6429,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.randomizeCommands helper result
@@ -6438,7 +6438,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6447,7 +6447,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -6457,7 +6457,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6466,7 +6466,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -6477,7 +6477,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6486,10 +6486,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.randomizeCommands helper result
@@ -6498,7 +6498,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6507,10 +6507,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -6520,7 +6520,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6529,10 +6529,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -6543,7 +6543,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6552,10 +6552,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6567,7 +6567,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6576,10 +6576,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6592,7 +6592,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6601,10 +6601,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6618,7 +6618,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6627,10 +6627,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6645,7 +6645,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6654,10 +6654,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6673,7 +6673,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6682,10 +6682,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6702,7 +6702,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6711,10 +6711,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6732,7 +6732,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6741,10 +6741,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6763,7 +6763,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6772,10 +6772,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6795,7 +6795,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6804,10 +6804,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6828,7 +6828,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6837,10 +6837,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6862,7 +6862,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6871,10 +6871,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6897,7 +6897,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6906,10 +6906,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6933,7 +6933,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6942,10 +6942,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -6970,7 +6970,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             commands: The input commands.
@@ -6979,10 +6979,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7008,7 +7008,7 @@ class Command:
 
     @overload
     def randomize_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -7019,7 +7019,7 @@ class Command:
         ...
 
     def randomize_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.randomizeCommands helper result
 
         Returns:
             The Command.randomizeCommands helper result
@@ -7029,7 +7029,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7041,7 +7041,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7054,7 +7054,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7068,7 +7068,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7083,7 +7083,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7099,7 +7099,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7116,7 +7116,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7125,7 +7125,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.removeCommands helper result
@@ -7134,7 +7134,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7143,7 +7143,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -7153,7 +7153,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7162,7 +7162,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -7173,7 +7173,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7182,10 +7182,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.removeCommands helper result
@@ -7194,7 +7194,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7203,10 +7203,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -7216,7 +7216,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7225,10 +7225,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -7239,7 +7239,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7248,10 +7248,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7263,7 +7263,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7272,10 +7272,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7288,7 +7288,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7297,10 +7297,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7314,7 +7314,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7323,10 +7323,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7341,7 +7341,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7350,10 +7350,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7369,7 +7369,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7378,10 +7378,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7398,7 +7398,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7407,10 +7407,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7428,7 +7428,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7437,10 +7437,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7459,7 +7459,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7468,10 +7468,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7491,7 +7491,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7500,10 +7500,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7524,7 +7524,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7533,10 +7533,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7558,7 +7558,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7567,10 +7567,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7593,7 +7593,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7602,10 +7602,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7629,7 +7629,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7638,10 +7638,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7666,7 +7666,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             commands: The input commands.
@@ -7675,10 +7675,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7704,7 +7704,7 @@ class Command:
 
     @overload
     def remove_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -7715,7 +7715,7 @@ class Command:
         ...
 
     def remove_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.removeCommands helper result
 
         Returns:
             The Command.removeCommands helper result
@@ -7725,7 +7725,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7737,7 +7737,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7750,7 +7750,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7764,7 +7764,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7779,7 +7779,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7795,7 +7795,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7812,7 +7812,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7821,7 +7821,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.reverseCommands helper result
@@ -7830,7 +7830,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7839,7 +7839,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -7849,7 +7849,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7858,7 +7858,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -7869,7 +7869,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7878,10 +7878,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.reverseCommands helper result
@@ -7890,7 +7890,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7899,10 +7899,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -7912,7 +7912,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7921,10 +7921,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -7935,7 +7935,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7944,10 +7944,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7959,7 +7959,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7968,10 +7968,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -7984,7 +7984,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -7993,10 +7993,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8010,7 +8010,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8019,10 +8019,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8037,7 +8037,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8046,10 +8046,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8065,7 +8065,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8074,10 +8074,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8094,7 +8094,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8103,10 +8103,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8124,7 +8124,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8133,10 +8133,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8155,7 +8155,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8164,10 +8164,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8187,7 +8187,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8196,10 +8196,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8220,7 +8220,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8229,10 +8229,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8254,7 +8254,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8263,10 +8263,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8289,7 +8289,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8298,10 +8298,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8325,7 +8325,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8334,10 +8334,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8362,7 +8362,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             commands: The input commands.
@@ -8371,10 +8371,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8400,7 +8400,7 @@ class Command:
 
     @overload
     def reverse_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -8411,7 +8411,7 @@ class Command:
         ...
 
     def reverse_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.reverseCommands helper result
 
         Returns:
             The Command.reverseCommands helper result
@@ -8421,7 +8421,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8433,7 +8433,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8446,7 +8446,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8460,7 +8460,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8475,7 +8475,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8491,7 +8491,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8508,7 +8508,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8517,7 +8517,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.scaleCommands helper result
@@ -8526,7 +8526,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8535,7 +8535,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -8545,7 +8545,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8554,7 +8554,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -8565,7 +8565,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8574,10 +8574,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.scaleCommands helper result
@@ -8586,7 +8586,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8595,10 +8595,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -8608,7 +8608,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8617,10 +8617,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -8631,7 +8631,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8640,10 +8640,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8655,7 +8655,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8664,10 +8664,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8680,7 +8680,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8689,10 +8689,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8706,7 +8706,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8715,10 +8715,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8733,7 +8733,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8742,10 +8742,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8761,7 +8761,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8770,10 +8770,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8790,7 +8790,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8799,10 +8799,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8820,7 +8820,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8829,10 +8829,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8851,7 +8851,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8860,10 +8860,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8883,7 +8883,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8892,10 +8892,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8916,7 +8916,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8925,10 +8925,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8950,7 +8950,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8959,10 +8959,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -8985,7 +8985,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -8994,10 +8994,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9021,7 +9021,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -9030,10 +9030,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9058,7 +9058,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             commands: The input commands.
@@ -9067,10 +9067,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9096,7 +9096,7 @@ class Command:
 
     @overload
     def scale_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -9107,7 +9107,7 @@ class Command:
         ...
 
     def scale_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.scaleCommands helper result
 
         Returns:
             The Command.scaleCommands helper result
@@ -9117,7 +9117,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9129,7 +9129,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9142,7 +9142,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9156,7 +9156,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9171,7 +9171,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9187,7 +9187,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9204,7 +9204,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9213,7 +9213,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.selectCommands helper result
@@ -9222,7 +9222,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9231,7 +9231,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -9241,7 +9241,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9250,7 +9250,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -9261,7 +9261,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9270,10 +9270,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.selectCommands helper result
@@ -9282,7 +9282,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9291,10 +9291,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -9304,7 +9304,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9313,10 +9313,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -9327,7 +9327,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9336,10 +9336,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9351,7 +9351,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9360,10 +9360,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9376,7 +9376,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9385,10 +9385,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9402,7 +9402,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9411,10 +9411,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9429,7 +9429,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9438,10 +9438,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9457,7 +9457,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9466,10 +9466,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9486,7 +9486,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9495,10 +9495,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9516,7 +9516,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9525,10 +9525,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9547,7 +9547,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9556,10 +9556,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9579,7 +9579,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9588,10 +9588,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9612,7 +9612,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9621,10 +9621,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9646,7 +9646,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9655,10 +9655,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9681,7 +9681,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9690,10 +9690,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9717,7 +9717,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9726,10 +9726,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9754,7 +9754,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             commands: The input commands.
@@ -9763,10 +9763,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -9792,7 +9792,7 @@ class Command:
 
     @overload
     def select_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -9803,7 +9803,7 @@ class Command:
         ...
 
     def select_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.selectCommands helper result
 
         Returns:
             The Command.selectCommands helper result
@@ -9813,7 +9813,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9825,7 +9825,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9838,7 +9838,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9852,7 +9852,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9867,7 +9867,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9883,7 +9883,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9900,7 +9900,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9909,7 +9909,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.setEasing helper result
@@ -9918,7 +9918,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9927,7 +9927,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -9937,7 +9937,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9946,7 +9946,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -9957,7 +9957,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9966,10 +9966,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.setEasing helper result
@@ -9978,7 +9978,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -9987,10 +9987,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -10000,7 +10000,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10009,10 +10009,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -10023,7 +10023,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10032,10 +10032,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10047,7 +10047,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10056,10 +10056,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10072,7 +10072,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10081,10 +10081,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10098,7 +10098,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10107,10 +10107,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10125,7 +10125,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10134,10 +10134,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10153,7 +10153,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10162,10 +10162,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10182,7 +10182,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10191,10 +10191,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10212,7 +10212,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10221,10 +10221,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10243,7 +10243,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10252,10 +10252,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10275,7 +10275,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10284,10 +10284,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10308,7 +10308,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10317,10 +10317,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10342,7 +10342,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10351,10 +10351,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10377,7 +10377,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10386,10 +10386,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10413,7 +10413,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10422,10 +10422,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10450,7 +10450,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             commands: The input commands.
@@ -10459,10 +10459,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10488,7 +10488,7 @@ class Command:
 
     @overload
     def set_easing(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -10499,7 +10499,7 @@ class Command:
         ...
 
     def set_easing(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.setEasing helper result
 
         Returns:
             The Command.setEasing helper result
@@ -10509,7 +10509,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10521,7 +10521,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10534,7 +10534,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10548,7 +10548,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10563,7 +10563,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10579,7 +10579,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10596,7 +10596,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10605,7 +10605,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.shiftCommands helper result
@@ -10614,7 +10614,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10623,7 +10623,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -10633,7 +10633,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10642,7 +10642,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -10653,7 +10653,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10662,10 +10662,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.shiftCommands helper result
@@ -10674,7 +10674,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10683,10 +10683,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -10696,7 +10696,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10705,10 +10705,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -10719,7 +10719,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10728,10 +10728,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10743,7 +10743,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10752,10 +10752,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10768,7 +10768,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10777,10 +10777,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10794,7 +10794,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10803,10 +10803,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10821,7 +10821,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10830,10 +10830,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10849,7 +10849,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10858,10 +10858,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10878,7 +10878,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10887,10 +10887,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10908,7 +10908,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10917,10 +10917,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10939,7 +10939,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10948,10 +10948,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -10971,7 +10971,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -10980,10 +10980,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11004,7 +11004,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -11013,10 +11013,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11038,7 +11038,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -11047,10 +11047,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11073,7 +11073,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -11082,10 +11082,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11109,7 +11109,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -11118,10 +11118,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11146,7 +11146,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             commands: The input commands.
@@ -11155,10 +11155,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11184,7 +11184,7 @@ class Command:
 
     @overload
     def shift_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -11195,7 +11195,7 @@ class Command:
         ...
 
     def shift_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.shiftCommands helper result
 
         Returns:
             The Command.shiftCommands helper result
@@ -11205,7 +11205,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11217,7 +11217,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11230,7 +11230,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11244,7 +11244,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11259,7 +11259,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11275,7 +11275,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11292,7 +11292,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11301,7 +11301,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Command.splitCommands helper result
@@ -11310,7 +11310,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11319,7 +11319,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -11329,7 +11329,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11338,7 +11338,7 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -11349,7 +11349,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11358,10 +11358,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
 
         Returns:
             The Command.splitCommands helper result
@@ -11370,7 +11370,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11379,10 +11379,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
 
         Returns:
@@ -11392,7 +11392,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11401,10 +11401,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
 
@@ -11415,7 +11415,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11424,10 +11424,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11439,7 +11439,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11448,10 +11448,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11464,7 +11464,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11473,10 +11473,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11490,7 +11490,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11499,10 +11499,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11517,7 +11517,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11526,10 +11526,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11545,7 +11545,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11554,10 +11554,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11574,7 +11574,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11583,10 +11583,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11604,7 +11604,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11613,10 +11613,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11635,7 +11635,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11644,10 +11644,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11667,7 +11667,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11676,10 +11676,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11700,7 +11700,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11709,10 +11709,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11734,7 +11734,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11743,10 +11743,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11769,7 +11769,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11778,10 +11778,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11805,7 +11805,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11814,10 +11814,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11842,7 +11842,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             commands: The input commands.
@@ -11851,10 +11851,10 @@ class Command:
             beat: The alignment beat duration.
             count: The duplication count.
             delta: The shift delta.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
-            kind: A command kind filter or target.
+            kind: The `kind` value.
             max: The randomization maximum.
             min: The randomization minimum.
             mode: The flatten mode.
@@ -11880,7 +11880,7 @@ class Command:
 
     @overload
     def split_commands(self, options: CommandHelperOptions) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Args:
             options: A 2D command helper's typed input.
@@ -11891,7 +11891,7 @@ class Command:
         ...
 
     def split_commands(self, *args: object, **kwargs: object) -> Any:
-        """A 2D command helper's typed input.
+        """The Command.splitCommands helper result
 
         Returns:
             The Command.splitCommands helper result

@@ -78,6 +78,7 @@ export class ControlPointAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The BPM for the control point
      */
     protected async _bpmRaw(requestParameters: ApiControlPointAPIBpmRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._bpmRequestOpts(requestParameters);
@@ -87,6 +88,7 @@ export class ControlPointAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The BPM for the control point
      */
     async bpm(controlPointValueRequest: ControlPointValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._bpmRaw({ controlPointValueRequest: controlPointValueRequest }, initOverrides);
@@ -123,6 +125,7 @@ export class ControlPointAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the control point is inherited
      */
     protected async _isInheritedRaw(requestParameters: ApiControlPointAPIIsInheritedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._isInheritedRequestOpts(requestParameters);
@@ -132,6 +135,7 @@ export class ControlPointAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the control point is inherited
      */
     async isInherited(controlPointValueRequest: ControlPointValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._isInheritedRaw({ controlPointValueRequest: controlPointValueRequest }, initOverrides);

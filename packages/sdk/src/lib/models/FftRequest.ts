@@ -79,10 +79,16 @@ export function instanceOfFftRequest(value: object): value is FftRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `FftRequest`.
+ */
 export function FftRequestFromJSON(json: any): FftRequest {
     return FftRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `FftRequest`, optionally ignoring discriminators.
+ */
 export function FftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): FftRequest {
     if (json == null) {
         return json;
@@ -102,10 +108,16 @@ export function FftRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `FftRequest` as JSON-compatible data.
+ */
 export function FftRequestToJSON(json: any): FftRequest {
     return FftRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `FftRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function FftRequestToJSONTyped(value?: FftRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

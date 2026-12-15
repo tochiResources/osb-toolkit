@@ -13,15 +13,21 @@ public sealed class Sprite3d
 {
     private readonly Sprite3dAPI api;
 
+    /// <summary>
+    /// Creates a new `Sprite3d` client.
+    /// </summary>
     public Sprite3d(Sprite3dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Sprite3d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Sprite3d;
 
     /// <summary>
-    /// A `Sprite3d.create` request.
+    /// A new 3D sprite node
     /// </summary>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <returns>A new 3D sprite node</returns>
@@ -29,7 +35,7 @@ public sealed class Sprite3d
         this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A `Sprite3d.create` request.
+    /// A new 3D sprite node
     /// </summary>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
@@ -38,7 +44,7 @@ public sealed class Sprite3d
         this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
-    /// A `Sprite3d.create` request.
+    /// A new 3D sprite node
     /// </summary>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
@@ -48,7 +54,7 @@ public sealed class Sprite3d
         this.Create(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, Origin = Origin });
 
     /// <summary>
-    /// A `Sprite3d.create` request.
+    /// A new 3D sprite node
     /// </summary>
     /// <param name="options">A `Sprite3d.create` request.</param>
     /// <returns>A new 3D sprite node</returns>

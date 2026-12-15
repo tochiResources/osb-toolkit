@@ -33,7 +33,7 @@ public final class Core {
     }
 
     /**
-     * An easing evaluation request.
+     * The eased value
      *
      * @param easing The easing function.
      * @param t The normalized time in `0.0..=1.0`.
@@ -45,7 +45,7 @@ public final class Core {
     }
 
     /**
-     * An easing evaluation request.
+     * The eased value
      *
      * @param options An easing evaluation request.
      *
@@ -58,7 +58,7 @@ public final class Core {
     }
 
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
      *
@@ -69,10 +69,10 @@ public final class Core {
     }
 
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param easing The `easing` value.
      *
      * @return The eased value (named easing or cubic-bezier)
      */
@@ -81,10 +81,10 @@ public final class Core {
     }
 
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param t The normalized time in `0.0..=1.0`.
-     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param easing The `easing` value.
      * @param cubicBezier A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
      *
      * @return The eased value (named easing or cubic-bezier)
@@ -94,7 +94,7 @@ public final class Core {
     }
 
     /**
-     * A named-or-custom easing evaluation request.
+     * The eased value (named easing or cubic-bezier)
      *
      * @param options A named-or-custom easing evaluation request.
      *
@@ -108,7 +108,7 @@ public final class Core {
     }
 
     /**
-     * The anchor offset for an origin.
+     * The anchor offset for the origin
      *
      * @param origin The sprite anchor origin.
      * @param width The sprite width.
@@ -121,7 +121,7 @@ public final class Core {
     }
 
     /**
-     * The anchor offset for an origin.
+     * The anchor offset for the origin
      *
      * @param options The anchor offset for an origin.
      *
@@ -135,7 +135,7 @@ public final class Core {
     }
 
     /**
-     * Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+     * Whether the sprite's bounds intersect the screen
      *
      * @param position The sprite centre position.
      * @param size The sprite size.
@@ -149,7 +149,7 @@ public final class Core {
     }
 
     /**
-     * Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+     * Whether the sprite's bounds intersect the screen
      *
      * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
      *
@@ -164,7 +164,7 @@ public final class Core {
     }
 
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      *
@@ -175,7 +175,7 @@ public final class Core {
     }
 
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
@@ -187,7 +187,7 @@ public final class Core {
     }
 
     /**
-     * A stateless math operation: a function name plus its positional arguments.
+     * The stateless math result
      *
      * @param options A stateless math operation: a function name plus its positional arguments.
      *
@@ -200,7 +200,7 @@ public final class Core {
     }
 
     /**
-     * Calls the Core.version bridge operation.
+     * The runtime version
      *
      * @return The runtime version
      */

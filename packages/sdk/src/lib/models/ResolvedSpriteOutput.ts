@@ -46,10 +46,16 @@ export function instanceOfResolvedSpriteOutput(value: object): value is Resolved
     return true;
 }
 
+/**
+ * Decodes JSON data into `ResolvedSpriteOutput`.
+ */
 export function ResolvedSpriteOutputFromJSON(json: any): ResolvedSpriteOutput {
     return ResolvedSpriteOutputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ResolvedSpriteOutput`, optionally ignoring discriminators.
+ */
 export function ResolvedSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ResolvedSpriteOutput {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function ResolvedSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `ResolvedSpriteOutput` as JSON-compatible data.
+ */
 export function ResolvedSpriteOutputToJSON(json: any): ResolvedSpriteOutput {
     return ResolvedSpriteOutputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ResolvedSpriteOutput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ResolvedSpriteOutputToJSONTyped(value?: ResolvedSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

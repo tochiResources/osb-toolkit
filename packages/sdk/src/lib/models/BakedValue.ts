@@ -42,10 +42,16 @@ import {
  */
 export type BakedValue = BakedValueOneOf | BakedValueOneOf1 | BakedValueOneOf2;
 
+/**
+ * Decodes JSON data into `BakedValue`.
+ */
 export function BakedValueFromJSON(json: any): BakedValue {
     return BakedValueFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakedValue`, optionally ignoring discriminators.
+ */
 export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValue {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     return {} as any;
 }
 
+/**
+ * Encodes `BakedValue` as JSON-compatible data.
+ */
 export function BakedValueToJSON(json: any): any {
     return BakedValueToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakedValue` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakedValueToJSONTyped(value?: BakedValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

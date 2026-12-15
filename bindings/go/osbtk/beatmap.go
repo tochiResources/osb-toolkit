@@ -37,7 +37,7 @@ func (r BeatmapAPIBeatDurationAtRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-BeatDurationAt Method for BeatDurationAt
+BeatDurationAt The beat duration at the time
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIBeatDurationAtRequest
@@ -146,7 +146,7 @@ func (r BeatmapAPIBpmAtRequest) Execute() (*ScalarResult, *http.Response, error)
 }
 
 /*
-BpmAt Method for BpmAt
+BpmAt The BPM at the time
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIBpmAtRequest
@@ -255,7 +255,7 @@ func (r BeatmapAPIControlPointAtRequest) Execute() (*OptionalControlPointResult,
 }
 
 /*
-ControlPointAt Method for ControlPointAt
+ControlPointAt The active control point, if any
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIControlPointAtRequest
@@ -364,7 +364,7 @@ func (r BeatmapAPIControlPointsRequest) Execute() (*ControlPointsResult, *http.R
 }
 
 /*
-ControlPoints Method for ControlPoints
+ControlPoints The beatmap's control points
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIControlPointsRequest
@@ -473,7 +473,7 @@ func (r BeatmapAPIDifficultyRangeRequest) Execute() (*ScalarResult, *http.Respon
 }
 
 /*
-DifficultyRange Method for DifficultyRange
+DifficultyRange The scaled difficulty value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIDifficultyRangeRequest
@@ -582,7 +582,7 @@ func (r BeatmapAPIHitObjectCountRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-HitObjectCount Method for HitObjectCount
+HitObjectCount The number of hit objects
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIHitObjectCountRequest
@@ -691,7 +691,7 @@ func (r BeatmapAPIHitObjectsRequest) Execute() (*HitObjectsResult, *http.Respons
 }
 
 /*
-HitObjects Method for HitObjects
+HitObjects The beatmap's hit objects
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIHitObjectsRequest
@@ -800,7 +800,7 @@ func (r BeatmapAPIInfoRequest) Execute() (*Beatmap, *http.Response, error) {
 }
 
 /*
-Info Method for Info
+Info The beatmap model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIInfoRequest
@@ -909,7 +909,7 @@ func (r BeatmapAPITimingPointAtRequest) Execute() (*ControlPoint, *http.Response
 }
 
 /*
-TimingPointAt Method for TimingPointAt
+TimingPointAt The active red timing point
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingPointAtRequest
@@ -1018,7 +1018,7 @@ func (r BeatmapAPITimingPointsRequest) Execute() (*TimingPointsResult, *http.Res
 }
 
 /*
-TimingPoints Method for TimingPoints
+TimingPoints The beatmap's red timing points
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingPointsRequest
@@ -1127,7 +1127,7 @@ func (r BeatmapAPITimingTicksRequest) Execute() (*TimingTicksResult, *http.Respo
 }
 
 /*
-TimingTicks Method for TimingTicks
+TimingTicks The timing ticks in the requested range
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingTicksRequest

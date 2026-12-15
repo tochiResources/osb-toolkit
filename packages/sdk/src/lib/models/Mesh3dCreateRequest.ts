@@ -32,10 +32,16 @@ export function instanceOfMesh3dCreateRequest(value: object): value is Mesh3dCre
     return true;
 }
 
+/**
+ * Decodes JSON data into `Mesh3dCreateRequest`.
+ */
 export function Mesh3dCreateRequestFromJSON(json: any): Mesh3dCreateRequest {
     return Mesh3dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Mesh3dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Mesh3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh3dCreateRequest {
     if (json == null) {
         return json;
@@ -46,10 +52,16 @@ export function Mesh3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `Mesh3dCreateRequest` as JSON-compatible data.
+ */
 export function Mesh3dCreateRequestToJSON(json: any): Mesh3dCreateRequest {
     return Mesh3dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Mesh3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Mesh3dCreateRequestToJSONTyped(value?: Mesh3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

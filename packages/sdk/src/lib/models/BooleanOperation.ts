@@ -22,9 +22,15 @@ export const BooleanOperation = {
     Intersection: 'intersection',
     Difference: 'difference',
 } as const;
+/**
+ * The `BooleanOperation` string enum alias.
+ */
 export type BooleanOperation = typeof BooleanOperation[keyof typeof BooleanOperation];
 
 
+/**
+ * Type guard that checks whether `value` matches `BooleanOperation`.
+ */
 export function instanceOfBooleanOperation(value: any): boolean {
     for (const key in BooleanOperation) {
         if (Object.prototype.hasOwnProperty.call(BooleanOperation, key)) {
@@ -36,18 +42,30 @@ export function instanceOfBooleanOperation(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `BooleanOperation`.
+ */
 export function BooleanOperationFromJSON(json: any): BooleanOperation {
     return BooleanOperationFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BooleanOperation`, optionally ignoring discriminators.
+ */
 export function BooleanOperationFromJSONTyped(json: any, ignoreDiscriminator: boolean): BooleanOperation {
     return json as BooleanOperation;
 }
 
+/**
+ * Encodes `BooleanOperation` as JSON-compatible data.
+ */
 export function BooleanOperationToJSON(value?: BooleanOperation | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `BooleanOperation` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BooleanOperationToJSONTyped(value: any, ignoreDiscriminator: boolean): BooleanOperation {
     return value as BooleanOperation;
 }

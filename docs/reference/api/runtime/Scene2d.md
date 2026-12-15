@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated scene
+
 ```ts
 addChild(child: Node2dInput, scene: Scene2dInput): Scene2dInput
 addChild(options: Scene2dAddChildOptions): Scene2dInput
@@ -24,11 +26,15 @@ A `Scene2d.addChild` request: append a node to a scene's root.
 
 ### `createCamera`
 
+A new 2D camera value
+
 ```ts
 createCamera(): Camera2dInput
 ```
 
 ### `createNode`
+
+A new group node
 
 ```ts
 createNode(): Node2dInput
@@ -43,10 +49,12 @@ A `Scene2d.createNode` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `OsbLayer | null` | no | The `layer` value. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `createSprite`
+
+A new sprite node
 
 ```ts
 createSprite(origin: OsbOrigin, texturePath: string): Node2dInput
@@ -66,6 +74,8 @@ A `Scene2d.createSprite` request: a sprite leaf.
 
 ### `generate`
 
+The baked 2D storyboard
+
 ```ts
 generate(input: Scene2dInput): Storyboard
 generate(options: Scene2dGenerateOptions): Storyboard
@@ -80,6 +90,8 @@ A `Scene2d.generate` request: a plain 2D scene.
 | `input` | `Scene2dInput` | yes | The 2D scene. |
 
 ### `timeRange`
+
+The scene's keyframed span
 
 ```ts
 timeRange(scene: Scene2dInput): Scene2dTimeRangeResult

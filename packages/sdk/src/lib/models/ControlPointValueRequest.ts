@@ -41,10 +41,16 @@ export function instanceOfControlPointValueRequest(value: object): value is Cont
     return true;
 }
 
+/**
+ * Decodes JSON data into `ControlPointValueRequest`.
+ */
 export function ControlPointValueRequestFromJSON(json: any): ControlPointValueRequest {
     return ControlPointValueRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ControlPointValueRequest`, optionally ignoring discriminators.
+ */
 export function ControlPointValueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ControlPointValueRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function ControlPointValueRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
+/**
+ * Encodes `ControlPointValueRequest` as JSON-compatible data.
+ */
 export function ControlPointValueRequestToJSON(json: any): ControlPointValueRequest {
     return ControlPointValueRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ControlPointValueRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ControlPointValueRequestToJSONTyped(value?: ControlPointValueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

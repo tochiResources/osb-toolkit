@@ -186,10 +186,16 @@ export function instanceOfImageOptions(value: object): value is ImageOptions {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageOptions`.
+ */
 export function ImageOptionsFromJSON(json: any): ImageOptions {
     return ImageOptionsFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageOptions`, optionally ignoring discriminators.
+ */
 export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageOptions {
     if (json == null) {
         return json;
@@ -226,10 +232,16 @@ export function ImageOptionsFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ImageOptions` as JSON-compatible data.
+ */
 export function ImageOptionsToJSON(json: any): ImageOptions {
     return ImageOptionsToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageOptions` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageOptionsToJSONTyped(value?: ImageOptions | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

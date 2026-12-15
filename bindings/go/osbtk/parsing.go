@@ -37,7 +37,7 @@ func (r ParsingAPIExportOsuRequest) Execute() (*ExportOsuResult, *http.Response,
 }
 
 /*
-ExportOsu Method for ExportOsu
+ExportOsu The serialized .osu text
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIExportOsuRequest
@@ -146,7 +146,7 @@ func (r ParsingAPIExportOszRequest) Execute() (*OszManifest, *http.Response, err
 }
 
 /*
-ExportOsz Method for ExportOsz
+ExportOsz The written archive manifest
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIExportOszRequest
@@ -255,7 +255,7 @@ func (r ParsingAPIImportOszRequest) Execute() (*OszManifest, *http.Response, err
 }
 
 /*
-ImportOsz Method for ImportOsz
+ImportOsz The extracted archive manifest
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIImportOszRequest
@@ -364,7 +364,7 @@ func (r ParsingAPIParseOsbRequest) Execute() (*ParseOsbResult, *http.Response, e
 }
 
 /*
-ParseOsb Method for ParseOsb
+ParseOsb The storyboard summary
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsbRequest
@@ -473,7 +473,7 @@ func (r ParsingAPIParseOsuRequest) Execute() (*Beatmap, *http.Response, error) {
 }
 
 /*
-ParseOsu Method for ParseOsu
+ParseOsu The parsed beatmap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsuRequest
@@ -582,7 +582,7 @@ func (r ParsingAPIParseOsuFileRequest) Execute() (*Beatmap, *http.Response, erro
 }
 
 /*
-ParseOsuFile Method for ParseOsuFile
+ParseOsuFile The parsed beatmap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsuFileRequest
@@ -691,7 +691,7 @@ func (r ParsingAPISimplifyRequest) Execute() (*PointListResult, *http.Response, 
 }
 
 /*
-Simplify Method for Simplify
+Simplify The simplified polyline
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPISimplifyRequest

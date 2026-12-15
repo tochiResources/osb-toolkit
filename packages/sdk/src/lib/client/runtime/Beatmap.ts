@@ -13,14 +13,20 @@ import { isDifficultyRangeOptions } from '../options';
  * The clean `Beatmap` client.
  */
 export class Beatmap {
+    /**
+     * Creates a new `Beatmap` client.
+     */
     constructor(private readonly api: BeatmapAPI) {}
 
+    /**
+     * Returns whether `value` is a `Beatmap` instance.
+     */
     static instanceOf(value: unknown): value is Beatmap {
         return value instanceof Beatmap;
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The beat duration at the time
      *
      * @returns The beat duration at the time
      */
@@ -29,7 +35,7 @@ export class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The BPM at the time
      *
      * @returns The BPM at the time
      */
@@ -38,7 +44,7 @@ export class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The active control point, if any
      *
      * @returns The active control point, if any
      */
@@ -47,7 +53,7 @@ export class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's control points
      *
      * @returns The beatmap's control points
      */
@@ -56,7 +62,7 @@ export class Beatmap {
     }
 
     /**
-     * A `Beatmap.difficultyRange` request.
+     * The scaled difficulty value
      *
      * @param difficulty The difficulty setting value in `0..=10`.
      * @param max The output value at difficulty `10`.
@@ -67,13 +73,20 @@ export class Beatmap {
      */
     async difficultyRange(difficulty: number, max: number, mid: number, min: number): Promise<number>;
     /**
-     * A `Beatmap.difficultyRange` request.
+     * The scaled difficulty value
      *
      * @param options A `Beatmap.difficultyRange` request.
      *
      * @returns The scaled difficulty value
      */
     async difficultyRange(options: DifficultyRangeOptions): Promise<number>;
+    /**
+     * The scaled difficulty value
+     *
+     * @param options A `Beatmap.difficultyRange` request.
+     *
+     * @returns The scaled difficulty value
+     */
     async difficultyRange(optionsOrDifficulty?: DifficultyRangeOptions | number, max?: number, mid?: number, min?: number): Promise<number> {
         const options: DifficultyRangeOptions = isDifficultyRangeOptions(optionsOrDifficulty)
             ? optionsOrDifficulty
@@ -82,7 +95,7 @@ export class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The number of hit objects
      *
      * @returns The number of hit objects
      */
@@ -91,7 +104,7 @@ export class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's hit objects
      *
      * @returns The beatmap's hit objects
      */
@@ -100,7 +113,7 @@ export class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap model
      *
      * @returns The beatmap model
      */
@@ -109,7 +122,7 @@ export class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The active red timing point
      *
      * @returns The active red timing point
      */
@@ -118,7 +131,7 @@ export class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's red timing points
      *
      * @returns The beatmap's red timing points
      */
@@ -127,7 +140,7 @@ export class Beatmap {
     }
 
     /**
-     * A stateless `Beatmap.timingTicks` request.
+     * The timing ticks in the requested range
      *
      * @returns The timing ticks in the requested range
      */

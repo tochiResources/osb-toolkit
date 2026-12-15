@@ -22,9 +22,15 @@ export const AxisAnchorInput = {
     X: 'x',
     Y: 'y',
 } as const;
+/**
+ * The `AxisAnchorInput` string enum alias.
+ */
 export type AxisAnchorInput = typeof AxisAnchorInput[keyof typeof AxisAnchorInput];
 
 
+/**
+ * Type guard that checks whether `value` matches `AxisAnchorInput`.
+ */
 export function instanceOfAxisAnchorInput(value: any): boolean {
     for (const key in AxisAnchorInput) {
         if (Object.prototype.hasOwnProperty.call(AxisAnchorInput, key)) {
@@ -36,18 +42,30 @@ export function instanceOfAxisAnchorInput(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `AxisAnchorInput`.
+ */
 export function AxisAnchorInputFromJSON(json: any): AxisAnchorInput {
     return AxisAnchorInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `AxisAnchorInput`, optionally ignoring discriminators.
+ */
 export function AxisAnchorInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): AxisAnchorInput {
     return json as AxisAnchorInput;
 }
 
+/**
+ * Encodes `AxisAnchorInput` as JSON-compatible data.
+ */
 export function AxisAnchorInputToJSON(value?: AxisAnchorInput | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `AxisAnchorInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function AxisAnchorInputToJSONTyped(value: any, ignoreDiscriminator: boolean): AxisAnchorInput {
     return value as AxisAnchorInput;
 }

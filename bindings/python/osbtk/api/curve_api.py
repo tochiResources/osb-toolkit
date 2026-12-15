@@ -69,7 +69,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """arc
+        """Points along a circular arc
 
 
         :param arc_request: (required)
@@ -135,7 +135,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """arc
+        """Points along a circular arc
 
 
         :param arc_request: (required)
@@ -201,7 +201,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """arc
+        """Points along a circular arc
 
 
         :param arc_request: (required)
@@ -339,7 +339,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ContourListResult:
-        """boolean
+        """The resulting contours
 
 
         :param boolean_request: (required)
@@ -405,7 +405,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ContourListResult]:
-        """boolean
+        """The resulting contours
 
 
         :param boolean_request: (required)
@@ -471,7 +471,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """boolean
+        """The resulting contours
 
 
         :param boolean_request: (required)
@@ -609,7 +609,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Box2:
-        """bounding_box
+        """The curve's axis-aligned bounding box
 
 
         :param curve_request: (required)
@@ -675,7 +675,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Box2]:
-        """bounding_box
+        """The curve's axis-aligned bounding box
 
 
         :param curve_request: (required)
@@ -741,7 +741,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """bounding_box
+        """The curve's axis-aligned bounding box
 
 
         :param curve_request: (required)
@@ -879,7 +879,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """curvature
+        """The curvature at `t`
 
 
         :param curve_point_request: (required)
@@ -945,7 +945,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """curvature
+        """The curvature at `t`
 
 
         :param curve_point_request: (required)
@@ -1011,7 +1011,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """curvature
+        """The curvature at `t`
 
 
         :param curve_point_request: (required)
@@ -1149,7 +1149,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """distance_to
+        """The distance from a point to the curve
 
 
         :param curve_distance_request: (required)
@@ -1215,7 +1215,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """distance_to
+        """The distance from a point to the curve
 
 
         :param curve_distance_request: (required)
@@ -1281,7 +1281,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """distance_to
+        """The distance from a point to the curve
 
 
         :param curve_distance_request: (required)
@@ -1419,7 +1419,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """ellipse
+        """Points around an ellipse
 
 
         :param ellipse_request: (required)
@@ -1485,7 +1485,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """ellipse
+        """Points around an ellipse
 
 
         :param ellipse_request: (required)
@@ -1551,7 +1551,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """ellipse
+        """Points around an ellipse
 
 
         :param ellipse_request: (required)
@@ -1689,7 +1689,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FitResult:
-        """fit
+        """The fitted cubic Bézier segments
 
 
         :param fit_request: (required)
@@ -1755,7 +1755,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FitResult]:
-        """fit
+        """The fitted cubic Bézier segments
 
 
         :param fit_request: (required)
@@ -1821,7 +1821,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """fit
+        """The fitted cubic Bézier segments
 
 
         :param fit_request: (required)
@@ -1959,7 +1959,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """flatten
+        """The flattened polyline
 
 
         :param curve_request: (required)
@@ -2025,7 +2025,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """flatten
+        """The flattened polyline
 
 
         :param curve_request: (required)
@@ -2091,7 +2091,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """flatten
+        """The flattened polyline
 
 
         :param curve_request: (required)
@@ -2229,7 +2229,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """length
+        """The curve's arc length
 
 
         :param curve_request: (required)
@@ -2295,7 +2295,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """length
+        """The curve's arc length
 
 
         :param curve_request: (required)
@@ -2361,7 +2361,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """length
+        """The curve's arc length
 
 
         :param curve_request: (required)
@@ -2499,7 +2499,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OptionalPointResult:
-        """line_intersect
+        """The intersection point, or null
 
 
         :param line_intersect_request: (required)
@@ -2565,7 +2565,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OptionalPointResult]:
-        """line_intersect
+        """The intersection point, or null
 
 
         :param line_intersect_request: (required)
@@ -2631,7 +2631,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """line_intersect
+        """The intersection point, or null
 
 
         :param line_intersect_request: (required)
@@ -2769,7 +2769,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector2:
-        """normal
+        """The unit normal at `t`
 
 
         :param curve_point_request: (required)
@@ -2835,7 +2835,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector2]:
-        """normal
+        """The unit normal at `t`
 
 
         :param curve_point_request: (required)
@@ -2901,7 +2901,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """normal
+        """The unit normal at `t`
 
 
         :param curve_point_request: (required)
@@ -3039,7 +3039,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """offset
+        """The polyline offset along the curve's normal
 
 
         :param curve_offset_request: (required)
@@ -3105,7 +3105,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """offset
+        """The polyline offset along the curve's normal
 
 
         :param curve_offset_request: (required)
@@ -3171,7 +3171,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """offset
+        """The polyline offset along the curve's normal
 
 
         :param curve_offset_request: (required)
@@ -3309,7 +3309,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector2:
-        """point
+        """The point at `t`, parametrically or by arc length
 
 
         :param curve_point_request: (required)
@@ -3375,7 +3375,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector2]:
-        """point
+        """The point at `t`, parametrically or by arc length
 
 
         :param curve_point_request: (required)
@@ -3441,7 +3441,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """point
+        """The point at `t`, parametrically or by arc length
 
 
         :param curve_point_request: (required)
@@ -3579,7 +3579,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """sample
+        """`count` points along the curve
 
 
         :param curve_sample_request: (required)
@@ -3645,7 +3645,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """sample
+        """`count` points along the curve
 
 
         :param curve_sample_request: (required)
@@ -3711,7 +3711,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sample
+        """`count` points along the curve
 
 
         :param curve_sample_request: (required)
@@ -3849,7 +3849,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """stroke
+        """The closed stroke outline
 
 
         :param stroke_request: (required)
@@ -3915,7 +3915,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """stroke
+        """The closed stroke outline
 
 
         :param stroke_request: (required)
@@ -3981,7 +3981,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """stroke
+        """The closed stroke outline
 
 
         :param stroke_request: (required)
@@ -4119,7 +4119,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector2:
-        """tangent
+        """The unit tangent at `t`
 
 
         :param curve_point_request: (required)
@@ -4185,7 +4185,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector2]:
-        """tangent
+        """The unit tangent at `t`
 
 
         :param curve_point_request: (required)
@@ -4251,7 +4251,7 @@ class CurveAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """tangent
+        """The unit tangent at `t`
 
 
         :param curve_point_request: (required)

@@ -54,7 +54,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The origin helper result
 
 
         :param helper_request: (required)
@@ -120,7 +120,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The origin helper result
 
 
         :param helper_request: (required)
@@ -186,7 +186,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The origin helper result
 
 
         :param helper_request: (required)
@@ -324,7 +324,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """get_origin_vector
+        """The Origin.getOriginVector helper result
 
 
         :param origin_helper_request: (required)
@@ -390,7 +390,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """get_origin_vector
+        """The Origin.getOriginVector helper result
 
 
         :param origin_helper_request: (required)
@@ -456,7 +456,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_origin_vector
+        """The Origin.getOriginVector helper result
 
 
         :param origin_helper_request: (required)
@@ -594,7 +594,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """in_screen_bounds
+        """The Origin.inScreenBounds helper result
 
 
         :param origin_helper_request: (required)
@@ -660,7 +660,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """in_screen_bounds
+        """The Origin.inScreenBounds helper result
 
 
         :param origin_helper_request: (required)
@@ -726,7 +726,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """in_screen_bounds
+        """The Origin.inScreenBounds helper result
 
 
         :param origin_helper_request: (required)
@@ -864,7 +864,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """resolve_anchor
+        """The Origin.resolveAnchor helper result
 
 
         :param origin_helper_request: (required)
@@ -930,7 +930,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """resolve_anchor
+        """The Origin.resolveAnchor helper result
 
 
         :param origin_helper_request: (required)
@@ -996,7 +996,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """resolve_anchor
+        """The Origin.resolveAnchor helper result
 
 
         :param origin_helper_request: (required)
@@ -1134,7 +1134,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """resolve_anchor3d
+        """The Origin.resolveAnchor3d helper result
 
 
         :param origin_helper_request: (required)
@@ -1200,7 +1200,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """resolve_anchor3d
+        """The Origin.resolveAnchor3d helper result
 
 
         :param origin_helper_request: (required)
@@ -1266,7 +1266,7 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """resolve_anchor3d
+        """The Origin.resolveAnchor3d helper result
 
 
         :param origin_helper_request: (required)

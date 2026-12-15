@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated 3D node
+
 ```ts
 addChild(child: Node3dInput, node: Node3dInput): Node3dInput
 addChild(options: Node3dAddChildOptions): Node3dInput
@@ -23,6 +25,8 @@ A `Node3d.addChild` request.
 | `node` | `Node3dInput` | yes | The node to update. |
 
 ### `parseGltf`
+
+The parsed mesh node
 
 ```ts
 parseGltf(bytes: number[]): Node3dInput
@@ -41,6 +45,8 @@ A binary STL/GLB parsing request.
 
 ### `parseObj`
 
+The parsed mesh node
+
 ```ts
 parseObj(text: string): Node3dInput
 parseObj(text: string, parseOptions: ObjParseOptionsInput): Node3dInput
@@ -57,6 +63,8 @@ A text-based OBJ parsing request.
 | `parseOptions` | `ObjParseOptionsInput` | no | Parsing/material options. |
 
 ### `parseStl`
+
+The parsed mesh node
 
 ```ts
 parseStl(bytes: number[]): Node3dInput
@@ -75,6 +83,8 @@ A binary STL/GLB parsing request.
 
 ### `rotationFlip`
 
+The updated 3D object state
+
 ```ts
 rotationFlip(state: Object3dState): Object3dState
 rotationFlip(state: Object3dState, flip: boolean | null): Object3dState
@@ -91,6 +101,8 @@ An `Object3d.rotationFlip` request: optionally negates a state's rotation.
 | `flip` | `boolean | null` | no | Whether to negate the rotation. |
 
 ### `stateAt`
+
+The sampled 3D object state
 
 ```ts
 stateAt(node: Node3dInput, time: number): Object3dState

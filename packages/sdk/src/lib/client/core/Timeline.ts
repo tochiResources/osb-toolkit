@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Timeline` client.
  */
 export class Timeline {
+    /**
+     * Creates a new `Timeline` client.
+     */
     constructor(private readonly api: TimelineAPI) {}
 
+    /**
+     * Returns whether `value` is a `Timeline` instance.
+     */
     static instanceOf(value: unknown): value is Timeline {
         return value instanceof Timeline;
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.add helper result
      *
      * @returns The Timeline.add helper result
      */
@@ -22,7 +28,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.allClips helper result
      *
      * @returns The Timeline.allClips helper result
      */
@@ -31,7 +37,7 @@ export class Timeline {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The timeline helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -39,7 +45,7 @@ export class Timeline {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The timeline helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -48,13 +54,20 @@ export class Timeline {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The timeline helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The timeline helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The timeline helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The timeline helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -63,7 +76,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.childCount helper result
      *
      * @returns The Timeline.childCount helper result
      */
@@ -72,7 +85,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.clipCount helper result
      *
      * @returns The Timeline.clipCount helper result
      */
@@ -81,7 +94,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.duration helper result
      *
      * @returns The Timeline.duration helper result
      */
@@ -90,7 +103,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.flush helper result
      *
      * @returns The Timeline.flush helper result
      */
@@ -99,7 +112,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.group helper result
      *
      * @returns The Timeline.group helper result
      */
@@ -108,7 +121,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.merge helper result
      *
      * @returns The Timeline.merge helper result
      */
@@ -117,7 +130,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.new helper result
      *
      * @returns The Timeline.new helper result
      */
@@ -126,7 +139,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.repeat helper result
      *
      * @returns The Timeline.repeat helper result
      */
@@ -135,7 +148,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.reverse helper result
      *
      * @returns The Timeline.reverse helper result
      */
@@ -144,7 +157,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.scale helper result
      *
      * @returns The Timeline.scale helper result
      */
@@ -153,7 +166,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.shift helper result
      *
      * @returns The Timeline.shift helper result
      */
@@ -162,7 +175,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.slice helper result
      *
      * @returns The Timeline.slice helper result
      */
@@ -171,7 +184,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.stagger helper result
      *
      * @returns The Timeline.stagger helper result
      */
@@ -180,7 +193,7 @@ export class Timeline {
     }
 
     /**
-     * A timeline helper's typed input.
+     * The Timeline.timeRange helper result
      *
      * @returns The Timeline.timeRange helper result
      */

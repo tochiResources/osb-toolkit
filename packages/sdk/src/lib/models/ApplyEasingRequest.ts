@@ -48,10 +48,16 @@ export function instanceOfApplyEasingRequest(value: object): value is ApplyEasin
     return true;
 }
 
+/**
+ * Decodes JSON data into `ApplyEasingRequest`.
+ */
 export function ApplyEasingRequestFromJSON(json: any): ApplyEasingRequest {
     return ApplyEasingRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ApplyEasingRequest`, optionally ignoring discriminators.
+ */
 export function ApplyEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ApplyEasingRequest {
     if (json == null) {
         return json;
@@ -63,10 +69,16 @@ export function ApplyEasingRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `ApplyEasingRequest` as JSON-compatible data.
+ */
 export function ApplyEasingRequestToJSON(json: any): ApplyEasingRequest {
     return ApplyEasingRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ApplyEasingRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ApplyEasingRequestToJSONTyped(value?: ApplyEasingRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

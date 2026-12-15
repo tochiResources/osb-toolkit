@@ -134,6 +134,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated scene
      */
     protected async _addChildRaw(requestParameters: ApiScene2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -143,6 +144,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated scene
      */
     async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
         const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
@@ -169,6 +171,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D camera value
      */
     protected async _createCameraRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInput>> {
         const requestOptions = await this._createCameraRequestOpts();
@@ -178,6 +181,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D camera value
      */
     async createCamera(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInput> {
         const response = await this._createCameraRaw(initOverrides);
@@ -214,6 +218,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new group node
      */
     protected async _createNodeRaw(requestParameters: ApiScene2dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createNodeRequestOpts(requestParameters);
@@ -223,6 +228,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new group node
      */
     async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createNodeRaw({ scene2dCreateNodeRequest: scene2dCreateNodeRequest }, initOverrides);
@@ -259,6 +265,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new sprite node
      */
     protected async _createSpriteRaw(requestParameters: ApiScene2dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
@@ -268,6 +275,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new sprite node
      */
     async createSprite(scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createSpriteRaw({ scene2dCreateSpriteRequest: scene2dCreateSpriteRequest }, initOverrides);
@@ -304,6 +312,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The baked 2D storyboard
      */
     protected async _generateRaw(requestParameters: ApiScene2dAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
         const requestOptions = await this._generateRequestOpts(requestParameters);
@@ -313,6 +322,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The baked 2D storyboard
      */
     async generate(scene2dGenerateRequest: Scene2dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateRaw({ scene2dGenerateRequest: scene2dGenerateRequest }, initOverrides);
@@ -349,6 +359,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scene\'s keyframed span
      */
     protected async _timeRangeRaw(requestParameters: ApiScene2dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dTimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -358,6 +369,7 @@ export class Scene2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scene\'s keyframed span
      */
     async timeRange(scene2dTimeRangeRequest: Scene2dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dTimeRangeResult> {
         const response = await this._timeRangeRaw({ scene2dTimeRangeRequest: scene2dTimeRangeRequest }, initOverrides);

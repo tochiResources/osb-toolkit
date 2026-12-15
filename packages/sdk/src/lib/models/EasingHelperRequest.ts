@@ -113,10 +113,16 @@ export function instanceOfEasingHelperRequest(value: object): value is EasingHel
     return true;
 }
 
+/**
+ * Decodes JSON data into `EasingHelperRequest`.
+ */
 export function EasingHelperRequestFromJSON(json: any): EasingHelperRequest {
     return EasingHelperRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `EasingHelperRequest`, optionally ignoring discriminators.
+ */
 export function EasingHelperRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingHelperRequest {
     if (json == null) {
         return json;
@@ -143,10 +149,16 @@ export function EasingHelperRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `EasingHelperRequest` as JSON-compatible data.
+ */
 export function EasingHelperRequestToJSON(json: any): EasingHelperRequest {
     return EasingHelperRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `EasingHelperRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EasingHelperRequestToJSONTyped(value?: EasingHelperRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

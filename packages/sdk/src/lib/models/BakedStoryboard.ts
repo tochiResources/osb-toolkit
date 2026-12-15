@@ -41,10 +41,16 @@ export function instanceOfBakedStoryboard(value: object): value is BakedStoryboa
     return true;
 }
 
+/**
+ * Decodes JSON data into `BakedStoryboard`.
+ */
 export function BakedStoryboardFromJSON(json: any): BakedStoryboard {
     return BakedStoryboardFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakedStoryboard`, optionally ignoring discriminators.
+ */
 export function BakedStoryboardFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedStoryboard {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function BakedStoryboardFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `BakedStoryboard` as JSON-compatible data.
+ */
 export function BakedStoryboardToJSON(json: any): BakedStoryboard {
     return BakedStoryboardToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakedStoryboard` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakedStoryboardToJSONTyped(value?: BakedStoryboard | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

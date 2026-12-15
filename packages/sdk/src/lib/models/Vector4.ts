@@ -48,10 +48,16 @@ export function instanceOfVector4(value: object): value is Vector4 {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Vector4`.
+ */
 export function Vector4FromJSON(json: any): Vector4 {
     return Vector4FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Vector4`, optionally ignoring discriminators.
+ */
 export function Vector4FromJSONTyped(json: any, ignoreDiscriminator: boolean): Vector4 {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function Vector4FromJSONTyped(json: any, ignoreDiscriminator: boolean): V
     };
 }
 
+/**
+ * Encodes `Vector4` as JSON-compatible data.
+ */
 export function Vector4ToJSON(json: any): Vector4 {
     return Vector4ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Vector4` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Vector4ToJSONTyped(value?: Vector4 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

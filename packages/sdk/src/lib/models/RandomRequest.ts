@@ -38,10 +38,16 @@ export function instanceOfRandomRequest(value: object): value is RandomRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `RandomRequest`.
+ */
 export function RandomRequestFromJSON(json: any): RandomRequest {
     return RandomRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `RandomRequest`, optionally ignoring discriminators.
+ */
 export function RandomRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RandomRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function RandomRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `RandomRequest` as JSON-compatible data.
+ */
 export function RandomRequestToJSON(json: any): RandomRequest {
     return RandomRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `RandomRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function RandomRequestToJSONTyped(value?: RandomRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

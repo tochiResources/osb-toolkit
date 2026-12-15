@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         BoolResult ClearAllCommands(SpriteClearRequest spriteClearRequest);
 
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteClearRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         BoolResult ClearCommands(SpriteClearCommandsRequest spriteClearCommandsRequest);
 
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteClearCommandsRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         OkResult Command(CommandRequest commandRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="commandRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         SpriteCommandStats CommandStats(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of SpriteCommandStats</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s commands, loops and triggers
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         SpriteCommandsResult Commands(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s commands, loops and triggers
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of SpriteCommandsResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         OkResult EndGroup(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Whether the sprite&#39;s sampled bounds intersect the screen
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteBoundsRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         BoolResult InScreenBounds(SpriteBoundsRequest spriteBoundsRequest);
 
         /// <summary>
-        /// 
+        /// Whether the sprite&#39;s sampled bounds intersect the screen
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteBoundsRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s initial state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         SpriteInfo Info(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s initial state
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of SpriteInfo</returns>
         /// <summary>
-        /// 
+        /// Whether any command is active at the time
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         BoolResult IsActive(SpriteTimeRequest spriteTimeRequest);
 
         /// <summary>
-        /// 
+        /// Whether any command is active at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteTimeRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteExcludeRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         OkResult SetExclude(SpriteExcludeRequest spriteExcludeRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteExcludeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The updated sprite state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteInitialStateRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         SpriteInfo SetInitialState(SpriteInitialStateRequest spriteInitialStateRequest);
 
         /// <summary>
-        /// 
+        /// The updated sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteInitialStateRequest"></param>
         /// <returns>ApiResponse of SpriteInfo</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteNameRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         OkResult SetName(SpriteNameRequest spriteNameRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteNameRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startLoopGroupRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         OkResult StartLoopGroup(StartLoopGroupRequest startLoopGroupRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="startLoopGroupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startTriggerGroupRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         OkResult StartTriggerGroup(StartTriggerGroupRequest startTriggerGroupRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="startTriggerGroupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The sampled sprite state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         SpriteState StateAt(SpriteTimeRequest spriteTimeRequest);
 
         /// <summary>
-        /// 
+        /// The sampled sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -285,7 +285,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteTimeRequest"></param>
         /// <returns>ApiResponse of SpriteState</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s command time span
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -293,7 +293,7 @@ namespace tochiRes.osbTK.Api
         TimeRangeResult TimeRange(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s command time span
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of TimeRangeResult</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s &#x60;.osb&#x60; text
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteWriteOsbRequest"></param>
@@ -310,7 +310,7 @@ namespace tochiRes.osbTK.Api
         StringResult WriteOsb(SpriteWriteOsbRequest spriteWriteOsbRequest);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s &#x60;.osb&#x60; text
         /// </summary>
         /// <remarks>
         /// 
@@ -328,7 +328,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -340,7 +340,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> ClearAllCommandsAsync(SpriteClearRequest spriteClearRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -350,7 +350,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -362,7 +362,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> ClearCommandsAsync(SpriteClearCommandsRequest spriteClearCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether any commands were cleared
         /// </summary>
         /// <remarks>
         /// 
@@ -372,7 +372,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -384,7 +384,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> CommandAsync(CommandRequest commandRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -394,7 +394,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics
         /// </summary>
         /// <remarks>
         /// 
@@ -406,7 +406,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteCommandStats> CommandStatsAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics
         /// </summary>
         /// <remarks>
         /// 
@@ -416,7 +416,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteCommandStats)</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s commands, loops and triggers
         /// </summary>
         /// <remarks>
         /// 
@@ -428,7 +428,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteCommandsResult> CommandsAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s commands, loops and triggers
         /// </summary>
         /// <remarks>
         /// 
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteCommandsResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -450,7 +450,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> EndGroupAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -460,7 +460,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Whether the sprite&#39;s sampled bounds intersect the screen
         /// </summary>
         /// <remarks>
         /// 
@@ -472,7 +472,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> InScreenBoundsAsync(SpriteBoundsRequest spriteBoundsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether the sprite&#39;s sampled bounds intersect the screen
         /// </summary>
         /// <remarks>
         /// 
@@ -482,7 +482,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s initial state
         /// </summary>
         /// <remarks>
         /// 
@@ -494,7 +494,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s initial state
         /// </summary>
         /// <remarks>
         /// 
@@ -504,7 +504,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteInfo)</returns>
         /// <summary>
-        /// 
+        /// Whether any command is active at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -516,7 +516,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> IsActiveAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether any command is active at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -526,7 +526,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -538,7 +538,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> SetExcludeAsync(SpriteExcludeRequest spriteExcludeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -548,7 +548,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The updated sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -560,7 +560,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteInfo> SetInitialStateAsync(SpriteInitialStateRequest spriteInitialStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -570,7 +570,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteInfo)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -582,7 +582,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> SetNameAsync(SpriteNameRequest spriteNameRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -592,7 +592,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -604,7 +604,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> StartLoopGroupAsync(StartLoopGroupRequest startLoopGroupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -614,7 +614,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -626,7 +626,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> StartTriggerGroupAsync(StartTriggerGroupRequest startTriggerGroupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -636,7 +636,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The sampled sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -648,7 +648,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteState> StateAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sampled sprite state
         /// </summary>
         /// <remarks>
         /// 
@@ -658,7 +658,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteState)</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s command time span
         /// </summary>
         /// <remarks>
         /// 
@@ -670,7 +670,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimeRangeResult> TimeRangeAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s command time span
         /// </summary>
         /// <remarks>
         /// 
@@ -680,7 +680,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimeRangeResult)</returns>
         /// <summary>
-        /// 
+        /// The sprite&#39;s &#x60;.osb&#x60; text
         /// </summary>
         /// <remarks>
         /// 
@@ -692,7 +692,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> WriteOsbAsync(SpriteWriteOsbRequest spriteWriteOsbRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite&#39;s &#x60;.osb&#x60; text
         /// </summary>
         /// <remarks>
         /// 
@@ -915,7 +915,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearRequest"></param>
@@ -927,7 +927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearRequest"></param>
@@ -971,7 +971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearRequest"></param>
@@ -984,7 +984,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearRequest"></param>
@@ -1032,7 +1032,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
@@ -1044,7 +1044,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
@@ -1088,7 +1088,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
@@ -1101,7 +1101,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any commands were cleared 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteClearCommandsRequest"></param>
@@ -1149,7 +1149,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandRequest"></param>
@@ -1161,7 +1161,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandRequest"></param>
@@ -1205,7 +1205,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandRequest"></param>
@@ -1218,7 +1218,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="commandRequest"></param>
@@ -1266,7 +1266,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1278,7 +1278,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1322,7 +1322,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1335,7 +1335,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command counts, costs, bounds and diagnostics 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1383,7 +1383,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s commands, loops and triggers 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1395,7 +1395,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s commands, loops and triggers 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1439,7 +1439,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s commands, loops and triggers 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1452,7 +1452,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s commands, loops and triggers 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1500,7 +1500,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1512,7 +1512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1556,7 +1556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1569,7 +1569,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1617,7 +1617,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite&#39;s sampled bounds intersect the screen 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteBoundsRequest"></param>
@@ -1629,7 +1629,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite&#39;s sampled bounds intersect the screen 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteBoundsRequest"></param>
@@ -1673,7 +1673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite&#39;s sampled bounds intersect the screen 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteBoundsRequest"></param>
@@ -1686,7 +1686,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the sprite&#39;s sampled bounds intersect the screen 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteBoundsRequest"></param>
@@ -1734,7 +1734,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s initial state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1746,7 +1746,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s initial state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1790,7 +1790,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s initial state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1803,7 +1803,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s initial state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1851,7 +1851,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any command is active at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -1863,7 +1863,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any command is active at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -1907,7 +1907,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any command is active at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -1920,7 +1920,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether any command is active at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -1968,7 +1968,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteExcludeRequest"></param>
@@ -1980,7 +1980,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteExcludeRequest"></param>
@@ -2024,7 +2024,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteExcludeRequest"></param>
@@ -2037,7 +2037,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteExcludeRequest"></param>
@@ -2085,7 +2085,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteInitialStateRequest"></param>
@@ -2097,7 +2097,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteInitialStateRequest"></param>
@@ -2141,7 +2141,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteInitialStateRequest"></param>
@@ -2154,7 +2154,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteInitialStateRequest"></param>
@@ -2202,7 +2202,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteNameRequest"></param>
@@ -2214,7 +2214,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteNameRequest"></param>
@@ -2258,7 +2258,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteNameRequest"></param>
@@ -2271,7 +2271,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteNameRequest"></param>
@@ -2319,7 +2319,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startLoopGroupRequest"></param>
@@ -2331,7 +2331,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startLoopGroupRequest"></param>
@@ -2375,7 +2375,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startLoopGroupRequest"></param>
@@ -2388,7 +2388,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startLoopGroupRequest"></param>
@@ -2436,7 +2436,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startTriggerGroupRequest"></param>
@@ -2448,7 +2448,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startTriggerGroupRequest"></param>
@@ -2492,7 +2492,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startTriggerGroupRequest"></param>
@@ -2505,7 +2505,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="startTriggerGroupRequest"></param>
@@ -2553,7 +2553,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -2565,7 +2565,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -2609,7 +2609,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -2622,7 +2622,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled sprite state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -2670,7 +2670,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command time span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -2682,7 +2682,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command time span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -2726,7 +2726,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command time span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -2739,7 +2739,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s command time span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -2787,7 +2787,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s &#x60;.osb&#x60; text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteWriteOsbRequest"></param>
@@ -2799,7 +2799,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s &#x60;.osb&#x60; text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteWriteOsbRequest"></param>
@@ -2843,7 +2843,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s &#x60;.osb&#x60; text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteWriteOsbRequest"></param>
@@ -2856,7 +2856,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite&#39;s &#x60;.osb&#x60; text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteWriteOsbRequest"></param>

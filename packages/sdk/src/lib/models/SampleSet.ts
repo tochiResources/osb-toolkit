@@ -23,9 +23,15 @@ export const SampleSet = {
     Soft: 'Soft',
     Drum: 'Drum',
 } as const;
+/**
+ * The `SampleSet` string enum alias.
+ */
 export type SampleSet = typeof SampleSet[keyof typeof SampleSet];
 
 
+/**
+ * Type guard that checks whether `value` matches `SampleSet`.
+ */
 export function instanceOfSampleSet(value: any): boolean {
     for (const key in SampleSet) {
         if (Object.prototype.hasOwnProperty.call(SampleSet, key)) {
@@ -37,18 +43,30 @@ export function instanceOfSampleSet(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `SampleSet`.
+ */
 export function SampleSetFromJSON(json: any): SampleSet {
     return SampleSetFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SampleSet`, optionally ignoring discriminators.
+ */
 export function SampleSetFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleSet {
     return json as SampleSet;
 }
 
+/**
+ * Encodes `SampleSet` as JSON-compatible data.
+ */
 export function SampleSetToJSON(value?: SampleSet | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `SampleSet` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SampleSetToJSONTyped(value: any, ignoreDiscriminator: boolean): SampleSet {
     return value as SampleSet;
 }

@@ -90,10 +90,16 @@ export function instanceOfObject3dState(value: object): value is Object3dState {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Object3dState`.
+ */
 export function Object3dStateFromJSON(json: any): Object3dState {
     return Object3dStateFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Object3dState`, optionally ignoring discriminators.
+ */
 export function Object3dStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dState {
     if (json == null) {
         return json;
@@ -111,10 +117,16 @@ export function Object3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `Object3dState` as JSON-compatible data.
+ */
 export function Object3dStateToJSON(json: any): Object3dState {
     return Object3dStateToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Object3dState` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Object3dStateToJSONTyped(value?: Object3dState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

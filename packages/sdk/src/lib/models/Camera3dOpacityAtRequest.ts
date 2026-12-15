@@ -46,10 +46,16 @@ export function instanceOfCamera3dOpacityAtRequest(value: object): value is Came
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dOpacityAtRequest`.
+ */
 export function Camera3dOpacityAtRequestFromJSON(json: any): Camera3dOpacityAtRequest {
     return Camera3dOpacityAtRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dOpacityAtRequest`, optionally ignoring discriminators.
+ */
 export function Camera3dOpacityAtRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dOpacityAtRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Camera3dOpacityAtRequestFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
+/**
+ * Encodes `Camera3dOpacityAtRequest` as JSON-compatible data.
+ */
 export function Camera3dOpacityAtRequestToJSON(json: any): Camera3dOpacityAtRequest {
     return Camera3dOpacityAtRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dOpacityAtRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dOpacityAtRequestToJSONTyped(value?: Camera3dOpacityAtRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

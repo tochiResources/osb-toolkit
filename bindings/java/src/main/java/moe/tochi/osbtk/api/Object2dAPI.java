@@ -145,7 +145,7 @@ public class Object2dAPI {
     }
 
     /**
-     * 
+     * The updated 2D node
      * 
      * @param node2dAddChildRequest  (required)
      * @return Node2dInput
@@ -163,7 +163,7 @@ public class Object2dAPI {
     }
 
     /**
-     * 
+     * The updated 2D node
      * 
      * @param node2dAddChildRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
@@ -182,7 +182,7 @@ public class Object2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The updated 2D node (asynchronously)
      * 
      * @param node2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -272,7 +272,7 @@ public class Object2dAPI {
     }
 
     /**
-     * 
+     * The sampled 2D object state
      * 
      * @param object2dStateRequest  (required)
      * @return Object2dState
@@ -290,7 +290,7 @@ public class Object2dAPI {
     }
 
     /**
-     * 
+     * The sampled 2D object state
      * 
      * @param object2dStateRequest  (required)
      * @return ApiResponse&lt;Object2dState&gt;
@@ -309,7 +309,7 @@ public class Object2dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sampled 2D object state (asynchronously)
      * 
      * @param object2dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

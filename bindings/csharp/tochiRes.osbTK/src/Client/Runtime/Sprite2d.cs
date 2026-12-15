@@ -13,15 +13,21 @@ public sealed class Sprite2d
 {
     private readonly Sprite2dAPI api;
 
+    /// <summary>
+    /// Creates a new `Sprite2d` client.
+    /// </summary>
     public Sprite2d(Sprite2dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Sprite2d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Sprite2d;
 
     /// <summary>
-    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// A new 2D sprite node
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -30,7 +36,7 @@ public sealed class Sprite2d
         this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
-    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// A new 2D sprite node
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -40,7 +46,7 @@ public sealed class Sprite2d
         this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
-    /// A `Scene2d.createSprite` request: a sprite leaf.
+    /// A new 2D sprite node
     /// </summary>
     /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
     /// <returns>A new 2D sprite node</returns>

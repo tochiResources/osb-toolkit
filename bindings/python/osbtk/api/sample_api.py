@@ -59,7 +59,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleHandle:
-        """create
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -125,7 +125,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleHandle]:
-        """create
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -191,7 +191,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -329,7 +329,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleInfo:
-        """info
+        """The sample's state and identity
 
 
         :param sample_handle_request: (required)
@@ -395,7 +395,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleInfo]:
-        """info
+        """The sample's state and identity
 
 
         :param sample_handle_request: (required)
@@ -461,7 +461,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """info
+        """The sample's state and identity
 
 
         :param sample_handle_request: (required)
@@ -599,7 +599,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """set_exclude
+        """Acknowledged
 
 
         :param sample_exclude_request: (required)
@@ -665,7 +665,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """set_exclude
+        """Acknowledged
 
 
         :param sample_exclude_request: (required)
@@ -731,7 +731,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """set_exclude
+        """Acknowledged
 
 
         :param sample_exclude_request: (required)
@@ -869,7 +869,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """write_osb
+        """The sample's `.osb` line
 
 
         :param sample_write_osb_request: (required)
@@ -935,7 +935,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """write_osb
+        """The sample's `.osb` line
 
 
         :param sample_write_osb_request: (required)
@@ -1001,7 +1001,7 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """write_osb
+        """The sample's `.osb` line
 
 
         :param sample_write_osb_request: (required)

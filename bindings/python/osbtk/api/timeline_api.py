@@ -54,7 +54,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """add
+        """The Timeline.add helper result
 
 
         :param timeline_request: (required)
@@ -120,7 +120,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """add
+        """The Timeline.add helper result
 
 
         :param timeline_request: (required)
@@ -186,7 +186,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add
+        """The Timeline.add helper result
 
 
         :param timeline_request: (required)
@@ -324,7 +324,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """all_clips
+        """The Timeline.allClips helper result
 
 
         :param timeline_request: (required)
@@ -390,7 +390,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """all_clips
+        """The Timeline.allClips helper result
 
 
         :param timeline_request: (required)
@@ -456,7 +456,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """all_clips
+        """The Timeline.allClips helper result
 
 
         :param timeline_request: (required)
@@ -594,7 +594,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The timeline helper result
 
 
         :param helper_request: (required)
@@ -660,7 +660,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The timeline helper result
 
 
         :param helper_request: (required)
@@ -726,7 +726,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The timeline helper result
 
 
         :param helper_request: (required)
@@ -864,7 +864,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """child_count
+        """The Timeline.childCount helper result
 
 
         :param timeline_request: (required)
@@ -930,7 +930,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """child_count
+        """The Timeline.childCount helper result
 
 
         :param timeline_request: (required)
@@ -996,7 +996,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """child_count
+        """The Timeline.childCount helper result
 
 
         :param timeline_request: (required)
@@ -1134,7 +1134,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """clip_count
+        """The Timeline.clipCount helper result
 
 
         :param timeline_request: (required)
@@ -1200,7 +1200,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """clip_count
+        """The Timeline.clipCount helper result
 
 
         :param timeline_request: (required)
@@ -1266,7 +1266,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """clip_count
+        """The Timeline.clipCount helper result
 
 
         :param timeline_request: (required)
@@ -1404,7 +1404,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """duration
+        """The Timeline.duration helper result
 
 
         :param timeline_request: (required)
@@ -1470,7 +1470,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """duration
+        """The Timeline.duration helper result
 
 
         :param timeline_request: (required)
@@ -1536,7 +1536,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """duration
+        """The Timeline.duration helper result
 
 
         :param timeline_request: (required)
@@ -1674,7 +1674,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """flush
+        """The Timeline.flush helper result
 
 
         :param timeline_request: (required)
@@ -1740,7 +1740,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """flush
+        """The Timeline.flush helper result
 
 
         :param timeline_request: (required)
@@ -1806,7 +1806,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """flush
+        """The Timeline.flush helper result
 
 
         :param timeline_request: (required)
@@ -1944,7 +1944,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """group
+        """The Timeline.group helper result
 
 
         :param timeline_request: (required)
@@ -2010,7 +2010,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """group
+        """The Timeline.group helper result
 
 
         :param timeline_request: (required)
@@ -2076,7 +2076,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """group
+        """The Timeline.group helper result
 
 
         :param timeline_request: (required)
@@ -2214,7 +2214,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """merge
+        """The Timeline.merge helper result
 
 
         :param timeline_request: (required)
@@ -2280,7 +2280,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """merge
+        """The Timeline.merge helper result
 
 
         :param timeline_request: (required)
@@ -2346,7 +2346,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """merge
+        """The Timeline.merge helper result
 
 
         :param timeline_request: (required)
@@ -2484,7 +2484,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """new
+        """The Timeline.new helper result
 
 
         :param timeline_request: (required)
@@ -2550,7 +2550,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """new
+        """The Timeline.new helper result
 
 
         :param timeline_request: (required)
@@ -2616,7 +2616,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """new
+        """The Timeline.new helper result
 
 
         :param timeline_request: (required)
@@ -2754,7 +2754,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """repeat
+        """The Timeline.repeat helper result
 
 
         :param timeline_request: (required)
@@ -2820,7 +2820,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """repeat
+        """The Timeline.repeat helper result
 
 
         :param timeline_request: (required)
@@ -2886,7 +2886,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """repeat
+        """The Timeline.repeat helper result
 
 
         :param timeline_request: (required)
@@ -3024,7 +3024,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """reverse
+        """The Timeline.reverse helper result
 
 
         :param timeline_request: (required)
@@ -3090,7 +3090,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """reverse
+        """The Timeline.reverse helper result
 
 
         :param timeline_request: (required)
@@ -3156,7 +3156,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """reverse
+        """The Timeline.reverse helper result
 
 
         :param timeline_request: (required)
@@ -3294,7 +3294,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scale
+        """The Timeline.scale helper result
 
 
         :param timeline_request: (required)
@@ -3360,7 +3360,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scale
+        """The Timeline.scale helper result
 
 
         :param timeline_request: (required)
@@ -3426,7 +3426,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scale
+        """The Timeline.scale helper result
 
 
         :param timeline_request: (required)
@@ -3564,7 +3564,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """shift
+        """The Timeline.shift helper result
 
 
         :param timeline_request: (required)
@@ -3630,7 +3630,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """shift
+        """The Timeline.shift helper result
 
 
         :param timeline_request: (required)
@@ -3696,7 +3696,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """shift
+        """The Timeline.shift helper result
 
 
         :param timeline_request: (required)
@@ -3834,7 +3834,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """slice
+        """The Timeline.slice helper result
 
 
         :param timeline_request: (required)
@@ -3900,7 +3900,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """slice
+        """The Timeline.slice helper result
 
 
         :param timeline_request: (required)
@@ -3966,7 +3966,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """slice
+        """The Timeline.slice helper result
 
 
         :param timeline_request: (required)
@@ -4104,7 +4104,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """stagger
+        """The Timeline.stagger helper result
 
 
         :param timeline_request: (required)
@@ -4170,7 +4170,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """stagger
+        """The Timeline.stagger helper result
 
 
         :param timeline_request: (required)
@@ -4236,7 +4236,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """stagger
+        """The Timeline.stagger helper result
 
 
         :param timeline_request: (required)
@@ -4374,7 +4374,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """time_range
+        """The Timeline.timeRange helper result
 
 
         :param timeline_request: (required)
@@ -4440,7 +4440,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """time_range
+        """The Timeline.timeRange helper result
 
 
         :param timeline_request: (required)
@@ -4506,7 +4506,7 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """time_range
+        """The Timeline.timeRange helper result
 
 
         :param timeline_request: (required)

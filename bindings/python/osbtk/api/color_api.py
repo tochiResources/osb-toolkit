@@ -54,7 +54,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """adjust_hue
+        """The Color.adjustHue helper result
 
 
         :param color_request: (required)
@@ -120,7 +120,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """adjust_hue
+        """The Color.adjustHue helper result
 
 
         :param color_request: (required)
@@ -186,7 +186,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """adjust_hue
+        """The Color.adjustHue helper result
 
 
         :param color_request: (required)
@@ -324,7 +324,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """apply
+        """The Color.apply helper result
 
 
         :param color_request: (required)
@@ -390,7 +390,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """apply
+        """The Color.apply helper result
 
 
         :param color_request: (required)
@@ -456,7 +456,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """apply
+        """The Color.apply helper result
 
 
         :param color_request: (required)
@@ -594,7 +594,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """apply_channel
+        """The Color.applyChannel helper result
 
 
         :param color_request: (required)
@@ -660,7 +660,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """apply_channel
+        """The Color.applyChannel helper result
 
 
         :param color_request: (required)
@@ -726,7 +726,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """apply_channel
+        """The Color.applyChannel helper result
 
 
         :param color_request: (required)
@@ -864,7 +864,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The color helper result
 
 
         :param helper_request: (required)
@@ -930,7 +930,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The color helper result
 
 
         :param helper_request: (required)
@@ -996,7 +996,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The color helper result
 
 
         :param helper_request: (required)
@@ -1134,7 +1134,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """complement
+        """The Color.complement helper result
 
 
         :param color_request: (required)
@@ -1200,7 +1200,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """complement
+        """The Color.complement helper result
 
 
         :param color_request: (required)
@@ -1266,7 +1266,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """complement
+        """The Color.complement helper result
 
 
         :param color_request: (required)
@@ -1404,7 +1404,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """darken
+        """The Color.darken helper result
 
 
         :param color_request: (required)
@@ -1470,7 +1470,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """darken
+        """The Color.darken helper result
 
 
         :param color_request: (required)
@@ -1536,7 +1536,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """darken
+        """The Color.darken helper result
 
 
         :param color_request: (required)
@@ -1674,7 +1674,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """desaturate
+        """The Color.desaturate helper result
 
 
         :param color_request: (required)
@@ -1740,7 +1740,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """desaturate
+        """The Color.desaturate helper result
 
 
         :param color_request: (required)
@@ -1806,7 +1806,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """desaturate
+        """The Color.desaturate helper result
 
 
         :param color_request: (required)
@@ -1944,7 +1944,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """fade
+        """The Color.fade helper result
 
 
         :param color_request: (required)
@@ -2010,7 +2010,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """fade
+        """The Color.fade helper result
 
 
         :param color_request: (required)
@@ -2076,7 +2076,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """fade
+        """The Color.fade helper result
 
 
         :param color_request: (required)
@@ -2214,7 +2214,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """fade_in
+        """The Color.fadeIn helper result
 
 
         :param color_request: (required)
@@ -2280,7 +2280,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """fade_in
+        """The Color.fadeIn helper result
 
 
         :param color_request: (required)
@@ -2346,7 +2346,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """fade_in
+        """The Color.fadeIn helper result
 
 
         :param color_request: (required)
@@ -2484,7 +2484,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """fade_out
+        """The Color.fadeOut helper result
 
 
         :param color_request: (required)
@@ -2550,7 +2550,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """fade_out
+        """The Color.fadeOut helper result
 
 
         :param color_request: (required)
@@ -2616,7 +2616,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """fade_out
+        """The Color.fadeOut helper result
 
 
         :param color_request: (required)
@@ -2754,7 +2754,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """from_space
+        """The Color.fromSpace helper result
 
 
         :param color_request: (required)
@@ -2820,7 +2820,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """from_space
+        """The Color.fromSpace helper result
 
 
         :param color_request: (required)
@@ -2886,7 +2886,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """from_space
+        """The Color.fromSpace helper result
 
 
         :param color_request: (required)
@@ -3024,7 +3024,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """gradient
+        """The Color.gradient helper result
 
 
         :param color_request: (required)
@@ -3090,7 +3090,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """gradient
+        """The Color.gradient helper result
 
 
         :param color_request: (required)
@@ -3156,7 +3156,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """gradient
+        """The Color.gradient helper result
 
 
         :param color_request: (required)
@@ -3294,7 +3294,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """gradient_channel
+        """The Color.gradientChannel helper result
 
 
         :param color_request: (required)
@@ -3360,7 +3360,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """gradient_channel
+        """The Color.gradientChannel helper result
 
 
         :param color_request: (required)
@@ -3426,7 +3426,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """gradient_channel
+        """The Color.gradientChannel helper result
 
 
         :param color_request: (required)
@@ -3564,7 +3564,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """grayscale
+        """The Color.grayscale helper result
 
 
         :param color_request: (required)
@@ -3630,7 +3630,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """grayscale
+        """The Color.grayscale helper result
 
 
         :param color_request: (required)
@@ -3696,7 +3696,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """grayscale
+        """The Color.grayscale helper result
 
 
         :param color_request: (required)
@@ -3834,7 +3834,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """invert
+        """The Color.invert helper result
 
 
         :param color_request: (required)
@@ -3900,7 +3900,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """invert
+        """The Color.invert helper result
 
 
         :param color_request: (required)
@@ -3966,7 +3966,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """invert
+        """The Color.invert helper result
 
 
         :param color_request: (required)
@@ -4104,7 +4104,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """lighten
+        """The Color.lighten helper result
 
 
         :param color_request: (required)
@@ -4170,7 +4170,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """lighten
+        """The Color.lighten helper result
 
 
         :param color_request: (required)
@@ -4236,7 +4236,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """lighten
+        """The Color.lighten helper result
 
 
         :param color_request: (required)
@@ -4374,7 +4374,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """mix
+        """The Color.mix helper result
 
 
         :param color_request: (required)
@@ -4440,7 +4440,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """mix
+        """The Color.mix helper result
 
 
         :param color_request: (required)
@@ -4506,7 +4506,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """mix
+        """The Color.mix helper result
 
 
         :param color_request: (required)
@@ -4644,7 +4644,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """offset
+        """The Color.offset helper result
 
 
         :param color_request: (required)
@@ -4710,7 +4710,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """offset
+        """The Color.offset helper result
 
 
         :param color_request: (required)
@@ -4776,7 +4776,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """offset
+        """The Color.offset helper result
 
 
         :param color_request: (required)
@@ -4914,7 +4914,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """offset_channel
+        """The Color.offsetChannel helper result
 
 
         :param color_request: (required)
@@ -4980,7 +4980,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """offset_channel
+        """The Color.offsetChannel helper result
 
 
         :param color_request: (required)
@@ -5046,7 +5046,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """offset_channel
+        """The Color.offsetChannel helper result
 
 
         :param color_request: (required)
@@ -5184,7 +5184,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """opacify
+        """The Color.opacify helper result
 
 
         :param color_request: (required)
@@ -5250,7 +5250,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """opacify
+        """The Color.opacify helper result
 
 
         :param color_request: (required)
@@ -5316,7 +5316,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """opacify
+        """The Color.opacify helper result
 
 
         :param color_request: (required)
@@ -5454,7 +5454,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """randomize
+        """The Color.randomize helper result
 
 
         :param color_request: (required)
@@ -5520,7 +5520,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """randomize
+        """The Color.randomize helper result
 
 
         :param color_request: (required)
@@ -5586,7 +5586,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """randomize
+        """The Color.randomize helper result
 
 
         :param color_request: (required)
@@ -5724,7 +5724,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """randomize_channel
+        """The Color.randomizeChannel helper result
 
 
         :param color_request: (required)
@@ -5790,7 +5790,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """randomize_channel
+        """The Color.randomizeChannel helper result
 
 
         :param color_request: (required)
@@ -5856,7 +5856,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """randomize_channel
+        """The Color.randomizeChannel helper result
 
 
         :param color_request: (required)
@@ -5994,7 +5994,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """rotate_hue
+        """The Color.rotateHue helper result
 
 
         :param color_request: (required)
@@ -6060,7 +6060,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """rotate_hue
+        """The Color.rotateHue helper result
 
 
         :param color_request: (required)
@@ -6126,7 +6126,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """rotate_hue
+        """The Color.rotateHue helper result
 
 
         :param color_request: (required)
@@ -6264,7 +6264,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """saturate
+        """The Color.saturate helper result
 
 
         :param color_request: (required)
@@ -6330,7 +6330,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """saturate
+        """The Color.saturate helper result
 
 
         :param color_request: (required)
@@ -6396,7 +6396,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """saturate
+        """The Color.saturate helper result
 
 
         :param color_request: (required)
@@ -6534,7 +6534,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scale
+        """The Color.scale helper result
 
 
         :param color_request: (required)
@@ -6600,7 +6600,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scale
+        """The Color.scale helper result
 
 
         :param color_request: (required)
@@ -6666,7 +6666,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scale
+        """The Color.scale helper result
 
 
         :param color_request: (required)
@@ -6804,7 +6804,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scale_channel
+        """The Color.scaleChannel helper result
 
 
         :param color_request: (required)
@@ -6870,7 +6870,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scale_channel
+        """The Color.scaleChannel helper result
 
 
         :param color_request: (required)
@@ -6936,7 +6936,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scale_channel
+        """The Color.scaleChannel helper result
 
 
         :param color_request: (required)
@@ -7074,7 +7074,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """set_component
+        """The Color.setComponent helper result
 
 
         :param color_request: (required)
@@ -7140,7 +7140,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """set_component
+        """The Color.setComponent helper result
 
 
         :param color_request: (required)
@@ -7206,7 +7206,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """set_component
+        """The Color.setComponent helper result
 
 
         :param color_request: (required)
@@ -7344,7 +7344,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """shade
+        """The Color.shade helper result
 
 
         :param color_request: (required)
@@ -7410,7 +7410,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """shade
+        """The Color.shade helper result
 
 
         :param color_request: (required)
@@ -7476,7 +7476,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """shade
+        """The Color.shade helper result
 
 
         :param color_request: (required)
@@ -7614,7 +7614,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """tint
+        """The Color.tint helper result
 
 
         :param color_request: (required)
@@ -7680,7 +7680,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """tint
+        """The Color.tint helper result
 
 
         :param color_request: (required)
@@ -7746,7 +7746,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """tint
+        """The Color.tint helper result
 
 
         :param color_request: (required)
@@ -7884,7 +7884,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """to_space
+        """The Color.toSpace helper result
 
 
         :param color_request: (required)
@@ -7950,7 +7950,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """to_space
+        """The Color.toSpace helper result
 
 
         :param color_request: (required)
@@ -8016,7 +8016,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """to_space
+        """The Color.toSpace helper result
 
 
         :param color_request: (required)
@@ -8154,7 +8154,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """transparentize
+        """The Color.transparentize helper result
 
 
         :param color_request: (required)
@@ -8220,7 +8220,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """transparentize
+        """The Color.transparentize helper result
 
 
         :param color_request: (required)
@@ -8286,7 +8286,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """transparentize
+        """The Color.transparentize helper result
 
 
         :param color_request: (required)
@@ -8424,7 +8424,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """with_alpha
+        """The Color.withAlpha helper result
 
 
         :param color_request: (required)
@@ -8490,7 +8490,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """with_alpha
+        """The Color.withAlpha helper result
 
 
         :param color_request: (required)
@@ -8556,7 +8556,7 @@ class ColorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """with_alpha
+        """The Color.withAlpha helper result
 
 
         :param color_request: (required)

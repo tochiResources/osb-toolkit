@@ -27,7 +27,7 @@ public final class Audio {
     }
 
     /**
-     * Calls the Audio.audioDuration bridge operation.
+     * The loaded audio duration
      *
      * @return The loaded audio duration
      */
@@ -36,7 +36,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      *
@@ -47,7 +47,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -59,11 +59,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      *
      * @return The FFT magnitudes
      */
@@ -72,11 +72,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      *
      * @return The FFT magnitudes
@@ -86,11 +86,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      *
@@ -101,11 +101,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -117,11 +117,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -134,11 +134,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -152,11 +152,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -171,11 +171,11 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz.
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -191,7 +191,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against a `.wav` file.
+     * The FFT magnitudes
      *
      * @param options An FFT request against a `.wav` file.
      *
@@ -212,7 +212,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -224,7 +224,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -237,12 +237,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      *
      * @return The FFT magnitudes
      */
@@ -251,12 +251,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      *
      * @return The FFT magnitudes
@@ -266,12 +266,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      *
@@ -282,12 +282,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -299,12 +299,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -317,12 +317,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -336,12 +336,12 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -356,7 +356,7 @@ public final class Audio {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -377,7 +377,7 @@ public final class Audio {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @return The FFT frequency in hertz
      */
@@ -386,7 +386,7 @@ public final class Audio {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param customFrequency A positive custom frequency override in hertz.
      *
@@ -397,7 +397,7 @@ public final class Audio {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param customFrequency A positive custom frequency override in hertz.
      * @param path Optional audio path (relative to the mapset root) to inspect.
@@ -409,7 +409,7 @@ public final class Audio {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *

@@ -60,11 +60,16 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
         .map(property => {
           const optional = property.required ? '' : '?';
           const nullable = property.nullable ? ' | null' : '';
-          return `${jsdoc(property.description, '    ')}    ${property.name}${optional}: ${property.type}${nullable};`;
+          const description = property.description || `The \`${property.name}\` value.`;
+          return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${property.type}${nullable};`;
         })
         .join('\n');
-      const guard = option.properties.length > 0 ? `\n\n${tsGuard(option)}` : '';
-      return `${jsdoc(option.description)}export interface ${option.name} {\n${properties}\n}${guard}`;
+      const guard =
+        option.properties.length > 0
+          ? `\n\n/** Type guard for {@link ${option.name}}. */\n${tsGuard(option)}`
+          : '';
+      const description = option.description || `Options for the ${option.name}.`;
+      return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
     })
     .join('\n\n');
   const text = `${imports.length ? `${imports.join('\n')}\n\n` : ''}${interfaces}\n`;
@@ -308,20 +313,23 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   signatures.push(
     `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(options: ${option.name}): Promise<${result}>;`
   );
-  return `${signatures.join('\n')}\n    async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
+  const implementationDoc = tsDoc(tag, op, option, [
+    { name: 'options', description: optionsDescription(option) },
+  ]);
+  return `${signatures.join('\n')}\n${implementationDoc}    async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
 /** The typed command helpers on the clean `Sprite` client (the three shapes). */
 function tsSpriteExtras(): string {
   const point = '{ x: number; y: number }';
   const color = '{ r: number; g: number; b: number; a: number }';
-  const scalar = (
-    name: string,
-    kind: string
-  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
-    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
-    async ${name}(time: number, value: number): Promise<void>;
-    async ${name}(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+  const doc = (text: string) => `    /**\n     * ${text}\n     */\n`;
+  const scalar = (name: string, kind: string): string => {
+    const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
+    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+${d}    async ${name}(time: number, value: number): Promise<void>;
+${d}    async ${name}(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
         if (typeof a === 'string') {
             await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
@@ -330,13 +338,13 @@ function tsSpriteExtras(): string {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
         }
     }`;
-  const vector = (
-    name: string,
-    kind: string
-  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
-    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
-    async ${name}(time: number, value: ${point}): Promise<void>;
-    async ${name}(a: Easing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
+  };
+  const vector = (name: string, kind: string): string => {
+    const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
+    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+${d}    async ${name}(time: number, value: ${point}): Promise<void>;
+${d}    async ${name}(a: Easing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
         if (typeof a === 'string') {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
@@ -345,13 +353,13 @@ function tsSpriteExtras(): string {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${point}, end: b as ${point} });
         }
     }`;
-  const rgba = (
-    name: string,
-    kind: string
-  ): string => `    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
-    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
-    async ${name}(time: number, value: ${color}): Promise<void>;
-    async ${name}(a: Easing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
+  };
+  const rgba = (name: string, kind: string): string => {
+    const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
+    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+${d}    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+${d}    async ${name}(time: number, value: ${color}): Promise<void>;
+${d}    async ${name}(a: Easing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
         if (typeof a === 'string') {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
@@ -360,12 +368,12 @@ function tsSpriteExtras(): string {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${color}, end: b as ${color} });
         }
     }`;
-  const parameter = (
-    name: string,
-    parameter: string
-  ): string => `    async ${name}(startTime: number, endTime: number): Promise<void>;
-    async ${name}(time: number): Promise<void>;
-    async ${name}(a: number, b?: number): Promise<void> {
+  };
+  const parameter = (name: string, parameter: string): string => {
+    const d = doc(`Adds a \`${parameter}\` parameter command.`);
+    return `${d}    async ${name}(startTime: number, endTime: number): Promise<void>;
+${d}    async ${name}(time: number): Promise<void>;
+${d}    async ${name}(a: number, b?: number): Promise<void> {
         await this.command({
             kind: 'parameter',
             parameter: '${parameter}' as ParameterType,
@@ -376,6 +384,9 @@ function tsSpriteExtras(): string {
             end: 1,
         });
     }`;
+  };
+  const simple = (signature: string, summary: string, body: string): string =>
+    `${doc(summary)}    ${signature} {\n${body}\n    }`;
   return [
     scalar('moveX', 'moveX'),
     scalar('moveY', 'moveY'),
@@ -390,39 +401,61 @@ function tsSpriteExtras(): string {
     parameter('additive', 'Additive'),
     parameter('flipH', 'FlipHorizontal'),
     parameter('flipV', 'FlipVertical'),
-    `    async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
-        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });
-    }`,
-    `    async positionAt(time: number): Promise<${point}> {
-        return (await this.stateAt(time)).position;
-    }`,
-    `    async scaleAt(time: number): Promise<${point}> {
-        return (await this.stateAt(time)).scale;
-    }`,
-    `    async rotationAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).rotation;
-    }`,
-    `    async opacityAt(time: number): Promise<number> {
-        return (await this.stateAt(time)).opacity;
-    }`,
-    `    async colorAt(time: number): Promise<${color}> {
-        return (await this.stateAt(time)).color;
-    }`,
-    `    async additiveAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).additive;
-    }`,
-    `    async flipHAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).flipH;
-    }`,
-    `    async flipVAt(time: number): Promise<boolean> {
-        return (await this.stateAt(time)).flipV;
-    }`,
-    `    async anchorAt(time: number): Promise<${point}> {
-        return (await this.stateAt(time)).anchor;
-    }`,
-    `    async setAnchor(anchor: ${point}): Promise<void> {
-        await this.anchor(0, anchor);
-    }`,
+    simple(
+      'async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
+      'Adds a parameter command with an explicit parameter kind.',
+      "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });"
+    ),
+    simple(
+      `async positionAt(time: number): Promise<${point}>`,
+      'The sprite position at `time`.',
+      '        return (await this.stateAt(time)).position;'
+    ),
+    simple(
+      `async scaleAt(time: number): Promise<${point}>`,
+      'The sprite scale at `time`.',
+      '        return (await this.stateAt(time)).scale;'
+    ),
+    simple(
+      'async rotationAt(time: number): Promise<number>',
+      'The sprite rotation at `time` in radians.',
+      '        return (await this.stateAt(time)).rotation;'
+    ),
+    simple(
+      'async opacityAt(time: number): Promise<number>',
+      'The sprite opacity at `time`.',
+      '        return (await this.stateAt(time)).opacity;'
+    ),
+    simple(
+      `async colorAt(time: number): Promise<${color}>`,
+      'The sprite color at `time`.',
+      '        return (await this.stateAt(time)).color;'
+    ),
+    simple(
+      'async additiveAt(time: number): Promise<boolean>',
+      'Whether the sprite is additive at `time`.',
+      '        return (await this.stateAt(time)).additive;'
+    ),
+    simple(
+      'async flipHAt(time: number): Promise<boolean>',
+      'Whether the sprite is horizontally flipped at `time`.',
+      '        return (await this.stateAt(time)).flipH;'
+    ),
+    simple(
+      'async flipVAt(time: number): Promise<boolean>',
+      'Whether the sprite is vertically flipped at `time`.',
+      '        return (await this.stateAt(time)).flipV;'
+    ),
+    simple(
+      `async anchorAt(time: number): Promise<${point}>`,
+      'The sprite origin anchor offset at `time`.',
+      '        return (await this.stateAt(time)).anchor;'
+    ),
+    simple(
+      `async setAnchor(anchor: ${point}): Promise<void>`,
+      'Sets the sprite origin anchor offset from time zero.',
+      '        await this.anchor(0, anchor);'
+    ),
   ].join('\n\n');
 }
 
@@ -512,7 +545,9 @@ function emitTypeScript(contract: Contract): void {
             ? `    constructor(\n        private readonly api: ${tag}API,\n        protected readonly layer: number,\n        protected readonly sprite: number\n    ) {}`
             : `    constructor(private readonly api: ${tag}API) {}`;
     const inheritance = tag === 'Animation' ? ' extends Sprite' : '';
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructor}\n\n    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
+    const constructorDoc = jsdoc(`Creates a new \`${tag}\` client.`, '    ');
+    const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${tag}\` instance.`, '    ');
+    const text = `${imports.join('\n')}\n\n${jsdoc(`The clean \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
     writeFileSync(join(outDir, `${tag}.ts`), text, 'utf8');
     sections[section].push(tag);
   }

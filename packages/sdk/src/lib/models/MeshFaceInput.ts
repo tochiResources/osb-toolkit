@@ -36,10 +36,16 @@ export function instanceOfMeshFaceInput(value: object): value is MeshFaceInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `MeshFaceInput`.
+ */
 export function MeshFaceInputFromJSON(json: any): MeshFaceInput {
     return MeshFaceInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `MeshFaceInput`, optionally ignoring discriminators.
+ */
 export function MeshFaceInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): MeshFaceInput {
     if (json == null) {
         return json;
@@ -51,10 +57,16 @@ export function MeshFaceInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `MeshFaceInput` as JSON-compatible data.
+ */
 export function MeshFaceInputToJSON(json: any): MeshFaceInput {
     return MeshFaceInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `MeshFaceInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function MeshFaceInputToJSONTyped(value?: MeshFaceInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -126,6 +126,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D node
      */
     protected async _addChildRaw(requestParameters: ApiObject3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -135,6 +136,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D node
      */
     async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._addChildRaw({ node3dAddChildRequest: node3dAddChildRequest }, initOverrides);
@@ -171,6 +173,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     protected async _parseGltfRaw(requestParameters: ApiObject3dAPIParseGltfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._parseGltfRequestOpts(requestParameters);
@@ -180,6 +183,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     async parseGltf(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._parseGltfRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
@@ -216,6 +220,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     protected async _parseObjRaw(requestParameters: ApiObject3dAPIParseObjOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._parseObjRequestOpts(requestParameters);
@@ -225,6 +230,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     async parseObj(parseObjRequest: ParseObjRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._parseObjRaw({ parseObjRequest: parseObjRequest }, initOverrides);
@@ -261,6 +267,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     protected async _parseStlRaw(requestParameters: ApiObject3dAPIParseStlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._parseStlRequestOpts(requestParameters);
@@ -270,6 +277,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The parsed mesh node
      */
     async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._parseStlRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
@@ -306,6 +314,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D object state
      */
     protected async _rotationFlipRaw(requestParameters: ApiObject3dAPIRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3dState>> {
         const requestOptions = await this._rotationFlipRequestOpts(requestParameters);
@@ -315,6 +324,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 3D object state
      */
     async rotationFlip(object3dRotationFlipRequest: Object3dRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3dState> {
         const response = await this._rotationFlipRaw({ object3dRotationFlipRequest: object3dRotationFlipRequest }, initOverrides);
@@ -351,6 +361,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled 3D object state
      */
     protected async _stateAtRaw(requestParameters: ApiObject3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3dState>> {
         const requestOptions = await this._stateAtRequestOpts(requestParameters);
@@ -360,6 +371,7 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled 3D object state
      */
     async stateAt(object3dStateRequest: Object3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3dState> {
         const response = await this._stateAtRaw({ object3dStateRequest: object3dStateRequest }, initOverrides);

@@ -72,10 +72,16 @@ export function instanceOfBakeOptionsInput(value: object): value is BakeOptionsI
     return true;
 }
 
+/**
+ * Decodes JSON data into `BakeOptionsInput`.
+ */
 export function BakeOptionsInputFromJSON(json: any): BakeOptionsInput {
     return BakeOptionsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakeOptionsInput`, optionally ignoring discriminators.
+ */
 export function BakeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakeOptionsInput {
     if (json == null) {
         return json;
@@ -96,10 +102,16 @@ export function BakeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `BakeOptionsInput` as JSON-compatible data.
+ */
 export function BakeOptionsInputToJSON(json: any): BakeOptionsInput {
     return BakeOptionsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakeOptionsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakeOptionsInputToJSONTyped(value?: BakeOptionsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

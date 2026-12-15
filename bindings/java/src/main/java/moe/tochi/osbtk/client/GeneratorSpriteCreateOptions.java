@@ -17,7 +17,7 @@ public final class GeneratorSpriteCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The 2D anchor origin (used for `scene2d`).
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**

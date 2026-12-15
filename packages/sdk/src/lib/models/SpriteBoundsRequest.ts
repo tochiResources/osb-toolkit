@@ -71,10 +71,16 @@ export function instanceOfSpriteBoundsRequest(value: object): value is SpriteBou
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteBoundsRequest`.
+ */
 export function SpriteBoundsRequestFromJSON(json: any): SpriteBoundsRequest {
     return SpriteBoundsRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteBoundsRequest`, optionally ignoring discriminators.
+ */
 export function SpriteBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteBoundsRequest {
     if (json == null) {
         return json;
@@ -90,10 +96,16 @@ export function SpriteBoundsRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `SpriteBoundsRequest` as JSON-compatible data.
+ */
 export function SpriteBoundsRequestToJSON(json: any): SpriteBoundsRequest {
     return SpriteBoundsRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteBoundsRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteBoundsRequestToJSONTyped(value?: SpriteBoundsRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

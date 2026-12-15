@@ -53,7 +53,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2dInput:
-        """create
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -115,7 +115,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2dInput]:
-        """create
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -177,7 +177,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -296,7 +296,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2dState:
-        """state_at
+        """The sampled 2D camera
 
 
         :param camera2d_state_request: (required)
@@ -362,7 +362,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2dState]:
-        """state_at
+        """The sampled 2D camera
 
 
         :param camera2d_state_request: (required)
@@ -428,7 +428,7 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """state_at
+        """The sampled 2D camera
 
 
         :param camera2d_state_request: (required)

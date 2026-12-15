@@ -56,10 +56,16 @@ import {
  */
 export type CommandValue = BakedValueOneOf | BakedValueOneOf1 | CommandValueOneOf | CommandValueOneOf1 | CommandValueOneOf2;
 
+/**
+ * Decodes JSON data into `CommandValue`.
+ */
 export function CommandValueFromJSON(json: any): CommandValue {
     return CommandValueFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandValue`, optionally ignoring discriminators.
+ */
 export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValue {
     if (json == null) {
         return json;
@@ -85,10 +91,16 @@ export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {} as any;
 }
 
+/**
+ * Encodes `CommandValue` as JSON-compatible data.
+ */
 export function CommandValueToJSON(json: any): any {
     return CommandValueToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandValue` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandValueToJSONTyped(value?: CommandValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

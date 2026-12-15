@@ -80,6 +80,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The shared motion-graphics helper\'s result
      */
     protected async _callRaw(requestParameters: ApiHelpersAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -89,6 +90,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The shared motion-graphics helper\'s result
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -125,6 +127,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The helper\'s result (a command list or scalar)
      */
     protected async _commandsRaw(requestParameters: ApiHelpersAPICommandsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._commandsRequestOpts(requestParameters);
@@ -134,6 +137,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The helper\'s result (a command list or scalar)
      */
     async commands(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._commandsRaw({ helperRequest: helperRequest }, initOverrides);
@@ -170,6 +174,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The helper\'s result (a keyframe channel or vectors)
      */
     protected async _keyframesRaw(requestParameters: ApiHelpersAPIKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._keyframesRequestOpts(requestParameters);
@@ -179,6 +184,7 @@ export class HelpersAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The helper\'s result (a keyframe channel or vectors)
      */
     async keyframes(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._keyframesRaw({ helperRequest: helperRequest }, initOverrides);

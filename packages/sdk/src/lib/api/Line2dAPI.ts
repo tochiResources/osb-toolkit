@@ -66,6 +66,7 @@ export class Line2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D line node
      */
     protected async _createRaw(requestParameters: ApiLine2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class Line2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 2D line node
      */
     async create(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ line2dCreateRequest: line2dCreateRequest }, initOverrides);

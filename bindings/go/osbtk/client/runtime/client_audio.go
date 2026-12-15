@@ -22,7 +22,7 @@ func IsAudio(value any) bool {
 	return ok
 }
 
-// AudioDuration: Calls the Audio.audioDuration bridge operation.
+// AudioDuration: The loaded audio duration
 //
 // ctx: The request context.
 //
@@ -35,7 +35,7 @@ func (c *Audio) AudioDuration(ctx context.Context) (float64, *http.Response, err
 	return value.AudioDuration, resp, nil
 }
 
-// Fft: An FFT request against a `.wav` file.
+// Fft: The FFT magnitudes
 //
 // ctx: The request context.
 // options: An FFT request against a `.wav` file.
@@ -73,7 +73,7 @@ func (c *Audio) Fft(ctx context.Context, options clean.FftOptions) (*osbtk.FftRe
 	return c.api.Fft(ctx).FftRequest(*body).Execute()
 }
 
-// GetFft: An FFT request against the runtime's loaded audio.
+// GetFft: The FFT magnitudes
 //
 // ctx: The request context.
 // options: An FFT request against the runtime's loaded audio.
@@ -108,7 +108,7 @@ func (c *Audio) GetFft(ctx context.Context, options clean.GetFftOptions) (*osbtk
 	return c.api.GetFft(ctx).GetFftRequest(*body).Execute()
 }
 
-// GetFftFrequency: Query the FFT frequency for an audio path or custom override.
+// GetFftFrequency: The FFT frequency in hertz
 //
 // ctx: The request context.
 // options: Query the FFT frequency for an audio path or custom override.

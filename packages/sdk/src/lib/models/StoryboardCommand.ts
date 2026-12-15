@@ -86,10 +86,16 @@ export function instanceOfStoryboardCommand(value: object): value is StoryboardC
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardCommand`.
+ */
 export function StoryboardCommandFromJSON(json: any): StoryboardCommand {
     return StoryboardCommandFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardCommand`, optionally ignoring discriminators.
+ */
 export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardCommand {
     if (json == null) {
         return json;
@@ -106,10 +112,16 @@ export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `StoryboardCommand` as JSON-compatible data.
+ */
 export function StoryboardCommandToJSON(json: any): StoryboardCommand {
     return StoryboardCommandToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardCommand` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardCommandToJSONTyped(value?: StoryboardCommand | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

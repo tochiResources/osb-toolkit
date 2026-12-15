@@ -21,9 +21,15 @@ export const SceneKind = {
     Scene2d: 'scene2d',
     Scene3d: 'scene3d',
 } as const;
+/**
+ * The `SceneKind` string enum alias.
+ */
 export type SceneKind = typeof SceneKind[keyof typeof SceneKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `SceneKind`.
+ */
 export function instanceOfSceneKind(value: any): boolean {
     for (const key in SceneKind) {
         if (Object.prototype.hasOwnProperty.call(SceneKind, key)) {
@@ -35,18 +41,30 @@ export function instanceOfSceneKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `SceneKind`.
+ */
 export function SceneKindFromJSON(json: any): SceneKind {
     return SceneKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SceneKind`, optionally ignoring discriminators.
+ */
 export function SceneKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneKind {
     return json as SceneKind;
 }
 
+/**
+ * Encodes `SceneKind` as JSON-compatible data.
+ */
 export function SceneKindToJSON(value?: SceneKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `SceneKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SceneKindToJSONTyped(value: any, ignoreDiscriminator: boolean): SceneKind {
     return value as SceneKind;
 }

@@ -66,6 +66,7 @@ export class Sprite3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D sprite node
      */
     protected async _createRaw(requestParameters: ApiSprite3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class Sprite3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D sprite node
      */
     async create(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);

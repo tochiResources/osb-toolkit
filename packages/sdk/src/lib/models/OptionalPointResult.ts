@@ -40,10 +40,16 @@ export function instanceOfOptionalPointResult(value: object): value is OptionalP
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptionalPointResult`.
+ */
 export function OptionalPointResultFromJSON(json: any): OptionalPointResult {
     return OptionalPointResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptionalPointResult`, optionally ignoring discriminators.
+ */
 export function OptionalPointResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptionalPointResult {
     if (json == null) {
         return json;
@@ -54,10 +60,16 @@ export function OptionalPointResultFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `OptionalPointResult` as JSON-compatible data.
+ */
 export function OptionalPointResultToJSON(json: any): OptionalPointResult {
     return OptionalPointResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptionalPointResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptionalPointResultToJSONTyped(value?: OptionalPointResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

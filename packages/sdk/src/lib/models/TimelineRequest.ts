@@ -76,10 +76,16 @@ export function instanceOfTimelineRequest(value: object): value is TimelineReque
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimelineRequest`.
+ */
 export function TimelineRequestFromJSON(json: any): TimelineRequest {
     return TimelineRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimelineRequest`, optionally ignoring discriminators.
+ */
 export function TimelineRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimelineRequest {
     if (json == null) {
         return json;
@@ -101,10 +107,16 @@ export function TimelineRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `TimelineRequest` as JSON-compatible data.
+ */
 export function TimelineRequestToJSON(json: any): TimelineRequest {
     return TimelineRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimelineRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimelineRequestToJSONTyped(value?: TimelineRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

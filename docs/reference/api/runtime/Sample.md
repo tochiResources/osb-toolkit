@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+The new sample handle
+
 ```ts
 create(path: string, time: number): Sample
 create(path: string, time: number, volume: number | null): Sample
@@ -28,11 +30,15 @@ Create a sound sample on a layer.
 
 ### `info`
 
+The sample's state and identity
+
 ```ts
 info(): SampleInfo
 ```
 
 ### `setExclude`
+
+Acknowledged
 
 ```ts
 setExclude(exclude: boolean): void
@@ -49,6 +55,8 @@ Set a sample's excluded flag.
 
 ### `writeOsb`
 
+The sample's `.osb` line
+
 ```ts
 writeOsb(): string
 writeOsb(export: ExportSettingsInput | null): string
@@ -61,4 +69,4 @@ Write one sample to its `.osb` text line with writer settings.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `export` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
+| `export` | `ExportSettingsInput | null` | no | The `export` value. |

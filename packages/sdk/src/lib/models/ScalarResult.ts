@@ -33,10 +33,16 @@ export function instanceOfScalarResult(value: object): value is ScalarResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ScalarResult`.
+ */
 export function ScalarResultFromJSON(json: any): ScalarResult {
     return ScalarResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ScalarResult`, optionally ignoring discriminators.
+ */
 export function ScalarResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ScalarResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function ScalarResultFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ScalarResult` as JSON-compatible data.
+ */
 export function ScalarResultToJSON(json: any): ScalarResult {
     return ScalarResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ScalarResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ScalarResultToJSONTyped(value?: ScalarResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

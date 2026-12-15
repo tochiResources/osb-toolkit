@@ -21,7 +21,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The shared motion-graphics helper's result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -32,7 +32,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The shared motion-graphics helper's result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -44,7 +44,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The shared motion-graphics helper's result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -57,7 +57,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a command list or scalar)
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -68,7 +68,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a command list or scalar)
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -80,7 +80,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a command list or scalar)
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -93,7 +93,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a keyframe channel or vectors)
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -104,7 +104,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a keyframe channel or vectors)
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -116,7 +116,7 @@ public final class Helpers {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The helper's result (a keyframe channel or vectors)
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *

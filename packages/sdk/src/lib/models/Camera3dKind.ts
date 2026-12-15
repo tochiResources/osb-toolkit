@@ -21,9 +21,15 @@ export const Camera3dKind = {
     Perspective: 'perspective',
     Orthographic: 'orthographic',
 } as const;
+/**
+ * The `Camera3dKind` string enum alias.
+ */
 export type Camera3dKind = typeof Camera3dKind[keyof typeof Camera3dKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `Camera3dKind`.
+ */
 export function instanceOfCamera3dKind(value: any): boolean {
     for (const key in Camera3dKind) {
         if (Object.prototype.hasOwnProperty.call(Camera3dKind, key)) {
@@ -35,18 +41,30 @@ export function instanceOfCamera3dKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `Camera3dKind`.
+ */
 export function Camera3dKindFromJSON(json: any): Camera3dKind {
     return Camera3dKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dKind`, optionally ignoring discriminators.
+ */
 export function Camera3dKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dKind {
     return json as Camera3dKind;
 }
 
+/**
+ * Encodes `Camera3dKind` as JSON-compatible data.
+ */
 export function Camera3dKindToJSON(value?: Camera3dKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `Camera3dKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dKindToJSONTyped(value: any, ignoreDiscriminator: boolean): Camera3dKind {
     return value as Camera3dKind;
 }

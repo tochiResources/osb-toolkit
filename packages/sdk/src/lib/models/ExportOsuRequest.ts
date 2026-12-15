@@ -41,10 +41,16 @@ export function instanceOfExportOsuRequest(value: object): value is ExportOsuReq
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExportOsuRequest`.
+ */
 export function ExportOsuRequestFromJSON(json: any): ExportOsuRequest {
     return ExportOsuRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExportOsuRequest`, optionally ignoring discriminators.
+ */
 export function ExportOsuRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportOsuRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function ExportOsuRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `ExportOsuRequest` as JSON-compatible data.
+ */
 export function ExportOsuRequestToJSON(json: any): ExportOsuRequest {
     return ExportOsuRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExportOsuRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExportOsuRequestToJSONTyped(value?: ExportOsuRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

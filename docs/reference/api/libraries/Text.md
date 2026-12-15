@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `layout`
 
+The laid-out glyphs
+
 ```ts
 layout(atlas: GlyphAtlasInput, text: string): TextLayoutResult
 layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): TextLayoutResult
@@ -25,6 +27,8 @@ A text layout/plane request.
 | `layoutOptions` | `TextOptionsInput` | no | The layout options. |
 
 ### `plane`
+
+A text node ready for a scene
 
 ```ts
 plane(atlas: GlyphAtlasInput, text: string): Node3dInput

@@ -22,7 +22,7 @@ func IsTimeline(value any) bool {
 	return ok
 }
 
-// Add: A timeline helper's typed input.
+// Add: The Timeline.add helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -73,7 +73,7 @@ func (c *Timeline) Add(ctx context.Context, options clean.TimelineOptions) (any,
 	return value.Value, resp, nil
 }
 
-// AllClips: A timeline helper's typed input.
+// AllClips: The Timeline.allClips helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -124,7 +124,7 @@ func (c *Timeline) AllClips(ctx context.Context, options clean.TimelineOptions) 
 	return value.Value, resp, nil
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The timeline helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -142,7 +142,7 @@ func (c *Timeline) Call(ctx context.Context, options clean.HelperOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// ChildCount: A timeline helper's typed input.
+// ChildCount: The Timeline.childCount helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -193,7 +193,7 @@ func (c *Timeline) ChildCount(ctx context.Context, options clean.TimelineOptions
 	return value.Value, resp, nil
 }
 
-// ClipCount: A timeline helper's typed input.
+// ClipCount: The Timeline.clipCount helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -244,7 +244,7 @@ func (c *Timeline) ClipCount(ctx context.Context, options clean.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Duration: A timeline helper's typed input.
+// Duration: The Timeline.duration helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -295,7 +295,7 @@ func (c *Timeline) Duration(ctx context.Context, options clean.TimelineOptions) 
 	return value.Value, resp, nil
 }
 
-// Flush: A timeline helper's typed input.
+// Flush: The Timeline.flush helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -346,7 +346,7 @@ func (c *Timeline) Flush(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// Group: A timeline helper's typed input.
+// Group: The Timeline.group helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -397,7 +397,7 @@ func (c *Timeline) Group(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// Merge: A timeline helper's typed input.
+// Merge: The Timeline.merge helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -448,7 +448,7 @@ func (c *Timeline) Merge(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// New: A timeline helper's typed input.
+// New: The Timeline.new helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -499,7 +499,7 @@ func (c *Timeline) New(ctx context.Context, options clean.TimelineOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Repeat: A timeline helper's typed input.
+// Repeat: The Timeline.repeat helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -550,7 +550,7 @@ func (c *Timeline) Repeat(ctx context.Context, options clean.TimelineOptions) (a
 	return value.Value, resp, nil
 }
 
-// Reverse: A timeline helper's typed input.
+// Reverse: The Timeline.reverse helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -601,7 +601,7 @@ func (c *Timeline) Reverse(ctx context.Context, options clean.TimelineOptions) (
 	return value.Value, resp, nil
 }
 
-// Scale: A timeline helper's typed input.
+// Scale: The Timeline.scale helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -652,7 +652,7 @@ func (c *Timeline) Scale(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// Shift: A timeline helper's typed input.
+// Shift: The Timeline.shift helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -703,7 +703,7 @@ func (c *Timeline) Shift(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// Slice: A timeline helper's typed input.
+// Slice: The Timeline.slice helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -754,7 +754,7 @@ func (c *Timeline) Slice(ctx context.Context, options clean.TimelineOptions) (an
 	return value.Value, resp, nil
 }
 
-// Stagger: A timeline helper's typed input.
+// Stagger: The Timeline.stagger helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -805,7 +805,7 @@ func (c *Timeline) Stagger(ctx context.Context, options clean.TimelineOptions) (
 	return value.Value, resp, nil
 }
 
-// TimeRange: A timeline helper's typed input.
+// TimeRange: The Timeline.timeRange helper result
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.

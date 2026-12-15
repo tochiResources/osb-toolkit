@@ -15,6 +15,9 @@ public sealed class Sample
     private readonly int layer;
     private readonly int sample;
 
+    /// <summary>
+    /// Creates a new `Sample` client.
+    /// </summary>
     public Sample(SampleAPI api, int layer = 0, int sample = 0)
     {
         this.api = api;
@@ -22,10 +25,13 @@ public sealed class Sample
         this.sample = sample;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Sample` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Sample;
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -34,7 +40,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -44,7 +50,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -55,7 +61,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle</returns>
@@ -66,20 +72,20 @@ public sealed class Sample
     }
 
     /// <summary>
-    /// A sound-sample handle pair.
+    /// The sample's state and identity
     /// </summary>
     /// <returns>The sample's state and identity</returns>
     public Model.SampleInfo Info() => api.Info(new Model.SampleHandleRequest(this.layer, this.sample));
 
     /// <summary>
-    /// Set a sample's excluded flag.
+    /// Acknowledged
     /// </summary>
     /// <param name="Exclude">Whether the sample is excluded from output.</param>
     public void SetExclude(bool Exclude) =>
         this.SetExclude(new SampleExcludeOptions { Exclude = Exclude });
 
     /// <summary>
-    /// Set a sample's excluded flag.
+    /// Acknowledged
     /// </summary>
     /// <param name="options">Set a sample's excluded flag.</param>
     public void SetExclude(SampleExcludeOptions options)
@@ -88,22 +94,22 @@ public sealed class Sample
     }
 
     /// <summary>
-    /// Write one sample to its `.osb` text line with writer settings.
+    /// The sample's `.osb` line
     /// </summary>
     /// <returns>The sample's `.osb` line</returns>
     public string WriteOsb() =>
         this.WriteOsb(new SampleWriteOsbOptions {  });
 
     /// <summary>
-    /// Write one sample to its `.osb` text line with writer settings.
+    /// The sample's `.osb` line
     /// </summary>
-    /// <param name="Export">Optional writer/export settings.</param>
+    /// <param name="Export">The `export` value.</param>
     /// <returns>The sample's `.osb` line</returns>
     public string WriteOsb(Model.ExportSettingsInput Export) =>
         this.WriteOsb(new SampleWriteOsbOptions { Export = Export });
 
     /// <summary>
-    /// Write one sample to its `.osb` text line with writer settings.
+    /// The sample's `.osb` line
     /// </summary>
     /// <param name="options">Write one sample to its `.osb` text line with writer settings.</param>
     /// <returns>The sample's `.osb` line</returns>

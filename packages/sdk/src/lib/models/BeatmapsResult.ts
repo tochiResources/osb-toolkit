@@ -46,10 +46,16 @@ export function instanceOfBeatmapsResult(value: object): value is BeatmapsResult
     return true;
 }
 
+/**
+ * Decodes JSON data into `BeatmapsResult`.
+ */
 export function BeatmapsResultFromJSON(json: any): BeatmapsResult {
     return BeatmapsResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BeatmapsResult`, optionally ignoring discriminators.
+ */
 export function BeatmapsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapsResult {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function BeatmapsResultFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `BeatmapsResult` as JSON-compatible data.
+ */
 export function BeatmapsResultToJSON(json: any): BeatmapsResult {
     return BeatmapsResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BeatmapsResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BeatmapsResultToJSONTyped(value?: BeatmapsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

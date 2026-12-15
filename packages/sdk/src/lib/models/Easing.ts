@@ -54,9 +54,15 @@ export const Easing = {
     OutBounce: 'OutBounce',
     InOutBounce: 'InOutBounce',
 } as const;
+/**
+ * The `Easing` string enum alias.
+ */
 export type Easing = typeof Easing[keyof typeof Easing];
 
 
+/**
+ * Type guard that checks whether `value` matches `Easing`.
+ */
 export function instanceOfEasing(value: any): boolean {
     for (const key in Easing) {
         if (Object.prototype.hasOwnProperty.call(Easing, key)) {
@@ -68,18 +74,30 @@ export function instanceOfEasing(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `Easing`.
+ */
 export function EasingFromJSON(json: any): Easing {
     return EasingFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Easing`, optionally ignoring discriminators.
+ */
 export function EasingFromJSONTyped(json: any, ignoreDiscriminator: boolean): Easing {
     return json as Easing;
 }
 
+/**
+ * Encodes `Easing` as JSON-compatible data.
+ */
 export function EasingToJSON(value?: Easing | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `Easing` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EasingToJSONTyped(value: any, ignoreDiscriminator: boolean): Easing {
     return value as Easing;
 }

@@ -53,7 +53,7 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LoopDetectResult:
-        """detect
+        """The detected loop period, if any
 
 
         :param loop_detect_request: (required)
@@ -119,7 +119,7 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LoopDetectResult]:
-        """detect
+        """The detected loop period, if any
 
 
         :param loop_detect_request: (required)
@@ -185,7 +185,7 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """detect
+        """The detected loop period, if any
 
 
         :param loop_detect_request: (required)

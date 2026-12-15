@@ -116,10 +116,16 @@ export function instanceOfCamera3dInput(value: object): value is Camera3dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dInput`.
+ */
 export function Camera3dInputFromJSON(json: any): Camera3dInput {
     return Camera3dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dInput`, optionally ignoring discriminators.
+ */
 export function Camera3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dInput {
     if (json == null) {
         return json;
@@ -145,10 +151,16 @@ export function Camera3dInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `Camera3dInput` as JSON-compatible data.
+ */
 export function Camera3dInputToJSON(json: any): Camera3dInput {
     return Camera3dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dInputToJSONTyped(value?: Camera3dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

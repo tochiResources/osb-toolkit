@@ -20,7 +20,7 @@ class Camera2d:
         return isinstance(value, Camera2d)
 
     def create(self) -> Camera2dInput:
-        """Calls the Camera2d.create bridge operation.
+        """A new 2D camera value
 
         Returns:
             A new 2D camera value
@@ -29,7 +29,7 @@ class Camera2d:
 
     @overload
     def state_at(self, camera: Camera2dInput, time: float) -> Camera2dState:
-        """A request to sample a 2D camera.
+        """The sampled 2D camera
 
         Args:
             camera: The camera to sample.
@@ -42,7 +42,7 @@ class Camera2d:
 
     @overload
     def state_at(self, options: Camera2dStateOptions) -> Camera2dState:
-        """A request to sample a 2D camera.
+        """The sampled 2D camera
 
         Args:
             options: A request to sample a 2D camera.
@@ -53,7 +53,7 @@ class Camera2d:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> Camera2dState:
-        """A request to sample a 2D camera.
+        """The sampled 2D camera
 
         Returns:
             The sampled 2D camera

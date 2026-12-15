@@ -38,10 +38,16 @@ export function instanceOfSegmentReverseDepthRequest(value: object): value is Se
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentReverseDepthRequest`.
+ */
 export function SegmentReverseDepthRequestFromJSON(json: any): SegmentReverseDepthRequest {
     return SegmentReverseDepthRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentReverseDepthRequest`, optionally ignoring discriminators.
+ */
 export function SegmentReverseDepthRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentReverseDepthRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function SegmentReverseDepthRequestFromJSONTyped(json: any, ignoreDiscrim
     };
 }
 
+/**
+ * Encodes `SegmentReverseDepthRequest` as JSON-compatible data.
+ */
 export function SegmentReverseDepthRequestToJSON(json: any): SegmentReverseDepthRequest {
     return SegmentReverseDepthRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentReverseDepthRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentReverseDepthRequestToJSONTyped(value?: SegmentReverseDepthRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

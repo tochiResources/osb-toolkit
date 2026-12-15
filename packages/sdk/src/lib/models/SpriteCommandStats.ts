@@ -131,10 +131,16 @@ export function instanceOfSpriteCommandStats(value: object): value is SpriteComm
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteCommandStats`.
+ */
 export function SpriteCommandStatsFromJSON(json: any): SpriteCommandStats {
     return SpriteCommandStatsFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteCommandStats`, optionally ignoring discriminators.
+ */
 export function SpriteCommandStatsFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandStats {
     if (json == null) {
         return json;
@@ -163,10 +169,16 @@ export function SpriteCommandStatsFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `SpriteCommandStats` as JSON-compatible data.
+ */
 export function SpriteCommandStatsToJSON(json: any): SpriteCommandStats {
     return SpriteCommandStatsToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteCommandStats` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteCommandStatsToJSONTyped(value?: SpriteCommandStats | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

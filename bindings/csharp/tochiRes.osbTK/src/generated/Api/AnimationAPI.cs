@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The animation&#39;s effective end time in milliseconds
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult EndTime(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The animation&#39;s effective end time in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The active animation frame
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         FrameIndexResult FrameAt(SpriteTimeRequest spriteTimeRequest);
 
         /// <summary>
-        /// 
+        /// The active animation frame
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="spriteTimeRequest"></param>
         /// <returns>ApiResponse of FrameIndexResult</returns>
         /// <summary>
-        /// 
+        /// The animation sprite&#39;s initial state and animation metadata
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         SpriteInfo Info(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The animation sprite&#39;s initial state and animation metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of SpriteInfo</returns>
         /// <summary>
-        /// 
+        /// The duration of one animation loop in milliseconds
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult LoopDuration(HandleRequest handleRequest);
 
         /// <summary>
-        /// 
+        /// The duration of one animation loop in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The frame-numbered texture path at the time
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         StringResult TexturePathAt(SpriteTimeRequest spriteTimeRequest);
 
         /// <summary>
-        /// 
+        /// The frame-numbered texture path at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -124,7 +124,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The animation&#39;s effective end time in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -136,7 +136,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> EndTimeAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The animation&#39;s effective end time in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -146,7 +146,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The active animation frame
         /// </summary>
         /// <remarks>
         /// 
@@ -158,7 +158,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FrameIndexResult> FrameAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active animation frame
         /// </summary>
         /// <remarks>
         /// 
@@ -168,7 +168,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FrameIndexResult)</returns>
         /// <summary>
-        /// 
+        /// The animation sprite&#39;s initial state and animation metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -180,7 +180,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The animation sprite&#39;s initial state and animation metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -190,7 +190,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteInfo)</returns>
         /// <summary>
-        /// 
+        /// The duration of one animation loop in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -202,7 +202,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> LoopDurationAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The duration of one animation loop in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -212,7 +212,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The frame-numbered texture path at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -224,7 +224,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> TexturePathAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The frame-numbered texture path at the time
         /// </summary>
         /// <remarks>
         /// 
@@ -447,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation&#39;s effective end time in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -459,7 +459,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation&#39;s effective end time in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -503,7 +503,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation&#39;s effective end time in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -516,7 +516,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation&#39;s effective end time in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -564,7 +564,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active animation frame 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -576,7 +576,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active animation frame 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -620,7 +620,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active animation frame 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -633,7 +633,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active animation frame 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -681,7 +681,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation sprite&#39;s initial state and animation metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -693,7 +693,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation sprite&#39;s initial state and animation metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -737,7 +737,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation sprite&#39;s initial state and animation metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -750,7 +750,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The animation sprite&#39;s initial state and animation metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -798,7 +798,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The duration of one animation loop in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -810,7 +810,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The duration of one animation loop in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -854,7 +854,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The duration of one animation loop in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -867,7 +867,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The duration of one animation loop in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -915,7 +915,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The frame-numbered texture path at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -927,7 +927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The frame-numbered texture path at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -971,7 +971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The frame-numbered texture path at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>
@@ -984,7 +984,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The frame-numbered texture path at the time 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteTimeRequest"></param>

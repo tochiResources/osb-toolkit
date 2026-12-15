@@ -27,7 +27,7 @@ class Core:
 
     @overload
     def apply_easing(self, easing: Easing, t: float) -> float:
-        """An easing evaluation request.
+        """The eased value
 
         Args:
             easing: The easing function.
@@ -40,7 +40,7 @@ class Core:
 
     @overload
     def apply_easing(self, options: ApplyEasingOptions) -> float:
-        """An easing evaluation request.
+        """The eased value
 
         Args:
             options: An easing evaluation request.
@@ -51,7 +51,7 @@ class Core:
         ...
 
     def apply_easing(self, *args: object, **kwargs: object) -> float:
-        """An easing evaluation request.
+        """The eased value
 
         Returns:
             The eased value
@@ -61,7 +61,7 @@ class Core:
 
     @overload
     def easing_value(self, t: float) -> float:
-        """A named-or-custom easing evaluation request.
+        """The eased value (named easing or cubic-bezier)
 
         Args:
             t: The normalized time in `0.0..=1.0`.
@@ -73,11 +73,11 @@ class Core:
 
     @overload
     def easing_value(self, t: float, easing: Optional[Easing]) -> float:
-        """A named-or-custom easing evaluation request.
+        """The eased value (named easing or cubic-bezier)
 
         Args:
             t: The normalized time in `0.0..=1.0`.
-            easing: A named easing (used when `cubicBezier` is absent).
+            easing: The `easing` value.
 
         Returns:
             The eased value (named easing or cubic-bezier)
@@ -86,11 +86,11 @@ class Core:
 
     @overload
     def easing_value(self, t: float, easing: Optional[Easing], cubicBezier: Optional[List[float]]) -> float:
-        """A named-or-custom easing evaluation request.
+        """The eased value (named easing or cubic-bezier)
 
         Args:
             t: The normalized time in `0.0..=1.0`.
-            easing: A named easing (used when `cubicBezier` is absent).
+            easing: The `easing` value.
             cubicBezier: A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
 
         Returns:
@@ -100,7 +100,7 @@ class Core:
 
     @overload
     def easing_value(self, options: EasingValueOptions) -> float:
-        """A named-or-custom easing evaluation request.
+        """The eased value (named easing or cubic-bezier)
 
         Args:
             options: A named-or-custom easing evaluation request.
@@ -111,7 +111,7 @@ class Core:
         ...
 
     def easing_value(self, *args: object, **kwargs: object) -> float:
-        """A named-or-custom easing evaluation request.
+        """The eased value (named easing or cubic-bezier)
 
         Returns:
             The eased value (named easing or cubic-bezier)
@@ -121,7 +121,7 @@ class Core:
 
     @overload
     def get_origin_vector(self, origin: OsbOrigin, width: float, height: float) -> Vector2:
-        """The anchor offset for an origin.
+        """The anchor offset for the origin
 
         Args:
             origin: The sprite anchor origin.
@@ -135,7 +135,7 @@ class Core:
 
     @overload
     def get_origin_vector(self, options: GetOriginVectorOptions) -> Vector2:
-        """The anchor offset for an origin.
+        """The anchor offset for the origin
 
         Args:
             options: The anchor offset for an origin.
@@ -146,7 +146,7 @@ class Core:
         ...
 
     def get_origin_vector(self, *args: object, **kwargs: object) -> Vector2:
-        """The anchor offset for an origin.
+        """The anchor offset for the origin
 
         Returns:
             The anchor offset for the origin
@@ -156,7 +156,7 @@ class Core:
 
     @overload
     def in_screen_bounds(self, position: Vector2, size: Vector2, rotation: float, origin: Vector2) -> bool:
-        """Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+        """Whether the sprite's bounds intersect the screen
 
         Args:
             position: The sprite centre position.
@@ -171,7 +171,7 @@ class Core:
 
     @overload
     def in_screen_bounds(self, options: InScreenBoundsOptions) -> bool:
-        """Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+        """Whether the sprite's bounds intersect the screen
 
         Args:
             options: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
@@ -182,7 +182,7 @@ class Core:
         ...
 
     def in_screen_bounds(self, *args: object, **kwargs: object) -> bool:
-        """Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
+        """Whether the sprite's bounds intersect the screen
 
         Returns:
             Whether the sprite's bounds intersect the screen
@@ -192,7 +192,7 @@ class Core:
 
     @overload
     def math(self, name: str) -> MathResult:
-        """A stateless math operation: a function name plus its positional arguments.
+        """The stateless math result
 
         Args:
             name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -204,7 +204,7 @@ class Core:
 
     @overload
     def math(self, name: str, args: Optional[List[Any]]) -> MathResult:
-        """A stateless math operation: a function name plus its positional arguments.
+        """The stateless math result
 
         Args:
             name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -217,7 +217,7 @@ class Core:
 
     @overload
     def math(self, options: MathOptions) -> MathResult:
-        """A stateless math operation: a function name plus its positional arguments.
+        """The stateless math result
 
         Args:
             options: A stateless math operation: a function name plus its positional arguments.
@@ -228,7 +228,7 @@ class Core:
         ...
 
     def math(self, *args: object, **kwargs: object) -> MathResult:
-        """A stateless math operation: a function name plus its positional arguments.
+        """The stateless math result
 
         Returns:
             The stateless math result
@@ -237,7 +237,7 @@ class Core:
         return self._api.math(MathRequest(**to_kwargs(options)))
 
     def version(self) -> str:
-        """Calls the Core.version bridge operation.
+        """The runtime version
 
         Returns:
             The runtime version

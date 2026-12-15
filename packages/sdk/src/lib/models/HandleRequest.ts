@@ -38,10 +38,16 @@ export function instanceOfHandleRequest(value: object): value is HandleRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `HandleRequest`.
+ */
 export function HandleRequestFromJSON(json: any): HandleRequest {
     return HandleRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `HandleRequest`, optionally ignoring discriminators.
+ */
 export function HandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): HandleRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function HandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `HandleRequest` as JSON-compatible data.
+ */
 export function HandleRequestToJSON(json: any): HandleRequest {
     return HandleRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `HandleRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HandleRequestToJSONTyped(value?: HandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

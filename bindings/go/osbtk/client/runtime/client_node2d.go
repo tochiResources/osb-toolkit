@@ -22,7 +22,7 @@ func IsNode2d(value any) bool {
 	return ok
 }
 
-// AddChild: A `Node2d.addChild` request.
+// AddChild: The updated 2D node
 //
 // ctx: The request context.
 // options: A `Node2d.addChild` request.
@@ -33,7 +33,7 @@ func (c *Node2d) AddChild(ctx context.Context, options clean.Node2dAddChildOptio
 	return c.api.AddChild(ctx).Node2dAddChildRequest(*body).Execute()
 }
 
-// Create: A `Node2d.create` request.
+// Create: An empty 2D group node
 //
 // ctx: The request context.
 // options: A `Node2d.create` request.
@@ -50,7 +50,7 @@ func (c *Node2d) Create(ctx context.Context, options clean.Node2dCreateOptions) 
 	return c.api.Create(ctx).Node2dCreateRequest(*body).Execute()
 }
 
-// TimeRange: A `Node2d.timeRange` request.
+// TimeRange: The node's keyframed span
 //
 // ctx: The request context.
 // options: A `Node2d.timeRange` request.

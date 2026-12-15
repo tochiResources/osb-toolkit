@@ -51,10 +51,16 @@ export function instanceOfTriangle2dCreateRequest(value: object): value is Trian
     return true;
 }
 
+/**
+ * Decodes JSON data into `Triangle2dCreateRequest`.
+ */
 export function Triangle2dCreateRequestFromJSON(json: any): Triangle2dCreateRequest {
     return Triangle2dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Triangle2dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Triangle2dCreateRequest {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function Triangle2dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `Triangle2dCreateRequest` as JSON-compatible data.
+ */
 export function Triangle2dCreateRequestToJSON(json: any): Triangle2dCreateRequest {
     return Triangle2dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Triangle2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Triangle2dCreateRequestToJSONTyped(value?: Triangle2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

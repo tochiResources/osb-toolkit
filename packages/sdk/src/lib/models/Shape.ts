@@ -165,10 +165,16 @@ export function instanceOfShape(value: object): value is Shape {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Shape`.
+ */
 export function ShapeFromJSON(json: any): Shape {
     return ShapeFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Shape`, optionally ignoring discriminators.
+ */
 export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Shape {
     if (json == null) {
         return json;
@@ -195,10 +201,16 @@ export function ShapeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sha
     };
 }
 
+/**
+ * Encodes `Shape` as JSON-compatible data.
+ */
 export function ShapeToJSON(json: any): Shape {
     return ShapeToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Shape` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ShapeToJSONTyped(value?: Shape | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

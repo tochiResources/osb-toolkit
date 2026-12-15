@@ -25,7 +25,7 @@ class Media:
 
     @overload
     def encode_video(self, inputPattern: str, output: str, fps: float) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Args:
             inputPattern: The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -39,7 +39,7 @@ class Media:
 
     @overload
     def encode_video(self, inputPattern: str, output: str, fps: float, codec: Optional[str]) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Args:
             inputPattern: The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -54,7 +54,7 @@ class Media:
 
     @overload
     def encode_video(self, inputPattern: str, output: str, fps: float, codec: Optional[str], crf: Optional[int]) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Args:
             inputPattern: The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -70,7 +70,7 @@ class Media:
 
     @overload
     def encode_video(self, inputPattern: str, output: str, fps: float, codec: Optional[str], crf: Optional[int], pixelFormat: Optional[str]) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Args:
             inputPattern: The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -87,7 +87,7 @@ class Media:
 
     @overload
     def encode_video(self, options: EncodeVideoOptions) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Args:
             options: An image-sequence encoding request (frames -> video).
@@ -98,7 +98,7 @@ class Media:
         ...
 
     def encode_video(self, *args: object, **kwargs: object) -> MediaInfo:
-        """An image-sequence encoding request (frames -> video).
+        """The encoded video's metadata
 
         Returns:
             The encoded video's metadata
@@ -108,7 +108,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -124,7 +124,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -141,7 +141,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -159,7 +159,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -178,7 +178,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -198,7 +198,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -219,7 +219,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -241,7 +241,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -264,7 +264,7 @@ class Media:
 
     @overload
     def export_storyboard(self, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float], start: Optional[float]) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             height: The output height in pixels.
@@ -288,7 +288,7 @@ class Media:
 
     @overload
     def export_storyboard(self, options: StoryboardVideoOptions) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Args:
             options: A storyboard-to-video export request.
@@ -299,7 +299,7 @@ class Media:
         ...
 
     def export_storyboard(self, *args: object, **kwargs: object) -> MediaInfo:
-        """A storyboard-to-video export request.
+        """The exported video's metadata
 
         Returns:
             The exported video's metadata
@@ -309,7 +309,7 @@ class Media:
 
     @overload
     def extract_audio(self, input: str, output: str) -> None:
-        """An audio-extraction request (media -> audio file).
+        """Acknowledged
 
         Args:
             input: The input media path.
@@ -322,7 +322,7 @@ class Media:
 
     @overload
     def extract_audio(self, options: ExtractAudioOptions) -> None:
-        """An audio-extraction request (media -> audio file).
+        """Acknowledged
 
         Args:
             options: An audio-extraction request (media -> audio file).
@@ -333,7 +333,7 @@ class Media:
         ...
 
     def extract_audio(self, *args: object, **kwargs: object) -> None:
-        """An audio-extraction request (media -> audio file).
+        """Acknowledged
 
         Returns:
             Acknowledged
@@ -343,7 +343,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -356,7 +356,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -370,7 +370,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -385,7 +385,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -401,7 +401,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -418,7 +418,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -436,7 +436,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -455,7 +455,7 @@ class Media:
 
     @overload
     def extract_frames(self, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float], width: Optional[int]) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             input: The input media path.
@@ -475,7 +475,7 @@ class Media:
 
     @overload
     def extract_frames(self, options: ExtractFramesOptions) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Args:
             options: A frame-extraction request (video -> image sequence).
@@ -486,7 +486,7 @@ class Media:
         ...
 
     def extract_frames(self, *args: object, **kwargs: object) -> FrameResult:
-        """A frame-extraction request (video -> image sequence).
+        """The extracted frame count
 
         Returns:
             The extracted frame count
@@ -496,7 +496,7 @@ class Media:
 
     @overload
     def info(self, path: str) -> MediaInfo:
-        """A request carrying a single file path.
+        """The media metadata
 
         Args:
             path: The input file path.
@@ -508,7 +508,7 @@ class Media:
 
     @overload
     def info(self, options: PathOptions) -> MediaInfo:
-        """A request carrying a single file path.
+        """The media metadata
 
         Args:
             options: A request carrying a single file path.
@@ -519,7 +519,7 @@ class Media:
         ...
 
     def info(self, *args: object, **kwargs: object) -> MediaInfo:
-        """A request carrying a single file path.
+        """The media metadata
 
         Returns:
             The media metadata

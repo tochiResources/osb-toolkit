@@ -38,10 +38,16 @@ export function instanceOfSegmentAddIndexRequest(value: object): value is Segmen
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentAddIndexRequest`.
+ */
 export function SegmentAddIndexRequestFromJSON(json: any): SegmentAddIndexRequest {
     return SegmentAddIndexRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentAddIndexRequest`, optionally ignoring discriminators.
+ */
 export function SegmentAddIndexRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentAddIndexRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function SegmentAddIndexRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `SegmentAddIndexRequest` as JSON-compatible data.
+ */
 export function SegmentAddIndexRequestToJSON(json: any): SegmentAddIndexRequest {
     return SegmentAddIndexRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentAddIndexRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentAddIndexRequestToJSONTyped(value?: SegmentAddIndexRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -9,14 +9,20 @@ import { isOrientationResolveOptions } from '../options';
  * The clean `Orientation` client.
  */
 export class Orientation {
+    /**
+     * Creates a new `Orientation` client.
+     */
     constructor(private readonly api: OrientationAPI) {}
 
+    /**
+     * Returns whether `value` is a `Orientation` instance.
+     */
     static instanceOf(value: unknown): value is Orientation {
         return value instanceof Orientation;
     }
 
     /**
-     * An `Orientation.resolve` request.
+     * The resolved screen rotation and scale
      *
      * @param context The projected sprite context.
      * @param orientation The orientation algorithm.
@@ -25,13 +31,20 @@ export class Orientation {
      */
     async resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): Promise<ResolvedSpriteOutput>;
     /**
-     * An `Orientation.resolve` request.
+     * The resolved screen rotation and scale
      *
      * @param options An `Orientation.resolve` request.
      *
      * @returns The resolved screen rotation and scale
      */
     async resolve(options: OrientationResolveOptions): Promise<ResolvedSpriteOutput>;
+    /**
+     * The resolved screen rotation and scale
+     *
+     * @param options An `Orientation.resolve` request.
+     *
+     * @returns The resolved screen rotation and scale
+     */
     async resolve(optionsOrContext?: OrientationResolveOptions | ProjectionContextInput, orientation?: SpriteOrientationInput): Promise<ResolvedSpriteOutput> {
         const options: OrientationResolveOptions = isOrientationResolveOptions(optionsOrContext)
             ? optionsOrContext

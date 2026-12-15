@@ -144,7 +144,7 @@ public class ControlPointAPI {
     }
 
     /**
-     * 
+     * The BPM for the control point
      * 
      * @param controlPointValueRequest  (required)
      * @return ScalarResult
@@ -162,7 +162,7 @@ public class ControlPointAPI {
     }
 
     /**
-     * 
+     * The BPM for the control point
      * 
      * @param controlPointValueRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -181,7 +181,7 @@ public class ControlPointAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The BPM for the control point (asynchronously)
      * 
      * @param controlPointValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class ControlPointAPI {
     }
 
     /**
-     * 
+     * Whether the control point is inherited
      * 
      * @param controlPointValueRequest  (required)
      * @return BoolResult
@@ -289,7 +289,7 @@ public class ControlPointAPI {
     }
 
     /**
-     * 
+     * Whether the control point is inherited
      * 
      * @param controlPointValueRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -308,7 +308,7 @@ public class ControlPointAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether the control point is inherited (asynchronously)
      * 
      * @param controlPointValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

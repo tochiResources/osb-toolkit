@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         Node2dInput AddChild(Node2dAddChildRequest node2dAddChildRequest);
 
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dAddChildRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// 
+        /// An empty 2D group node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dCreateRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         Node2dInput Create(Node2dCreateRequest node2dCreateRequest);
 
         /// <summary>
-        /// 
+        /// An empty 2D group node
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dCreateRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// 
+        /// The node&#39;s keyframed span
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dTimeRangeRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         TimeRangeResult TimeRange(Node2dTimeRangeRequest node2dTimeRangeRequest);
 
         /// <summary>
-        /// 
+        /// The node&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -90,7 +90,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -102,7 +102,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -112,7 +112,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// 
+        /// An empty 2D group node
         /// </summary>
         /// <remarks>
         /// 
@@ -124,7 +124,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> CreateAsync(Node2dCreateRequest node2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// An empty 2D group node
         /// </summary>
         /// <remarks>
         /// 
@@ -134,7 +134,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// 
+        /// The node&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -146,7 +146,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimeRangeResult> TimeRangeAsync(Node2dTimeRangeRequest node2dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The node&#39;s keyframed span
         /// </summary>
         /// <remarks>
         /// 
@@ -369,7 +369,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -381,7 +381,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -425,7 +425,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -486,7 +486,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty 2D group node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dCreateRequest"></param>
@@ -498,7 +498,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty 2D group node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dCreateRequest"></param>
@@ -542,7 +542,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty 2D group node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dCreateRequest"></param>
@@ -555,7 +555,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty 2D group node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dCreateRequest"></param>
@@ -603,7 +603,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The node&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dTimeRangeRequest"></param>
@@ -615,7 +615,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The node&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dTimeRangeRequest"></param>
@@ -659,7 +659,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The node&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dTimeRangeRequest"></param>
@@ -672,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The node&#39;s keyframed span 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dTimeRangeRequest"></param>

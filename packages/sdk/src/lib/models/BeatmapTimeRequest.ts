@@ -46,10 +46,16 @@ export function instanceOfBeatmapTimeRequest(value: object): value is BeatmapTim
     return true;
 }
 
+/**
+ * Decodes JSON data into `BeatmapTimeRequest`.
+ */
 export function BeatmapTimeRequestFromJSON(json: any): BeatmapTimeRequest {
     return BeatmapTimeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BeatmapTimeRequest`, optionally ignoring discriminators.
+ */
 export function BeatmapTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapTimeRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function BeatmapTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `BeatmapTimeRequest` as JSON-compatible data.
+ */
 export function BeatmapTimeRequestToJSON(json: any): BeatmapTimeRequest {
     return BeatmapTimeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BeatmapTimeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BeatmapTimeRequestToJSONTyped(value?: BeatmapTimeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -144,7 +144,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.alignKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -162,7 +162,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.alignKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -181,7 +181,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.alignKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The keyframe helper result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -289,7 +289,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The keyframe helper result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -308,7 +308,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The keyframe helper result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -398,7 +398,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.easeKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -416,7 +416,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.easeKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -435,7 +435,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.easeKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -525,7 +525,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.flatten helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -543,7 +543,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.flatten helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -562,7 +562,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.flatten helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -652,7 +652,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.loopKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -670,7 +670,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.loopKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -689,7 +689,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.loopKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -779,7 +779,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.mergeKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -797,7 +797,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.mergeKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -816,7 +816,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.mergeKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -906,7 +906,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.mirror helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -924,7 +924,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.mirror helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -943,7 +943,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.mirror helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1033,7 +1033,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.offsetKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1051,7 +1051,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.offsetKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1070,7 +1070,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.offsetKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1160,7 +1160,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.pulse helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1178,7 +1178,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.pulse helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1197,7 +1197,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.pulse helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1287,7 +1287,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.randomize helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1305,7 +1305,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.randomize helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1324,7 +1324,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.randomize helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1414,7 +1414,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.repeatKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1432,7 +1432,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.repeatKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1451,7 +1451,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.repeatKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1541,7 +1541,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.resampleKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1559,7 +1559,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.resampleKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1578,7 +1578,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.resampleKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1668,7 +1668,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.reverseKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1686,7 +1686,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.reverseKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1705,7 +1705,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.reverseKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1795,7 +1795,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.scaleKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1813,7 +1813,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.scaleKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1832,7 +1832,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.scaleKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1922,7 +1922,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.scatter helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -1940,7 +1940,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.scatter helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1959,7 +1959,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.scatter helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2049,7 +2049,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.simplifyKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -2067,7 +2067,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.simplifyKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2086,7 +2086,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.simplifyKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2176,7 +2176,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.smoothKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -2194,7 +2194,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.smoothKeyframes helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2213,7 +2213,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.smoothKeyframes helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2303,7 +2303,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.stagger helper result
      * 
      * @param keyframeRequest  (required)
      * @return HelperResult
@@ -2321,7 +2321,7 @@ public class KeyframeAPI {
     }
 
     /**
-     * 
+     * The Keyframe.stagger helper result
      * 
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2340,7 +2340,7 @@ public class KeyframeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Keyframe.stagger helper result (asynchronously)
      * 
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

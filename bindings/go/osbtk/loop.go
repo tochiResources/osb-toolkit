@@ -37,7 +37,7 @@ func (r LoopAPIDetectRequest) Execute() (*LoopDetectResult, *http.Response, erro
 }
 
 /*
-Detect Method for Detect
+Detect The detected loop period, if any
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LoopAPIDetectRequest

@@ -10,14 +10,20 @@ import { isAtlasOptions, isRenderShapesOptions } from '../options';
  * The clean `ImageGen` client.
  */
 export class ImageGen {
+    /**
+     * Creates a new `ImageGen` client.
+     */
     constructor(private readonly api: ImageGenAPI) {}
 
+    /**
+     * Returns whether `value` is a `ImageGen` instance.
+     */
     static instanceOf(value: unknown): value is ImageGen {
         return value instanceof ImageGen;
     }
 
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -27,7 +33,7 @@ export class ImageGen {
      */
     async packAtlas(maxWidth: number, output: string, paths: string[]): Promise<AtlasResult>;
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -38,13 +44,20 @@ export class ImageGen {
      */
     async packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): Promise<AtlasResult>;
     /**
-     * A sprite-atlas packing request.
+     * The packed atlas
      *
      * @param options A sprite-atlas packing request.
      *
      * @returns The packed atlas
      */
     async packAtlas(options: AtlasOptions): Promise<AtlasResult>;
+    /**
+     * The packed atlas
+     *
+     * @param options A sprite-atlas packing request.
+     *
+     * @returns The packed atlas
+     */
     async packAtlas(optionsOrMaxWidth?: AtlasOptions | number, output?: string, paths?: string[], padding?: number | null): Promise<AtlasResult> {
         const options: AtlasOptions = isAtlasOptions(optionsOrMaxWidth)
             ? optionsOrMaxWidth
@@ -53,7 +66,7 @@ export class ImageGen {
     }
 
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
@@ -64,38 +77,45 @@ export class ImageGen {
      */
     async renderShapes(width: number, height: number, shapes: Shape[], output: string): Promise<ImageInfo>;
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The background colour (default transparent).
+     * @param background The `background` value.
      *
      * @returns The rendered image's metadata
      */
     async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): Promise<ImageInfo>;
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
      * @param shapes The shapes to draw, in order.
      * @param output The output file path (its extension selects the format).
-     * @param background The background colour (default transparent).
+     * @param background The `background` value.
      * @param supersample Render at `n`x and downsample for anti-aliasing (default `1`).
      *
      * @returns The rendered image's metadata
      */
     async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): Promise<ImageInfo>;
     /**
-     * A shape-rendering request: a canvas, a background and a shape list.
+     * The rendered image's metadata
      *
      * @param options A shape-rendering request: a canvas, a background and a shape list.
      *
      * @returns The rendered image's metadata
      */
     async renderShapes(options: RenderShapesOptions): Promise<ImageInfo>;
+    /**
+     * The rendered image's metadata
+     *
+     * @param options A shape-rendering request: a canvas, a background and a shape list.
+     *
+     * @returns The rendered image's metadata
+     */
     async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null, supersample?: number | null): Promise<ImageInfo> {
         const options: RenderShapesOptions = isRenderShapesOptions(optionsOrWidth)
             ? optionsOrWidth

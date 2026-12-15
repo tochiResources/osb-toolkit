@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The updated 3D node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput AddChild(Node3dAddChildRequest node3dAddChildRequest);
 
         /// <summary>
-        /// 
+        /// The updated 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="node3dAddChildRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput ParseGltf(ParseBytesRequest parseBytesRequest);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="parseBytesRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput ParseObj(ParseObjRequest parseObjRequest);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="parseObjRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput ParseStl(ParseBytesRequest parseBytesRequest);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="parseBytesRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// The updated 3D object state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRotationFlipRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         Object3dState RotationFlip(Object3dRotationFlipRequest object3dRotationFlipRequest);
 
         /// <summary>
-        /// 
+        /// The updated 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dRotationFlipRequest"></param>
         /// <returns>ApiResponse of Object3dState</returns>
         /// <summary>
-        /// 
+        /// The sampled 3D object state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         Object3dState StateAt(Object3dStateRequest object3dStateRequest);
 
         /// <summary>
-        /// 
+        /// The sampled 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -141,7 +141,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The updated 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -153,7 +153,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated 3D node
         /// </summary>
         /// <remarks>
         /// 
@@ -163,7 +163,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -175,7 +175,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -185,7 +185,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -197,7 +197,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -207,7 +207,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -219,7 +219,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The parsed mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -229,7 +229,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// The updated 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -241,7 +241,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3dState> RotationFlipAsync(Object3dRotationFlipRequest object3dRotationFlipRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object3dState)</returns>
         /// <summary>
-        /// 
+        /// The sampled 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -263,7 +263,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3dState> StateAtAsync(Object3dStateRequest object3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sampled 3D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -486,7 +486,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -498,7 +498,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -542,7 +542,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -555,7 +555,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -603,7 +603,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -615,7 +615,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -659,7 +659,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -672,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -720,7 +720,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
@@ -732,7 +732,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
@@ -776,7 +776,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
@@ -789,7 +789,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
@@ -837,7 +837,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -849,7 +849,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -893,7 +893,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -906,7 +906,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The parsed mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRotationFlipRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRotationFlipRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRotationFlipRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRotationFlipRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 3D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>

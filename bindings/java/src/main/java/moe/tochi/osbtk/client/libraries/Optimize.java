@@ -34,7 +34,7 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
      *
@@ -45,10 +45,10 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param text The `.osb` storyboard text to re-export.
-     * @param export Optional writer/export settings.
+     * @param export The `export` value.
      *
      * @return The exported `.osb` text
      */
@@ -57,7 +57,7 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from raw text.
+     * The exported `.osb` text
      *
      * @param options A direct `.osb` export request from raw text.
      *
@@ -70,7 +70,7 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
      *
@@ -81,10 +81,10 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param storyboard The storyboard model to export.
-     * @param export Optional writer/export settings.
+     * @param export The `export` value.
      *
      * @return The exported `.osb` text
      */
@@ -93,7 +93,7 @@ public final class Optimize {
     }
 
     /**
-     * A direct `.osb` export request from a storyboard model.
+     * The exported `.osb` text
      *
      * @param options A direct `.osb` export request from a storyboard model.
      *
@@ -106,7 +106,7 @@ public final class Optimize {
     }
 
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
@@ -118,11 +118,11 @@ public final class Optimize {
     }
 
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
-     * @param export Optional writer/export settings for the optimized `.osb` text.
+     * @param export The `export` value.
      *
      * @return The optimized `.osb` text and stats
      */
@@ -131,7 +131,7 @@ public final class Optimize {
     }
 
     /**
-     * An `.osb` optimization request.
+     * The optimized `.osb` text and stats
      *
      * @param options An `.osb` optimization request.
      *
@@ -145,7 +145,7 @@ public final class Optimize {
     }
 
     /**
-     * An `.osu` optimization request.
+     * The optimized `.osu` text and stats
      *
      * @param text The `.osu` beatmap text.
      *
@@ -156,7 +156,7 @@ public final class Optimize {
     }
 
     /**
-     * An `.osu` optimization request.
+     * The optimized `.osu` text and stats
      *
      * @param options An `.osu` optimization request.
      *
@@ -168,7 +168,7 @@ public final class Optimize {
     }
 
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
@@ -180,11 +180,11 @@ public final class Optimize {
     }
 
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
-     * @param export Optional writer/export settings for the optimized `.osb` text.
+     * @param export The `export` value.
      *
      * @return The optimized `.osb` text and stats
      */
@@ -193,7 +193,7 @@ public final class Optimize {
     }
 
     /**
-     * A live-model optimization/export request.
+     * The optimized `.osb` text and stats
      *
      * @param options A live-model optimization/export request.
      *

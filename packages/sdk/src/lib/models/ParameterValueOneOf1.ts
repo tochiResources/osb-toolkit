@@ -33,10 +33,16 @@ export function instanceOfParameterValueOneOf1(value: object): value is Paramete
     return true;
 }
 
+/**
+ * Decodes JSON data into `ParameterValueOneOf1`.
+ */
 export function ParameterValueOneOf1FromJSON(json: any): ParameterValueOneOf1 {
     return ParameterValueOneOf1FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParameterValueOneOf1`, optionally ignoring discriminators.
+ */
 export function ParameterValueOneOf1FromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterValueOneOf1 {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function ParameterValueOneOf1FromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `ParameterValueOneOf1` as JSON-compatible data.
+ */
 export function ParameterValueOneOf1ToJSON(json: any): ParameterValueOneOf1 {
     return ParameterValueOneOf1ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ParameterValueOneOf1` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParameterValueOneOf1ToJSONTyped(value?: ParameterValueOneOf1 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

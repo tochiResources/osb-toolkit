@@ -33,10 +33,16 @@ export function instanceOfErrorResult(value: object): value is ErrorResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ErrorResult`.
+ */
 export function ErrorResultFromJSON(json: any): ErrorResult {
     return ErrorResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ErrorResult`, optionally ignoring discriminators.
+ */
 export function ErrorResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): ErrorResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function ErrorResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `ErrorResult` as JSON-compatible data.
+ */
 export function ErrorResultToJSON(json: any): ErrorResult {
     return ErrorResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ErrorResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ErrorResultToJSONTyped(value?: ErrorResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -37,7 +37,7 @@ func (r Sprite2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error
 }
 
 /*
-Create Method for Create
+Create A new 2D sprite node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Sprite2dAPICreateRequest

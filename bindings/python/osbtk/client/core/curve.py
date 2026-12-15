@@ -36,7 +36,7 @@ class Curve:
 
     @overload
     def arc(self, center: Vector2, radius: float, startAngle: float, sweepAngle: float) -> PointListResult:
-        """A circular-arc sampling request.
+        """Points along a circular arc
 
         Args:
             center: The arc centre.
@@ -51,7 +51,7 @@ class Curve:
 
     @overload
     def arc(self, center: Vector2, radius: float, startAngle: float, sweepAngle: float, count: Optional[int]) -> PointListResult:
-        """A circular-arc sampling request.
+        """Points along a circular arc
 
         Args:
             center: The arc centre.
@@ -67,7 +67,7 @@ class Curve:
 
     @overload
     def arc(self, options: ArcOptions) -> PointListResult:
-        """A circular-arc sampling request.
+        """Points along a circular arc
 
         Args:
             options: A circular-arc sampling request.
@@ -78,7 +78,7 @@ class Curve:
         ...
 
     def arc(self, *args: object, **kwargs: object) -> PointListResult:
-        """A circular-arc sampling request.
+        """Points along a circular arc
 
         Returns:
             Points along a circular arc
@@ -88,7 +88,7 @@ class Curve:
 
     @overload
     def boolean(self, clip: List[Vector2], operation: BooleanOperation, subject: List[Vector2]) -> ContourListResult:
-        """A polygon boolean request.
+        """The resulting contours
 
         Args:
             clip: The clip polygon.
@@ -102,7 +102,7 @@ class Curve:
 
     @overload
     def boolean(self, options: BooleanOptions) -> ContourListResult:
-        """A polygon boolean request.
+        """The resulting contours
 
         Args:
             options: A polygon boolean request.
@@ -113,7 +113,7 @@ class Curve:
         ...
 
     def boolean(self, *args: object, **kwargs: object) -> ContourListResult:
-        """A polygon boolean request.
+        """The resulting contours
 
         Returns:
             The resulting contours
@@ -123,7 +123,7 @@ class Curve:
 
     @overload
     def bounding_box(self, curve: CurveSpec) -> Box2:
-        """A curve query.
+        """The curve's axis-aligned bounding box
 
         Args:
             curve: The curve.
@@ -135,7 +135,7 @@ class Curve:
 
     @overload
     def bounding_box(self, options: CurveOptions) -> Box2:
-        """A curve query.
+        """The curve's axis-aligned bounding box
 
         Args:
             options: A curve query.
@@ -146,7 +146,7 @@ class Curve:
         ...
 
     def bounding_box(self, *args: object, **kwargs: object) -> Box2:
-        """A curve query.
+        """The curve's axis-aligned bounding box
 
         Returns:
             The curve's axis-aligned bounding box
@@ -156,7 +156,7 @@ class Curve:
 
     @overload
     def curvature(self, curve: CurveSpec, t: float) -> float:
-        """A curve query at a parametric or arc-length position.
+        """The curvature at `t`
 
         Args:
             curve: The curve.
@@ -169,7 +169,7 @@ class Curve:
 
     @overload
     def curvature(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> float:
-        """A curve query at a parametric or arc-length position.
+        """The curvature at `t`
 
         Args:
             curve: The curve.
@@ -183,7 +183,7 @@ class Curve:
 
     @overload
     def curvature(self, options: CurvePointOptions) -> float:
-        """A curve query at a parametric or arc-length position.
+        """The curvature at `t`
 
         Args:
             options: A curve query at a parametric or arc-length position.
@@ -194,7 +194,7 @@ class Curve:
         ...
 
     def curvature(self, *args: object, **kwargs: object) -> float:
-        """A curve query at a parametric or arc-length position.
+        """The curvature at `t`
 
         Returns:
             The curvature at `t`
@@ -204,7 +204,7 @@ class Curve:
 
     @overload
     def distance_to(self, curve: CurveSpec, point: Vector2) -> float:
-        """A curve hit-test request.
+        """The distance from a point to the curve
 
         Args:
             curve: The curve.
@@ -217,7 +217,7 @@ class Curve:
 
     @overload
     def distance_to(self, options: CurveDistanceOptions) -> float:
-        """A curve hit-test request.
+        """The distance from a point to the curve
 
         Args:
             options: A curve hit-test request.
@@ -228,7 +228,7 @@ class Curve:
         ...
 
     def distance_to(self, *args: object, **kwargs: object) -> float:
-        """A curve hit-test request.
+        """The distance from a point to the curve
 
         Returns:
             The distance from a point to the curve
@@ -238,7 +238,7 @@ class Curve:
 
     @overload
     def ellipse(self, center: Vector2, radiusX: float, radiusY: float) -> PointListResult:
-        """An ellipse sampling request.
+        """Points around an ellipse
 
         Args:
             center: The ellipse centre.
@@ -252,7 +252,7 @@ class Curve:
 
     @overload
     def ellipse(self, center: Vector2, radiusX: float, radiusY: float, count: Optional[int]) -> PointListResult:
-        """An ellipse sampling request.
+        """Points around an ellipse
 
         Args:
             center: The ellipse centre.
@@ -267,7 +267,7 @@ class Curve:
 
     @overload
     def ellipse(self, options: EllipseOptions) -> PointListResult:
-        """An ellipse sampling request.
+        """Points around an ellipse
 
         Args:
             options: An ellipse sampling request.
@@ -278,7 +278,7 @@ class Curve:
         ...
 
     def ellipse(self, *args: object, **kwargs: object) -> PointListResult:
-        """An ellipse sampling request.
+        """Points around an ellipse
 
         Returns:
             Points around an ellipse
@@ -288,7 +288,7 @@ class Curve:
 
     @overload
     def fit(self, points: List[Vector2], tolerance: float) -> FitResult:
-        """A curve-fitting request: approximate a polyline with cubic Béziers.
+        """The fitted cubic Bézier segments
 
         Args:
             points: The points to fit.
@@ -301,7 +301,7 @@ class Curve:
 
     @overload
     def fit(self, options: FitOptions) -> FitResult:
-        """A curve-fitting request: approximate a polyline with cubic Béziers.
+        """The fitted cubic Bézier segments
 
         Args:
             options: A curve-fitting request: approximate a polyline with cubic Béziers.
@@ -312,7 +312,7 @@ class Curve:
         ...
 
     def fit(self, *args: object, **kwargs: object) -> FitResult:
-        """A curve-fitting request: approximate a polyline with cubic Béziers.
+        """The fitted cubic Bézier segments
 
         Returns:
             The fitted cubic Bézier segments
@@ -322,7 +322,7 @@ class Curve:
 
     @overload
     def flatten(self, curve: CurveSpec) -> PointListResult:
-        """A curve query.
+        """The flattened polyline
 
         Args:
             curve: The curve.
@@ -334,7 +334,7 @@ class Curve:
 
     @overload
     def flatten(self, options: CurveOptions) -> PointListResult:
-        """A curve query.
+        """The flattened polyline
 
         Args:
             options: A curve query.
@@ -345,7 +345,7 @@ class Curve:
         ...
 
     def flatten(self, *args: object, **kwargs: object) -> PointListResult:
-        """A curve query.
+        """The flattened polyline
 
         Returns:
             The flattened polyline
@@ -355,7 +355,7 @@ class Curve:
 
     @overload
     def length(self, curve: CurveSpec) -> float:
-        """A curve query.
+        """The curve's arc length
 
         Args:
             curve: The curve.
@@ -367,7 +367,7 @@ class Curve:
 
     @overload
     def length(self, options: CurveOptions) -> float:
-        """A curve query.
+        """The curve's arc length
 
         Args:
             options: A curve query.
@@ -378,7 +378,7 @@ class Curve:
         ...
 
     def length(self, *args: object, **kwargs: object) -> float:
-        """A curve query.
+        """The curve's arc length
 
         Returns:
             The curve's arc length
@@ -388,7 +388,7 @@ class Curve:
 
     @overload
     def line_intersect(self, a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2) -> Optional[Vector2]:
-        """A line-segment intersection request.
+        """The intersection point, or null
 
         Args:
             a1: The first segment's start.
@@ -403,7 +403,7 @@ class Curve:
 
     @overload
     def line_intersect(self, options: LineIntersectOptions) -> Optional[Vector2]:
-        """A line-segment intersection request.
+        """The intersection point, or null
 
         Args:
             options: A line-segment intersection request.
@@ -414,7 +414,7 @@ class Curve:
         ...
 
     def line_intersect(self, *args: object, **kwargs: object) -> Optional[Vector2]:
-        """A line-segment intersection request.
+        """The intersection point, or null
 
         Returns:
             The intersection point, or null
@@ -424,7 +424,7 @@ class Curve:
 
     @overload
     def normal(self, curve: CurveSpec, t: float) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit normal at `t`
 
         Args:
             curve: The curve.
@@ -437,7 +437,7 @@ class Curve:
 
     @overload
     def normal(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit normal at `t`
 
         Args:
             curve: The curve.
@@ -451,7 +451,7 @@ class Curve:
 
     @overload
     def normal(self, options: CurvePointOptions) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit normal at `t`
 
         Args:
             options: A curve query at a parametric or arc-length position.
@@ -462,7 +462,7 @@ class Curve:
         ...
 
     def normal(self, *args: object, **kwargs: object) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit normal at `t`
 
         Returns:
             The unit normal at `t`
@@ -472,7 +472,7 @@ class Curve:
 
     @overload
     def offset(self, curve: CurveSpec, distance: float) -> PointListResult:
-        """A curve offset request.
+        """The polyline offset along the curve's normal
 
         Args:
             curve: The curve.
@@ -485,7 +485,7 @@ class Curve:
 
     @overload
     def offset(self, options: CurveOffsetOptions) -> PointListResult:
-        """A curve offset request.
+        """The polyline offset along the curve's normal
 
         Args:
             options: A curve offset request.
@@ -496,7 +496,7 @@ class Curve:
         ...
 
     def offset(self, *args: object, **kwargs: object) -> PointListResult:
-        """A curve offset request.
+        """The polyline offset along the curve's normal
 
         Returns:
             The polyline offset along the curve's normal
@@ -506,7 +506,7 @@ class Curve:
 
     @overload
     def point(self, curve: CurveSpec, t: float) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The point at `t`, parametrically or by arc length
 
         Args:
             curve: The curve.
@@ -519,7 +519,7 @@ class Curve:
 
     @overload
     def point(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The point at `t`, parametrically or by arc length
 
         Args:
             curve: The curve.
@@ -533,7 +533,7 @@ class Curve:
 
     @overload
     def point(self, options: CurvePointOptions) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The point at `t`, parametrically or by arc length
 
         Args:
             options: A curve query at a parametric or arc-length position.
@@ -544,7 +544,7 @@ class Curve:
         ...
 
     def point(self, *args: object, **kwargs: object) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The point at `t`, parametrically or by arc length
 
         Returns:
             The point at `t`, parametrically or by arc length
@@ -554,7 +554,7 @@ class Curve:
 
     @overload
     def sample(self, count: int, curve: CurveSpec) -> PointListResult:
-        """A curve sampling request.
+        """`count` points along the curve
 
         Args:
             count: The number of points to sample.
@@ -567,7 +567,7 @@ class Curve:
 
     @overload
     def sample(self, count: int, curve: CurveSpec, byArcLength: Optional[bool]) -> PointListResult:
-        """A curve sampling request.
+        """`count` points along the curve
 
         Args:
             count: The number of points to sample.
@@ -581,7 +581,7 @@ class Curve:
 
     @overload
     def sample(self, options: CurveSampleOptions) -> PointListResult:
-        """A curve sampling request.
+        """`count` points along the curve
 
         Args:
             options: A curve sampling request.
@@ -592,7 +592,7 @@ class Curve:
         ...
 
     def sample(self, *args: object, **kwargs: object) -> PointListResult:
-        """A curve sampling request.
+        """`count` points along the curve
 
         Returns:
             `count` points along the curve
@@ -602,7 +602,7 @@ class Curve:
 
     @overload
     def stroke(self, points: List[Vector2], width: float) -> PointListResult:
-        """A polyline stroking request.
+        """The closed stroke outline
 
         Args:
             points: The centreline points.
@@ -615,7 +615,7 @@ class Curve:
 
     @overload
     def stroke(self, points: List[Vector2], width: float, closed: Optional[bool]) -> PointListResult:
-        """A polyline stroking request.
+        """The closed stroke outline
 
         Args:
             points: The centreline points.
@@ -629,7 +629,7 @@ class Curve:
 
     @overload
     def stroke(self, options: StrokeOptions) -> PointListResult:
-        """A polyline stroking request.
+        """The closed stroke outline
 
         Args:
             options: A polyline stroking request.
@@ -640,7 +640,7 @@ class Curve:
         ...
 
     def stroke(self, *args: object, **kwargs: object) -> PointListResult:
-        """A polyline stroking request.
+        """The closed stroke outline
 
         Returns:
             The closed stroke outline
@@ -650,7 +650,7 @@ class Curve:
 
     @overload
     def tangent(self, curve: CurveSpec, t: float) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit tangent at `t`
 
         Args:
             curve: The curve.
@@ -663,7 +663,7 @@ class Curve:
 
     @overload
     def tangent(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit tangent at `t`
 
         Args:
             curve: The curve.
@@ -677,7 +677,7 @@ class Curve:
 
     @overload
     def tangent(self, options: CurvePointOptions) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit tangent at `t`
 
         Args:
             options: A curve query at a parametric or arc-length position.
@@ -688,7 +688,7 @@ class Curve:
         ...
 
     def tangent(self, *args: object, **kwargs: object) -> Vector2:
-        """A curve query at a parametric or arc-length position.
+        """The unit tangent at `t`
 
         Returns:
             The unit tangent at `t`

@@ -65,10 +65,16 @@ export function instanceOfImagePattern(value: object): value is ImagePattern {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImagePattern`.
+ */
 export function ImagePatternFromJSON(json: any): ImagePattern {
     return ImagePatternFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImagePattern`, optionally ignoring discriminators.
+ */
 export function ImagePatternFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImagePattern {
     if (json == null) {
         return json;
@@ -82,10 +88,16 @@ export function ImagePatternFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ImagePattern` as JSON-compatible data.
+ */
 export function ImagePatternToJSON(json: any): ImagePattern {
     return ImagePatternToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImagePattern` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImagePatternToJSONTyped(value?: ImagePattern | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -13,15 +13,21 @@ public sealed class Line2d
 {
     private readonly Line2dAPI api;
 
+    /// <summary>
+    /// Creates a new `Line2d` client.
+    /// </summary>
     public Line2d(Line2dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Line2d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Line2d;
 
     /// <summary>
-    /// A `Line2d.create` request.
+    /// A new 2D line node
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 2D line node</returns>
@@ -29,7 +35,7 @@ public sealed class Line2d
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A `Line2d.create` request.
+    /// A new 2D line node
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -38,17 +44,17 @@ public sealed class Line2d
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A `Line2d.create` request.
+    /// A new 2D line node
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Origin">The line anchor origin.</param>
+    /// <param name="Origin">The `origin` value.</param>
     /// <returns>A new 2D line node</returns>
     public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A `Line2d.create` request.
+    /// A new 2D line node
     /// </summary>
     /// <param name="options">A `Line2d.create` request.</param>
     /// <returns>A new 2D line node</returns>

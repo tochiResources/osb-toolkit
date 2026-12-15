@@ -143,7 +143,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The shared motion-graphics helper&#39;s result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -161,7 +161,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The shared motion-graphics helper&#39;s result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -180,7 +180,7 @@ public class HelpersAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The shared motion-graphics helper&#39;s result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -270,7 +270,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The helper&#39;s result (a command list or scalar)
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -288,7 +288,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The helper&#39;s result (a command list or scalar)
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -307,7 +307,7 @@ public class HelpersAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The helper&#39;s result (a command list or scalar) (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -397,7 +397,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The helper&#39;s result (a keyframe channel or vectors)
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -415,7 +415,7 @@ public class HelpersAPI {
     }
 
     /**
-     * 
+     * The helper&#39;s result (a keyframe channel or vectors)
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -434,7 +434,7 @@ public class HelpersAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The helper&#39;s result (a keyframe channel or vectors) (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

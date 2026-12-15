@@ -22,7 +22,7 @@ func IsMedia(value any) bool {
 	return ok
 }
 
-// EncodeVideo: An image-sequence encoding request (frames -> video).
+// EncodeVideo: The encoded video's metadata
 //
 // ctx: The request context.
 // options: An image-sequence encoding request (frames -> video).
@@ -42,7 +42,7 @@ func (c *Media) EncodeVideo(ctx context.Context, options clean.EncodeVideoOption
 	return c.api.EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboard: A storyboard-to-video export request.
+// ExportStoryboard: The exported video's metadata
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -77,7 +77,7 @@ func (c *Media) ExportStoryboard(ctx context.Context, options clean.StoryboardVi
 	return c.api.ExportStoryboard(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExtractAudio: An audio-extraction request (media -> audio file).
+// ExtractAudio: Acknowledged
 //
 // ctx: The request context.
 // options: An audio-extraction request (media -> audio file).
@@ -89,7 +89,7 @@ func (c *Media) ExtractAudio(ctx context.Context, options clean.ExtractAudioOpti
 	return resp, err
 }
 
-// ExtractFrames: A frame-extraction request (video -> image sequence).
+// ExtractFrames: The extracted frame count
 //
 // ctx: The request context.
 // options: A frame-extraction request (video -> image sequence).
@@ -121,7 +121,7 @@ func (c *Media) ExtractFrames(ctx context.Context, options clean.ExtractFramesOp
 	return c.api.ExtractFrames(ctx).ExtractFramesRequest(*body).Execute()
 }
 
-// Info: A request carrying a single file path.
+// Info: The media metadata
 //
 // ctx: The request context.
 // options: A request carrying a single file path.

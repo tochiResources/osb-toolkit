@@ -37,7 +37,7 @@ func (r GeneratorAPIAddDependencyRequest) Execute() (*OkResult, *http.Response, 
 }
 
 /*
-AddDependency Method for AddDependency
+AddDependency Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIAddDependencyRequest
@@ -140,7 +140,7 @@ func (r GeneratorAPIAudioDurationRequest) Execute() (*AudioDurationResult, *http
 }
 
 /*
-AudioDuration Method for AudioDuration
+AudioDuration The loaded audio duration in milliseconds
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIAudioDurationRequest
@@ -238,7 +238,7 @@ func (r GeneratorAPIBeatmapRequest) Execute() (*Beatmap, *http.Response, error) 
 }
 
 /*
-Beatmap Method for Beatmap
+Beatmap The loaded beatmap, or null
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapRequest
@@ -336,7 +336,7 @@ func (r GeneratorAPIBeatmapCountRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-BeatmapCount Method for BeatmapCount
+BeatmapCount The number of loaded beatmaps
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapCountRequest
@@ -434,7 +434,7 @@ func (r GeneratorAPIBeatmapsRequest) Execute() (*BeatmapsResult, *http.Response,
 }
 
 /*
-Beatmaps Method for Beatmaps
+Beatmaps The loaded beatmaps
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapsRequest
@@ -532,7 +532,7 @@ func (r GeneratorAPIBeginTransactionRequest) Execute() (*OkResult, *http.Respons
 }
 
 /*
-BeginTransaction Method for BeginTransaction
+BeginTransaction Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeginTransactionRequest
@@ -630,7 +630,7 @@ func (r GeneratorAPICommitTransactionRequest) Execute() (*BoolResult, *http.Resp
 }
 
 /*
-CommitTransaction Method for CommitTransaction
+CommitTransaction Whether a transaction was committed
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICommitTransactionRequest
@@ -734,7 +734,7 @@ func (r GeneratorAPIConfigureContextRequest) Execute() (*GeneratorContextInfo, *
 }
 
 /*
-ConfigureContext Method for ConfigureContext
+ConfigureContext The updated generator context metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIConfigureContextRequest
@@ -837,7 +837,7 @@ func (r GeneratorAPIContextInfoRequest) Execute() (*GeneratorContextInfo, *http.
 }
 
 /*
-ContextInfo Method for ContextInfo
+ContextInfo The generator context metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIContextInfoRequest
@@ -941,7 +941,7 @@ func (r GeneratorAPIControlPointAtRequest) Execute() (*ControlPoint, *http.Respo
 }
 
 /*
-ControlPointAt Method for ControlPointAt
+ControlPointAt The active control point, or null
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIControlPointAtRequest
@@ -1044,7 +1044,7 @@ func (r GeneratorAPIControlPointsRequest) Execute() (*ControlPointsResult, *http
 }
 
 /*
-ControlPoints Method for ControlPoints
+ControlPoints The active beatmap's control points
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIControlPointsRequest
@@ -1148,7 +1148,7 @@ func (r GeneratorAPICreateCameraRequest) Execute() (*SceneCameraValue, *http.Res
 }
 
 /*
-CreateCamera Method for CreateCamera
+CreateCamera A new 2D or 3D camera value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateCameraRequest
@@ -1257,7 +1257,7 @@ func (r GeneratorAPICreateLayerRequest) Execute() (*LayerHandle, *http.Response,
 }
 
 /*
-CreateLayer Method for CreateLayer
+CreateLayer The layer handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateLayerRequest
@@ -1366,7 +1366,7 @@ func (r GeneratorAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateLine Method for CreateLine
+CreateLine A new 3D line node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateLineRequest
@@ -1475,7 +1475,7 @@ func (r GeneratorAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateMesh Method for CreateMesh
+CreateMesh A new 3D mesh node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateMeshRequest
@@ -1584,7 +1584,7 @@ func (r GeneratorAPICreateNodeRequest) Execute() (*SceneNodeValue, *http.Respons
 }
 
 /*
-CreateNode Method for CreateNode
+CreateNode A new 2D or 3D node value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateNodeRequest
@@ -1693,7 +1693,7 @@ func (r GeneratorAPICreateSceneRequest) Execute() (*SceneInput, *http.Response, 
 }
 
 /*
-CreateScene Method for CreateScene
+CreateScene An empty scene value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateSceneRequest
@@ -1802,7 +1802,7 @@ func (r GeneratorAPICreateSegmentRequest) Execute() (*LayerHandle, *http.Respons
 }
 
 /*
-CreateSegment Method for CreateSegment
+CreateSegment The new segment handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateSegmentRequest
@@ -1911,7 +1911,7 @@ func (r GeneratorAPICreateSpriteRequest) Execute() (*SceneNodeValue, *http.Respo
 }
 
 /*
-CreateSprite Method for CreateSprite
+CreateSprite A new 2D or 3D sprite node value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateSpriteRequest
@@ -2020,7 +2020,7 @@ func (r GeneratorAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Respon
 }
 
 /*
-CreateTriangle Method for CreateTriangle
+CreateTriangle A new 3D triangle node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateTriangleRequest
@@ -2129,7 +2129,7 @@ func (r GeneratorAPICreateWorldRequest) Execute() (*SceneInput, *http.Response, 
 }
 
 /*
-CreateWorld Method for CreateWorld
+CreateWorld An empty world value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateWorldRequest
@@ -2232,7 +2232,7 @@ func (r GeneratorAPIGenerateRequest) Execute() (*Storyboard, *http.Response, err
 }
 
 /*
-Generate Method for Generate
+Generate The built storyboard model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGenerateRequest
@@ -2336,7 +2336,7 @@ func (r GeneratorAPIGenerateSceneRequest) Execute() (*Storyboard, *http.Response
 }
 
 /*
-GenerateScene Method for GenerateScene
+GenerateScene The baked storyboard model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGenerateSceneRequest
@@ -2445,7 +2445,7 @@ func (r GeneratorAPIGetBeatmapRequest) Execute() (*Beatmap, *http.Response, erro
 }
 
 /*
-GetBeatmap Method for GetBeatmap
+GetBeatmap The named beatmap, or null
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetBeatmapRequest
@@ -2554,7 +2554,7 @@ func (r GeneratorAPIGetBitmapRequest) Execute() (*BitmapInfo, *http.Response, er
 }
 
 /*
-GetBitmap Method for GetBitmap
+GetBitmap The image dimensions at an arbitrary path
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetBitmapRequest
@@ -2663,7 +2663,7 @@ func (r GeneratorAPIGetFftRequest) Execute() (*FftResult, *http.Response, error)
 }
 
 /*
-GetFft Method for GetFft
+GetFft The FFT magnitudes
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetFftRequest
@@ -2772,7 +2772,7 @@ func (r GeneratorAPIGetFftFrequencyRequest) Execute() (*ScalarResult, *http.Resp
 }
 
 /*
-GetFftFrequency Method for GetFftFrequency
+GetFftFrequency The FFT frequency in hertz
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetFftFrequencyRequest
@@ -2881,7 +2881,7 @@ func (r GeneratorAPIGetLayerRequest) Execute() (*LayerHandle, *http.Response, er
 }
 
 /*
-GetLayer Method for GetLayer
+GetLayer The layer handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetLayerRequest
@@ -2990,7 +2990,7 @@ func (r GeneratorAPIGetMapsetBitmapRequest) Execute() (*BitmapInfo, *http.Respon
 }
 
 /*
-GetMapsetBitmap Method for GetMapsetBitmap
+GetMapsetBitmap The mapset image dimensions
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetMapsetBitmapRequest
@@ -3099,7 +3099,7 @@ func (r GeneratorAPIGetProjectBitmapRequest) Execute() (*BitmapInfo, *http.Respo
 }
 
 /*
-GetProjectBitmap Method for GetProjectBitmap
+GetProjectBitmap The project image dimensions
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetProjectBitmapRequest
@@ -3202,7 +3202,7 @@ func (r GeneratorAPIHitObjectsRequest) Execute() (*HitObjectsResult, *http.Respo
 }
 
 /*
-HitObjects Method for HitObjects
+HitObjects The active beatmap's hit objects
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIHitObjectsRequest
@@ -3306,7 +3306,7 @@ func (r GeneratorAPIImportOsbRequest) Execute() (*ImportOsbResult, *http.Respons
 }
 
 /*
-ImportOsb Method for ImportOsb
+ImportOsb The sprite count after import
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIImportOsbRequest
@@ -3415,7 +3415,7 @@ func (r GeneratorAPIIsWatchedRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-IsWatched Method for IsWatched
+IsWatched Whether the path is a registered dependency
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIIsWatchedRequest
@@ -3524,7 +3524,7 @@ func (r GeneratorAPILayerHandleRequest) Execute() (*LayerHandle, *http.Response,
 }
 
 /*
-LayerHandle Method for LayerHandle
+LayerHandle The layer handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILayerHandleRequest
@@ -3633,7 +3633,7 @@ func (r GeneratorAPILoadAudioRequest) Execute() (*AudioDurationResult, *http.Res
 }
 
 /*
-LoadAudio Method for LoadAudio
+LoadAudio The loaded audio duration in milliseconds
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadAudioRequest
@@ -3742,7 +3742,7 @@ func (r GeneratorAPILoadBeatmapRequest) Execute() (*LoadBeatmapResult, *http.Res
 }
 
 /*
-LoadBeatmap Method for LoadBeatmap
+LoadBeatmap A summary of the loaded beatmap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadBeatmapRequest
@@ -3851,7 +3851,7 @@ func (r GeneratorAPILoadBeatmapFileRequest) Execute() (*LoadBeatmapResult, *http
 }
 
 /*
-LoadBeatmapFile Method for LoadBeatmapFile
+LoadBeatmapFile A summary of the loaded beatmap
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadBeatmapFileRequest
@@ -3960,7 +3960,7 @@ func (r GeneratorAPILoadMapsetRequest) Execute() (*BeatmapsResult, *http.Respons
 }
 
 /*
-LoadMapset Method for LoadMapset
+LoadMapset The beatmaps loaded from the mapset directory
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadMapsetRequest
@@ -4069,7 +4069,7 @@ func (r GeneratorAPILogRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-Log Method for Log
+Log Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILogRequest
@@ -4172,7 +4172,7 @@ func (r GeneratorAPILogTextRequest) Execute() (*StringResult, *http.Response, er
 }
 
 /*
-LogText Method for LogText
+LogText The generator log text
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILogTextRequest
@@ -4276,7 +4276,7 @@ func (r GeneratorAPIRandomRequest) Execute() (*RandomResult, *http.Response, err
 }
 
 /*
-Random Method for Random
+Random A deterministic random value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomRequest
@@ -4385,7 +4385,7 @@ func (r GeneratorAPIRandomIntRequest) Execute() (*IntResult, *http.Response, err
 }
 
 /*
-RandomInt Method for RandomInt
+RandomInt A deterministic random integer in min..max
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomIntRequest
@@ -4488,7 +4488,7 @@ func (r GeneratorAPIRandomSeedRequest) Execute() (*SeedResult, *http.Response, e
 }
 
 /*
-RandomSeed Method for RandomSeed
+RandomSeed The current RNG seed
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomSeedRequest
@@ -4592,7 +4592,7 @@ func (r GeneratorAPIReadMapsetFileRequest) Execute() (*StringResult, *http.Respo
 }
 
 /*
-ReadMapsetFile Method for ReadMapsetFile
+ReadMapsetFile The mapset file's text contents
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIReadMapsetFileRequest
@@ -4701,7 +4701,7 @@ func (r GeneratorAPIReadProjectFileRequest) Execute() (*StringResult, *http.Resp
 }
 
 /*
-ReadProjectFile Method for ReadProjectFile
+ReadProjectFile The project file's text contents
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIReadProjectFileRequest
@@ -4804,7 +4804,7 @@ func (r GeneratorAPIRollbackTransactionRequest) Execute() (*BoolResult, *http.Re
 }
 
 /*
-RollbackTransaction Method for RollbackTransaction
+RollbackTransaction Whether a transaction was rolled back
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRollbackTransactionRequest
@@ -4908,7 +4908,7 @@ func (r GeneratorAPISeedRequest) Execute() (*SeedResult, *http.Response, error) 
 }
 
 /*
-Seed Method for Seed
+Seed The applied RNG seed
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISeedRequest
@@ -5017,7 +5017,7 @@ func (r GeneratorAPISelectBeatmapRequest) Execute() (*BoolResult, *http.Response
 }
 
 /*
-SelectBeatmap Method for SelectBeatmap
+SelectBeatmap Whether a beatmap with the name exists and is now active
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISelectBeatmapRequest
@@ -5126,7 +5126,7 @@ func (r GeneratorAPISetLogRequest) Execute() (*OkResult, *http.Response, error) 
 }
 
 /*
-SetLog Method for SetLog
+SetLog Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISetLogRequest
@@ -5229,7 +5229,7 @@ func (r GeneratorAPISpriteCountRequest) Execute() (*SpriteCountResult, *http.Res
 }
 
 /*
-SpriteCount Method for SpriteCount
+SpriteCount The storyboard sprite count
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISpriteCountRequest
@@ -5327,7 +5327,7 @@ func (r GeneratorAPIStoryboardRequest) Execute() (*Storyboard, *http.Response, e
 }
 
 /*
-Storyboard Method for Storyboard
+Storyboard The built storyboard model
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIStoryboardRequest
@@ -5431,7 +5431,7 @@ func (r GeneratorAPITimingPointAtRequest) Execute() (*ControlPoint, *http.Respon
 }
 
 /*
-TimingPointAt Method for TimingPointAt
+TimingPointAt The active red timing point
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingPointAtRequest
@@ -5534,7 +5534,7 @@ func (r GeneratorAPITimingPointsRequest) Execute() (*TimingPointsResult, *http.R
 }
 
 /*
-TimingPoints Method for TimingPoints
+TimingPoints The active beatmap's red timing points
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingPointsRequest
@@ -5638,7 +5638,7 @@ func (r GeneratorAPITimingTicksRequest) Execute() (*TimingTicksResult, *http.Res
 }
 
 /*
-TimingTicks Method for TimingTicks
+TimingTicks The timing ticks in the requested range
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingTicksRequest

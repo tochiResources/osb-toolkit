@@ -33,10 +33,16 @@ export function instanceOfIntResult(value: object): value is IntResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `IntResult`.
+ */
 export function IntResultFromJSON(json: any): IntResult {
     return IntResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `IntResult`, optionally ignoring discriminators.
+ */
 export function IntResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): IntResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function IntResultFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `IntResult` as JSON-compatible data.
+ */
 export function IntResultToJSON(json: any): IntResult {
     return IntResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `IntResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function IntResultToJSONTyped(value?: IntResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

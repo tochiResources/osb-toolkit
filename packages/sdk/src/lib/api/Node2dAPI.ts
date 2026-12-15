@@ -95,6 +95,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 2D node
      */
     protected async _addChildRaw(requestParameters: ApiNode2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -104,6 +105,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated 2D node
      */
     async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._addChildRaw({ node2dAddChildRequest: node2dAddChildRequest }, initOverrides);
@@ -140,6 +142,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * An empty 2D group node
      */
     protected async _createRaw(requestParameters: ApiNode2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -149,6 +152,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * An empty 2D group node
      */
     async create(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ node2dCreateRequest: node2dCreateRequest }, initOverrides);
@@ -185,6 +189,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The node\'s keyframed span
      */
     protected async _timeRangeRaw(requestParameters: ApiNode2dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -194,6 +199,7 @@ export class Node2dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The node\'s keyframed span
      */
     async timeRange(node2dTimeRangeRequest: Node2dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
         const response = await this._timeRangeRaw({ node2dTimeRangeRequest: node2dTimeRangeRequest }, initOverrides);

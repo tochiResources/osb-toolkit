@@ -47,7 +47,7 @@ public final class Layer {
     }
 
     /**
-     * Record a depth index on a segment.
+     * Acknowledged
      *
      * @param index The index to record.
      */
@@ -56,7 +56,7 @@ public final class Layer {
     }
 
     /**
-     * Record a depth index on a segment.
+     * Acknowledged
      *
      * @param options Record a depth index on a segment.
      */
@@ -67,7 +67,7 @@ public final class Layer {
     }
 
     /**
-     * Move a segment to another osu! layer (`ChangePosition`).
+     * Acknowledged
      *
      * @param osbLayer The destination osu! layer.
      */
@@ -76,7 +76,7 @@ public final class Layer {
     }
 
     /**
-     * Move a segment to another osu! layer (`ChangePosition`).
+     * Acknowledged
      *
      * @param options Move a segment to another osu! layer (`ChangePosition`).
      */
@@ -87,7 +87,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The number of sprites removed
      *
      * @return The number of sprites removed
      */
@@ -97,7 +97,7 @@ public final class Layer {
     }
 
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -111,7 +111,7 @@ public final class Layer {
     }
 
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -126,7 +126,7 @@ public final class Layer {
     }
 
     /**
-     * Create an animation sprite.
+     * The new animation handle
      *
      * @param options Create an animation sprite.
      */
@@ -144,7 +144,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -154,7 +154,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -165,7 +165,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -177,7 +177,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param options Create a sound sample on a layer.
      */
@@ -191,7 +191,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The new segment handle
      *
      * @return The new segment handle
      */
@@ -202,7 +202,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -214,11 +214,11 @@ public final class Layer {
     }
 
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The initial position; omitted means the sprite's default.
+     * @param position The `position` value.
      *
      * @return The new sprite handle
      */
@@ -227,11 +227,11 @@ public final class Layer {
     }
 
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
-     * @param position The initial position; omitted means the sprite's default.
+     * @param position The `position` value.
      * @param layer The target layer name (omitted when `layerHandle` is set).
      *
      * @return The new sprite handle
@@ -241,7 +241,7 @@ public final class Layer {
     }
 
     /**
-     * Create a sprite.
+     * The new sprite handle
      *
      * @param options Create a sprite.
      *
@@ -258,7 +258,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The remaining top-level layer count
      *
      * @return The remaining top-level layer count
      */
@@ -268,7 +268,7 @@ public final class Layer {
     }
 
     /**
-     * A sprite handle pair.
+     * Whether the sprite was discarded
      *
      * @param sprite The sprite handle.
      *
@@ -281,7 +281,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The segment's indexes and bounds
      *
      * @return The segment's indexes and bounds
      */
@@ -291,7 +291,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * Acknowledged
      */
     public void moveToBottom() throws ApiException {
         api.moveToBottom(new SegmentRequest()
@@ -299,7 +299,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * Acknowledged
      */
     public void moveToTop() throws ApiException {
         api.moveToTop(new SegmentRequest()
@@ -307,7 +307,7 @@ public final class Layer {
     }
 
     /**
-     * Set a segment's reverse-depth flag.
+     * Acknowledged
      *
      * @param value Whether children are emitted in reverse order.
      */
@@ -316,7 +316,7 @@ public final class Layer {
     }
 
     /**
-     * Set a segment's reverse-depth flag.
+     * Acknowledged
      *
      * @param options Set a segment's reverse-depth flag.
      */
@@ -327,7 +327,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The layer's sound samples
      *
      * @return The layer's sound samples
      */
@@ -337,7 +337,7 @@ public final class Layer {
     }
 
     /**
-     * A segment handle request.
+     * The layer's sprites
      *
      * @return The layer's sprites
      */

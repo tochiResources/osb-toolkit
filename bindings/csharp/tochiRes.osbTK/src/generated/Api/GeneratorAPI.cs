@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         OkResult AddDependency(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -47,14 +47,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AudioDurationResult</returns>
         AudioDurationResult AudioDuration();
 
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -62,14 +62,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AudioDurationResult</returns>
         /// <summary>
-        /// 
+        /// The loaded beatmap, or null
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Beatmap</returns>
         Beatmap Beatmap();
 
         /// <summary>
-        /// 
+        /// The loaded beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -77,14 +77,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// 
+        /// The number of loaded beatmaps
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ScalarResult</returns>
         ScalarResult BeatmapCount();
 
         /// <summary>
-        /// 
+        /// The number of loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -92,14 +92,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The loaded beatmaps
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BeatmapsResult</returns>
         BeatmapsResult Beatmaps();
 
         /// <summary>
-        /// 
+        /// The loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -107,14 +107,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BeatmapsResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>OkResult</returns>
         OkResult BeginTransaction();
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -122,14 +122,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// Whether a transaction was committed
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BoolResult</returns>
         BoolResult CommitTransaction();
 
         /// <summary>
-        /// 
+        /// Whether a transaction was committed
         /// </summary>
         /// <remarks>
         /// 
@@ -137,7 +137,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// The updated generator context metadata
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorContextRequest"></param>
@@ -145,7 +145,7 @@ namespace tochiRes.osbTK.Api
         GeneratorContextInfo ConfigureContext(GeneratorContextRequest generatorContextRequest);
 
         /// <summary>
-        /// 
+        /// The updated generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -154,14 +154,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorContextRequest"></param>
         /// <returns>ApiResponse of GeneratorContextInfo</returns>
         /// <summary>
-        /// 
+        /// The generator context metadata
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>GeneratorContextInfo</returns>
         GeneratorContextInfo ContextInfo();
 
         /// <summary>
-        /// 
+        /// The generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -169,7 +169,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of GeneratorContextInfo</returns>
         /// <summary>
-        /// 
+        /// The active control point, or null
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -177,7 +177,7 @@ namespace tochiRes.osbTK.Api
         ControlPoint ControlPointAt(TimeRequest timeRequest);
 
         /// <summary>
-        /// 
+        /// The active control point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -186,14 +186,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="timeRequest"></param>
         /// <returns>ApiResponse of ControlPoint</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s control points
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ControlPointsResult</returns>
         ControlPointsResult ControlPoints();
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -201,7 +201,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ControlPointsResult</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D camera value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCameraCreateRequest"></param>
@@ -209,7 +209,7 @@ namespace tochiRes.osbTK.Api
         SceneCameraValue CreateCamera(GeneratorCameraCreateRequest generatorCameraCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -218,7 +218,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorCameraCreateRequest"></param>
         /// <returns>ApiResponse of SceneCameraValue</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -226,7 +226,7 @@ namespace tochiRes.osbTK.Api
         LayerHandle CreateLayer(LayerHandleRequest layerHandleRequest);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -235,7 +235,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="layerHandleRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -243,7 +243,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateLine(Line3dCreateRequest line3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -252,7 +252,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="line3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -260,7 +260,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -269,7 +269,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="mesh3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D node value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorNodeCreateRequest"></param>
@@ -277,7 +277,7 @@ namespace tochiRes.osbTK.Api
         SceneNodeValue CreateNode(GeneratorNodeCreateRequest generatorNodeCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D node value
         /// </summary>
         /// <remarks>
         /// 
@@ -286,7 +286,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorNodeCreateRequest"></param>
         /// <returns>ApiResponse of SceneNodeValue</returns>
         /// <summary>
-        /// 
+        /// An empty scene value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -294,7 +294,7 @@ namespace tochiRes.osbTK.Api
         SceneInput CreateScene(SceneCreateRequest sceneCreateRequest);
 
         /// <summary>
-        /// 
+        /// An empty scene value
         /// </summary>
         /// <remarks>
         /// 
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="sceneCreateRequest"></param>
         /// <returns>ApiResponse of SceneInput</returns>
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSegmentRequest"></param>
@@ -311,7 +311,7 @@ namespace tochiRes.osbTK.Api
         LayerHandle CreateSegment(GeneratorSegmentRequest generatorSegmentRequest);
 
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -320,7 +320,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorSegmentRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D sprite node value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSpriteCreateRequest"></param>
@@ -328,7 +328,7 @@ namespace tochiRes.osbTK.Api
         SceneNodeValue CreateSprite(GeneratorSpriteCreateRequest generatorSpriteCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D sprite node value
         /// </summary>
         /// <remarks>
         /// 
@@ -337,7 +337,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorSpriteCreateRequest"></param>
         /// <returns>ApiResponse of SceneNodeValue</returns>
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -345,7 +345,7 @@ namespace tochiRes.osbTK.Api
         Node3dInput CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -354,7 +354,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="triangle3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// 
+        /// An empty world value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -362,7 +362,7 @@ namespace tochiRes.osbTK.Api
         SceneInput CreateWorld(SceneCreateRequest sceneCreateRequest);
 
         /// <summary>
-        /// 
+        /// An empty world value
         /// </summary>
         /// <remarks>
         /// 
@@ -371,14 +371,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="sceneCreateRequest"></param>
         /// <returns>ApiResponse of SceneInput</returns>
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Storyboard</returns>
         Storyboard Generate();
 
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -386,7 +386,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
-        /// 
+        /// The baked storyboard model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneGenerateRequest"></param>
@@ -394,7 +394,7 @@ namespace tochiRes.osbTK.Api
         Storyboard GenerateScene(SceneGenerateRequest sceneGenerateRequest);
 
         /// <summary>
-        /// 
+        /// The baked storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -403,7 +403,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="sceneGenerateRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
-        /// 
+        /// The named beatmap, or null
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -411,7 +411,7 @@ namespace tochiRes.osbTK.Api
         Beatmap GetBeatmap(BeatmapNameRequest beatmapNameRequest);
 
         /// <summary>
-        /// 
+        /// The named beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -420,7 +420,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapNameRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// 
+        /// The image dimensions at an arbitrary path
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -428,7 +428,7 @@ namespace tochiRes.osbTK.Api
         BitmapInfo GetBitmap(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The image dimensions at an arbitrary path
         /// </summary>
         /// <remarks>
         /// 
@@ -437,7 +437,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
-        /// 
+        /// The FFT magnitudes
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -445,7 +445,7 @@ namespace tochiRes.osbTK.Api
         FftResult GetFft(GetFftRequest getFftRequest);
 
         /// <summary>
-        /// 
+        /// The FFT magnitudes
         /// </summary>
         /// <remarks>
         /// 
@@ -454,7 +454,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="getFftRequest"></param>
         /// <returns>ApiResponse of FftResult</returns>
         /// <summary>
-        /// 
+        /// The FFT frequency in hertz
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -462,7 +462,7 @@ namespace tochiRes.osbTK.Api
         ScalarResult GetFftFrequency(FftFrequencyRequest fftFrequencyRequest);
 
         /// <summary>
-        /// 
+        /// The FFT frequency in hertz
         /// </summary>
         /// <remarks>
         /// 
@@ -471,7 +471,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="fftFrequencyRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -479,7 +479,7 @@ namespace tochiRes.osbTK.Api
         LayerHandle GetLayer(LayerHandleRequest layerHandleRequest);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -488,7 +488,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="layerHandleRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// 
+        /// The mapset image dimensions
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -496,7 +496,7 @@ namespace tochiRes.osbTK.Api
         BitmapInfo GetMapsetBitmap(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The mapset image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -505,7 +505,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
-        /// 
+        /// The project image dimensions
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -513,7 +513,7 @@ namespace tochiRes.osbTK.Api
         BitmapInfo GetProjectBitmap(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The project image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -522,14 +522,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s hit objects
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>HitObjectsResult</returns>
         HitObjectsResult HitObjects();
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -537,7 +537,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of HitObjectsResult</returns>
         /// <summary>
-        /// 
+        /// The sprite count after import
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -545,7 +545,7 @@ namespace tochiRes.osbTK.Api
         ImportOsbResult ImportOsb(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// The sprite count after import
         /// </summary>
         /// <remarks>
         /// 
@@ -554,7 +554,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of ImportOsbResult</returns>
         /// <summary>
-        /// 
+        /// Whether the path is a registered dependency
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -562,7 +562,7 @@ namespace tochiRes.osbTK.Api
         BoolResult IsWatched(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// Whether the path is a registered dependency
         /// </summary>
         /// <remarks>
         /// 
@@ -571,7 +571,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -579,7 +579,7 @@ namespace tochiRes.osbTK.Api
         LayerHandle LayerHandle(LayerHandleRequest layerHandleRequest);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -588,7 +588,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="layerHandleRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -596,7 +596,7 @@ namespace tochiRes.osbTK.Api
         AudioDurationResult LoadAudio(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -605,7 +605,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of AudioDurationResult</returns>
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -613,7 +613,7 @@ namespace tochiRes.osbTK.Api
         LoadBeatmapResult LoadBeatmap(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -622,7 +622,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of LoadBeatmapResult</returns>
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -630,7 +630,7 @@ namespace tochiRes.osbTK.Api
         LoadBeatmapResult LoadBeatmapFile(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -639,7 +639,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of LoadBeatmapResult</returns>
         /// <summary>
-        /// 
+        /// The beatmaps loaded from the mapset directory
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -647,7 +647,7 @@ namespace tochiRes.osbTK.Api
         BeatmapsResult LoadMapset(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The beatmaps loaded from the mapset directory
         /// </summary>
         /// <remarks>
         /// 
@@ -656,7 +656,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BeatmapsResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -664,7 +664,7 @@ namespace tochiRes.osbTK.Api
         OkResult Log(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -673,14 +673,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The generator log text
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>StringResult</returns>
         StringResult LogText();
 
         /// <summary>
-        /// 
+        /// The generator log text
         /// </summary>
         /// <remarks>
         /// 
@@ -688,7 +688,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
-        /// 
+        /// A deterministic random value
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomRequest"></param>
@@ -696,7 +696,7 @@ namespace tochiRes.osbTK.Api
         RandomResult Random(RandomRequest randomRequest);
 
         /// <summary>
-        /// 
+        /// A deterministic random value
         /// </summary>
         /// <remarks>
         /// 
@@ -705,7 +705,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="randomRequest"></param>
         /// <returns>ApiResponse of RandomResult</returns>
         /// <summary>
-        /// 
+        /// A deterministic random integer in min..max
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomIntRequest"></param>
@@ -713,7 +713,7 @@ namespace tochiRes.osbTK.Api
         IntResult RandomInt(RandomIntRequest randomIntRequest);
 
         /// <summary>
-        /// 
+        /// A deterministic random integer in min..max
         /// </summary>
         /// <remarks>
         /// 
@@ -722,14 +722,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="randomIntRequest"></param>
         /// <returns>ApiResponse of IntResult</returns>
         /// <summary>
-        /// 
+        /// The current RNG seed
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SeedResult</returns>
         SeedResult RandomSeed();
 
         /// <summary>
-        /// 
+        /// The current RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -737,7 +737,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SeedResult</returns>
         /// <summary>
-        /// 
+        /// The mapset file&#39;s text contents
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -745,7 +745,7 @@ namespace tochiRes.osbTK.Api
         StringResult ReadMapsetFile(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The mapset file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -754,7 +754,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
-        /// 
+        /// The project file&#39;s text contents
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -762,7 +762,7 @@ namespace tochiRes.osbTK.Api
         StringResult ReadProjectFile(PathRequest pathRequest);
 
         /// <summary>
-        /// 
+        /// The project file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -771,14 +771,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
-        /// 
+        /// Whether a transaction was rolled back
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BoolResult</returns>
         BoolResult RollbackTransaction();
 
         /// <summary>
-        /// 
+        /// Whether a transaction was rolled back
         /// </summary>
         /// <remarks>
         /// 
@@ -786,7 +786,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// The applied RNG seed
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomSeedRequest"></param>
@@ -794,7 +794,7 @@ namespace tochiRes.osbTK.Api
         SeedResult Seed(RandomSeedRequest randomSeedRequest);
 
         /// <summary>
-        /// 
+        /// The applied RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -803,7 +803,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="randomSeedRequest"></param>
         /// <returns>ApiResponse of SeedResult</returns>
         /// <summary>
-        /// 
+        /// Whether a beatmap with the name exists and is now active
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -811,7 +811,7 @@ namespace tochiRes.osbTK.Api
         BoolResult SelectBeatmap(BeatmapNameRequest beatmapNameRequest);
 
         /// <summary>
-        /// 
+        /// Whether a beatmap with the name exists and is now active
         /// </summary>
         /// <remarks>
         /// 
@@ -820,7 +820,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapNameRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -828,7 +828,7 @@ namespace tochiRes.osbTK.Api
         OkResult SetLog(TextRequest textRequest);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -837,14 +837,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// 
+        /// The storyboard sprite count
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SpriteCountResult</returns>
         SpriteCountResult SpriteCount();
 
         /// <summary>
-        /// 
+        /// The storyboard sprite count
         /// </summary>
         /// <remarks>
         /// 
@@ -852,14 +852,14 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SpriteCountResult</returns>
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Storyboard</returns>
         Storyboard Storyboard();
 
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -867,7 +867,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -875,7 +875,7 @@ namespace tochiRes.osbTK.Api
         ControlPoint TimingPointAt(TimeRequest timeRequest);
 
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -884,14 +884,14 @@ namespace tochiRes.osbTK.Api
         /// <param name="timeRequest"></param>
         /// <returns>ApiResponse of ControlPoint</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s red timing points
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>TimingPointsResult</returns>
         TimingPointsResult TimingPoints();
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -899,7 +899,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of TimingPointsResult</returns>
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>
@@ -907,7 +907,7 @@ namespace tochiRes.osbTK.Api
         TimingTicksResult TimingTicks(TimingTickSpanRequest timingTickSpanRequest);
 
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -925,7 +925,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -937,7 +937,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> AddDependencyAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -947,7 +947,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -958,7 +958,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<AudioDurationResult> AudioDurationAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -967,7 +967,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AudioDurationResult)</returns>
         /// <summary>
-        /// 
+        /// The loaded beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -978,7 +978,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> BeatmapAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The loaded beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -987,7 +987,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// 
+        /// The number of loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -998,7 +998,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> BeatmapCountAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The number of loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -1007,7 +1007,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -1018,7 +1018,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BeatmapsResult> BeatmapsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The loaded beatmaps
         /// </summary>
         /// <remarks>
         /// 
@@ -1027,7 +1027,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BeatmapsResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1038,7 +1038,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> BeginTransactionAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1047,7 +1047,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// Whether a transaction was committed
         /// </summary>
         /// <remarks>
         /// 
@@ -1058,7 +1058,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> CommitTransactionAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether a transaction was committed
         /// </summary>
         /// <remarks>
         /// 
@@ -1067,7 +1067,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// The updated generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -1079,7 +1079,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<GeneratorContextInfo> ConfigureContextAsync(GeneratorContextRequest generatorContextRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -1089,7 +1089,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GeneratorContextInfo)</returns>
         /// <summary>
-        /// 
+        /// The generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -1100,7 +1100,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<GeneratorContextInfo> ContextInfoAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The generator context metadata
         /// </summary>
         /// <remarks>
         /// 
@@ -1109,7 +1109,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (GeneratorContextInfo)</returns>
         /// <summary>
-        /// 
+        /// The active control point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -1121,7 +1121,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ControlPoint> ControlPointAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active control point, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -1131,7 +1131,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPoint)</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -1142,7 +1142,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ControlPointsResult> ControlPointsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s control points
         /// </summary>
         /// <remarks>
         /// 
@@ -1151,7 +1151,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPointsResult)</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -1163,7 +1163,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneCameraValue> CreateCameraAsync(GeneratorCameraCreateRequest generatorCameraCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D camera value
         /// </summary>
         /// <remarks>
         /// 
@@ -1173,7 +1173,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneCameraValue)</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1185,7 +1185,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> CreateLayerAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1195,7 +1195,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -1207,7 +1207,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D line node
         /// </summary>
         /// <remarks>
         /// 
@@ -1217,7 +1217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -1229,7 +1229,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D mesh node
         /// </summary>
         /// <remarks>
         /// 
@@ -1239,7 +1239,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D node value
         /// </summary>
         /// <remarks>
         /// 
@@ -1251,7 +1251,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneNodeValue> CreateNodeAsync(GeneratorNodeCreateRequest generatorNodeCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D node value
         /// </summary>
         /// <remarks>
         /// 
@@ -1261,7 +1261,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneNodeValue)</returns>
         /// <summary>
-        /// 
+        /// An empty scene value
         /// </summary>
         /// <remarks>
         /// 
@@ -1273,7 +1273,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneInput> CreateSceneAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// An empty scene value
         /// </summary>
         /// <remarks>
         /// 
@@ -1283,7 +1283,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneInput)</returns>
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1295,7 +1295,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> CreateSegmentAsync(GeneratorSegmentRequest generatorSegmentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The new segment handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// 
+        /// A new 2D or 3D sprite node value
         /// </summary>
         /// <remarks>
         /// 
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneNodeValue> CreateSpriteAsync(GeneratorSpriteCreateRequest generatorSpriteCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 2D or 3D sprite node value
         /// </summary>
         /// <remarks>
         /// 
@@ -1327,7 +1327,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneNodeValue)</returns>
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -1339,7 +1339,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A new 3D triangle node
         /// </summary>
         /// <remarks>
         /// 
@@ -1349,7 +1349,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// 
+        /// An empty world value
         /// </summary>
         /// <remarks>
         /// 
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneInput> CreateWorldAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// An empty world value
         /// </summary>
         /// <remarks>
         /// 
@@ -1371,7 +1371,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneInput)</returns>
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -1382,7 +1382,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Storyboard> GenerateAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -1391,7 +1391,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
-        /// 
+        /// The baked storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -1403,7 +1403,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Storyboard> GenerateSceneAsync(SceneGenerateRequest sceneGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The baked storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -1413,7 +1413,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
-        /// 
+        /// The named beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -1425,7 +1425,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> GetBeatmapAsync(BeatmapNameRequest beatmapNameRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The named beatmap, or null
         /// </summary>
         /// <remarks>
         /// 
@@ -1435,7 +1435,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// 
+        /// The image dimensions at an arbitrary path
         /// </summary>
         /// <remarks>
         /// 
@@ -1447,7 +1447,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BitmapInfo> GetBitmapAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The image dimensions at an arbitrary path
         /// </summary>
         /// <remarks>
         /// 
@@ -1457,7 +1457,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
-        /// 
+        /// The FFT magnitudes
         /// </summary>
         /// <remarks>
         /// 
@@ -1469,7 +1469,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FftResult> GetFftAsync(GetFftRequest getFftRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The FFT magnitudes
         /// </summary>
         /// <remarks>
         /// 
@@ -1479,7 +1479,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FftResult)</returns>
         /// <summary>
-        /// 
+        /// The FFT frequency in hertz
         /// </summary>
         /// <remarks>
         /// 
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> GetFftFrequencyAsync(FftFrequencyRequest fftFrequencyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The FFT frequency in hertz
         /// </summary>
         /// <remarks>
         /// 
@@ -1501,7 +1501,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1513,7 +1513,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> GetLayerAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1523,7 +1523,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// 
+        /// The mapset image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -1535,7 +1535,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BitmapInfo> GetMapsetBitmapAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The mapset image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -1545,7 +1545,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
-        /// 
+        /// The project image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -1557,7 +1557,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BitmapInfo> GetProjectBitmapAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The project image dimensions
         /// </summary>
         /// <remarks>
         /// 
@@ -1567,7 +1567,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -1578,7 +1578,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HitObjectsResult> HitObjectsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s hit objects
         /// </summary>
         /// <remarks>
         /// 
@@ -1587,7 +1587,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HitObjectsResult)</returns>
         /// <summary>
-        /// 
+        /// The sprite count after import
         /// </summary>
         /// <remarks>
         /// 
@@ -1599,7 +1599,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ImportOsbResult> ImportOsbAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sprite count after import
         /// </summary>
         /// <remarks>
         /// 
@@ -1609,7 +1609,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImportOsbResult)</returns>
         /// <summary>
-        /// 
+        /// Whether the path is a registered dependency
         /// </summary>
         /// <remarks>
         /// 
@@ -1621,7 +1621,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> IsWatchedAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether the path is a registered dependency
         /// </summary>
         /// <remarks>
         /// 
@@ -1631,7 +1631,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1643,7 +1643,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> LayerHandleAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The layer handle
         /// </summary>
         /// <remarks>
         /// 
@@ -1653,7 +1653,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -1665,7 +1665,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<AudioDurationResult> LoadAudioAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The loaded audio duration in milliseconds
         /// </summary>
         /// <remarks>
         /// 
@@ -1675,7 +1675,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AudioDurationResult)</returns>
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -1687,7 +1687,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LoadBeatmapResult> LoadBeatmapAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -1697,7 +1697,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LoadBeatmapResult)</returns>
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -1709,7 +1709,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LoadBeatmapResult> LoadBeatmapFileAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A summary of the loaded beatmap
         /// </summary>
         /// <remarks>
         /// 
@@ -1719,7 +1719,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LoadBeatmapResult)</returns>
         /// <summary>
-        /// 
+        /// The beatmaps loaded from the mapset directory
         /// </summary>
         /// <remarks>
         /// 
@@ -1731,7 +1731,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BeatmapsResult> LoadMapsetAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The beatmaps loaded from the mapset directory
         /// </summary>
         /// <remarks>
         /// 
@@ -1741,7 +1741,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BeatmapsResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1753,7 +1753,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> LogAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1763,7 +1763,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The generator log text
         /// </summary>
         /// <remarks>
         /// 
@@ -1774,7 +1774,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> LogTextAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The generator log text
         /// </summary>
         /// <remarks>
         /// 
@@ -1783,7 +1783,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
-        /// 
+        /// A deterministic random value
         /// </summary>
         /// <remarks>
         /// 
@@ -1795,7 +1795,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<RandomResult> RandomAsync(RandomRequest randomRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A deterministic random value
         /// </summary>
         /// <remarks>
         /// 
@@ -1805,7 +1805,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (RandomResult)</returns>
         /// <summary>
-        /// 
+        /// A deterministic random integer in min..max
         /// </summary>
         /// <remarks>
         /// 
@@ -1817,7 +1817,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<IntResult> RandomIntAsync(RandomIntRequest randomIntRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// A deterministic random integer in min..max
         /// </summary>
         /// <remarks>
         /// 
@@ -1827,7 +1827,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IntResult)</returns>
         /// <summary>
-        /// 
+        /// The current RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -1838,7 +1838,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SeedResult> RandomSeedAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The current RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -1847,7 +1847,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SeedResult)</returns>
         /// <summary>
-        /// 
+        /// The mapset file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -1859,7 +1859,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> ReadMapsetFileAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The mapset file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -1869,7 +1869,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
-        /// 
+        /// The project file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -1881,7 +1881,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> ReadProjectFileAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The project file&#39;s text contents
         /// </summary>
         /// <remarks>
         /// 
@@ -1891,7 +1891,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
-        /// 
+        /// Whether a transaction was rolled back
         /// </summary>
         /// <remarks>
         /// 
@@ -1902,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> RollbackTransactionAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether a transaction was rolled back
         /// </summary>
         /// <remarks>
         /// 
@@ -1911,7 +1911,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// The applied RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -1923,7 +1923,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SeedResult> SeedAsync(RandomSeedRequest randomSeedRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The applied RNG seed
         /// </summary>
         /// <remarks>
         /// 
@@ -1933,7 +1933,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SeedResult)</returns>
         /// <summary>
-        /// 
+        /// Whether a beatmap with the name exists and is now active
         /// </summary>
         /// <remarks>
         /// 
@@ -1945,7 +1945,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> SelectBeatmapAsync(BeatmapNameRequest beatmapNameRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Whether a beatmap with the name exists and is now active
         /// </summary>
         /// <remarks>
         /// 
@@ -1955,7 +1955,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1967,7 +1967,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> SetLogAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// Acknowledged
         /// </summary>
         /// <remarks>
         /// 
@@ -1977,7 +1977,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// 
+        /// The storyboard sprite count
         /// </summary>
         /// <remarks>
         /// 
@@ -1988,7 +1988,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteCountResult> SpriteCountAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The storyboard sprite count
         /// </summary>
         /// <remarks>
         /// 
@@ -1997,7 +1997,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpriteCountResult)</returns>
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -2008,7 +2008,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Storyboard> StoryboardAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The built storyboard model
         /// </summary>
         /// <remarks>
         /// 
@@ -2017,7 +2017,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -2029,7 +2029,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ControlPoint> TimingPointAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active red timing point
         /// </summary>
         /// <remarks>
         /// 
@@ -2039,7 +2039,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPoint)</returns>
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -2050,7 +2050,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimingPointsResult> TimingPointsAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The active beatmap&#39;s red timing points
         /// </summary>
         /// <remarks>
         /// 
@@ -2059,7 +2059,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimingPointsResult)</returns>
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -2071,7 +2071,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimingTicksResult> TimingTicksAsync(TimingTickSpanRequest timingTickSpanRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The timing ticks in the requested range
         /// </summary>
         /// <remarks>
         /// 
@@ -2294,7 +2294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -2306,7 +2306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -2350,7 +2350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -2363,7 +2363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -2411,7 +2411,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AudioDurationResult</returns>
@@ -2422,7 +2422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AudioDurationResult</returns>
@@ -2459,7 +2459,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2471,7 +2471,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2512,7 +2512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Beatmap</returns>
@@ -2523,7 +2523,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Beatmap</returns>
@@ -2560,7 +2560,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2572,7 +2572,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2613,7 +2613,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ScalarResult</returns>
@@ -2624,7 +2624,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ScalarResult</returns>
@@ -2661,7 +2661,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2673,7 +2673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The number of loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2714,7 +2714,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BeatmapsResult</returns>
@@ -2725,7 +2725,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BeatmapsResult</returns>
@@ -2762,7 +2762,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2774,7 +2774,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded beatmaps 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2815,7 +2815,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>OkResult</returns>
@@ -2826,7 +2826,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of OkResult</returns>
@@ -2863,7 +2863,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2875,7 +2875,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2916,7 +2916,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was committed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BoolResult</returns>
@@ -2927,7 +2927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was committed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BoolResult</returns>
@@ -2964,7 +2964,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was committed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -2976,7 +2976,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was committed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3017,7 +3017,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorContextRequest"></param>
@@ -3029,7 +3029,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorContextRequest"></param>
@@ -3073,7 +3073,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorContextRequest"></param>
@@ -3086,7 +3086,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorContextRequest"></param>
@@ -3134,7 +3134,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>GeneratorContextInfo</returns>
@@ -3145,7 +3145,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of GeneratorContextInfo</returns>
@@ -3182,7 +3182,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3194,7 +3194,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator context metadata 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3235,7 +3235,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -3247,7 +3247,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -3291,7 +3291,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -3304,7 +3304,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active control point, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -3352,7 +3352,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ControlPointsResult</returns>
@@ -3363,7 +3363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ControlPointsResult</returns>
@@ -3400,7 +3400,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3412,7 +3412,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s control points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -3453,7 +3453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCameraCreateRequest"></param>
@@ -3465,7 +3465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCameraCreateRequest"></param>
@@ -3509,7 +3509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCameraCreateRequest"></param>
@@ -3522,7 +3522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D camera value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCameraCreateRequest"></param>
@@ -3570,7 +3570,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -3582,7 +3582,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -3626,7 +3626,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -3639,7 +3639,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -3687,7 +3687,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -3699,7 +3699,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -3743,7 +3743,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -3756,7 +3756,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D line node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
@@ -3804,7 +3804,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -3816,7 +3816,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -3860,7 +3860,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -3873,7 +3873,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D mesh node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -3921,7 +3921,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorNodeCreateRequest"></param>
@@ -3933,7 +3933,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorNodeCreateRequest"></param>
@@ -3977,7 +3977,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorNodeCreateRequest"></param>
@@ -3990,7 +3990,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorNodeCreateRequest"></param>
@@ -4038,7 +4038,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty scene value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4050,7 +4050,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty scene value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4094,7 +4094,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty scene value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4107,7 +4107,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty scene value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4155,7 +4155,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSegmentRequest"></param>
@@ -4167,7 +4167,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSegmentRequest"></param>
@@ -4211,7 +4211,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSegmentRequest"></param>
@@ -4224,7 +4224,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The new segment handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSegmentRequest"></param>
@@ -4272,7 +4272,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D sprite node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSpriteCreateRequest"></param>
@@ -4284,7 +4284,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D sprite node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSpriteCreateRequest"></param>
@@ -4328,7 +4328,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D sprite node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSpriteCreateRequest"></param>
@@ -4341,7 +4341,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 2D or 3D sprite node value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorSpriteCreateRequest"></param>
@@ -4389,7 +4389,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -4401,7 +4401,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -4445,7 +4445,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -4458,7 +4458,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A new 3D triangle node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
@@ -4506,7 +4506,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty world value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4518,7 +4518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty world value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4562,7 +4562,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty world value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4575,7 +4575,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// An empty world value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
@@ -4623,7 +4623,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Storyboard</returns>
@@ -4634,7 +4634,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Storyboard</returns>
@@ -4671,7 +4671,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -4683,7 +4683,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -4724,7 +4724,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The baked storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneGenerateRequest"></param>
@@ -4736,7 +4736,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The baked storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneGenerateRequest"></param>
@@ -4780,7 +4780,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The baked storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneGenerateRequest"></param>
@@ -4793,7 +4793,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The baked storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneGenerateRequest"></param>
@@ -4841,7 +4841,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The named beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -4853,7 +4853,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The named beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -4897,7 +4897,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The named beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -4910,7 +4910,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The named beatmap, or null 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -4958,7 +4958,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The image dimensions at an arbitrary path 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -4970,7 +4970,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The image dimensions at an arbitrary path 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5014,7 +5014,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The image dimensions at an arbitrary path 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5027,7 +5027,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The image dimensions at an arbitrary path 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5075,7 +5075,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT magnitudes 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -5087,7 +5087,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT magnitudes 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -5131,7 +5131,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT magnitudes 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -5144,7 +5144,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT magnitudes 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -5192,7 +5192,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT frequency in hertz 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -5204,7 +5204,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT frequency in hertz 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -5248,7 +5248,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT frequency in hertz 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -5261,7 +5261,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The FFT frequency in hertz 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -5309,7 +5309,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -5321,7 +5321,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -5365,7 +5365,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -5378,7 +5378,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -5426,7 +5426,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5438,7 +5438,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5482,7 +5482,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5495,7 +5495,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5543,7 +5543,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5555,7 +5555,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5599,7 +5599,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5612,7 +5612,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project image dimensions 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5660,7 +5660,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>HitObjectsResult</returns>
@@ -5671,7 +5671,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of HitObjectsResult</returns>
@@ -5708,7 +5708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -5720,7 +5720,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s hit objects 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -5761,7 +5761,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite count after import 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -5773,7 +5773,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite count after import 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -5817,7 +5817,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite count after import 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -5830,7 +5830,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sprite count after import 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -5878,7 +5878,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the path is a registered dependency 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5890,7 +5890,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the path is a registered dependency 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5934,7 +5934,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the path is a registered dependency 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5947,7 +5947,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether the path is a registered dependency 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -5995,7 +5995,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6007,7 +6007,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6051,7 +6051,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6064,7 +6064,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The layer handle 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6112,7 +6112,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6124,7 +6124,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6168,7 +6168,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6181,7 +6181,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The loaded audio duration in milliseconds 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6229,7 +6229,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6241,7 +6241,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6285,7 +6285,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6298,7 +6298,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6346,7 +6346,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6358,7 +6358,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6402,7 +6402,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6415,7 +6415,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A summary of the loaded beatmap 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6463,7 +6463,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmaps loaded from the mapset directory 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6475,7 +6475,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmaps loaded from the mapset directory 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6519,7 +6519,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmaps loaded from the mapset directory 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6532,7 +6532,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The beatmaps loaded from the mapset directory 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -6580,7 +6580,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6592,7 +6592,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6636,7 +6636,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6649,7 +6649,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -6697,7 +6697,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator log text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>StringResult</returns>
@@ -6708,7 +6708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator log text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of StringResult</returns>
@@ -6745,7 +6745,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator log text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -6757,7 +6757,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The generator log text 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -6798,7 +6798,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomRequest"></param>
@@ -6810,7 +6810,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomRequest"></param>
@@ -6854,7 +6854,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomRequest"></param>
@@ -6867,7 +6867,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random value 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomRequest"></param>
@@ -6915,7 +6915,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random integer in min..max 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomIntRequest"></param>
@@ -6927,7 +6927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random integer in min..max 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomIntRequest"></param>
@@ -6971,7 +6971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random integer in min..max 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomIntRequest"></param>
@@ -6984,7 +6984,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// A deterministic random integer in min..max 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomIntRequest"></param>
@@ -7032,7 +7032,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The current RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SeedResult</returns>
@@ -7043,7 +7043,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The current RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SeedResult</returns>
@@ -7080,7 +7080,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The current RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7092,7 +7092,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The current RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7133,7 +7133,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7145,7 +7145,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7189,7 +7189,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7202,7 +7202,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The mapset file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7250,7 +7250,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7262,7 +7262,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7306,7 +7306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7319,7 +7319,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The project file&#39;s text contents 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -7367,7 +7367,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was rolled back 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>BoolResult</returns>
@@ -7378,7 +7378,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was rolled back 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BoolResult</returns>
@@ -7415,7 +7415,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was rolled back 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7427,7 +7427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a transaction was rolled back 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7468,7 +7468,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The applied RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomSeedRequest"></param>
@@ -7480,7 +7480,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The applied RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomSeedRequest"></param>
@@ -7524,7 +7524,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The applied RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomSeedRequest"></param>
@@ -7537,7 +7537,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The applied RNG seed 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="randomSeedRequest"></param>
@@ -7585,7 +7585,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a beatmap with the name exists and is now active 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -7597,7 +7597,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a beatmap with the name exists and is now active 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -7641,7 +7641,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a beatmap with the name exists and is now active 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -7654,7 +7654,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Whether a beatmap with the name exists and is now active 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
@@ -7702,7 +7702,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -7714,7 +7714,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -7758,7 +7758,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -7771,7 +7771,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// Acknowledged 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -7819,7 +7819,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard sprite count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>SpriteCountResult</returns>
@@ -7830,7 +7830,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard sprite count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of SpriteCountResult</returns>
@@ -7867,7 +7867,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard sprite count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7879,7 +7879,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The storyboard sprite count 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7920,7 +7920,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Storyboard</returns>
@@ -7931,7 +7931,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Storyboard</returns>
@@ -7968,7 +7968,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -7980,7 +7980,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The built storyboard model 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -8021,7 +8021,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -8033,7 +8033,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -8077,7 +8077,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -8090,7 +8090,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active red timing point 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timeRequest"></param>
@@ -8138,7 +8138,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>TimingPointsResult</returns>
@@ -8149,7 +8149,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of TimingPointsResult</returns>
@@ -8186,7 +8186,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -8198,7 +8198,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The active beatmap&#39;s red timing points 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -8239,7 +8239,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>
@@ -8251,7 +8251,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>
@@ -8295,7 +8295,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>
@@ -8308,7 +8308,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The timing ticks in the requested range 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>

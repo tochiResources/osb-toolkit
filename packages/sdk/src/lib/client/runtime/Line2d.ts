@@ -8,14 +8,20 @@ import { isLine2dCreateOptions } from '../options';
  * The clean `Line2d` client.
  */
 export class Line2d {
+    /**
+     * Creates a new `Line2d` client.
+     */
     constructor(private readonly api: Line2dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Line2d` instance.
+     */
     static instanceOf(value: unknown): value is Line2d {
         return value instanceof Line2d;
     }
 
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      *
@@ -23,7 +29,7 @@ export class Line2d {
      */
     async create(texturePath: string): Promise<Node2dInput>;
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -32,23 +38,30 @@ export class Line2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The line anchor origin.
+     * @param origin The `origin` value.
      *
      * @returns A new 2D line node
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
-     * A `Line2d.create` request.
+     * A new 2D line node
      *
      * @param options A `Line2d.create` request.
      *
      * @returns A new 2D line node
      */
     async create(options: Line2dCreateOptions): Promise<Node2dInput>;
+    /**
+     * A new 2D line node
+     *
+     * @param options A `Line2d.create` request.
+     *
+     * @returns A new 2D line node
+     */
     async create(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
         const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath

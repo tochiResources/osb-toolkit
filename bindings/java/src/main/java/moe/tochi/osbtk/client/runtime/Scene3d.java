@@ -44,7 +44,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.addChild` request: append a node to a scene's root list.
+     * The updated scene
      *
      * @param child The node to append.
      * @param scene The scene to update.
@@ -56,7 +56,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.addChild` request: append a node to a scene's root list.
+     * The updated scene
      *
      * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
      *
@@ -69,7 +69,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @return A new 3D camera value
      */
@@ -78,9 +78,9 @@ public final class Scene3d {
     }
 
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
-     * @param kind The camera projection (default perspective).
+     * @param kind The `kind` value.
      *
      * @return A new 3D camera value
      */
@@ -89,7 +89,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @param options A `Camera3d.create` request.
      *
@@ -101,7 +101,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      *
@@ -112,7 +112,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -124,7 +124,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -137,7 +137,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param options A `Line3d.create` request.
      *
@@ -151,7 +151,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @return A new 3D mesh node
      */
@@ -160,7 +160,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param name A label for debugging.
      *
@@ -171,7 +171,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -183,7 +183,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
      * @return A new 3D node
      */
@@ -192,9 +192,9 @@ public final class Scene3d {
     }
 
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      *
      * @return A new 3D node
      */
@@ -203,9 +203,9 @@ public final class Scene3d {
     }
 
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
-     * @param layer The osu! layer this node writes to.
+     * @param layer The `layer` value.
      * @param name A label for debugging.
      *
      * @return A new 3D node
@@ -215,7 +215,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Node3d.create` request: an empty group node.
+     * A new 3D node
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
@@ -228,7 +228,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      *
@@ -239,7 +239,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -251,7 +251,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -264,7 +264,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.createSprite` request: a sprite node.
+     * A new 3D sprite node
      *
      * @param options A `Scene3d.createSprite` request: a sprite node.
      *
@@ -278,7 +278,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -289,7 +289,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -301,7 +301,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -314,7 +314,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -328,7 +328,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.generate` request: a plain 3D scene.
+     * Baked command spans
      *
      * @param input The 3D scene.
      *
@@ -339,7 +339,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.generate` request: a plain 3D scene.
+     * Baked command spans
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -351,7 +351,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param scene The scene to inspect.
      *
@@ -362,7 +362,7 @@ public final class Scene3d {
     }
 
     /**
-     * A `Scene3d.timeRange` request: read a scene's keyframed span.
+     * The scene's keyframed span
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *

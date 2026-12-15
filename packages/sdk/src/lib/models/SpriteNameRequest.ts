@@ -43,10 +43,16 @@ export function instanceOfSpriteNameRequest(value: object): value is SpriteNameR
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteNameRequest`.
+ */
 export function SpriteNameRequestFromJSON(json: any): SpriteNameRequest {
     return SpriteNameRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteNameRequest`, optionally ignoring discriminators.
+ */
 export function SpriteNameRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteNameRequest {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function SpriteNameRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `SpriteNameRequest` as JSON-compatible data.
+ */
 export function SpriteNameRequestToJSON(json: any): SpriteNameRequest {
     return SpriteNameRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteNameRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteNameRequestToJSONTyped(value?: SpriteNameRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

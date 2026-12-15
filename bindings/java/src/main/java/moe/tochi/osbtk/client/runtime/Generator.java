@@ -85,7 +85,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * Acknowledged
      *
      * @param path The input file path.
      */
@@ -94,7 +94,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * Acknowledged
      *
      * @param options A request carrying a single file path.
      */
@@ -104,7 +104,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.audioDuration bridge operation.
+     * The loaded audio duration in milliseconds
      *
      * @return The loaded audio duration in milliseconds
      */
@@ -113,7 +113,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.beatmap bridge operation.
+     * The loaded beatmap, or null
      *
      * @return The loaded beatmap, or null
      */
@@ -122,7 +122,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.beatmapCount bridge operation.
+     * The number of loaded beatmaps
      *
      * @return The number of loaded beatmaps
      */
@@ -131,7 +131,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.beatmaps bridge operation.
+     * The loaded beatmaps
      *
      * @return The loaded beatmaps
      */
@@ -140,14 +140,14 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.beginTransaction bridge operation.
+     * Acknowledged
      */
     public void beginTransaction() throws ApiException {
         api.beginTransaction();
     }
 
     /**
-     * Calls the Generator.commitTransaction bridge operation.
+     * Whether a transaction was committed
      *
      * @return Whether a transaction was committed
      */
@@ -156,7 +156,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @return The updated generator context metadata
      */
@@ -165,7 +165,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      *
@@ -176,7 +176,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -188,7 +188,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -201,7 +201,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -215,7 +215,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -230,7 +230,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -246,7 +246,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -263,7 +263,7 @@ public final class Generator {
     }
 
     /**
-     * Configure generator context paths and metadata.
+     * The updated generator context metadata
      *
      * @param options Configure generator context paths and metadata.
      *
@@ -281,7 +281,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.contextInfo bridge operation.
+     * The generator context metadata
      *
      * @return The generator context metadata
      */
@@ -290,7 +290,7 @@ public final class Generator {
     }
 
     /**
-     * A time query.
+     * The active control point, or null
      *
      * @param time The time in milliseconds.
      *
@@ -301,7 +301,7 @@ public final class Generator {
     }
 
     /**
-     * A time query.
+     * The active control point, or null
      *
      * @param options A time query.
      *
@@ -313,7 +313,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.controlPoints bridge operation.
+     * The active beatmap's control points
      *
      * @return The active beatmap's control points
      */
@@ -322,7 +322,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createCamera` request.
+     * A new 2D or 3D camera value
      *
      * @param dimension The scene dimension.
      *
@@ -333,10 +333,10 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createCamera` request.
+     * A new 2D or 3D camera value
      *
      * @param dimension The scene dimension.
-     * @param kind The 3D projection kind (ignored for 2D cameras).
+     * @param kind The `kind` value.
      *
      * @return A new 2D or 3D camera value
      */
@@ -345,7 +345,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createCamera` request.
+     * A new 2D or 3D camera value
      *
      * @param options A `Generator.createCamera` request.
      *
@@ -358,7 +358,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param name The layer name.
      *
@@ -369,7 +369,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param options Resolve (or create) a layer by name.
      *
@@ -381,7 +381,7 @@ public final class Generator {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      *
@@ -392,7 +392,7 @@ public final class Generator {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -404,7 +404,7 @@ public final class Generator {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -417,7 +417,7 @@ public final class Generator {
     }
 
     /**
-     * A `Line3d.create` request.
+     * A new 3D line node
      *
      * @param options A `Line3d.create` request.
      *
@@ -431,7 +431,7 @@ public final class Generator {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @return A new 3D mesh node
      */
@@ -440,7 +440,7 @@ public final class Generator {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param name A label for debugging.
      *
@@ -451,7 +451,7 @@ public final class Generator {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -463,7 +463,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createNode` request.
+     * A new 2D or 3D node value
      *
      * @param dimension The scene dimension.
      *
@@ -474,10 +474,10 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createNode` request.
+     * A new 2D or 3D node value
      *
      * @param dimension The scene dimension.
-     * @param layer The osu! layer.
+     * @param layer The `layer` value.
      *
      * @return A new 2D or 3D node value
      */
@@ -486,10 +486,10 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createNode` request.
+     * A new 2D or 3D node value
      *
      * @param dimension The scene dimension.
-     * @param layer The osu! layer.
+     * @param layer The `layer` value.
      * @param name A label for debugging.
      *
      * @return A new 2D or 3D node value
@@ -499,7 +499,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createNode` request.
+     * A new 2D or 3D node value
      *
      * @param options A `Generator.createNode` request.
      *
@@ -513,7 +513,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createScene` request: the scene dimension.
+     * An empty scene value
      *
      * @param kind The dimension of the empty scene.
      *
@@ -524,7 +524,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createScene` request: the scene dimension.
+     * An empty scene value
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -536,7 +536,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSegment` request.
+     * The new segment handle
      *
      * @param parent The parent layer handle.
      *
@@ -547,7 +547,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSegment` request.
+     * The new segment handle
      *
      * @param options A `Generator.createSegment` request.
      *
@@ -559,7 +559,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSprite` request.
+     * A new 2D or 3D sprite node value
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -571,7 +571,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSprite` request.
+     * A new 2D or 3D sprite node value
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -584,12 +584,12 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSprite` request.
+     * A new 2D or 3D sprite node value
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The 2D anchor origin (used for `scene2d`).
+     * @param origin The `origin` value.
      *
      * @return A new 2D or 3D sprite node value
      */
@@ -598,12 +598,12 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSprite` request.
+     * A new 2D or 3D sprite node value
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The 2D anchor origin (used for `scene2d`).
+     * @param origin The `origin` value.
      * @param origin3d The 3D anchor origin id (used for `scene3d`).
      *
      * @return A new 2D or 3D sprite node value
@@ -613,7 +613,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createSprite` request.
+     * A new 2D or 3D sprite node value
      *
      * @param options A `Generator.createSprite` request.
      *
@@ -629,7 +629,7 @@ public final class Generator {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -640,7 +640,7 @@ public final class Generator {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -652,7 +652,7 @@ public final class Generator {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -665,7 +665,7 @@ public final class Generator {
     }
 
     /**
-     * A `Triangle3d.create` request.
+     * A new 3D triangle node
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -679,7 +679,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createScene` request: the scene dimension.
+     * An empty world value
      *
      * @param kind The dimension of the empty scene.
      *
@@ -690,7 +690,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.createScene` request: the scene dimension.
+     * An empty world value
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -702,7 +702,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.generate bridge operation.
+     * The built storyboard model
      *
      * @return The built storyboard model
      */
@@ -711,7 +711,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.generateScene` request: the scene to bake.
+     * The baked storyboard model
      *
      * @param scene The 2D or 3D scene.
      *
@@ -722,7 +722,7 @@ public final class Generator {
     }
 
     /**
-     * A `Generator.generateScene` request: the scene to bake.
+     * The baked storyboard model
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -734,7 +734,7 @@ public final class Generator {
     }
 
     /**
-     * A request naming a beatmap difficulty.
+     * The named beatmap, or null
      *
      * @param name The beatmap difficulty name (`version`).
      *
@@ -745,7 +745,7 @@ public final class Generator {
     }
 
     /**
-     * A request naming a beatmap difficulty.
+     * The named beatmap, or null
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -757,7 +757,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The image dimensions at an arbitrary path
      *
      * @param path The input file path.
      *
@@ -768,7 +768,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The image dimensions at an arbitrary path
      *
      * @param options A request carrying a single file path.
      *
@@ -780,7 +780,7 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -792,7 +792,7 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -805,12 +805,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      *
      * @return The FFT magnitudes
      */
@@ -819,12 +819,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      *
      * @return The FFT magnitudes
@@ -834,12 +834,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      *
@@ -850,12 +850,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -867,12 +867,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -885,12 +885,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -904,12 +904,12 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
-     * @param easing The easing applied across the bins.
+     * @param easing The `easing` value.
      * @param floatingPointValues Number of raw FFT floating-point values (default 1024).
      * @param frequencyCutoff A frequency cut-off in hertz (enables advanced spectrum sampling).
      * @param lengthMultiplier Output length multiplier (source default 10 for advanced sampling).
@@ -924,7 +924,7 @@ public final class Generator {
     }
 
     /**
-     * An FFT request against the runtime's loaded audio.
+     * The FFT magnitudes
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -945,7 +945,7 @@ public final class Generator {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @return The FFT frequency in hertz
      */
@@ -954,7 +954,7 @@ public final class Generator {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param customFrequency A positive custom frequency override in hertz.
      *
@@ -965,7 +965,7 @@ public final class Generator {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param customFrequency A positive custom frequency override in hertz.
      * @param path Optional audio path (relative to the mapset root) to inspect.
@@ -977,7 +977,7 @@ public final class Generator {
     }
 
     /**
-     * Query the FFT frequency for an audio path or custom override.
+     * The FFT frequency in hertz
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *
@@ -990,7 +990,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param name The layer name.
      *
@@ -1001,7 +1001,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param options Resolve (or create) a layer by name.
      *
@@ -1013,7 +1013,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The mapset image dimensions
      *
      * @param path The input file path.
      *
@@ -1024,7 +1024,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The mapset image dimensions
      *
      * @param options A request carrying a single file path.
      *
@@ -1036,7 +1036,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The project image dimensions
      *
      * @param path The input file path.
      *
@@ -1047,7 +1047,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The project image dimensions
      *
      * @param options A request carrying a single file path.
      *
@@ -1059,7 +1059,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.hitObjects bridge operation.
+     * The active beatmap's hit objects
      *
      * @return The active beatmap's hit objects
      */
@@ -1068,7 +1068,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The sprite count after import
      *
      * @param text The text payload.
      *
@@ -1079,7 +1079,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * The sprite count after import
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1091,7 +1091,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * Whether the path is a registered dependency
      *
      * @param path The input file path.
      *
@@ -1102,7 +1102,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * Whether the path is a registered dependency
      *
      * @param options A request carrying a single file path.
      *
@@ -1114,7 +1114,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param name The layer name.
      *
@@ -1125,7 +1125,7 @@ public final class Generator {
     }
 
     /**
-     * Resolve (or create) a layer by name.
+     * The layer handle
      *
      * @param options Resolve (or create) a layer by name.
      *
@@ -1137,7 +1137,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The loaded audio duration in milliseconds
      *
      * @param path The input file path.
      *
@@ -1148,7 +1148,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The loaded audio duration in milliseconds
      *
      * @param options A request carrying a single file path.
      *
@@ -1160,7 +1160,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * A summary of the loaded beatmap
      *
      * @param text The text payload.
      *
@@ -1171,7 +1171,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * A summary of the loaded beatmap
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1183,7 +1183,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * A summary of the loaded beatmap
      *
      * @param path The input file path.
      *
@@ -1194,7 +1194,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * A summary of the loaded beatmap
      *
      * @param options A request carrying a single file path.
      *
@@ -1206,7 +1206,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The beatmaps loaded from the mapset directory
      *
      * @param path The input file path.
      *
@@ -1217,7 +1217,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The beatmaps loaded from the mapset directory
      *
      * @param options A request carrying a single file path.
      *
@@ -1229,7 +1229,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Acknowledged
      *
      * @param text The text payload.
      */
@@ -1238,7 +1238,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Acknowledged
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      */
@@ -1248,7 +1248,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.logText bridge operation.
+     * The generator log text
      *
      * @return The generator log text
      */
@@ -1257,7 +1257,7 @@ public final class Generator {
     }
 
     /**
-     * A deterministic random request.
+     * A deterministic random value
      *
      * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
@@ -1269,7 +1269,7 @@ public final class Generator {
     }
 
     /**
-     * A deterministic random request.
+     * A deterministic random value
      *
      * @param options A deterministic random request.
      *
@@ -1282,7 +1282,7 @@ public final class Generator {
     }
 
     /**
-     * An integer random request (`min..max` with an exclusive upper bound).
+     * A deterministic random integer in min..max
      *
      * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
@@ -1294,7 +1294,7 @@ public final class Generator {
     }
 
     /**
-     * An integer random request (`min..max` with an exclusive upper bound).
+     * A deterministic random integer in min..max
      *
      * @param options An integer random request (`min..max` with an exclusive upper bound).
      *
@@ -1307,7 +1307,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.randomSeed bridge operation.
+     * The current RNG seed
      *
      * @return The current RNG seed
      */
@@ -1316,7 +1316,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The mapset file's text contents
      *
      * @param path The input file path.
      *
@@ -1327,7 +1327,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The mapset file's text contents
      *
      * @param options A request carrying a single file path.
      *
@@ -1339,7 +1339,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The project file's text contents
      *
      * @param path The input file path.
      *
@@ -1350,7 +1350,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a single file path.
+     * The project file's text contents
      *
      * @param options A request carrying a single file path.
      *
@@ -1362,7 +1362,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.rollbackTransaction bridge operation.
+     * Whether a transaction was rolled back
      *
      * @return Whether a transaction was rolled back
      */
@@ -1371,7 +1371,7 @@ public final class Generator {
     }
 
     /**
-     * Set the deterministic RNG seed.
+     * The applied RNG seed
      *
      * @param seed The new RNG seed.
      *
@@ -1382,7 +1382,7 @@ public final class Generator {
     }
 
     /**
-     * Set the deterministic RNG seed.
+     * The applied RNG seed
      *
      * @param options Set the deterministic RNG seed.
      *
@@ -1394,7 +1394,7 @@ public final class Generator {
     }
 
     /**
-     * A request naming a beatmap difficulty.
+     * Whether a beatmap with the name exists and is now active
      *
      * @param name The beatmap difficulty name (`version`).
      *
@@ -1405,7 +1405,7 @@ public final class Generator {
     }
 
     /**
-     * A request naming a beatmap difficulty.
+     * Whether a beatmap with the name exists and is now active
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -1417,7 +1417,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Acknowledged
      *
      * @param text The text payload.
      */
@@ -1426,7 +1426,7 @@ public final class Generator {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Acknowledged
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      */
@@ -1436,7 +1436,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.spriteCount bridge operation.
+     * The storyboard sprite count
      *
      * @return The storyboard sprite count
      */
@@ -1445,7 +1445,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.storyboard bridge operation.
+     * The built storyboard model
      *
      * @return The built storyboard model
      */
@@ -1454,7 +1454,7 @@ public final class Generator {
     }
 
     /**
-     * A time query.
+     * The active red timing point
      *
      * @param time The time in milliseconds.
      *
@@ -1465,7 +1465,7 @@ public final class Generator {
     }
 
     /**
-     * A time query.
+     * The active red timing point
      *
      * @param options A time query.
      *
@@ -1477,7 +1477,7 @@ public final class Generator {
     }
 
     /**
-     * Calls the Generator.timingPoints bridge operation.
+     * The active beatmap's red timing points
      *
      * @return The active beatmap's red timing points
      */
@@ -1486,7 +1486,7 @@ public final class Generator {
     }
 
     /**
-     * A runtime `Generator.timingTicks` request against the active beatmap.
+     * The timing ticks in the requested range
      *
      * @param endTime The range end time in milliseconds.
      * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
@@ -1499,7 +1499,7 @@ public final class Generator {
     }
 
     /**
-     * A runtime `Generator.timingTicks` request against the active beatmap.
+     * The timing ticks in the requested range
      *
      * @param options A runtime `Generator.timingTicks` request against the active beatmap.
      *

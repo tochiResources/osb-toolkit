@@ -149,7 +149,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The new sample handle
      * 
      * @param createSampleRequest  (required)
      * @return SampleHandle
@@ -167,7 +167,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The new sample handle
      * 
      * @param createSampleRequest  (required)
      * @return ApiResponse&lt;SampleHandle&gt;
@@ -186,7 +186,7 @@ public class SampleAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new sample handle (asynchronously)
      * 
      * @param createSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -276,7 +276,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The sample&#39;s state and identity
      * 
      * @param sampleHandleRequest  (required)
      * @return SampleInfo
@@ -294,7 +294,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The sample&#39;s state and identity
      * 
      * @param sampleHandleRequest  (required)
      * @return ApiResponse&lt;SampleInfo&gt;
@@ -313,7 +313,7 @@ public class SampleAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sample&#39;s state and identity (asynchronously)
      * 
      * @param sampleHandleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -403,7 +403,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param sampleExcludeRequest  (required)
      * @return OkResult
@@ -421,7 +421,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param sampleExcludeRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -440,7 +440,7 @@ public class SampleAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param sampleExcludeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -530,7 +530,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The sample&#39;s &#x60;.osb&#x60; line
      * 
      * @param sampleWriteOsbRequest  (required)
      * @return StringResult
@@ -548,7 +548,7 @@ public class SampleAPI {
     }
 
     /**
-     * 
+     * The sample&#39;s &#x60;.osb&#x60; line
      * 
      * @param sampleWriteOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -567,7 +567,7 @@ public class SampleAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sample&#39;s &#x60;.osb&#x60; line (asynchronously)
      * 
      * @param sampleWriteOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

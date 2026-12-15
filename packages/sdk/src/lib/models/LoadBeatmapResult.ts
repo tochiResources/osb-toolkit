@@ -38,10 +38,16 @@ export function instanceOfLoadBeatmapResult(value: object): value is LoadBeatmap
     return true;
 }
 
+/**
+ * Decodes JSON data into `LoadBeatmapResult`.
+ */
 export function LoadBeatmapResultFromJSON(json: any): LoadBeatmapResult {
     return LoadBeatmapResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LoadBeatmapResult`, optionally ignoring discriminators.
+ */
 export function LoadBeatmapResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): LoadBeatmapResult {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function LoadBeatmapResultFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `LoadBeatmapResult` as JSON-compatible data.
+ */
 export function LoadBeatmapResultToJSON(json: any): LoadBeatmapResult {
     return LoadBeatmapResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LoadBeatmapResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LoadBeatmapResultToJSONTyped(value?: LoadBeatmapResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

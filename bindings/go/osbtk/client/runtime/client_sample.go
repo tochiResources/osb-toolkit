@@ -22,7 +22,7 @@ func IsSample(value any) bool {
 	return ok
 }
 
-// Create: Create a sound sample on a layer.
+// Create: The new sample handle
 //
 // ctx: The request context.
 // options: Create a sound sample on a layer.
@@ -40,7 +40,7 @@ func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) 
 	return value, resp, err
 }
 
-// Info: A sound-sample handle pair.
+// Info: The sample's state and identity
 //
 // ctx: The request context.
 //
@@ -50,7 +50,7 @@ func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, e
 	return c.api.Info(ctx).SampleHandleRequest(*body).Execute()
 }
 
-// SetExclude: Set a sample's excluded flag.
+// SetExclude: Acknowledged
 //
 // ctx: The request context.
 // options: Set a sample's excluded flag.
@@ -62,7 +62,7 @@ func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOpti
 	return resp, err
 }
 
-// WriteOsb: Write one sample to its `.osb` text line with writer settings.
+// WriteOsb: The sample's `.osb` line
 //
 // ctx: The request context.
 // options: Write one sample to its `.osb` text line with writer settings.

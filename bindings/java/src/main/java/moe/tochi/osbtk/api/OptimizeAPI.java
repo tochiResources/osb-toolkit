@@ -149,7 +149,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The exported &#x60;.osb&#x60; text
      * 
      * @param exportOsbRequest  (required)
      * @return StringResult
@@ -167,7 +167,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The exported &#x60;.osb&#x60; text
      * 
      * @param exportOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -186,7 +186,7 @@ public class OptimizeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The exported &#x60;.osb&#x60; text (asynchronously)
      * 
      * @param exportOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -276,7 +276,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The exported &#x60;.osb&#x60; text
      * 
      * @param exportStoryboardRequest  (required)
      * @return StringResult
@@ -294,7 +294,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The exported &#x60;.osb&#x60; text
      * 
      * @param exportStoryboardRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -313,7 +313,7 @@ public class OptimizeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The exported &#x60;.osb&#x60; text (asynchronously)
      * 
      * @param exportStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -403,7 +403,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osb&#x60; text and stats
      * 
      * @param optimizeRequest  (required)
      * @return OptimizeResult
@@ -421,7 +421,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osb&#x60; text and stats
      * 
      * @param optimizeRequest  (required)
      * @return ApiResponse&lt;OptimizeResult&gt;
@@ -440,7 +440,7 @@ public class OptimizeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The optimized &#x60;.osb&#x60; text and stats (asynchronously)
      * 
      * @param optimizeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -530,7 +530,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osu&#x60; text and stats
      * 
      * @param optimizeOsuRequest  (required)
      * @return OptimizeOsuResult
@@ -548,7 +548,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osu&#x60; text and stats
      * 
      * @param optimizeOsuRequest  (required)
      * @return ApiResponse&lt;OptimizeOsuResult&gt;
@@ -567,7 +567,7 @@ public class OptimizeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The optimized &#x60;.osu&#x60; text and stats (asynchronously)
      * 
      * @param optimizeOsuRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -657,7 +657,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osb&#x60; text and stats
      * 
      * @param optimizeStoryboardRequest  (required)
      * @return OptimizeResult
@@ -675,7 +675,7 @@ public class OptimizeAPI {
     }
 
     /**
-     * 
+     * The optimized &#x60;.osb&#x60; text and stats
      * 
      * @param optimizeStoryboardRequest  (required)
      * @return ApiResponse&lt;OptimizeResult&gt;
@@ -694,7 +694,7 @@ public class OptimizeAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The optimized &#x60;.osb&#x60; text and stats (asynchronously)
      * 
      * @param optimizeStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

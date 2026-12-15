@@ -65,10 +65,16 @@ export function instanceOfSpriteCommandsResult(value: object): value is SpriteCo
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteCommandsResult`.
+ */
 export function SpriteCommandsResultFromJSON(json: any): SpriteCommandsResult {
     return SpriteCommandsResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteCommandsResult`, optionally ignoring discriminators.
+ */
 export function SpriteCommandsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteCommandsResult {
     if (json == null) {
         return json;
@@ -81,10 +87,16 @@ export function SpriteCommandsResultFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SpriteCommandsResult` as JSON-compatible data.
+ */
 export function SpriteCommandsResultToJSON(json: any): SpriteCommandsResult {
     return SpriteCommandsResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteCommandsResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteCommandsResultToJSONTyped(value?: SpriteCommandsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -41,10 +41,16 @@ export function instanceOfSpritesResult(value: object): value is SpritesResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpritesResult`.
+ */
 export function SpritesResultFromJSON(json: any): SpritesResult {
     return SpritesResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpritesResult`, optionally ignoring discriminators.
+ */
 export function SpritesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpritesResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function SpritesResultFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `SpritesResult` as JSON-compatible data.
+ */
 export function SpritesResultToJSON(json: any): SpritesResult {
     return SpritesResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpritesResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpritesResultToJSONTyped(value?: SpritesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

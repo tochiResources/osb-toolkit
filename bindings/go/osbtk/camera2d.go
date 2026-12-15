@@ -31,7 +31,7 @@ func (r Camera2dAPICreateRequest) Execute() (*Camera2dInput, *http.Response, err
 }
 
 /*
-Create Method for Create
+Create A new 2D camera value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera2dAPICreateRequest
@@ -135,7 +135,7 @@ func (r Camera2dAPIStateAtRequest) Execute() (*Camera2dState, *http.Response, er
 }
 
 /*
-StateAt Method for StateAt
+StateAt The sampled 2D camera
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera2dAPIStateAtRequest

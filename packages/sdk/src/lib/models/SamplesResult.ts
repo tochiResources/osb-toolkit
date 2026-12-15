@@ -41,10 +41,16 @@ export function instanceOfSamplesResult(value: object): value is SamplesResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SamplesResult`.
+ */
 export function SamplesResultFromJSON(json: any): SamplesResult {
     return SamplesResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SamplesResult`, optionally ignoring discriminators.
+ */
 export function SamplesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SamplesResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function SamplesResultFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `SamplesResult` as JSON-compatible data.
+ */
 export function SamplesResultToJSON(json: any): SamplesResult {
     return SamplesResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SamplesResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SamplesResultToJSONTyped(value?: SamplesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

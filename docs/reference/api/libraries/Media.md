@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `encodeVideo`
 
+The encoded video's metadata
+
 ```ts
 encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo
 encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): MediaInfo
@@ -30,6 +32,8 @@ An image-sequence encoding request (frames -> video).
 | `pixelFormat` | `string | null` | no | The output pixel format (default `yuv420p`). |
 
 ### `exportStoryboard`
+
+The exported video's metadata
 
 ```ts
 exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): MediaInfo
@@ -66,6 +70,8 @@ A storyboard-to-video export request.
 
 ### `extractAudio`
 
+Acknowledged
+
 ```ts
 extractAudio(input: string, output: string): void
 extractAudio(options: ExtractAudioOptions): void
@@ -81,6 +87,8 @@ An audio-extraction request (media -> audio file).
 | `output` | `string` | yes | The output audio path (its extension selects the format). |
 
 ### `extractFrames`
+
+The extracted frame count
 
 ```ts
 extractFrames(input: string, outputDir: string): FrameResult
@@ -111,6 +119,8 @@ A frame-extraction request (video -> image sequence).
 | `width` | `number | null` | no | Scale frames to this width. |
 
 ### `info`
+
+The media metadata
 
 ```ts
 info(path: string): MediaInfo

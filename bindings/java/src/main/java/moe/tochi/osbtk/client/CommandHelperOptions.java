@@ -34,7 +34,7 @@ public final class CommandHelperOptions {
      */
     public final Double delta;
     /**
-     * The easing function.
+     * The `easing` value.
      */
     public final Easing easing;
     /**
@@ -46,7 +46,7 @@ public final class CommandHelperOptions {
      */
     public final Double factor;
     /**
-     * A command kind filter or target.
+     * The `kind` value.
      */
     public final StoryboardCommandKind kind;
     /**

@@ -145,7 +145,7 @@ public class ImageGenAPI {
     }
 
     /**
-     * 
+     * The packed atlas
      * 
      * @param atlasRequest  (required)
      * @return AtlasResult
@@ -163,7 +163,7 @@ public class ImageGenAPI {
     }
 
     /**
-     * 
+     * The packed atlas
      * 
      * @param atlasRequest  (required)
      * @return ApiResponse&lt;AtlasResult&gt;
@@ -182,7 +182,7 @@ public class ImageGenAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The packed atlas (asynchronously)
      * 
      * @param atlasRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -272,7 +272,7 @@ public class ImageGenAPI {
     }
 
     /**
-     * 
+     * The rendered image&#39;s metadata
      * 
      * @param renderShapesRequest  (required)
      * @return ImageInfo
@@ -290,7 +290,7 @@ public class ImageGenAPI {
     }
 
     /**
-     * 
+     * The rendered image&#39;s metadata
      * 
      * @param renderShapesRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
@@ -309,7 +309,7 @@ public class ImageGenAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The rendered image&#39;s metadata (asynchronously)
      * 
      * @param renderShapesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

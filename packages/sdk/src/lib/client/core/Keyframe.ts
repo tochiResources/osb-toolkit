@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Keyframe` client.
  */
 export class Keyframe {
+    /**
+     * Creates a new `Keyframe` client.
+     */
     constructor(private readonly api: KeyframeAPI) {}
 
+    /**
+     * Returns whether `value` is a `Keyframe` instance.
+     */
     static instanceOf(value: unknown): value is Keyframe {
         return value instanceof Keyframe;
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.alignKeyframes helper result
      *
      * @returns The Keyframe.alignKeyframes helper result
      */
@@ -22,7 +28,7 @@ export class Keyframe {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -30,7 +36,7 @@ export class Keyframe {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -39,13 +45,20 @@ export class Keyframe {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The keyframe helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The keyframe helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The keyframe helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The keyframe helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -54,7 +67,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.easeKeyframes helper result
      *
      * @returns The Keyframe.easeKeyframes helper result
      */
@@ -63,7 +76,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.flatten helper result
      *
      * @returns The Keyframe.flatten helper result
      */
@@ -72,7 +85,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.loopKeyframes helper result
      *
      * @returns The Keyframe.loopKeyframes helper result
      */
@@ -81,7 +94,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mergeKeyframes helper result
      *
      * @returns The Keyframe.mergeKeyframes helper result
      */
@@ -90,7 +103,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.mirror helper result
      *
      * @returns The Keyframe.mirror helper result
      */
@@ -99,7 +112,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.offsetKeyframes helper result
      *
      * @returns The Keyframe.offsetKeyframes helper result
      */
@@ -108,7 +121,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.pulse helper result
      *
      * @returns The Keyframe.pulse helper result
      */
@@ -117,7 +130,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.randomize helper result
      *
      * @returns The Keyframe.randomize helper result
      */
@@ -126,7 +139,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.repeatKeyframes helper result
      *
      * @returns The Keyframe.repeatKeyframes helper result
      */
@@ -135,7 +148,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.resampleKeyframes helper result
      *
      * @returns The Keyframe.resampleKeyframes helper result
      */
@@ -144,7 +157,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.reverseKeyframes helper result
      *
      * @returns The Keyframe.reverseKeyframes helper result
      */
@@ -153,7 +166,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scaleKeyframes helper result
      *
      * @returns The Keyframe.scaleKeyframes helper result
      */
@@ -162,7 +175,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.scatter helper result
      *
      * @returns The Keyframe.scatter helper result
      */
@@ -171,7 +184,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.simplifyKeyframes helper result
      *
      * @returns The Keyframe.simplifyKeyframes helper result
      */
@@ -180,7 +193,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.smoothKeyframes helper result
      *
      * @returns The Keyframe.smoothKeyframes helper result
      */
@@ -189,7 +202,7 @@ export class Keyframe {
     }
 
     /**
-     * A keyframe helper's typed input (channel/command transforms and constructors).
+     * The Keyframe.stagger helper result
      *
      * @returns The Keyframe.stagger helper result
      */

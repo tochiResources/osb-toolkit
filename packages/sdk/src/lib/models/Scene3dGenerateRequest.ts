@@ -41,10 +41,16 @@ export function instanceOfScene3dGenerateRequest(value: object): value is Scene3
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene3dGenerateRequest`.
+ */
 export function Scene3dGenerateRequestFromJSON(json: any): Scene3dGenerateRequest {
     return Scene3dGenerateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene3dGenerateRequest`, optionally ignoring discriminators.
+ */
 export function Scene3dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dGenerateRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Scene3dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `Scene3dGenerateRequest` as JSON-compatible data.
+ */
 export function Scene3dGenerateRequestToJSON(json: any): Scene3dGenerateRequest {
     return Scene3dGenerateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene3dGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene3dGenerateRequestToJSONTyped(value?: Scene3dGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

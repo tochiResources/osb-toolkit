@@ -80,10 +80,16 @@ export function instanceOfSpriteGenerateRequest(value: object): value is SpriteG
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteGenerateRequest`.
+ */
 export function SpriteGenerateRequestFromJSON(json: any): SpriteGenerateRequest {
     return SpriteGenerateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteGenerateRequest`, optionally ignoring discriminators.
+ */
 export function SpriteGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteGenerateRequest {
     if (json == null) {
         return json;
@@ -99,10 +105,16 @@ export function SpriteGenerateRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `SpriteGenerateRequest` as JSON-compatible data.
+ */
 export function SpriteGenerateRequestToJSON(json: any): SpriteGenerateRequest {
     return SpriteGenerateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteGenerateRequestToJSONTyped(value?: SpriteGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

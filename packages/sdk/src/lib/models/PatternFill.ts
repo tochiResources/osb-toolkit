@@ -65,10 +65,16 @@ export function instanceOfPatternFill(value: object): value is PatternFill {
     return true;
 }
 
+/**
+ * Decodes JSON data into `PatternFill`.
+ */
 export function PatternFillFromJSON(json: any): PatternFill {
     return PatternFillFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `PatternFill`, optionally ignoring discriminators.
+ */
 export function PatternFillFromJSONTyped(json: any, ignoreDiscriminator: boolean): PatternFill {
     if (json == null) {
         return json;
@@ -82,10 +88,16 @@ export function PatternFillFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `PatternFill` as JSON-compatible data.
+ */
 export function PatternFillToJSON(json: any): PatternFill {
     return PatternFillToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `PatternFill` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function PatternFillToJSONTyped(value?: PatternFill | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

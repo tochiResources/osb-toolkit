@@ -41,10 +41,16 @@ export function instanceOfNode2dTimeRangeRequest(value: object): value is Node2d
     return true;
 }
 
+/**
+ * Decodes JSON data into `Node2dTimeRangeRequest`.
+ */
 export function Node2dTimeRangeRequestFromJSON(json: any): Node2dTimeRangeRequest {
     return Node2dTimeRangeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Node2dTimeRangeRequest`, optionally ignoring discriminators.
+ */
 export function Node2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Node2dTimeRangeRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function Node2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `Node2dTimeRangeRequest` as JSON-compatible data.
+ */
 export function Node2dTimeRangeRequestToJSON(json: any): Node2dTimeRangeRequest {
     return Node2dTimeRangeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Node2dTimeRangeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Node2dTimeRangeRequestToJSONTyped(value?: Node2dTimeRangeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

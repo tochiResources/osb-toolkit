@@ -145,7 +145,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for the beatmap model
      * 
      * @param diagnoseBeatmapRequest  (required)
      * @return DiagnosticReport
@@ -163,7 +163,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for the beatmap model
      * 
      * @param diagnoseBeatmapRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
@@ -182,7 +182,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Diagnostics for the beatmap model (asynchronously)
      * 
      * @param diagnoseBeatmapRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -272,7 +272,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for an &#x60;.osb&#x60; storyboard
      * 
      * @param textRequest  (required)
      * @return DiagnosticReport
@@ -290,7 +290,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for an &#x60;.osb&#x60; storyboard
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
@@ -309,7 +309,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Diagnostics for an &#x60;.osb&#x60; storyboard (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -399,7 +399,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for an &#x60;.osu&#x60; beatmap
      * 
      * @param textRequest  (required)
      * @return DiagnosticReport
@@ -417,7 +417,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for an &#x60;.osu&#x60; beatmap
      * 
      * @param textRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
@@ -436,7 +436,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Diagnostics for an &#x60;.osu&#x60; beatmap (asynchronously)
      * 
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -526,7 +526,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for the storyboard model
      * 
      * @param diagnoseStoryboardRequest  (required)
      * @return DiagnosticReport
@@ -544,7 +544,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * 
+     * Diagnostics for the storyboard model
      * 
      * @param diagnoseStoryboardRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
@@ -563,7 +563,7 @@ public class DiagnosticsAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Diagnostics for the storyboard model (asynchronously)
      * 
      * @param diagnoseStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

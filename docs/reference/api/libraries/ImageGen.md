@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `packAtlas`
 
+The packed atlas
+
 ```ts
 packAtlas(maxWidth: number, output: string, paths: string[]): AtlasResult
 packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): AtlasResult
@@ -27,6 +29,8 @@ A sprite-atlas packing request.
 
 ### `renderShapes`
 
+The rendered image's metadata
+
 ```ts
 renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo
 renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): ImageInfo
@@ -44,5 +48,5 @@ A shape-rendering request: a canvas, a background and a shape list.
 | `height` | `number` | yes | The canvas height in pixels. |
 | `shapes` | `Shape[]` | yes | The shapes to draw, in order. |
 | `output` | `string` | yes | The output file path (its extension selects the format). |
-| `background` | `RgbaColor | null` | no | The background colour (default transparent). |
+| `background` | `RgbaColor | null` | no | The `background` value. |
 | `supersample` | `number | null` | no | Render at `n`x and downsample for anti-aliasing (default `1`). |

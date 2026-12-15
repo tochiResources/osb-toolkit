@@ -159,7 +159,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentAddIndexRequest  (required)
      * @return OkResult
@@ -177,7 +177,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentAddIndexRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -196,7 +196,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param segmentAddIndexRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -286,7 +286,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentChangePositionRequest  (required)
      * @return OkResult
@@ -304,7 +304,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentChangePositionRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -323,7 +323,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param segmentChangePositionRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -413,7 +413,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The number of sprites removed
      * 
      * @param segmentRequest  (required)
      * @return SegmentCleanResult
@@ -431,7 +431,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The number of sprites removed
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;SegmentCleanResult&gt;
@@ -450,7 +450,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The number of sprites removed (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -540,7 +540,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new animation handle
      * 
      * @param createAnimationRequest  (required)
      * @return Handle
@@ -558,7 +558,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new animation handle
      * 
      * @param createAnimationRequest  (required)
      * @return ApiResponse&lt;Handle&gt;
@@ -577,7 +577,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new animation handle (asynchronously)
      * 
      * @param createAnimationRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -667,7 +667,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new sample handle
      * 
      * @param createSampleRequest  (required)
      * @return SampleHandle
@@ -685,7 +685,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new sample handle
      * 
      * @param createSampleRequest  (required)
      * @return ApiResponse&lt;SampleHandle&gt;
@@ -704,7 +704,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new sample handle (asynchronously)
      * 
      * @param createSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -794,7 +794,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new segment handle
      * 
      * @param segmentRequest  (required)
      * @return LayerHandle
@@ -812,7 +812,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new segment handle
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;LayerHandle&gt;
@@ -831,7 +831,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new segment handle (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -921,7 +921,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new sprite handle
      * 
      * @param createSpriteRequest  (required)
      * @return Handle
@@ -939,7 +939,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The new sprite handle
      * 
      * @param createSpriteRequest  (required)
      * @return ApiResponse&lt;Handle&gt;
@@ -958,7 +958,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The new sprite handle (asynchronously)
      * 
      * @param createSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1048,7 +1048,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The remaining top-level layer count
      * 
      * @param segmentRequest  (required)
      * @return SegmentDiscardResult
@@ -1066,7 +1066,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The remaining top-level layer count
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;SegmentDiscardResult&gt;
@@ -1085,7 +1085,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The remaining top-level layer count (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1175,7 +1175,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Whether the sprite was discarded
      * 
      * @param handleRequest  (required)
      * @return BoolResult
@@ -1193,7 +1193,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Whether the sprite was discarded
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -1212,7 +1212,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether the sprite was discarded (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1302,7 +1302,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The segment&#39;s indexes and bounds
      * 
      * @param segmentRequest  (required)
      * @return SegmentIndexesResult
@@ -1320,7 +1320,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The segment&#39;s indexes and bounds
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;SegmentIndexesResult&gt;
@@ -1339,7 +1339,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The segment&#39;s indexes and bounds (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1429,7 +1429,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentRequest  (required)
      * @return OkResult
@@ -1447,7 +1447,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1466,7 +1466,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1556,7 +1556,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentRequest  (required)
      * @return OkResult
@@ -1574,7 +1574,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1593,7 +1593,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1683,7 +1683,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentReverseDepthRequest  (required)
      * @return OkResult
@@ -1701,7 +1701,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * Acknowledged
      * 
      * @param segmentReverseDepthRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
@@ -1720,7 +1720,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Acknowledged (asynchronously)
      * 
      * @param segmentReverseDepthRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1810,7 +1810,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The layer&#39;s sound samples
      * 
      * @param segmentRequest  (required)
      * @return SamplesResult
@@ -1828,7 +1828,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The layer&#39;s sound samples
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;SamplesResult&gt;
@@ -1847,7 +1847,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The layer&#39;s sound samples (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1937,7 +1937,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The layer&#39;s sprites
      * 
      * @param segmentRequest  (required)
      * @return SpritesResult
@@ -1955,7 +1955,7 @@ public class LayerAPI {
     }
 
     /**
-     * 
+     * The layer&#39;s sprites
      * 
      * @param segmentRequest  (required)
      * @return ApiResponse&lt;SpritesResult&gt;
@@ -1974,7 +1974,7 @@ public class LayerAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The layer&#39;s sprites (asynchronously)
      * 
      * @param segmentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

@@ -37,7 +37,7 @@ func (r Camera3dAPICreateRequest) Execute() (*Camera3dInput, *http.Response, err
 }
 
 /*
-Create Method for Create
+Create A new 3D camera value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPICreateRequest
@@ -146,7 +146,7 @@ func (r Camera3dAPILinearizeZRequest) Execute() (*ScalarResult, *http.Response, 
 }
 
 /*
-LinearizeZ Method for LinearizeZ
+LinearizeZ The linearized depth
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPILinearizeZRequest
@@ -255,7 +255,7 @@ func (r Camera3dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, e
 }
 
 /*
-OpacityAt Method for OpacityAt
+OpacityAt The distance fade opacity
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIOpacityAtRequest
@@ -364,7 +364,7 @@ func (r Camera3dAPIStateAtRequest) Execute() (*Camera3dState, *http.Response, er
 }
 
 /*
-StateAt Method for StateAt
+StateAt The sampled 3D camera
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIStateAtRequest
@@ -473,7 +473,7 @@ func (r Camera3dAPIToScreenSpaceRequest) Execute() (*Vector4, *http.Response, er
 }
 
 /*
-ToScreenSpace Method for ToScreenSpace
+ToScreenSpace The projected screen-space point `(x, y, depth, w)`
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIToScreenSpaceRequest

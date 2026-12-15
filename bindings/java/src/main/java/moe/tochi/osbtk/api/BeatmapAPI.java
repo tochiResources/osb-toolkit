@@ -153,7 +153,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beat duration at the time
      * 
      * @param beatmapTimeRequest  (required)
      * @return ScalarResult
@@ -171,7 +171,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beat duration at the time
      * 
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -190,7 +190,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beat duration at the time (asynchronously)
      * 
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -280,7 +280,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The BPM at the time
      * 
      * @param beatmapTimeRequest  (required)
      * @return ScalarResult
@@ -298,7 +298,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The BPM at the time
      * 
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -317,7 +317,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The BPM at the time (asynchronously)
      * 
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -407,7 +407,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The active control point, if any
      * 
      * @param beatmapTimeRequest  (required)
      * @return OptionalControlPointResult
@@ -425,7 +425,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The active control point, if any
      * 
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;OptionalControlPointResult&gt;
@@ -444,7 +444,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active control point, if any (asynchronously)
      * 
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -534,7 +534,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s control points
      * 
      * @param beatmapValueRequest  (required)
      * @return ControlPointsResult
@@ -552,7 +552,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s control points
      * 
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;ControlPointsResult&gt;
@@ -571,7 +571,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beatmap&#39;s control points (asynchronously)
      * 
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -661,7 +661,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The scaled difficulty value
      * 
      * @param difficultyRangeRequest  (required)
      * @return ScalarResult
@@ -679,7 +679,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The scaled difficulty value
      * 
      * @param difficultyRangeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -698,7 +698,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The scaled difficulty value (asynchronously)
      * 
      * @param difficultyRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -788,7 +788,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The number of hit objects
      * 
      * @param beatmapValueRequest  (required)
      * @return ScalarResult
@@ -806,7 +806,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The number of hit objects
      * 
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -825,7 +825,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The number of hit objects (asynchronously)
      * 
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -915,7 +915,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s hit objects
      * 
      * @param beatmapValueRequest  (required)
      * @return HitObjectsResult
@@ -933,7 +933,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s hit objects
      * 
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;HitObjectsResult&gt;
@@ -952,7 +952,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beatmap&#39;s hit objects (asynchronously)
      * 
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1042,7 +1042,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap model
      * 
      * @param beatmapValueRequest  (required)
      * @return Beatmap
@@ -1060,7 +1060,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap model
      * 
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
@@ -1079,7 +1079,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beatmap model (asynchronously)
      * 
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1169,7 +1169,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The active red timing point
      * 
      * @param beatmapTimeRequest  (required)
      * @return ControlPoint
@@ -1187,7 +1187,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The active red timing point
      * 
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ControlPoint&gt;
@@ -1206,7 +1206,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active red timing point (asynchronously)
      * 
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1296,7 +1296,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s red timing points
      * 
      * @param beatmapValueRequest  (required)
      * @return TimingPointsResult
@@ -1314,7 +1314,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The beatmap&#39;s red timing points
      * 
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;TimingPointsResult&gt;
@@ -1333,7 +1333,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The beatmap&#39;s red timing points (asynchronously)
      * 
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1423,7 +1423,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The timing ticks in the requested range
      * 
      * @param timingTickRequest  (required)
      * @return TimingTicksResult
@@ -1441,7 +1441,7 @@ public class BeatmapAPI {
     }
 
     /**
-     * 
+     * The timing ticks in the requested range
      * 
      * @param timingTickRequest  (required)
      * @return ApiResponse&lt;TimingTicksResult&gt;
@@ -1460,7 +1460,7 @@ public class BeatmapAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The timing ticks in the requested range (asynchronously)
      * 
      * @param timingTickRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

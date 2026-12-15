@@ -24,9 +24,15 @@ export const BillboardKindInput = {
     AxisX: 'axisX',
     Fixed: 'fixed',
 } as const;
+/**
+ * The `BillboardKindInput` string enum alias.
+ */
 export type BillboardKindInput = typeof BillboardKindInput[keyof typeof BillboardKindInput];
 
 
+/**
+ * Type guard that checks whether `value` matches `BillboardKindInput`.
+ */
 export function instanceOfBillboardKindInput(value: any): boolean {
     for (const key in BillboardKindInput) {
         if (Object.prototype.hasOwnProperty.call(BillboardKindInput, key)) {
@@ -38,18 +44,30 @@ export function instanceOfBillboardKindInput(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `BillboardKindInput`.
+ */
 export function BillboardKindInputFromJSON(json: any): BillboardKindInput {
     return BillboardKindInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BillboardKindInput`, optionally ignoring discriminators.
+ */
 export function BillboardKindInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): BillboardKindInput {
     return json as BillboardKindInput;
 }
 
+/**
+ * Encodes `BillboardKindInput` as JSON-compatible data.
+ */
 export function BillboardKindInputToJSON(value?: BillboardKindInput | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `BillboardKindInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BillboardKindInputToJSONTyped(value: any, ignoreDiscriminator: boolean): BillboardKindInput {
     return value as BillboardKindInput;
 }

@@ -41,10 +41,16 @@ export function instanceOfBeatmapValueRequest(value: object): value is BeatmapVa
     return true;
 }
 
+/**
+ * Decodes JSON data into `BeatmapValueRequest`.
+ */
 export function BeatmapValueRequestFromJSON(json: any): BeatmapValueRequest {
     return BeatmapValueRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BeatmapValueRequest`, optionally ignoring discriminators.
+ */
 export function BeatmapValueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BeatmapValueRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function BeatmapValueRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `BeatmapValueRequest` as JSON-compatible data.
+ */
 export function BeatmapValueRequestToJSON(json: any): BeatmapValueRequest {
     return BeatmapValueRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BeatmapValueRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BeatmapValueRequestToJSONTyped(value?: BeatmapValueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

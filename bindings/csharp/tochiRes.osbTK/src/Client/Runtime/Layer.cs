@@ -17,6 +17,9 @@ public sealed class Layer
     private readonly SampleAPI samples;
     private readonly int handle;
 
+    /// <summary>
+    /// Creates a new `Layer` client.
+    /// </summary>
     public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)
     {
         this.api = api;
@@ -26,17 +29,20 @@ public sealed class Layer
         this.handle = handle;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Layer` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Layer;
 
     /// <summary>
-    /// Record a depth index on a segment.
+    /// Acknowledged
     /// </summary>
     /// <param name="Index">The index to record.</param>
     public Layer AddIndex(double Index) =>
         this.AddIndex(new SegmentAddIndexOptions { Index = Index });
 
     /// <summary>
-    /// Record a depth index on a segment.
+    /// Acknowledged
     /// </summary>
     /// <param name="options">Record a depth index on a segment.</param>
     public Layer AddIndex(SegmentAddIndexOptions options)
@@ -46,14 +52,14 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// Move a segment to another osu! layer (`ChangePosition`).
+    /// Acknowledged
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
     public Layer ChangePosition(Model.OsbLayer OsbLayer) =>
         this.ChangePosition(new SegmentChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
-    /// Move a segment to another osu! layer (`ChangePosition`).
+    /// Acknowledged
     /// </summary>
     /// <param name="options">Move a segment to another osu! layer (`ChangePosition`).</param>
     public Layer ChangePosition(SegmentChangePositionOptions options)
@@ -63,13 +69,13 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// A segment handle request.
+    /// The number of sprites removed
     /// </summary>
     /// <returns>The number of sprites removed</returns>
     public int Clean() => api.Clean(new Model.SegmentRequest(this.handle)).Removed;
 
     /// <summary>
-    /// Create an animation sprite.
+    /// The new animation handle
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Frames">The number of frames.</param>
@@ -82,7 +88,7 @@ public sealed class Layer
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
-    /// Create an animation sprite.
+    /// The new animation handle
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Frames">The number of frames.</param>
@@ -96,7 +102,7 @@ public sealed class Layer
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
-    /// Create an animation sprite.
+    /// The new animation handle
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
     /// <returns>The new animation handle</returns>
@@ -107,7 +113,7 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -116,7 +122,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -126,7 +132,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -137,7 +143,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
-    /// Create a sound sample on a layer.
+    /// The new sample handle
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle</returns>
@@ -148,7 +154,7 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// A segment handle request.
+    /// The new segment handle
     /// </summary>
     /// <returns>The new segment handle</returns>
     public Layer CreateSegment()
@@ -158,7 +164,7 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// Create a sprite.
+    /// The new sprite handle
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
@@ -167,28 +173,28 @@ public sealed class Layer
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
     /// <summary>
-    /// Create a sprite.
+    /// The new sprite handle
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
+    /// <param name="Position">The `position` value.</param>
     /// <returns>The new sprite handle</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
     /// <summary>
-    /// Create a sprite.
+    /// The new sprite handle
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
-    /// <param name="Position">The initial position; omitted means the sprite's default.</param>
+    /// <param name="Position">The `position` value.</param>
     /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
     /// <returns>The new sprite handle</returns>
     public Sprite CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
-    /// Create a sprite.
+    /// The new sprite handle
     /// </summary>
     /// <param name="options">Create a sprite.</param>
     /// <returns>The new sprite handle</returns>
@@ -199,26 +205,26 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// A segment handle request.
+    /// The remaining top-level layer count
     /// </summary>
     /// <returns>The remaining top-level layer count</returns>
     public int Discard() => api.Discard(new Model.SegmentRequest(this.handle)).LayerCount;
 
     /// <summary>
-    /// A sprite handle pair.
+    /// Whether the sprite was discarded
     /// </summary>
     /// <param name="sprite">The sprite handle.</param>
     /// <returns>Whether the sprite was discarded</returns>
     public bool DiscardSprite(int sprite) => api.DiscardSprite(new Model.HandleRequest(this.handle, sprite)).Value;
 
     /// <summary>
-    /// A segment handle request.
+    /// The segment's indexes and bounds
     /// </summary>
     /// <returns>The segment's indexes and bounds</returns>
     public Model.SegmentIndexesResult Indexes() => api.Indexes(new Model.SegmentRequest(this.handle));
 
     /// <summary>
-    /// A segment handle request.
+    /// Acknowledged
     /// </summary>
     public Layer MoveToBottom()
     {
@@ -227,7 +233,7 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// A segment handle request.
+    /// Acknowledged
     /// </summary>
     public Layer MoveToTop()
     {
@@ -236,14 +242,14 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// Set a segment's reverse-depth flag.
+    /// Acknowledged
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
     public Layer ReverseDepth(bool Value) =>
         this.ReverseDepth(new SegmentReverseDepthOptions { Value = Value });
 
     /// <summary>
-    /// Set a segment's reverse-depth flag.
+    /// Acknowledged
     /// </summary>
     /// <param name="options">Set a segment's reverse-depth flag.</param>
     public Layer ReverseDepth(SegmentReverseDepthOptions options)
@@ -253,13 +259,13 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// A segment handle request.
+    /// The layer's sound samples
     /// </summary>
     /// <returns>The layer's sound samples</returns>
     public Model.SamplesResult Samples() => api.Samples(new Model.SegmentRequest(this.handle));
 
     /// <summary>
-    /// A segment handle request.
+    /// The layer's sprites
     /// </summary>
     /// <returns>The layer's sprites</returns>
     public Model.SpritesResult Sprites() => api.Sprites(new Model.SegmentRequest(this.handle));

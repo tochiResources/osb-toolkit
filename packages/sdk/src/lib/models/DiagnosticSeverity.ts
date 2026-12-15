@@ -22,9 +22,15 @@ export const DiagnosticSeverity = {
     Warning: 'Warning',
     Error: 'Error',
 } as const;
+/**
+ * The `DiagnosticSeverity` string enum alias.
+ */
 export type DiagnosticSeverity = typeof DiagnosticSeverity[keyof typeof DiagnosticSeverity];
 
 
+/**
+ * Type guard that checks whether `value` matches `DiagnosticSeverity`.
+ */
 export function instanceOfDiagnosticSeverity(value: any): boolean {
     for (const key in DiagnosticSeverity) {
         if (Object.prototype.hasOwnProperty.call(DiagnosticSeverity, key)) {
@@ -36,18 +42,30 @@ export function instanceOfDiagnosticSeverity(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `DiagnosticSeverity`.
+ */
 export function DiagnosticSeverityFromJSON(json: any): DiagnosticSeverity {
     return DiagnosticSeverityFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DiagnosticSeverity`, optionally ignoring discriminators.
+ */
 export function DiagnosticSeverityFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
     return json as DiagnosticSeverity;
 }
 
+/**
+ * Encodes `DiagnosticSeverity` as JSON-compatible data.
+ */
 export function DiagnosticSeverityToJSON(value?: DiagnosticSeverity | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `DiagnosticSeverity` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DiagnosticSeverityToJSONTyped(value: any, ignoreDiscriminator: boolean): DiagnosticSeverity {
     return value as DiagnosticSeverity;
 }

@@ -58,10 +58,16 @@ export function instanceOfSampleInfo(value: object): value is SampleInfo {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SampleInfo`.
+ */
 export function SampleInfoFromJSON(json: any): SampleInfo {
     return SampleInfoFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SampleInfo`, optionally ignoring discriminators.
+ */
 export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleInfo {
     if (json == null) {
         return json;
@@ -77,10 +83,16 @@ export function SampleInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `SampleInfo` as JSON-compatible data.
+ */
 export function SampleInfoToJSON(json: any): SampleInfo {
     return SampleInfoToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SampleInfo` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SampleInfoToJSONTyped(value?: SampleInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -46,10 +46,16 @@ export function instanceOfImageGlow(value: object): value is ImageGlow {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageGlow`.
+ */
 export function ImageGlowFromJSON(json: any): ImageGlow {
     return ImageGlowFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageGlow`, optionally ignoring discriminators.
+ */
 export function ImageGlowFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageGlow {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function ImageGlowFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `ImageGlow` as JSON-compatible data.
+ */
 export function ImageGlowToJSON(json: any): ImageGlow {
     return ImageGlowToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageGlow` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageGlowToJSONTyped(value?: ImageGlow | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

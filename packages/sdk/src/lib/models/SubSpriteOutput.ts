@@ -71,10 +71,16 @@ export function instanceOfSubSpriteOutput(value: object): value is SubSpriteOutp
     return true;
 }
 
+/**
+ * Decodes JSON data into `SubSpriteOutput`.
+ */
 export function SubSpriteOutputFromJSON(json: any): SubSpriteOutput {
     return SubSpriteOutputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SubSpriteOutput`, optionally ignoring discriminators.
+ */
 export function SubSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boolean): SubSpriteOutput {
     if (json == null) {
         return json;
@@ -91,10 +97,16 @@ export function SubSpriteOutputFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `SubSpriteOutput` as JSON-compatible data.
+ */
 export function SubSpriteOutputToJSON(json: any): SubSpriteOutput {
     return SubSpriteOutputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SubSpriteOutput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SubSpriteOutputToJSONTyped(value?: SubSpriteOutput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

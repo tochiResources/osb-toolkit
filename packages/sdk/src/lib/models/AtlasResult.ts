@@ -51,10 +51,16 @@ export function instanceOfAtlasResult(value: object): value is AtlasResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `AtlasResult`.
+ */
 export function AtlasResultFromJSON(json: any): AtlasResult {
     return AtlasResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `AtlasResult`, optionally ignoring discriminators.
+ */
 export function AtlasResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): AtlasResult {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function AtlasResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `AtlasResult` as JSON-compatible data.
+ */
 export function AtlasResultToJSON(json: any): AtlasResult {
     return AtlasResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `AtlasResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function AtlasResultToJSONTyped(value?: AtlasResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

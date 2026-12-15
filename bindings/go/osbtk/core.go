@@ -37,7 +37,7 @@ func (r CoreAPIApplyEasingRequest) Execute() (*EasingResult, *http.Response, err
 }
 
 /*
-ApplyEasing Method for ApplyEasing
+ApplyEasing The eased value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIApplyEasingRequest
@@ -146,7 +146,7 @@ func (r CoreAPIEasingValueRequest) Execute() (*EasingResult, *http.Response, err
 }
 
 /*
-EasingValue Method for EasingValue
+EasingValue The eased value (named easing or cubic-bezier)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIEasingValueRequest
@@ -255,7 +255,7 @@ func (r CoreAPIGetOriginVectorRequest) Execute() (*Vector2, *http.Response, erro
 }
 
 /*
-GetOriginVector Method for GetOriginVector
+GetOriginVector The anchor offset for the origin
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIGetOriginVectorRequest
@@ -364,7 +364,7 @@ func (r CoreAPIInScreenBoundsRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-InScreenBounds Method for InScreenBounds
+InScreenBounds Whether the sprite's bounds intersect the screen
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIInScreenBoundsRequest
@@ -473,7 +473,7 @@ func (r CoreAPIMathRequest) Execute() (*MathResult, *http.Response, error) {
 }
 
 /*
-Math Method for Math
+Math The stateless math result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIMathRequest
@@ -576,7 +576,7 @@ func (r CoreAPIVersionRequest) Execute() (*VersionResult, *http.Response, error)
 }
 
 /*
-Version Method for Version
+Version The runtime version
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIVersionRequest

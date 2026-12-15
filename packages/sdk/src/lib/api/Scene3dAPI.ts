@@ -182,6 +182,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated scene
      */
     protected async _addChildRaw(requestParameters: ApiScene3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -191,6 +192,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The updated scene
      */
     async addChild(scene3dAddChildRequest: Scene3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInput> {
         const response = await this._addChildRaw({ scene3dAddChildRequest: scene3dAddChildRequest }, initOverrides);
@@ -227,6 +229,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D camera value
      */
     protected async _createCameraRaw(requestParameters: ApiScene3dAPICreateCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3dInput>> {
         const requestOptions = await this._createCameraRequestOpts(requestParameters);
@@ -236,6 +239,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D camera value
      */
     async createCamera(camera3dCreateRequest: Camera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInput> {
         const response = await this._createCameraRaw({ camera3dCreateRequest: camera3dCreateRequest }, initOverrides);
@@ -272,6 +276,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D line node
      */
     protected async _createLineRaw(requestParameters: ApiScene3dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createLineRequestOpts(requestParameters);
@@ -281,6 +286,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D line node
      */
     async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createLineRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
@@ -317,6 +323,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D mesh node
      */
     protected async _createMeshRaw(requestParameters: ApiScene3dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createMeshRequestOpts(requestParameters);
@@ -326,6 +333,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D mesh node
      */
     async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createMeshRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
@@ -362,6 +370,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D node
      */
     protected async _createNodeRaw(requestParameters: ApiScene3dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createNodeRequestOpts(requestParameters);
@@ -371,6 +380,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D node
      */
     async createNode(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createNodeRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
@@ -407,6 +417,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D sprite node
      */
     protected async _createSpriteRaw(requestParameters: ApiScene3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
@@ -416,6 +427,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D sprite node
      */
     async createSprite(scene3dCreateSpriteRequest: Scene3dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createSpriteRaw({ scene3dCreateSpriteRequest: scene3dCreateSpriteRequest }, initOverrides);
@@ -452,6 +464,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D triangle node
      */
     protected async _createTriangleRaw(requestParameters: ApiScene3dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createTriangleRequestOpts(requestParameters);
@@ -461,6 +474,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D triangle node
      */
     async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createTriangleRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
@@ -497,6 +511,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Baked command spans
      */
     protected async _generateRaw(requestParameters: ApiScene3dAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakedStoryboard>> {
         const requestOptions = await this._generateRequestOpts(requestParameters);
@@ -506,6 +521,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Baked command spans
      */
     async generate(scene3dGenerateRequest: Scene3dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
         const response = await this._generateRaw({ scene3dGenerateRequest: scene3dGenerateRequest }, initOverrides);
@@ -542,6 +558,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scene\'s keyframed span
      */
     protected async _timeRangeRaw(requestParameters: ApiScene3dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dTimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -551,6 +568,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scene\'s keyframed span
      */
     async timeRange(scene3dTimeRangeRequest: Scene3dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dTimeRangeResult> {
         const response = await this._timeRangeRaw({ scene3dTimeRangeRequest: scene3dTimeRangeRequest }, initOverrides);

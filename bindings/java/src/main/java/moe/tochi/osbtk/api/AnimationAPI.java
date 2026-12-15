@@ -147,7 +147,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The animation&#39;s effective end time in milliseconds
      * 
      * @param handleRequest  (required)
      * @return ScalarResult
@@ -165,7 +165,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The animation&#39;s effective end time in milliseconds
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -184,7 +184,7 @@ public class AnimationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The animation&#39;s effective end time in milliseconds (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -274,7 +274,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The active animation frame
      * 
      * @param spriteTimeRequest  (required)
      * @return FrameIndexResult
@@ -292,7 +292,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The active animation frame
      * 
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;FrameIndexResult&gt;
@@ -311,7 +311,7 @@ public class AnimationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The active animation frame (asynchronously)
      * 
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -401,7 +401,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The animation sprite&#39;s initial state and animation metadata
      * 
      * @param handleRequest  (required)
      * @return SpriteInfo
@@ -419,7 +419,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The animation sprite&#39;s initial state and animation metadata
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
@@ -438,7 +438,7 @@ public class AnimationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The animation sprite&#39;s initial state and animation metadata (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -528,7 +528,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The duration of one animation loop in milliseconds
      * 
      * @param handleRequest  (required)
      * @return ScalarResult
@@ -546,7 +546,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The duration of one animation loop in milliseconds
      * 
      * @param handleRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -565,7 +565,7 @@ public class AnimationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The duration of one animation loop in milliseconds (asynchronously)
      * 
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -655,7 +655,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The frame-numbered texture path at the time
      * 
      * @param spriteTimeRequest  (required)
      * @return StringResult
@@ -673,7 +673,7 @@ public class AnimationAPI {
     }
 
     /**
-     * 
+     * The frame-numbered texture path at the time
      * 
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
@@ -692,7 +692,7 @@ public class AnimationAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The frame-numbered texture path at the time (asynchronously)
      * 
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

@@ -33,10 +33,16 @@ export function instanceOfBoolResult(value: object): value is BoolResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `BoolResult`.
+ */
 export function BoolResultFromJSON(json: any): BoolResult {
     return BoolResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BoolResult`, optionally ignoring discriminators.
+ */
 export function BoolResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): BoolResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function BoolResultFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `BoolResult` as JSON-compatible data.
+ */
 export function BoolResultToJSON(json: any): BoolResult {
     return BoolResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BoolResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BoolResultToJSONTyped(value?: BoolResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

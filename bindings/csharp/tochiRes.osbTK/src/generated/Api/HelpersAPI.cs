@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The shared motion-graphics helper&#39;s result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The shared motion-graphics helper&#39;s result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a command list or scalar)
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Commands(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a command list or scalar)
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a keyframe channel or vectors)
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Keyframes(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a keyframe channel or vectors)
         /// </summary>
         /// <remarks>
         /// 
@@ -90,7 +90,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The shared motion-graphics helper&#39;s result
         /// </summary>
         /// <remarks>
         /// 
@@ -102,7 +102,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The shared motion-graphics helper&#39;s result
         /// </summary>
         /// <remarks>
         /// 
@@ -112,7 +112,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a command list or scalar)
         /// </summary>
         /// <remarks>
         /// 
@@ -124,7 +124,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CommandsAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a command list or scalar)
         /// </summary>
         /// <remarks>
         /// 
@@ -134,7 +134,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a keyframe channel or vectors)
         /// </summary>
         /// <remarks>
         /// 
@@ -146,7 +146,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> KeyframesAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The helper&#39;s result (a keyframe channel or vectors)
         /// </summary>
         /// <remarks>
         /// 
@@ -369,7 +369,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The shared motion-graphics helper&#39;s result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -381,7 +381,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The shared motion-graphics helper&#39;s result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -425,7 +425,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The shared motion-graphics helper&#39;s result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The shared motion-graphics helper&#39;s result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -486,7 +486,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a command list or scalar) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -498,7 +498,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a command list or scalar) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -542,7 +542,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a command list or scalar) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -555,7 +555,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a command list or scalar) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -603,7 +603,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a keyframe channel or vectors) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -615,7 +615,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a keyframe channel or vectors) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -659,7 +659,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a keyframe channel or vectors) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -672,7 +672,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The helper&#39;s result (a keyframe channel or vectors) 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>

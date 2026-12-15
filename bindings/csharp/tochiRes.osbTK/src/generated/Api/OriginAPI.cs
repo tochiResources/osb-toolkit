@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The origin helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The origin helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Origin.getOriginVector helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult GetOriginVector(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Origin.getOriginVector helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Origin.inScreenBounds helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult InScreenBounds(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Origin.inScreenBounds helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ResolveAnchor(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor3d helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ResolveAnchor3d(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor3d helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -124,7 +124,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The origin helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -136,7 +136,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The origin helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -146,7 +146,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Origin.getOriginVector helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -158,7 +158,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GetOriginVectorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Origin.getOriginVector helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -168,7 +168,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Origin.inScreenBounds helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -180,7 +180,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> InScreenBoundsAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Origin.inScreenBounds helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -190,7 +190,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -202,7 +202,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ResolveAnchorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -212,7 +212,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor3d helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -224,7 +224,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ResolveAnchor3dAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Origin.resolveAnchor3d helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -447,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The origin helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -459,7 +459,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The origin helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -503,7 +503,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The origin helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -516,7 +516,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The origin helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -564,7 +564,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.getOriginVector helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -576,7 +576,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.getOriginVector helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -620,7 +620,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.getOriginVector helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -633,7 +633,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.getOriginVector helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -681,7 +681,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.inScreenBounds helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -693,7 +693,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.inScreenBounds helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -737,7 +737,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.inScreenBounds helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -750,7 +750,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.inScreenBounds helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -798,7 +798,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -810,7 +810,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -854,7 +854,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -867,7 +867,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -915,7 +915,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor3d helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -927,7 +927,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor3d helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -971,7 +971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor3d helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -984,7 +984,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Origin.resolveAnchor3d helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>

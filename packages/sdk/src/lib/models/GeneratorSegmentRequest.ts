@@ -41,10 +41,16 @@ export function instanceOfGeneratorSegmentRequest(value: object): value is Gener
     return true;
 }
 
+/**
+ * Decodes JSON data into `GeneratorSegmentRequest`.
+ */
 export function GeneratorSegmentRequestFromJSON(json: any): GeneratorSegmentRequest {
     return GeneratorSegmentRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GeneratorSegmentRequest`, optionally ignoring discriminators.
+ */
 export function GeneratorSegmentRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): GeneratorSegmentRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function GeneratorSegmentRequestFromJSONTyped(json: any, ignoreDiscrimina
     };
 }
 
+/**
+ * Encodes `GeneratorSegmentRequest` as JSON-compatible data.
+ */
 export function GeneratorSegmentRequestToJSON(json: any): GeneratorSegmentRequest {
     return GeneratorSegmentRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GeneratorSegmentRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GeneratorSegmentRequestToJSONTyped(value?: GeneratorSegmentRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

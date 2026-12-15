@@ -22,7 +22,7 @@ public final class Mesh3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @return A new 3D mesh node
      */
@@ -31,7 +31,7 @@ public final class Mesh3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param name A label for debugging.
      *
@@ -42,7 +42,7 @@ public final class Mesh3d {
     }
 
     /**
-     * A `Mesh3d.create` request.
+     * A new 3D mesh node
      *
      * @param options A `Mesh3d.create` request.
      *

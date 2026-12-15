@@ -22,9 +22,15 @@ export const ParameterType = {
     FlipVertical: 'FlipVertical',
     Additive: 'Additive',
 } as const;
+/**
+ * The `ParameterType` string enum alias.
+ */
 export type ParameterType = typeof ParameterType[keyof typeof ParameterType];
 
 
+/**
+ * Type guard that checks whether `value` matches `ParameterType`.
+ */
 export function instanceOfParameterType(value: any): boolean {
     for (const key in ParameterType) {
         if (Object.prototype.hasOwnProperty.call(ParameterType, key)) {
@@ -36,18 +42,30 @@ export function instanceOfParameterType(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `ParameterType`.
+ */
 export function ParameterTypeFromJSON(json: any): ParameterType {
     return ParameterTypeFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ParameterType`, optionally ignoring discriminators.
+ */
 export function ParameterTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): ParameterType {
     return json as ParameterType;
 }
 
+/**
+ * Encodes `ParameterType` as JSON-compatible data.
+ */
 export function ParameterTypeToJSON(value?: ParameterType | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `ParameterType` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ParameterTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): ParameterType {
     return value as ParameterType;
 }

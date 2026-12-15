@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addIndex`
 
+Acknowledged
+
 ```ts
 addIndex(index: number): void
 addIndex(options: SegmentAddIndexOptions): void
@@ -22,6 +24,8 @@ Record a depth index on a segment.
 | `index` | `number` | yes | The index to record. |
 
 ### `changePosition`
+
+Acknowledged
 
 ```ts
 changePosition(osbLayer: OsbLayer): void
@@ -38,11 +42,15 @@ Move a segment to another osu! layer (`ChangePosition`).
 
 ### `clean`
 
+The number of sprites removed
+
 ```ts
 clean(): number
 ```
 
 ### `createAnimation`
+
+The new animation handle
 
 ```ts
 createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Animation
@@ -66,6 +74,8 @@ Create an animation sprite.
 
 ### `createSample`
 
+The new sample handle
+
 ```ts
 createSample(path: string, time: number): Sample
 createSample(path: string, time: number, volume: number | null): Sample
@@ -86,11 +96,15 @@ Create a sound sample on a layer.
 
 ### `createSegment`
 
+The new segment handle
+
 ```ts
 createSegment(): Layer
 ```
 
 ### `createSprite`
+
+The new sprite handle
 
 ```ts
 createSprite(path: string, origin: OsbOrigin): Sprite
@@ -107,10 +121,12 @@ Create a sprite.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The texture path (relative to the mapset). |
 | `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
-| `position` | `Vector2 | null` | no | The initial position; omitted means the sprite's default. |
+| `position` | `Vector2 | null` | no | The `position` value. |
 | `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
 
 ### `discard`
+
+The remaining top-level layer count
 
 ```ts
 discard(): number
@@ -118,11 +134,15 @@ discard(): number
 
 ### `discardSprite`
 
+Whether the sprite was discarded
+
 ```ts
 discardSprite(sprite: number): boolean
 ```
 
 ### `indexes`
+
+The segment's indexes and bounds
 
 ```ts
 indexes(): SegmentIndexesResult
@@ -130,17 +150,23 @@ indexes(): SegmentIndexesResult
 
 ### `moveToBottom`
 
+Acknowledged
+
 ```ts
 moveToBottom(): void
 ```
 
 ### `moveToTop`
 
+Acknowledged
+
 ```ts
 moveToTop(): void
 ```
 
 ### `reverseDepth`
+
+Acknowledged
 
 ```ts
 reverseDepth(value: boolean): void
@@ -157,11 +183,15 @@ Set a segment's reverse-depth flag.
 
 ### `samples`
 
+The layer's sound samples
+
 ```ts
 samples(): SamplesResult
 ```
 
 ### `sprites`
+
+The layer's sprites
 
 ```ts
 sprites(): SpritesResult

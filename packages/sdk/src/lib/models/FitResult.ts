@@ -41,10 +41,16 @@ export function instanceOfFitResult(value: object): value is FitResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `FitResult`.
+ */
 export function FitResultFromJSON(json: any): FitResult {
     return FitResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `FitResult`, optionally ignoring discriminators.
+ */
 export function FitResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FitResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function FitResultFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `FitResult` as JSON-compatible data.
+ */
 export function FitResultToJSON(json: any): FitResult {
     return FitResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `FitResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function FitResultToJSONTyped(value?: FitResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

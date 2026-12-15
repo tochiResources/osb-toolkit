@@ -55,7 +55,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """add_child
+        """The updated 2D node
 
 
         :param node2d_add_child_request: (required)
@@ -121,7 +121,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """add_child
+        """The updated 2D node
 
 
         :param node2d_add_child_request: (required)
@@ -187,7 +187,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_child
+        """The updated 2D node
 
 
         :param node2d_add_child_request: (required)
@@ -325,7 +325,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Object2dState:
-        """state_at
+        """The sampled 2D object state
 
 
         :param object2d_state_request: (required)
@@ -391,7 +391,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Object2dState]:
-        """state_at
+        """The sampled 2D object state
 
 
         :param object2d_state_request: (required)
@@ -457,7 +457,7 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """state_at
+        """The sampled 2D object state
 
 
         :param object2d_state_request: (required)

@@ -26,9 +26,15 @@ export const CurveKind = {
     BSpline: 'BSpline',
     Nurbs: 'Nurbs',
 } as const;
+/**
+ * The `CurveKind` string enum alias.
+ */
 export type CurveKind = typeof CurveKind[keyof typeof CurveKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `CurveKind`.
+ */
 export function instanceOfCurveKind(value: any): boolean {
     for (const key in CurveKind) {
         if (Object.prototype.hasOwnProperty.call(CurveKind, key)) {
@@ -40,18 +46,30 @@ export function instanceOfCurveKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `CurveKind`.
+ */
 export function CurveKindFromJSON(json: any): CurveKind {
     return CurveKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CurveKind`, optionally ignoring discriminators.
+ */
 export function CurveKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): CurveKind {
     return json as CurveKind;
 }
 
+/**
+ * Encodes `CurveKind` as JSON-compatible data.
+ */
 export function CurveKindToJSON(value?: CurveKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `CurveKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CurveKindToJSONTyped(value: any, ignoreDiscriminator: boolean): CurveKind {
     return value as CurveKind;
 }

@@ -51,10 +51,16 @@ export function instanceOfEasingValueRequest(value: object): value is EasingValu
     return true;
 }
 
+/**
+ * Decodes JSON data into `EasingValueRequest`.
+ */
 export function EasingValueRequestFromJSON(json: any): EasingValueRequest {
     return EasingValueRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `EasingValueRequest`, optionally ignoring discriminators.
+ */
 export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingValueRequest {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `EasingValueRequest` as JSON-compatible data.
+ */
 export function EasingValueRequestToJSON(json: any): EasingValueRequest {
     return EasingValueRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `EasingValueRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EasingValueRequestToJSONTyped(value?: EasingValueRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The Easing.amplifyBezier helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult AmplifyBezier(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.amplifyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.amplifyEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult AmplifyEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.amplifyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.bezierValue helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult BezierValue(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.bezierValue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.blendEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         HelperResult BlendEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.blendEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The easing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The easing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.composeEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ComposeEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.composeEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.mirrorEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         HelperResult MirrorEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.mirrorEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.pingPongEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         HelperResult PingPongEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.pingPongEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.remapEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RemapEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.remapEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.repeatEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RepeatEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.repeatEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.reverseEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ReverseEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.reverseEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.sampleBezier helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SampleBezier(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.sampleBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.sampleEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SampleEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.sampleEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.staggerEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         HelperResult StaggerEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.staggerEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Easing.stretchEasing helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         HelperResult StretchEasing(EasingHelperRequest easingHelperRequest);
 
         /// <summary>
-        /// 
+        /// The Easing.stretchEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -294,7 +294,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The Easing.amplifyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -306,7 +306,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AmplifyBezierAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.amplifyBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -316,7 +316,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.amplifyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -328,7 +328,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AmplifyEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.amplifyEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -338,7 +338,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.bezierValue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -350,7 +350,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> BezierValueAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.bezierValue helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -360,7 +360,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.blendEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -372,7 +372,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> BlendEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.blendEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -382,7 +382,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The easing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -394,7 +394,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The easing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -404,7 +404,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.composeEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -416,7 +416,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ComposeEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.composeEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -426,7 +426,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.mirrorEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -438,7 +438,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MirrorEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.mirrorEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -448,7 +448,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.pingPongEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -460,7 +460,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> PingPongEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.pingPongEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -470,7 +470,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.remapEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -482,7 +482,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RemapEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.remapEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -492,7 +492,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.repeatEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -504,7 +504,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RepeatEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.repeatEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -514,7 +514,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.reverseEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -526,7 +526,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ReverseEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.reverseEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -536,7 +536,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.sampleBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -548,7 +548,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SampleBezierAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.sampleBezier helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -558,7 +558,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.sampleEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -570,7 +570,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SampleEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.sampleEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -580,7 +580,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.staggerEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -592,7 +592,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> StaggerEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.staggerEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -602,7 +602,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Easing.stretchEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -614,7 +614,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> StretchEasingAsync(EasingHelperRequest easingHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Easing.stretchEasing helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -837,7 +837,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -849,7 +849,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -893,7 +893,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -906,7 +906,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.amplifyEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.bezierValue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.bezierValue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.bezierValue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.bezierValue helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1188,7 +1188,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.blendEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1200,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.blendEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1244,7 +1244,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.blendEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1257,7 +1257,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.blendEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The easing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The easing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The easing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1374,7 +1374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The easing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1422,7 +1422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.composeEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1434,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.composeEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1478,7 +1478,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.composeEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.composeEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1539,7 +1539,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.mirrorEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1551,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.mirrorEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1595,7 +1595,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.mirrorEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1608,7 +1608,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.mirrorEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1656,7 +1656,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.pingPongEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1668,7 +1668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.pingPongEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1712,7 +1712,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.pingPongEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1725,7 +1725,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.pingPongEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1773,7 +1773,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.remapEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1785,7 +1785,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.remapEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1829,7 +1829,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.remapEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1842,7 +1842,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.remapEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1890,7 +1890,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.repeatEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1902,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.repeatEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1946,7 +1946,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.repeatEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -1959,7 +1959,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.repeatEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2007,7 +2007,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.reverseEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2019,7 +2019,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.reverseEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2063,7 +2063,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.reverseEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2076,7 +2076,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.reverseEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2124,7 +2124,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2136,7 +2136,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2180,7 +2180,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2193,7 +2193,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleBezier helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2241,7 +2241,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2253,7 +2253,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2297,7 +2297,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2310,7 +2310,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.sampleEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2358,7 +2358,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.staggerEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2370,7 +2370,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.staggerEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2414,7 +2414,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.staggerEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2427,7 +2427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.staggerEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2475,7 +2475,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.stretchEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2487,7 +2487,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.stretchEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2531,7 +2531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.stretchEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>
@@ -2544,7 +2544,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Easing.stretchEasing helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingHelperRequest"></param>

@@ -123,7 +123,7 @@ class Camera2dStateOptions:
 @dataclass
 class Camera3dCreateOptions:
     """A `Camera3d.create` request."""
-    # The camera projection (default perspective).
+    # The `kind` value.
     kind: Optional[Camera3dKind] = None
 
 @dataclass
@@ -169,7 +169,7 @@ class ColorOptions:
     amount: Optional[float] = None
     # A color keyframe channel.
     channel: Optional[Any] = None
-    # The input color.
+    # The `color` value.
     color: Optional[Color4] = None
     # The component index for setComponent.
     component: Optional[int] = None
@@ -189,7 +189,7 @@ class ColorOptions:
     min: Optional[Any] = None
     # The named color operation for `apply`/`applyChannel`.
     op: Optional[str] = None
-    # The second color for mixing.
+    # The `other` value.
     other: Optional[Color4] = None
     # Whether gradients repeat.
     repeat: Optional[bool] = None
@@ -223,13 +223,13 @@ class CommandHelperOptions:
     count: Optional[int] = None
     # The shift delta.
     delta: Optional[float] = None
-    # The easing function.
+    # The `easing` value.
     easing: Optional[Easing] = None
     # The range end time.
     end: Optional[float] = None
     # The scaling factor.
     factor: Optional[float] = None
-    # A command kind filter or target.
+    # The `kind` value.
     kind: Optional[StoryboardCommandKind] = None
     # The randomization maximum.
     max: Optional[float] = None
@@ -284,13 +284,13 @@ depending on `kind`."""
     start: Optional[Any] = None
     # The end value (scalar, point or color).
     end: Optional[Any] = None
-    # The parameter kind for a `parameter` command.
+    # The `parameter` value.
     parameter: Optional[ParameterType] = None
     # An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
     cubicBezier: Optional[List[float]] = None
-    # A typed end value (preferred over the legacy raw `end` field).
+    # The `endValue` value.
     endValue: Optional[CommandValue] = None
-    # A typed start value (preferred over the legacy raw `start` field).
+    # The `startValue` value.
     startValue: Optional[CommandValue] = None
 
 @dataclass
@@ -336,7 +336,7 @@ class CreateSpriteOptions:
     path: str
     # The sprite anchor origin.
     origin: OsbOrigin
-    # The initial position; omitted means the sprite's default.
+    # The `position` value.
     position: Optional[Vector2] = None
     # The target layer name (omitted when `layerHandle` is set).
     layer: Optional[str] = None
@@ -410,23 +410,23 @@ class DifficultyRangeOptions:
 @dataclass
 class EasingHelperOptions:
     """An easing helper's typed input."""
-    # The first easing for blendEasing.
+    # The `a` value.
     a: Optional[Easing] = None
     # The amplification amount.
     amount: Optional[float] = None
-    # The second easing for blendEasing.
+    # The `b` value.
     b: Optional[Easing] = None
     # The repeat/sample count.
     count: Optional[int] = None
-    # The primary easing function.
+    # The `easing` value.
     easing: Optional[Easing] = None
     # The remap range start.
     from: Optional[float] = None
     # The stagger index.
     index: Optional[int] = None
-    # The inner easing for composeEasing.
+    # The `inner` value.
     inner: Optional[Easing] = None
-    # The outer easing for composeEasing.
+    # The `outer` value.
     outer: Optional[Easing] = None
     # The piecewise remap segments.
     segments: Optional[List[EasingSegmentInput]] = None
@@ -450,7 +450,7 @@ class EasingValueOptions:
     """A named-or-custom easing evaluation request."""
     # The normalized time in `0.0..=1.0`.
     t: float
-    # A named easing (used when `cubicBezier` is absent).
+    # The `easing` value.
     easing: Optional[Easing] = None
     # A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
     cubicBezier: Optional[List[float]] = None
@@ -488,7 +488,7 @@ class ExportOsbOptions:
     """A direct `.osb` export request from raw text."""
     # The `.osb` storyboard text to re-export.
     text: str
-    # Optional writer/export settings.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -502,7 +502,7 @@ class ExportStoryboardOptions:
     """A direct `.osb` export request from a storyboard model."""
     # The storyboard model to export.
     storyboard: Storyboard
-    # Optional writer/export settings.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -550,7 +550,7 @@ class FftOptions:
     path: str
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
-    # The easing applied across the bins.
+    # The `easing` value.
     easing: Optional[Easing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
@@ -580,7 +580,7 @@ class GeneratorCameraCreateOptions:
     """A `Generator.createCamera` request."""
     # The scene dimension.
     dimension: SceneKind
-    # The 3D projection kind (ignored for 2D cameras).
+    # The `kind` value.
     kind: Optional[Camera3dKind] = None
 
 @dataclass
@@ -606,7 +606,7 @@ class GeneratorNodeCreateOptions:
     """A `Generator.createNode` request."""
     # The scene dimension.
     dimension: SceneKind
-    # The osu! layer.
+    # The `layer` value.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -626,7 +626,7 @@ class GeneratorSpriteCreateOptions:
     texturePath: str
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
-    # The 2D anchor origin (used for `scene2d`).
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
     # The 3D anchor origin id (used for `scene3d`).
     origin3d: Optional[int] = None
@@ -640,7 +640,7 @@ class GetFftOptions:
     magnitudes: int
     # A normalization cut-off fraction in `0..=1`.
     cutoff: Optional[float] = None
-    # The easing applied across the bins.
+    # The `easing` value.
     easing: Optional[Easing] = None
     # Number of raw FFT floating-point values (default 1024).
     floatingPointValues: Optional[int] = None
@@ -724,7 +724,7 @@ class KeyframeOptions:
     deltaChannel: Optional[Any] = None
     # The pulse duration.
     duration: Optional[float] = None
-    # The easing function.
+    # The `easing` value.
     easing: Optional[Easing] = None
     # The range end time.
     end: Optional[float] = None
@@ -734,7 +734,7 @@ class KeyframeOptions:
     frequency: Optional[float] = None
     # The stagger index.
     index: Optional[int] = None
-    # The command kind for command-based transforms.
+    # The `kind` value.
     kind: Optional[StoryboardCommandKind] = None
     # The maximum randomization value (number or vec3 array depending on op).
     max: Optional[Any] = None
@@ -784,7 +784,7 @@ class Line2dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The line anchor origin.
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
 
 @dataclass
@@ -864,7 +864,7 @@ class Mesh2dCreateOptions:
     bitmapSize: Optional[List[float]] = None
     # A label for debugging.
     name: Optional[str] = None
-    # The texture anchor origin.
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
     # The default texture path.
     texturePath: Optional[str] = None
@@ -886,7 +886,7 @@ class Node2dAddChildOptions:
 @dataclass
 class Node2dCreateOptions:
     """A `Node2d.create` request."""
-    # The osu! layer this node writes to.
+    # The `layer` value.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -908,7 +908,7 @@ class Node3dAddChildOptions:
 @dataclass
 class Node3dCreateOptions:
     """A `Node3d.create` request: an empty group node."""
-    # The osu! layer this node writes to.
+    # The `layer` value.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -956,7 +956,7 @@ class OptimizeOptions:
     options: OptimizeOptionsInput
     # The `.osb` storyboard text.
     text: str
-    # Optional writer/export settings for the optimized `.osb` text.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -966,7 +966,7 @@ class OptimizeStoryboardOptions:
     options: OptimizeOptionsInput
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
-    # Optional writer/export settings for the optimized `.osb` text.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -980,19 +980,19 @@ class OrientationResolveOptions:
 @dataclass
 class OriginHelperOptions:
     """An origin helper's typed input."""
-    # The anchor offset (2D or 3D) in texture pixels.
+    # The `anchor` value.
     anchor: Optional[Vector3] = None
     # The image height.
     height: Optional[float] = None
-    # The anchor origin enum.
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
-    # The resolved origin vector for inScreenBounds.
+    # The `originOffset` value.
     originOffset: Optional[Vector2] = None
-    # The sprite centre for inScreenBounds.
+    # The `position` value.
     position: Optional[Vector2] = None
     # The rotation in radians for inScreenBounds.
     rotation: Optional[float] = None
-    # The sprite size for inScreenBounds.
+    # The `size` value.
     size: Optional[Vector2] = None
     # The image width.
     width: Optional[float] = None
@@ -1068,7 +1068,7 @@ class RenderShapesOptions:
     shapes: List[Shape]
     # The output file path (its extension selects the format).
     output: str
-    # The background colour (default transparent).
+    # The `background` value.
     background: Optional[RgbaColor] = None
     # Render at `n`x and downsample for anti-aliasing (default `1`).
     supersample: Optional[int] = None
@@ -1082,7 +1082,7 @@ class SampleExcludeOptions:
 @dataclass
 class SampleWriteOsbOptions:
     """Write one sample to its `.osb` text line with writer settings."""
-    # Optional writer/export settings.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1096,7 +1096,7 @@ class Scene2dAddChildOptions:
 @dataclass
 class Scene2dCreateNodeOptions:
     """A `Scene2d.createNode` request: an empty group node."""
-    # The osu! layer this node writes to.
+    # The `layer` value.
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
@@ -1208,9 +1208,9 @@ class SpriteBoundsOptions:
     size: Vector2
     # The sample time in milliseconds.
     time: float
-    # A custom storyboard bounds rectangle (defaults to the widescreen area).
+    # The `bounds` value.
     bounds: Optional[Box2] = None
-    # An additional origin offset in texture pixels.
+    # The `originOffset` value.
     originOffset: Optional[Vector2] = None
 
 @dataclass
@@ -1262,7 +1262,7 @@ class SpriteInitialStateOptions:
     """Update a sprite's initial state, name or exclusion flag."""
     # The new initial additive flag.
     additive: Optional[bool] = None
-    # The new initial color.
+    # The `color` value.
     color: Optional[Color4] = None
     # The new command split threshold.
     commandSplitThreshold: Optional[float] = None
@@ -1276,13 +1276,13 @@ class SpriteInitialStateOptions:
     name: Optional[str] = None
     # The new initial opacity in `0..=1`.
     opacity: Optional[float] = None
-    # The new anchor origin.
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
-    # The new initial position.
+    # The `position` value.
     position: Optional[Vector2] = None
     # The new initial rotation in radians.
     rotation: Optional[float] = None
-    # The new initial scale.
+    # The `scale` value.
     scale: Optional[Vector2] = None
     # The new texture path.
     texturePath: Optional[str] = None
@@ -1302,7 +1302,7 @@ class SpriteTimeOptions:
 @dataclass
 class SpriteWriteOsbOptions:
     """Write one sprite to its `.osb` text form with writer settings."""
-    # Optional writer/export settings.
+    # The `export` value.
     export: Optional[ExportSettingsInput] = None
 
 @dataclass
@@ -1456,7 +1456,7 @@ class Triangle2dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
-    # The triangle anchor origin.
+    # The `origin` value.
     origin: Optional[OsbOrigin] = None
 
 @dataclass

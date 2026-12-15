@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class ExportStoryboardOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     public final ExportSettingsInput export;
     /**

@@ -48,10 +48,16 @@ export function instanceOfStoryboardSample(value: object): value is StoryboardSa
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardSample`.
+ */
 export function StoryboardSampleFromJSON(json: any): StoryboardSample {
     return StoryboardSampleFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardSample`, optionally ignoring discriminators.
+ */
 export function StoryboardSampleFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardSample {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function StoryboardSampleFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `StoryboardSample` as JSON-compatible data.
+ */
 export function StoryboardSampleToJSON(json: any): StoryboardSample {
     return StoryboardSampleToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardSample` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardSampleToJSONTyped(value?: StoryboardSample | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

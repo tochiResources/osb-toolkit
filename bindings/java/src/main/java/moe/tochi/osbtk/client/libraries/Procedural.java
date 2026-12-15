@@ -25,7 +25,7 @@ public final class Procedural {
     }
 
     /**
-     * A `Procedural.generate` request.
+     * The generated sprite manifest
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -41,7 +41,7 @@ public final class Procedural {
     }
 
     /**
-     * A `Procedural.generate` request.
+     * The generated sprite manifest
      *
      * @param options A `Procedural.generate` request.
      *

@@ -31,7 +31,7 @@ public final class Media {
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -44,7 +44,7 @@ public final class Media {
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -58,7 +58,7 @@ public final class Media {
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -73,7 +73,7 @@ public final class Media {
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -89,7 +89,7 @@ public final class Media {
     }
 
     /**
-     * An image-sequence encoding request (frames -> video).
+     * The encoded video's metadata
      *
      * @param options An image-sequence encoding request (frames -> video).
      *
@@ -106,7 +106,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -121,7 +121,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -137,7 +137,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -154,7 +154,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -172,7 +172,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -191,7 +191,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -211,7 +211,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -232,7 +232,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -254,7 +254,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -277,7 +277,7 @@ public final class Media {
     }
 
     /**
-     * A storyboard-to-video export request.
+     * The exported video's metadata
      *
      * @param options A storyboard-to-video export request.
      *
@@ -301,7 +301,7 @@ public final class Media {
     }
 
     /**
-     * An audio-extraction request (media -> audio file).
+     * Acknowledged
      *
      * @param input The input media path.
      * @param output The output audio path (its extension selects the format).
@@ -311,7 +311,7 @@ public final class Media {
     }
 
     /**
-     * An audio-extraction request (media -> audio file).
+     * Acknowledged
      *
      * @param options An audio-extraction request (media -> audio file).
      */
@@ -322,7 +322,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -334,7 +334,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -347,7 +347,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -361,7 +361,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -376,7 +376,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -392,7 +392,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -409,7 +409,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -427,7 +427,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -446,7 +446,7 @@ public final class Media {
     }
 
     /**
-     * A frame-extraction request (video -> image sequence).
+     * The extracted frame count
      *
      * @param options A frame-extraction request (video -> image sequence).
      *
@@ -466,7 +466,7 @@ public final class Media {
     }
 
     /**
-     * A request carrying a single file path.
+     * The media metadata
      *
      * @param path The input file path.
      *
@@ -477,7 +477,7 @@ public final class Media {
     }
 
     /**
-     * A request carrying a single file path.
+     * The media metadata
      *
      * @param options A request carrying a single file path.
      *

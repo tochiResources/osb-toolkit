@@ -24,9 +24,15 @@ export const SorterType = {
     First2dThen3d: 'first2dThen3d',
     First3dThen2d: 'first3dThen2d',
 } as const;
+/**
+ * The `SorterType` string enum alias.
+ */
 export type SorterType = typeof SorterType[keyof typeof SorterType];
 
 
+/**
+ * Type guard that checks whether `value` matches `SorterType`.
+ */
 export function instanceOfSorterType(value: any): boolean {
     for (const key in SorterType) {
         if (Object.prototype.hasOwnProperty.call(SorterType, key)) {
@@ -38,18 +44,30 @@ export function instanceOfSorterType(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `SorterType`.
+ */
 export function SorterTypeFromJSON(json: any): SorterType {
     return SorterTypeFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SorterType`, optionally ignoring discriminators.
+ */
 export function SorterTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SorterType {
     return json as SorterType;
 }
 
+/**
+ * Encodes `SorterType` as JSON-compatible data.
+ */
 export function SorterTypeToJSON(value?: SorterType | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `SorterType` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SorterTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): SorterType {
     return value as SorterType;
 }

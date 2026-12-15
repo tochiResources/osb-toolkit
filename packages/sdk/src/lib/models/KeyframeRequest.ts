@@ -192,10 +192,16 @@ export function instanceOfKeyframeRequest(value: object): value is KeyframeReque
     return true;
 }
 
+/**
+ * Decodes JSON data into `KeyframeRequest`.
+ */
 export function KeyframeRequestFromJSON(json: any): KeyframeRequest {
     return KeyframeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `KeyframeRequest`, optionally ignoring discriminators.
+ */
 export function KeyframeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): KeyframeRequest {
     if (json == null) {
         return json;
@@ -240,10 +246,16 @@ export function KeyframeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `KeyframeRequest` as JSON-compatible data.
+ */
 export function KeyframeRequestToJSON(json: any): KeyframeRequest {
     return KeyframeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `KeyframeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function KeyframeRequestToJSONTyped(value?: KeyframeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

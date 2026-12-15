@@ -61,7 +61,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> EasingResult:
-        """apply_easing
+        """The eased value
 
 
         :param apply_easing_request: (required)
@@ -127,7 +127,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[EasingResult]:
-        """apply_easing
+        """The eased value
 
 
         :param apply_easing_request: (required)
@@ -193,7 +193,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """apply_easing
+        """The eased value
 
 
         :param apply_easing_request: (required)
@@ -331,7 +331,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> EasingResult:
-        """easing_value
+        """The eased value (named easing or cubic-bezier)
 
 
         :param easing_value_request: (required)
@@ -397,7 +397,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[EasingResult]:
-        """easing_value
+        """The eased value (named easing or cubic-bezier)
 
 
         :param easing_value_request: (required)
@@ -463,7 +463,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """easing_value
+        """The eased value (named easing or cubic-bezier)
 
 
         :param easing_value_request: (required)
@@ -601,7 +601,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector2:
-        """get_origin_vector
+        """The anchor offset for the origin
 
 
         :param get_origin_vector_request: (required)
@@ -667,7 +667,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector2]:
-        """get_origin_vector
+        """The anchor offset for the origin
 
 
         :param get_origin_vector_request: (required)
@@ -733,7 +733,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_origin_vector
+        """The anchor offset for the origin
 
 
         :param get_origin_vector_request: (required)
@@ -871,7 +871,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """in_screen_bounds
+        """Whether the sprite's bounds intersect the screen
 
 
         :param in_screen_bounds_request: (required)
@@ -937,7 +937,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """in_screen_bounds
+        """Whether the sprite's bounds intersect the screen
 
 
         :param in_screen_bounds_request: (required)
@@ -1003,7 +1003,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """in_screen_bounds
+        """Whether the sprite's bounds intersect the screen
 
 
         :param in_screen_bounds_request: (required)
@@ -1141,7 +1141,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> MathResult:
-        """math
+        """The stateless math result
 
 
         :param math_request: (required)
@@ -1207,7 +1207,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[MathResult]:
-        """math
+        """The stateless math result
 
 
         :param math_request: (required)
@@ -1273,7 +1273,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """math
+        """The stateless math result
 
 
         :param math_request: (required)
@@ -1410,7 +1410,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> VersionResult:
-        """version
+        """The runtime version
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1472,7 +1472,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[VersionResult]:
-        """version
+        """The runtime version
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1534,7 +1534,7 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """version
+        """The runtime version
 
 
         :param _request_timeout: timeout setting for this request. If one

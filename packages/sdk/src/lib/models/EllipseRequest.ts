@@ -55,10 +55,16 @@ export function instanceOfEllipseRequest(value: object): value is EllipseRequest
     return true;
 }
 
+/**
+ * Decodes JSON data into `EllipseRequest`.
+ */
 export function EllipseRequestFromJSON(json: any): EllipseRequest {
     return EllipseRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `EllipseRequest`, optionally ignoring discriminators.
+ */
 export function EllipseRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): EllipseRequest {
     if (json == null) {
         return json;
@@ -72,10 +78,16 @@ export function EllipseRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `EllipseRequest` as JSON-compatible data.
+ */
 export function EllipseRequestToJSON(json: any): EllipseRequest {
     return EllipseRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `EllipseRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EllipseRequestToJSONTyped(value?: EllipseRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

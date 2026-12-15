@@ -54,7 +54,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """amplify_bezier
+        """The Easing.amplifyBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -120,7 +120,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """amplify_bezier
+        """The Easing.amplifyBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -186,7 +186,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """amplify_bezier
+        """The Easing.amplifyBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -324,7 +324,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """amplify_easing
+        """The Easing.amplifyEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -390,7 +390,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """amplify_easing
+        """The Easing.amplifyEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -456,7 +456,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """amplify_easing
+        """The Easing.amplifyEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -594,7 +594,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """bezier_value
+        """The Easing.bezierValue helper result
 
 
         :param easing_helper_request: (required)
@@ -660,7 +660,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """bezier_value
+        """The Easing.bezierValue helper result
 
 
         :param easing_helper_request: (required)
@@ -726,7 +726,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """bezier_value
+        """The Easing.bezierValue helper result
 
 
         :param easing_helper_request: (required)
@@ -864,7 +864,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """blend_easing
+        """The Easing.blendEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -930,7 +930,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """blend_easing
+        """The Easing.blendEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -996,7 +996,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """blend_easing
+        """The Easing.blendEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1134,7 +1134,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The easing helper result
 
 
         :param helper_request: (required)
@@ -1200,7 +1200,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The easing helper result
 
 
         :param helper_request: (required)
@@ -1266,7 +1266,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The easing helper result
 
 
         :param helper_request: (required)
@@ -1404,7 +1404,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """compose_easing
+        """The Easing.composeEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1470,7 +1470,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """compose_easing
+        """The Easing.composeEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1536,7 +1536,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """compose_easing
+        """The Easing.composeEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1674,7 +1674,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """mirror_easing
+        """The Easing.mirrorEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1740,7 +1740,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """mirror_easing
+        """The Easing.mirrorEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1806,7 +1806,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """mirror_easing
+        """The Easing.mirrorEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -1944,7 +1944,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """ping_pong_easing
+        """The Easing.pingPongEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2010,7 +2010,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """ping_pong_easing
+        """The Easing.pingPongEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2076,7 +2076,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """ping_pong_easing
+        """The Easing.pingPongEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2214,7 +2214,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """remap_easing
+        """The Easing.remapEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2280,7 +2280,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """remap_easing
+        """The Easing.remapEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2346,7 +2346,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """remap_easing
+        """The Easing.remapEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2484,7 +2484,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """repeat_easing
+        """The Easing.repeatEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2550,7 +2550,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """repeat_easing
+        """The Easing.repeatEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2616,7 +2616,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """repeat_easing
+        """The Easing.repeatEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2754,7 +2754,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """reverse_easing
+        """The Easing.reverseEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2820,7 +2820,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """reverse_easing
+        """The Easing.reverseEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -2886,7 +2886,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """reverse_easing
+        """The Easing.reverseEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3024,7 +3024,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """sample_bezier
+        """The Easing.sampleBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -3090,7 +3090,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """sample_bezier
+        """The Easing.sampleBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -3156,7 +3156,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sample_bezier
+        """The Easing.sampleBezier helper result
 
 
         :param easing_helper_request: (required)
@@ -3294,7 +3294,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """sample_easing
+        """The Easing.sampleEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3360,7 +3360,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """sample_easing
+        """The Easing.sampleEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3426,7 +3426,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sample_easing
+        """The Easing.sampleEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3564,7 +3564,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """stagger_easing
+        """The Easing.staggerEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3630,7 +3630,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """stagger_easing
+        """The Easing.staggerEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3696,7 +3696,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """stagger_easing
+        """The Easing.staggerEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3834,7 +3834,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """stretch_easing
+        """The Easing.stretchEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3900,7 +3900,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """stretch_easing
+        """The Easing.stretchEasing helper result
 
 
         :param easing_helper_request: (required)
@@ -3966,7 +3966,7 @@ class EasingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """stretch_easing
+        """The Easing.stretchEasing helper result
 
 
         :param easing_helper_request: (required)

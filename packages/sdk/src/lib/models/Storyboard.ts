@@ -41,10 +41,16 @@ export function instanceOfStoryboard(value: object): value is Storyboard {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Storyboard`.
+ */
 export function StoryboardFromJSON(json: any): Storyboard {
     return StoryboardFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Storyboard`, optionally ignoring discriminators.
+ */
 export function StoryboardFromJSONTyped(json: any, ignoreDiscriminator: boolean): Storyboard {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function StoryboardFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `Storyboard` as JSON-compatible data.
+ */
 export function StoryboardToJSON(json: any): Storyboard {
     return StoryboardToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Storyboard` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardToJSONTyped(value?: Storyboard | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

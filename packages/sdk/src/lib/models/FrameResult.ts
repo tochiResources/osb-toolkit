@@ -43,10 +43,16 @@ export function instanceOfFrameResult(value: object): value is FrameResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `FrameResult`.
+ */
 export function FrameResultFromJSON(json: any): FrameResult {
     return FrameResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `FrameResult`, optionally ignoring discriminators.
+ */
 export function FrameResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameResult {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function FrameResultFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `FrameResult` as JSON-compatible data.
+ */
 export function FrameResultToJSON(json: any): FrameResult {
     return FrameResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `FrameResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function FrameResultToJSONTyped(value?: FrameResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

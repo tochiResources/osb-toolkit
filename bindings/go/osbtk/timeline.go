@@ -37,7 +37,7 @@ func (r TimelineAPIAddRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Add Method for Add
+Add The Timeline.add helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIAddRequest
@@ -146,7 +146,7 @@ func (r TimelineAPIAllClipsRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-AllClips Method for AllClips
+AllClips The Timeline.allClips helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIAllClipsRequest
@@ -255,7 +255,7 @@ func (r TimelineAPICallRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-Call Method for Call
+Call The timeline helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPICallRequest
@@ -364,7 +364,7 @@ func (r TimelineAPIChildCountRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-ChildCount Method for ChildCount
+ChildCount The Timeline.childCount helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIChildCountRequest
@@ -473,7 +473,7 @@ func (r TimelineAPIClipCountRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-ClipCount Method for ClipCount
+ClipCount The Timeline.clipCount helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIClipCountRequest
@@ -582,7 +582,7 @@ func (r TimelineAPIDurationRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-Duration Method for Duration
+Duration The Timeline.duration helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIDurationRequest
@@ -691,7 +691,7 @@ func (r TimelineAPIFlushRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Flush Method for Flush
+Flush The Timeline.flush helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIFlushRequest
@@ -800,7 +800,7 @@ func (r TimelineAPIGroupRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Group Method for Group
+Group The Timeline.group helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIGroupRequest
@@ -909,7 +909,7 @@ func (r TimelineAPIMergeRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Merge Method for Merge
+Merge The Timeline.merge helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIMergeRequest
@@ -1018,7 +1018,7 @@ func (r TimelineAPINewRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-New Method for New
+New The Timeline.new helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPINewRequest
@@ -1127,7 +1127,7 @@ func (r TimelineAPIRepeatRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-Repeat Method for Repeat
+Repeat The Timeline.repeat helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIRepeatRequest
@@ -1236,7 +1236,7 @@ func (r TimelineAPIReverseRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Reverse Method for Reverse
+Reverse The Timeline.reverse helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIReverseRequest
@@ -1345,7 +1345,7 @@ func (r TimelineAPIScaleRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Scale Method for Scale
+Scale The Timeline.scale helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIScaleRequest
@@ -1454,7 +1454,7 @@ func (r TimelineAPIShiftRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Shift Method for Shift
+Shift The Timeline.shift helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIShiftRequest
@@ -1563,7 +1563,7 @@ func (r TimelineAPISliceRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Slice Method for Slice
+Slice The Timeline.slice helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPISliceRequest
@@ -1672,7 +1672,7 @@ func (r TimelineAPIStaggerRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Stagger Method for Stagger
+Stagger The Timeline.stagger helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIStaggerRequest
@@ -1781,7 +1781,7 @@ func (r TimelineAPITimeRangeRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-TimeRange Method for TimeRange
+TimeRange The Timeline.timeRange helper result
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPITimeRangeRequest

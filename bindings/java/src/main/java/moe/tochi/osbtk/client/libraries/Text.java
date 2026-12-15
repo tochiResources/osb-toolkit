@@ -25,7 +25,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -37,7 +37,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -50,7 +50,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * The laid-out glyphs
      *
      * @param options A text layout/plane request.
      *
@@ -64,7 +64,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -76,7 +76,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -89,7 +89,7 @@ public final class Text {
     }
 
     /**
-     * A text layout/plane request.
+     * A text node ready for a scene
      *
      * @param options A text layout/plane request.
      *

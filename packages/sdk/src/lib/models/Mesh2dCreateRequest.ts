@@ -54,10 +54,16 @@ export function instanceOfMesh2dCreateRequest(value: object): value is Mesh2dCre
     return true;
 }
 
+/**
+ * Decodes JSON data into `Mesh2dCreateRequest`.
+ */
 export function Mesh2dCreateRequestFromJSON(json: any): Mesh2dCreateRequest {
     return Mesh2dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Mesh2dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Mesh2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2dCreateRequest {
     if (json == null) {
         return json;
@@ -71,10 +77,16 @@ export function Mesh2dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `Mesh2dCreateRequest` as JSON-compatible data.
+ */
 export function Mesh2dCreateRequestToJSON(json: any): Mesh2dCreateRequest {
     return Mesh2dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Mesh2dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Mesh2dCreateRequestToJSONTyped(value?: Mesh2dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -50,10 +50,16 @@ export function instanceOfCreateSampleRequest(value: object): value is CreateSam
     return true;
 }
 
+/**
+ * Decodes JSON data into `CreateSampleRequest`.
+ */
 export function CreateSampleRequestFromJSON(json: any): CreateSampleRequest {
     return CreateSampleRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CreateSampleRequest`, optionally ignoring discriminators.
+ */
 export function CreateSampleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSampleRequest {
     if (json == null) {
         return json;
@@ -68,10 +74,16 @@ export function CreateSampleRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `CreateSampleRequest` as JSON-compatible data.
+ */
 export function CreateSampleRequestToJSON(json: any): CreateSampleRequest {
     return CreateSampleRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CreateSampleRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CreateSampleRequestToJSONTyped(value?: CreateSampleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

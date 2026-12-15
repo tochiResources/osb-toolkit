@@ -22,7 +22,7 @@ func IsBeatmap(value any) bool {
 	return ok
 }
 
-// BeatDurationAt: A `Beatmap.*` value query.
+// BeatDurationAt: The beat duration at the time
 //
 // ctx: The request context.
 // options: A `Beatmap.*` value query.
@@ -37,7 +37,7 @@ func (c *Beatmap) BeatDurationAt(ctx context.Context, options clean.BeatmapTimeO
 	return value.Value, resp, nil
 }
 
-// BpmAt: A `Beatmap.*` value query.
+// BpmAt: The BPM at the time
 //
 // ctx: The request context.
 // options: A `Beatmap.*` value query.
@@ -52,7 +52,7 @@ func (c *Beatmap) BpmAt(ctx context.Context, options clean.BeatmapTimeOptions) (
 	return value.Value, resp, nil
 }
 
-// ControlPointAt: A `Beatmap.*` value query.
+// ControlPointAt: The active control point, if any
 //
 // ctx: The request context.
 // options: A `Beatmap.*` value query.
@@ -63,7 +63,7 @@ func (c *Beatmap) ControlPointAt(ctx context.Context, options clean.BeatmapTimeO
 	return c.api.ControlPointAt(ctx).BeatmapTimeRequest(*body).Execute()
 }
 
-// ControlPoints: A value request carrying a beatmap.
+// ControlPoints: The beatmap's control points
 //
 // ctx: The request context.
 // options: A value request carrying a beatmap.
@@ -74,7 +74,7 @@ func (c *Beatmap) ControlPoints(ctx context.Context, options clean.BeatmapValueO
 	return c.api.ControlPoints(ctx).BeatmapValueRequest(*body).Execute()
 }
 
-// DifficultyRange: A `Beatmap.difficultyRange` request.
+// DifficultyRange: The scaled difficulty value
 //
 // ctx: The request context.
 // options: A `Beatmap.difficultyRange` request.
@@ -89,7 +89,7 @@ func (c *Beatmap) DifficultyRange(ctx context.Context, options clean.DifficultyR
 	return value.Value, resp, nil
 }
 
-// HitObjectCount: A value request carrying a beatmap.
+// HitObjectCount: The number of hit objects
 //
 // ctx: The request context.
 // options: A value request carrying a beatmap.
@@ -104,7 +104,7 @@ func (c *Beatmap) HitObjectCount(ctx context.Context, options clean.BeatmapValue
 	return value.Value, resp, nil
 }
 
-// HitObjects: A value request carrying a beatmap.
+// HitObjects: The beatmap's hit objects
 //
 // ctx: The request context.
 // options: A value request carrying a beatmap.
@@ -115,7 +115,7 @@ func (c *Beatmap) HitObjects(ctx context.Context, options clean.BeatmapValueOpti
 	return c.api.HitObjects(ctx).BeatmapValueRequest(*body).Execute()
 }
 
-// Info: A value request carrying a beatmap.
+// Info: The beatmap model
 //
 // ctx: The request context.
 // options: A value request carrying a beatmap.
@@ -126,7 +126,7 @@ func (c *Beatmap) Info(ctx context.Context, options clean.BeatmapValueOptions) (
 	return c.api.Info(ctx).BeatmapValueRequest(*body).Execute()
 }
 
-// TimingPointAt: A `Beatmap.*` value query.
+// TimingPointAt: The active red timing point
 //
 // ctx: The request context.
 // options: A `Beatmap.*` value query.
@@ -137,7 +137,7 @@ func (c *Beatmap) TimingPointAt(ctx context.Context, options clean.BeatmapTimeOp
 	return c.api.TimingPointAt(ctx).BeatmapTimeRequest(*body).Execute()
 }
 
-// TimingPoints: A value request carrying a beatmap.
+// TimingPoints: The beatmap's red timing points
 //
 // ctx: The request context.
 // options: A value request carrying a beatmap.
@@ -148,7 +148,7 @@ func (c *Beatmap) TimingPoints(ctx context.Context, options clean.BeatmapValueOp
 	return c.api.TimingPoints(ctx).BeatmapValueRequest(*body).Execute()
 }
 
-// TimingTicks: A stateless `Beatmap.timingTicks` request.
+// TimingTicks: The timing ticks in the requested range
 //
 // ctx: The request context.
 // options: A stateless `Beatmap.timingTicks` request.

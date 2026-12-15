@@ -63,10 +63,16 @@ export function instanceOfScene2dInput(value: object): value is Scene2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene2dInput`.
+ */
 export function Scene2dInputFromJSON(json: any): Scene2dInput {
     return Scene2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene2dInput`, optionally ignoring discriminators.
+ */
 export function Scene2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene2dInput {
     if (json == null) {
         return json;
@@ -81,10 +87,16 @@ export function Scene2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `Scene2dInput` as JSON-compatible data.
+ */
 export function Scene2dInputToJSON(json: any): Scene2dInput {
     return Scene2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene2dInputToJSONTyped(value?: Scene2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

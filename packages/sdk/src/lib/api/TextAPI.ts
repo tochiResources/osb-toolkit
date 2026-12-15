@@ -78,6 +78,7 @@ export class TextAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The laid-out glyphs
      */
     protected async _layoutRaw(requestParameters: ApiTextAPILayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextLayoutResult>> {
         const requestOptions = await this._layoutRequestOpts(requestParameters);
@@ -87,6 +88,7 @@ export class TextAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The laid-out glyphs
      */
     async layout(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextLayoutResult> {
         const response = await this._layoutRaw({ textLayoutRequest: textLayoutRequest }, initOverrides);
@@ -123,6 +125,7 @@ export class TextAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A text node ready for a scene
      */
     protected async _planeRaw(requestParameters: ApiTextAPIPlaneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._planeRequestOpts(requestParameters);
@@ -132,6 +135,7 @@ export class TextAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A text node ready for a scene
      */
     async plane(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._planeRaw({ textLayoutRequest: textLayoutRequest }, initOverrides);

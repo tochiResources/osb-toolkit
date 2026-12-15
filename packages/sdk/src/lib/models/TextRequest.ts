@@ -33,10 +33,16 @@ export function instanceOfTextRequest(value: object): value is TextRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `TextRequest`.
+ */
 export function TextRequestFromJSON(json: any): TextRequest {
     return TextRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TextRequest`, optionally ignoring discriminators.
+ */
 export function TextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextRequest {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function TextRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `TextRequest` as JSON-compatible data.
+ */
 export function TextRequestToJSON(json: any): TextRequest {
     return TextRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TextRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TextRequestToJSONTyped(value?: TextRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -33,7 +33,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The beat duration at the time
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -46,7 +46,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The BPM at the time
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -59,7 +59,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The active control point, if any
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -72,7 +72,7 @@ public final class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's control points
      *
      * @param options A value request carrying a beatmap.
      *
@@ -84,7 +84,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.difficultyRange` request.
+     * The scaled difficulty value
      *
      * @param difficulty The difficulty setting value in `0..=10`.
      * @param max The output value at difficulty `10`.
@@ -98,7 +98,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.difficultyRange` request.
+     * The scaled difficulty value
      *
      * @param options A `Beatmap.difficultyRange` request.
      *
@@ -113,7 +113,7 @@ public final class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The number of hit objects
      *
      * @param options A value request carrying a beatmap.
      *
@@ -125,7 +125,7 @@ public final class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's hit objects
      *
      * @param options A value request carrying a beatmap.
      *
@@ -137,7 +137,7 @@ public final class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap model
      *
      * @param options A value request carrying a beatmap.
      *
@@ -149,7 +149,7 @@ public final class Beatmap {
     }
 
     /**
-     * A `Beatmap.*` value query.
+     * The active red timing point
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -162,7 +162,7 @@ public final class Beatmap {
     }
 
     /**
-     * A value request carrying a beatmap.
+     * The beatmap's red timing points
      *
      * @param options A value request carrying a beatmap.
      *
@@ -174,7 +174,7 @@ public final class Beatmap {
     }
 
     /**
-     * A stateless `Beatmap.timingTicks` request.
+     * The timing ticks in the requested range
      *
      * @param options A stateless `Beatmap.timingTicks` request.
      *

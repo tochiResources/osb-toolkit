@@ -60,10 +60,16 @@ export function instanceOfOptimizeOptionsInput(value: object): value is Optimize
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptimizeOptionsInput`.
+ */
 export function OptimizeOptionsInputFromJSON(json: any): OptimizeOptionsInput {
     return OptimizeOptionsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptimizeOptionsInput`, optionally ignoring discriminators.
+ */
 export function OptimizeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeOptionsInput {
     if (json == null) {
         return json;
@@ -81,10 +87,16 @@ export function OptimizeOptionsInputFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `OptimizeOptionsInput` as JSON-compatible data.
+ */
 export function OptimizeOptionsInputToJSON(json: any): OptimizeOptionsInput {
     return OptimizeOptionsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptimizeOptionsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptimizeOptionsInputToJSONTyped(value?: OptimizeOptionsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -43,10 +43,16 @@ export function instanceOfSegmentIndexesResult(value: object): value is SegmentI
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentIndexesResult`.
+ */
 export function SegmentIndexesResultFromJSON(json: any): SegmentIndexesResult {
     return SegmentIndexesResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentIndexesResult`, optionally ignoring discriminators.
+ */
 export function SegmentIndexesResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentIndexesResult {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function SegmentIndexesResultFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SegmentIndexesResult` as JSON-compatible data.
+ */
 export function SegmentIndexesResultToJSON(json: any): SegmentIndexesResult {
     return SegmentIndexesResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentIndexesResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentIndexesResultToJSONTyped(value?: SegmentIndexesResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

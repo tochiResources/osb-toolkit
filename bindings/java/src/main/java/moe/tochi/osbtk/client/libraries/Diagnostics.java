@@ -28,7 +28,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A diagnostics request for the beatmap model.
+     * Diagnostics for the beatmap model
      *
      * @param beatmap The beatmap model.
      *
@@ -39,7 +39,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A diagnostics request for the beatmap model.
+     * Diagnostics for the beatmap model
      *
      * @param options A diagnostics request for the beatmap model.
      *
@@ -51,7 +51,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osb` storyboard
      *
      * @param text The text payload.
      *
@@ -62,7 +62,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osb` storyboard
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -74,7 +74,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osu` beatmap
      *
      * @param text The text payload.
      *
@@ -85,7 +85,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A request carrying a block of text (an effect script, `.osu` or `.osb`).
+     * Diagnostics for an `.osu` beatmap
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -97,7 +97,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A diagnostics request for the storyboard model.
+     * Diagnostics for the storyboard model
      *
      * @param storyboard The storyboard model.
      *
@@ -108,7 +108,7 @@ public final class Diagnostics {
     }
 
     /**
-     * A diagnostics request for the storyboard model.
+     * Diagnostics for the storyboard model
      *
      * @param options A diagnostics request for the storyboard model.
      *

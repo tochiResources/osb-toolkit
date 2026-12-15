@@ -41,10 +41,16 @@ export function instanceOfTextLayoutResult(value: object): value is TextLayoutRe
     return true;
 }
 
+/**
+ * Decodes JSON data into `TextLayoutResult`.
+ */
 export function TextLayoutResultFromJSON(json: any): TextLayoutResult {
     return TextLayoutResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TextLayoutResult`, optionally ignoring discriminators.
+ */
 export function TextLayoutResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TextLayoutResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function TextLayoutResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `TextLayoutResult` as JSON-compatible data.
+ */
 export function TextLayoutResultToJSON(json: any): TextLayoutResult {
     return TextLayoutResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TextLayoutResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TextLayoutResultToJSONTyped(value?: TextLayoutResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

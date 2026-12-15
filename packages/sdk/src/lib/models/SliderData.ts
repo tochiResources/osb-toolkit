@@ -76,10 +76,16 @@ export function instanceOfSliderData(value: object): value is SliderData {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SliderData`.
+ */
 export function SliderDataFromJSON(json: any): SliderData {
     return SliderDataFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SliderData`, optionally ignoring discriminators.
+ */
 export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean): SliderData {
     if (json == null) {
         return json;
@@ -97,10 +103,16 @@ export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `SliderData` as JSON-compatible data.
+ */
 export function SliderDataToJSON(json: any): SliderData {
     return SliderDataToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SliderData` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SliderDataToJSONTyped(value?: SliderData | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

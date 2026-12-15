@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface SpriteOrientationInputOneOf3 {
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteOrientationInputOneOf3ModeEnum;
 }
@@ -32,6 +32,9 @@ export interface SpriteOrientationInputOneOf3 {
 export const SpriteOrientationInputOneOf3ModeEnum = {
     Mesh: 'mesh',
 } as const;
+/**
+ * The `SpriteOrientationInputOneOf3ModeEnum` string enum alias.
+ */
 export type SpriteOrientationInputOneOf3ModeEnum = typeof SpriteOrientationInputOneOf3ModeEnum[keyof typeof SpriteOrientationInputOneOf3ModeEnum];
 
 
@@ -45,10 +48,16 @@ export function instanceOfSpriteOrientationInputOneOf3(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf3`.
+ */
 export function SpriteOrientationInputOneOf3FromJSON(json: any): SpriteOrientationInputOneOf3 {
     return SpriteOrientationInputOneOf3FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteOrientationInputOneOf3`, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf3FromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteOrientationInputOneOf3 {
     if (json == null) {
         return json;
@@ -59,10 +68,16 @@ export function SpriteOrientationInputOneOf3FromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf3` as JSON-compatible data.
+ */
 export function SpriteOrientationInputOneOf3ToJSON(json: any): SpriteOrientationInputOneOf3 {
     return SpriteOrientationInputOneOf3ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteOrientationInputOneOf3` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteOrientationInputOneOf3ToJSONTyped(value?: SpriteOrientationInputOneOf3 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

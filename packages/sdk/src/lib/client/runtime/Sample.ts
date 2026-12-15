@@ -8,18 +8,24 @@ import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions 
  * The clean `Sample` client.
  */
 export class Sample {
+    /**
+     * Creates a new `Sample` client.
+     */
     constructor(
         private readonly api: SampleAPI,
         private readonly layer = 0,
         private readonly sample = 0
     ) {}
 
+    /**
+     * Returns whether `value` is a `Sample` instance.
+     */
     static instanceOf(value: unknown): value is Sample {
         return value instanceof Sample;
     }
 
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -28,7 +34,7 @@ export class Sample {
      */
     async create(path: string, time: number): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -38,7 +44,7 @@ export class Sample {
      */
     async create(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -49,13 +55,20 @@ export class Sample {
      */
     async create(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
-     * Create a sound sample on a layer.
+     * The new sample handle
      *
      * @param options Create a sound sample on a layer.
      *
      * @returns The new sample handle
      */
     async create(options: CreateSampleOptions): Promise<Sample>;
+    /**
+     * The new sample handle
+     *
+     * @param options Create a sound sample on a layer.
+     *
+     * @returns The new sample handle
+     */
     async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
@@ -65,7 +78,7 @@ export class Sample {
     }
 
     /**
-     * A sound-sample handle pair.
+     * The sample's state and identity
      *
      * @returns The sample's state and identity
      */
@@ -74,7 +87,7 @@ export class Sample {
     }
 
     /**
-     * Set a sample's excluded flag.
+     * Acknowledged
      *
      * @param exclude Whether the sample is excluded from output.
      *
@@ -82,13 +95,20 @@ export class Sample {
      */
     async setExclude(exclude: boolean): Promise<void>;
     /**
-     * Set a sample's excluded flag.
+     * Acknowledged
      *
      * @param options Set a sample's excluded flag.
      *
      * @returns Acknowledged
      */
     async setExclude(options: SampleExcludeOptions): Promise<void>;
+    /**
+     * Acknowledged
+     *
+     * @param options Set a sample's excluded flag.
+     *
+     * @returns Acknowledged
+     */
     async setExclude(optionsOrExclude?: SampleExcludeOptions | boolean): Promise<void> {
         const options: SampleExcludeOptions = isSampleExcludeOptions(optionsOrExclude)
             ? optionsOrExclude
@@ -97,27 +117,34 @@ export class Sample {
     }
 
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
      * @returns The sample's `.osb` line
      */
     async writeOsb(): Promise<string>;
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
-     * @param _export Optional writer/export settings.
+     * @param _export The `export` value.
      *
      * @returns The sample's `.osb` line
      */
     async writeOsb(_export: ExportSettingsInput | null): Promise<string>;
     /**
-     * Write one sample to its `.osb` text line with writer settings.
+     * The sample's `.osb` line
      *
      * @param options Write one sample to its `.osb` text line with writer settings.
      *
      * @returns The sample's `.osb` line
      */
     async writeOsb(options: SampleWriteOsbOptions): Promise<string>;
+    /**
+     * The sample's `.osb` line
+     *
+     * @param options Write one sample to its `.osb` text line with writer settings.
+     *
+     * @returns The sample's `.osb` line
+     */
     async writeOsb(optionsOrExport?: SampleWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
         const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExport)
             ? optionsOrExport

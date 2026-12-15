@@ -41,10 +41,16 @@ export function instanceOfDiagnoseStoryboardRequest(value: object): value is Dia
     return true;
 }
 
+/**
+ * Decodes JSON data into `DiagnoseStoryboardRequest`.
+ */
 export function DiagnoseStoryboardRequestFromJSON(json: any): DiagnoseStoryboardRequest {
     return DiagnoseStoryboardRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DiagnoseStoryboardRequest`, optionally ignoring discriminators.
+ */
 export function DiagnoseStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnoseStoryboardRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function DiagnoseStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
+/**
+ * Encodes `DiagnoseStoryboardRequest` as JSON-compatible data.
+ */
 export function DiagnoseStoryboardRequestToJSON(json: any): DiagnoseStoryboardRequest {
     return DiagnoseStoryboardRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `DiagnoseStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DiagnoseStoryboardRequestToJSONTyped(value?: DiagnoseStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

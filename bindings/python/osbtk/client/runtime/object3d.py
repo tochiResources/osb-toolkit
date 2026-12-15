@@ -26,7 +26,7 @@ class Object3d:
 
     @overload
     def add_child(self, child: Node3dInput, node: Node3dInput) -> Node3dInput:
-        """A `Node3d.addChild` request.
+        """The updated 3D node
 
         Args:
             child: The child to append.
@@ -39,7 +39,7 @@ class Object3d:
 
     @overload
     def add_child(self, options: Node3dAddChildOptions) -> Node3dInput:
-        """A `Node3d.addChild` request.
+        """The updated 3D node
 
         Args:
             options: A `Node3d.addChild` request.
@@ -50,7 +50,7 @@ class Object3d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A `Node3d.addChild` request.
+        """The updated 3D node
 
         Returns:
             The updated 3D node
@@ -60,7 +60,7 @@ class Object3d:
 
     @overload
     def parse_gltf(self, bytes: List[int]) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             bytes: The file bytes.
@@ -72,7 +72,7 @@ class Object3d:
 
     @overload
     def parse_gltf(self, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             bytes: The file bytes.
@@ -85,7 +85,7 @@ class Object3d:
 
     @overload
     def parse_gltf(self, options: ParseBytesOptions) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             options: A binary STL/GLB parsing request.
@@ -96,7 +96,7 @@ class Object3d:
         ...
 
     def parse_gltf(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Returns:
             The parsed mesh node
@@ -106,7 +106,7 @@ class Object3d:
 
     @overload
     def parse_obj(self, text: str) -> Node3dInput:
-        """A text-based OBJ parsing request.
+        """The parsed mesh node
 
         Args:
             text: The OBJ text.
@@ -118,7 +118,7 @@ class Object3d:
 
     @overload
     def parse_obj(self, text: str, parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
-        """A text-based OBJ parsing request.
+        """The parsed mesh node
 
         Args:
             text: The OBJ text.
@@ -131,7 +131,7 @@ class Object3d:
 
     @overload
     def parse_obj(self, options: ParseObjOptions) -> Node3dInput:
-        """A text-based OBJ parsing request.
+        """The parsed mesh node
 
         Args:
             options: A text-based OBJ parsing request.
@@ -142,7 +142,7 @@ class Object3d:
         ...
 
     def parse_obj(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A text-based OBJ parsing request.
+        """The parsed mesh node
 
         Returns:
             The parsed mesh node
@@ -152,7 +152,7 @@ class Object3d:
 
     @overload
     def parse_stl(self, bytes: List[int]) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             bytes: The file bytes.
@@ -164,7 +164,7 @@ class Object3d:
 
     @overload
     def parse_stl(self, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             bytes: The file bytes.
@@ -177,7 +177,7 @@ class Object3d:
 
     @overload
     def parse_stl(self, options: ParseBytesOptions) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Args:
             options: A binary STL/GLB parsing request.
@@ -188,7 +188,7 @@ class Object3d:
         ...
 
     def parse_stl(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A binary STL/GLB parsing request.
+        """The parsed mesh node
 
         Returns:
             The parsed mesh node
@@ -198,7 +198,7 @@ class Object3d:
 
     @overload
     def rotation_flip(self, state: Object3dState) -> Object3dState:
-        """An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+        """The updated 3D object state
 
         Args:
             state: The state to update.
@@ -210,7 +210,7 @@ class Object3d:
 
     @overload
     def rotation_flip(self, state: Object3dState, flip: Optional[bool]) -> Object3dState:
-        """An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+        """The updated 3D object state
 
         Args:
             state: The state to update.
@@ -223,7 +223,7 @@ class Object3d:
 
     @overload
     def rotation_flip(self, options: Object3dRotationFlipOptions) -> Object3dState:
-        """An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+        """The updated 3D object state
 
         Args:
             options: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
@@ -234,7 +234,7 @@ class Object3d:
         ...
 
     def rotation_flip(self, *args: object, **kwargs: object) -> Object3dState:
-        """An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+        """The updated 3D object state
 
         Returns:
             The updated 3D object state
@@ -244,7 +244,7 @@ class Object3d:
 
     @overload
     def state_at(self, node: Node3dInput, time: float) -> Object3dState:
-        """A request to sample a 3D node.
+        """The sampled 3D object state
 
         Args:
             node: The node to sample.
@@ -257,7 +257,7 @@ class Object3d:
 
     @overload
     def state_at(self, options: Object3dStateOptions) -> Object3dState:
-        """A request to sample a 3D node.
+        """The sampled 3D object state
 
         Args:
             options: A request to sample a 3D node.
@@ -268,7 +268,7 @@ class Object3d:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> Object3dState:
-        """A request to sample a 3D node.
+        """The sampled 3D object state
 
         Returns:
             The sampled 3D object state

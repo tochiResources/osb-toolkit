@@ -37,10 +37,16 @@ export function instanceOfMathRequest(value: object): value is MathRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `MathRequest`.
+ */
 export function MathRequestFromJSON(json: any): MathRequest {
     return MathRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `MathRequest`, optionally ignoring discriminators.
+ */
 export function MathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathRequest {
     if (json == null) {
         return json;
@@ -52,10 +58,16 @@ export function MathRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `MathRequest` as JSON-compatible data.
+ */
 export function MathRequestToJSON(json: any): MathRequest {
     return MathRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `MathRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function MathRequestToJSONTyped(value?: MathRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

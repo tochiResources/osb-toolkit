@@ -23,7 +23,7 @@ class Subdivision:
 
     @overload
     def sprite(self, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput) -> SubdivisionResult:
-        """A `Subdivision.sprite` request.
+        """The subdivision cells
 
         Args:
             anchor: The sprite anchor in local `0..1` space.
@@ -38,7 +38,7 @@ class Subdivision:
 
     @overload
     def sprite(self, options: SubdivisionOptions) -> SubdivisionResult:
-        """A `Subdivision.sprite` request.
+        """The subdivision cells
 
         Args:
             options: A `Subdivision.sprite` request.
@@ -49,7 +49,7 @@ class Subdivision:
         ...
 
     def sprite(self, *args: object, **kwargs: object) -> SubdivisionResult:
-        """A `Subdivision.sprite` request.
+        """The subdivision cells
 
         Returns:
             The subdivision cells

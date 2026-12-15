@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 3D mesh node
+
 ```ts
 create(): Node3dInput
 create(name: string | null): Node3dInput

@@ -144,7 +144,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.add helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -162,7 +162,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.add helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -181,7 +181,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.add helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -271,7 +271,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.allClips helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -289,7 +289,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.allClips helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -308,7 +308,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.allClips helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -398,7 +398,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The timeline helper result
      * 
      * @param helperRequest  (required)
      * @return HelperResult
@@ -416,7 +416,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The timeline helper result
      * 
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -435,7 +435,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The timeline helper result (asynchronously)
      * 
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -525,7 +525,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.new helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -543,7 +543,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.new helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -562,7 +562,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.new helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -652,7 +652,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.childCount helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -670,7 +670,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.childCount helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -689,7 +689,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.childCount helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -779,7 +779,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.clipCount helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -797,7 +797,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.clipCount helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -816,7 +816,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.clipCount helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -906,7 +906,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.duration helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -924,7 +924,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.duration helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -943,7 +943,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.duration helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1033,7 +1033,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.flush helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1051,7 +1051,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.flush helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1070,7 +1070,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.flush helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1160,7 +1160,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.group helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1178,7 +1178,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.group helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1197,7 +1197,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.group helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1287,7 +1287,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.merge helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1305,7 +1305,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.merge helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1324,7 +1324,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.merge helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1414,7 +1414,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.repeat helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1432,7 +1432,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.repeat helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1451,7 +1451,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.repeat helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1541,7 +1541,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.reverse helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1559,7 +1559,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.reverse helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1578,7 +1578,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.reverse helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1668,7 +1668,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.scale helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1686,7 +1686,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.scale helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1705,7 +1705,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.scale helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1795,7 +1795,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.shift helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1813,7 +1813,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.shift helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1832,7 +1832,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.shift helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1922,7 +1922,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.slice helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -1940,7 +1940,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.slice helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -1959,7 +1959,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.slice helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2049,7 +2049,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.stagger helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -2067,7 +2067,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.stagger helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2086,7 +2086,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.stagger helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2176,7 +2176,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.timeRange helper result
      * 
      * @param timelineRequest  (required)
      * @return HelperResult
@@ -2194,7 +2194,7 @@ public class TimelineAPI {
     }
 
     /**
-     * 
+     * The Timeline.timeRange helper result
      * 
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
@@ -2213,7 +2213,7 @@ public class TimelineAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The Timeline.timeRange helper result (asynchronously)
      * 
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

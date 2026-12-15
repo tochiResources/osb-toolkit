@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 3D line node
+
 ```ts
 create(texturePath: string): Node3dInput
 create(texturePath: string, bitmapSize: number[] | null): Node3dInput
@@ -26,6 +28,8 @@ A `Line3d.create` request.
 | `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
 
 ### `createEx`
+
+A new extended 3D line node
 
 ```ts
 createEx(texturePath: string): Node3dInput

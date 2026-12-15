@@ -169,10 +169,16 @@ export function instanceOfStoryboardSprite(value: object): value is StoryboardSp
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardSprite`.
+ */
 export function StoryboardSpriteFromJSON(json: any): StoryboardSprite {
     return StoryboardSpriteFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardSprite`, optionally ignoring discriminators.
+ */
 export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardSprite {
     if (json == null) {
         return json;
@@ -200,10 +206,16 @@ export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `StoryboardSprite` as JSON-compatible data.
+ */
 export function StoryboardSpriteToJSON(json: any): StoryboardSprite {
     return StoryboardSpriteToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardSprite` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

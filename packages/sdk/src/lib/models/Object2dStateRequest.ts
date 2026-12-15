@@ -46,10 +46,16 @@ export function instanceOfObject2dStateRequest(value: object): value is Object2d
     return true;
 }
 
+/**
+ * Decodes JSON data into `Object2dStateRequest`.
+ */
 export function Object2dStateRequestFromJSON(json: any): Object2dStateRequest {
     return Object2dStateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Object2dStateRequest`, optionally ignoring discriminators.
+ */
 export function Object2dStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object2dStateRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Object2dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `Object2dStateRequest` as JSON-compatible data.
+ */
 export function Object2dStateRequestToJSON(json: any): Object2dStateRequest {
     return Object2dStateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Object2dStateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Object2dStateRequestToJSONTyped(value?: Object2dStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

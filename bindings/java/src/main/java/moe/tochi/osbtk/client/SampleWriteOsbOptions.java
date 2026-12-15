@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class SampleWriteOsbOptions {
     /**
-     * Optional writer/export settings.
+     * The `export` value.
      */
     public final ExportSettingsInput export;
 

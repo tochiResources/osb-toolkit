@@ -20,7 +20,7 @@ class Sprite3d:
 
     @overload
     def create(self, texturePath: str) -> Node3dInput:
-        """A `Sprite3d.create` request.
+        """A new 3D sprite node
 
         Args:
             texturePath: The sprite texture path.
@@ -32,7 +32,7 @@ class Sprite3d:
 
     @overload
     def create(self, texturePath: str, additive: Optional[bool]) -> Node3dInput:
-        """A `Sprite3d.create` request.
+        """A new 3D sprite node
 
         Args:
             texturePath: The sprite texture path.
@@ -45,7 +45,7 @@ class Sprite3d:
 
     @overload
     def create(self, texturePath: str, additive: Optional[bool], origin: Optional[int]) -> Node3dInput:
-        """A `Sprite3d.create` request.
+        """A new 3D sprite node
 
         Args:
             texturePath: The sprite texture path.
@@ -59,7 +59,7 @@ class Sprite3d:
 
     @overload
     def create(self, options: Sprite3dCreateOptions) -> Node3dInput:
-        """A `Sprite3d.create` request.
+        """A new 3D sprite node
 
         Args:
             options: A `Sprite3d.create` request.
@@ -70,7 +70,7 @@ class Sprite3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A `Sprite3d.create` request.
+        """A new 3D sprite node
 
         Returns:
             A new 3D sprite node

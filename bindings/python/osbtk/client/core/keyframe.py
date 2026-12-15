@@ -23,7 +23,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -32,7 +32,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -44,7 +44,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -57,7 +57,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -71,7 +71,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -86,7 +86,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -102,7 +102,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -119,7 +119,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -137,7 +137,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -156,7 +156,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -176,7 +176,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -197,7 +197,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -219,7 +219,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -242,7 +242,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -257,7 +257,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -266,7 +266,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -281,7 +281,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -291,7 +291,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -306,7 +306,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -317,7 +317,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -332,7 +332,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -344,7 +344,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -359,7 +359,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -372,7 +372,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -387,12 +387,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -401,7 +401,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -416,12 +416,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -431,7 +431,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -446,12 +446,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -462,7 +462,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -477,12 +477,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -494,7 +494,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -509,12 +509,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -527,7 +527,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -542,12 +542,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -561,7 +561,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -576,12 +576,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -596,7 +596,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -611,12 +611,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -632,7 +632,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -647,12 +647,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -669,7 +669,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -684,12 +684,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -707,7 +707,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -722,12 +722,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -746,7 +746,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -761,12 +761,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -786,7 +786,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -801,12 +801,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -827,7 +827,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -842,12 +842,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -869,7 +869,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -884,12 +884,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -912,7 +912,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -927,12 +927,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -956,7 +956,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -971,12 +971,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1001,7 +1001,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1016,12 +1016,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1047,7 +1047,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1058,7 +1058,7 @@ class Keyframe:
         ...
 
     def align_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.alignKeyframes helper result
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -1068,7 +1068,7 @@ class Keyframe:
 
     @overload
     def call(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The keyframe helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1080,7 +1080,7 @@ class Keyframe:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The keyframe helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1093,7 +1093,7 @@ class Keyframe:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The keyframe helper result
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -1104,7 +1104,7 @@ class Keyframe:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The keyframe helper result
 
         Returns:
             The keyframe helper result
@@ -1114,7 +1114,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -1123,7 +1123,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1135,7 +1135,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1148,7 +1148,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1162,7 +1162,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1177,7 +1177,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1193,7 +1193,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1210,7 +1210,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1228,7 +1228,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1247,7 +1247,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1267,7 +1267,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1288,7 +1288,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1310,7 +1310,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1333,7 +1333,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1348,7 +1348,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -1357,7 +1357,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1372,7 +1372,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -1382,7 +1382,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1397,7 +1397,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -1408,7 +1408,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1423,7 +1423,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -1435,7 +1435,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1450,7 +1450,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -1463,7 +1463,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1478,12 +1478,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -1492,7 +1492,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1507,12 +1507,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -1522,7 +1522,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1537,12 +1537,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -1553,7 +1553,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1568,12 +1568,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1585,7 +1585,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1600,12 +1600,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1618,7 +1618,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1633,12 +1633,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1652,7 +1652,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1667,12 +1667,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1687,7 +1687,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1702,12 +1702,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1723,7 +1723,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1738,12 +1738,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1760,7 +1760,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1775,12 +1775,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1798,7 +1798,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1813,12 +1813,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1837,7 +1837,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1852,12 +1852,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1877,7 +1877,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1892,12 +1892,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1918,7 +1918,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1933,12 +1933,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -1960,7 +1960,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -1975,12 +1975,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2003,7 +2003,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2018,12 +2018,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2047,7 +2047,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2062,12 +2062,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2092,7 +2092,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2107,12 +2107,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2138,7 +2138,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -2149,7 +2149,7 @@ class Keyframe:
         ...
 
     def ease_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.easeKeyframes helper result
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -2159,7 +2159,7 @@ class Keyframe:
 
     @overload
     def flatten(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Returns:
             The Keyframe.flatten helper result
@@ -2168,7 +2168,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2180,7 +2180,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2193,7 +2193,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2207,7 +2207,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2222,7 +2222,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2238,7 +2238,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2255,7 +2255,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2273,7 +2273,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2292,7 +2292,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2312,7 +2312,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2333,7 +2333,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2355,7 +2355,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2378,7 +2378,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2393,7 +2393,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.flatten helper result
@@ -2402,7 +2402,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2417,7 +2417,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -2427,7 +2427,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2442,7 +2442,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -2453,7 +2453,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2468,7 +2468,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -2480,7 +2480,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2495,7 +2495,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -2508,7 +2508,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2523,12 +2523,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.flatten helper result
@@ -2537,7 +2537,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2552,12 +2552,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -2567,7 +2567,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2582,12 +2582,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -2598,7 +2598,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2613,12 +2613,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2630,7 +2630,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2645,12 +2645,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2663,7 +2663,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2678,12 +2678,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2697,7 +2697,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2712,12 +2712,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2732,7 +2732,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2747,12 +2747,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2768,7 +2768,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2783,12 +2783,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2805,7 +2805,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2820,12 +2820,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2843,7 +2843,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2858,12 +2858,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2882,7 +2882,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2897,12 +2897,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2922,7 +2922,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2937,12 +2937,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -2963,7 +2963,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -2978,12 +2978,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3005,7 +3005,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3020,12 +3020,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3048,7 +3048,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3063,12 +3063,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3092,7 +3092,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3107,12 +3107,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3137,7 +3137,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3152,12 +3152,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3183,7 +3183,7 @@ class Keyframe:
 
     @overload
     def flatten(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -3194,7 +3194,7 @@ class Keyframe:
         ...
 
     def flatten(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.flatten helper result
 
         Returns:
             The Keyframe.flatten helper result
@@ -3204,7 +3204,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -3213,7 +3213,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3225,7 +3225,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3238,7 +3238,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3252,7 +3252,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3267,7 +3267,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3283,7 +3283,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3300,7 +3300,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3318,7 +3318,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3337,7 +3337,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3357,7 +3357,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3378,7 +3378,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3400,7 +3400,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3423,7 +3423,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3438,7 +3438,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -3447,7 +3447,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3462,7 +3462,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -3472,7 +3472,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3487,7 +3487,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -3498,7 +3498,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3513,7 +3513,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -3525,7 +3525,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3540,7 +3540,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -3553,7 +3553,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3568,12 +3568,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -3582,7 +3582,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3597,12 +3597,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -3612,7 +3612,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3627,12 +3627,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -3643,7 +3643,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3658,12 +3658,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3675,7 +3675,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3690,12 +3690,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3708,7 +3708,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3723,12 +3723,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3742,7 +3742,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3757,12 +3757,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3777,7 +3777,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3792,12 +3792,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3813,7 +3813,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3828,12 +3828,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3850,7 +3850,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3865,12 +3865,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3888,7 +3888,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3903,12 +3903,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3927,7 +3927,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3942,12 +3942,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -3967,7 +3967,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -3982,12 +3982,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4008,7 +4008,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4023,12 +4023,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4050,7 +4050,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4065,12 +4065,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4093,7 +4093,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4108,12 +4108,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4137,7 +4137,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4152,12 +4152,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4182,7 +4182,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4197,12 +4197,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4228,7 +4228,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -4239,7 +4239,7 @@ class Keyframe:
         ...
 
     def loop_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.loopKeyframes helper result
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -4249,7 +4249,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -4258,7 +4258,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4270,7 +4270,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4283,7 +4283,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4297,7 +4297,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4312,7 +4312,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4328,7 +4328,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4345,7 +4345,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4363,7 +4363,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4382,7 +4382,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4402,7 +4402,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4423,7 +4423,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4445,7 +4445,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4468,7 +4468,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4483,7 +4483,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -4492,7 +4492,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4507,7 +4507,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -4517,7 +4517,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4532,7 +4532,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -4543,7 +4543,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4558,7 +4558,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -4570,7 +4570,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4585,7 +4585,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -4598,7 +4598,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4613,12 +4613,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -4627,7 +4627,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4642,12 +4642,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -4657,7 +4657,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4672,12 +4672,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -4688,7 +4688,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4703,12 +4703,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4720,7 +4720,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4735,12 +4735,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4753,7 +4753,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4768,12 +4768,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4787,7 +4787,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4802,12 +4802,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4822,7 +4822,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4837,12 +4837,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4858,7 +4858,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4873,12 +4873,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4895,7 +4895,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4910,12 +4910,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4933,7 +4933,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4948,12 +4948,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -4972,7 +4972,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -4987,12 +4987,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5012,7 +5012,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5027,12 +5027,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5053,7 +5053,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5068,12 +5068,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5095,7 +5095,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5110,12 +5110,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5138,7 +5138,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5153,12 +5153,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5182,7 +5182,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5197,12 +5197,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5227,7 +5227,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5242,12 +5242,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5273,7 +5273,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -5284,7 +5284,7 @@ class Keyframe:
         ...
 
     def merge_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mergeKeyframes helper result
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -5294,7 +5294,7 @@ class Keyframe:
 
     @overload
     def mirror(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Returns:
             The Keyframe.mirror helper result
@@ -5303,7 +5303,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5315,7 +5315,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5328,7 +5328,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5342,7 +5342,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5357,7 +5357,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5373,7 +5373,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5390,7 +5390,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5408,7 +5408,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5427,7 +5427,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5447,7 +5447,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5468,7 +5468,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5490,7 +5490,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5513,7 +5513,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5528,7 +5528,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.mirror helper result
@@ -5537,7 +5537,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5552,7 +5552,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -5562,7 +5562,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5577,7 +5577,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -5588,7 +5588,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5603,7 +5603,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -5615,7 +5615,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5630,7 +5630,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -5643,7 +5643,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5658,12 +5658,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.mirror helper result
@@ -5672,7 +5672,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5687,12 +5687,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -5702,7 +5702,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5717,12 +5717,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -5733,7 +5733,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5748,12 +5748,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5765,7 +5765,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5780,12 +5780,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5798,7 +5798,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5813,12 +5813,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5832,7 +5832,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5847,12 +5847,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5867,7 +5867,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5882,12 +5882,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5903,7 +5903,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5918,12 +5918,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5940,7 +5940,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5955,12 +5955,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -5978,7 +5978,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -5993,12 +5993,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6017,7 +6017,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6032,12 +6032,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6057,7 +6057,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6072,12 +6072,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6098,7 +6098,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6113,12 +6113,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6140,7 +6140,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6155,12 +6155,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6183,7 +6183,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6198,12 +6198,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6227,7 +6227,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6242,12 +6242,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6272,7 +6272,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6287,12 +6287,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6318,7 +6318,7 @@ class Keyframe:
 
     @overload
     def mirror(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -6329,7 +6329,7 @@ class Keyframe:
         ...
 
     def mirror(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.mirror helper result
 
         Returns:
             The Keyframe.mirror helper result
@@ -6339,7 +6339,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -6348,7 +6348,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6360,7 +6360,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6373,7 +6373,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6387,7 +6387,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6402,7 +6402,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6418,7 +6418,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6435,7 +6435,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6453,7 +6453,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6472,7 +6472,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6492,7 +6492,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6513,7 +6513,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6535,7 +6535,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6558,7 +6558,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6573,7 +6573,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -6582,7 +6582,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6597,7 +6597,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -6607,7 +6607,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6622,7 +6622,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -6633,7 +6633,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6648,7 +6648,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -6660,7 +6660,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6675,7 +6675,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -6688,7 +6688,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6703,12 +6703,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -6717,7 +6717,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6732,12 +6732,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -6747,7 +6747,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6762,12 +6762,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -6778,7 +6778,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6793,12 +6793,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6810,7 +6810,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6825,12 +6825,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6843,7 +6843,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6858,12 +6858,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6877,7 +6877,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6892,12 +6892,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6912,7 +6912,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6927,12 +6927,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6948,7 +6948,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -6963,12 +6963,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -6985,7 +6985,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7000,12 +7000,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7023,7 +7023,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7038,12 +7038,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7062,7 +7062,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7077,12 +7077,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7102,7 +7102,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7117,12 +7117,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7143,7 +7143,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7158,12 +7158,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7185,7 +7185,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7200,12 +7200,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7228,7 +7228,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7243,12 +7243,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7272,7 +7272,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7287,12 +7287,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7317,7 +7317,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7332,12 +7332,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7363,7 +7363,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -7374,7 +7374,7 @@ class Keyframe:
         ...
 
     def offset_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.offsetKeyframes helper result
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -7384,7 +7384,7 @@ class Keyframe:
 
     @overload
     def pulse(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Returns:
             The Keyframe.pulse helper result
@@ -7393,7 +7393,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7405,7 +7405,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7418,7 +7418,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7432,7 +7432,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7447,7 +7447,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7463,7 +7463,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7480,7 +7480,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7498,7 +7498,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7517,7 +7517,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7537,7 +7537,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7558,7 +7558,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7580,7 +7580,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7603,7 +7603,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7618,7 +7618,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.pulse helper result
@@ -7627,7 +7627,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7642,7 +7642,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -7652,7 +7652,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7667,7 +7667,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -7678,7 +7678,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7693,7 +7693,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -7705,7 +7705,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7720,7 +7720,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -7733,7 +7733,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7748,12 +7748,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.pulse helper result
@@ -7762,7 +7762,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7777,12 +7777,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -7792,7 +7792,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7807,12 +7807,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -7823,7 +7823,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7838,12 +7838,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7855,7 +7855,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7870,12 +7870,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7888,7 +7888,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7903,12 +7903,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7922,7 +7922,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7937,12 +7937,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7957,7 +7957,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -7972,12 +7972,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -7993,7 +7993,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8008,12 +8008,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8030,7 +8030,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8045,12 +8045,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8068,7 +8068,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8083,12 +8083,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8107,7 +8107,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8122,12 +8122,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8147,7 +8147,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8162,12 +8162,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8188,7 +8188,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8203,12 +8203,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8230,7 +8230,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8245,12 +8245,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8273,7 +8273,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8288,12 +8288,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8317,7 +8317,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8332,12 +8332,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8362,7 +8362,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8377,12 +8377,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8408,7 +8408,7 @@ class Keyframe:
 
     @overload
     def pulse(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -8419,7 +8419,7 @@ class Keyframe:
         ...
 
     def pulse(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.pulse helper result
 
         Returns:
             The Keyframe.pulse helper result
@@ -8429,7 +8429,7 @@ class Keyframe:
 
     @overload
     def randomize(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Returns:
             The Keyframe.randomize helper result
@@ -8438,7 +8438,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8450,7 +8450,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8463,7 +8463,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8477,7 +8477,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8492,7 +8492,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8508,7 +8508,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8525,7 +8525,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8543,7 +8543,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8562,7 +8562,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8582,7 +8582,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8603,7 +8603,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8625,7 +8625,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8648,7 +8648,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8663,7 +8663,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.randomize helper result
@@ -8672,7 +8672,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8687,7 +8687,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -8697,7 +8697,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8712,7 +8712,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -8723,7 +8723,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8738,7 +8738,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -8750,7 +8750,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8765,7 +8765,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -8778,7 +8778,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8793,12 +8793,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.randomize helper result
@@ -8807,7 +8807,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8822,12 +8822,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -8837,7 +8837,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8852,12 +8852,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -8868,7 +8868,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8883,12 +8883,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8900,7 +8900,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8915,12 +8915,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8933,7 +8933,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8948,12 +8948,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -8967,7 +8967,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -8982,12 +8982,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9002,7 +9002,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9017,12 +9017,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9038,7 +9038,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9053,12 +9053,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9075,7 +9075,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9090,12 +9090,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9113,7 +9113,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9128,12 +9128,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9152,7 +9152,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9167,12 +9167,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9192,7 +9192,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9207,12 +9207,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9233,7 +9233,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9248,12 +9248,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9275,7 +9275,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9290,12 +9290,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9318,7 +9318,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9333,12 +9333,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9362,7 +9362,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9377,12 +9377,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9407,7 +9407,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9422,12 +9422,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9453,7 +9453,7 @@ class Keyframe:
 
     @overload
     def randomize(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -9464,7 +9464,7 @@ class Keyframe:
         ...
 
     def randomize(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.randomize helper result
 
         Returns:
             The Keyframe.randomize helper result
@@ -9474,7 +9474,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -9483,7 +9483,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9495,7 +9495,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9508,7 +9508,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9522,7 +9522,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9537,7 +9537,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9553,7 +9553,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9570,7 +9570,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9588,7 +9588,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9607,7 +9607,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9627,7 +9627,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9648,7 +9648,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9670,7 +9670,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9693,7 +9693,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9708,7 +9708,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -9717,7 +9717,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9732,7 +9732,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -9742,7 +9742,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9757,7 +9757,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -9768,7 +9768,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9783,7 +9783,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -9795,7 +9795,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9810,7 +9810,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -9823,7 +9823,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9838,12 +9838,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -9852,7 +9852,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9867,12 +9867,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -9882,7 +9882,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9897,12 +9897,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -9913,7 +9913,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9928,12 +9928,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9945,7 +9945,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9960,12 +9960,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -9978,7 +9978,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -9993,12 +9993,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10012,7 +10012,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10027,12 +10027,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10047,7 +10047,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10062,12 +10062,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10083,7 +10083,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10098,12 +10098,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10120,7 +10120,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10135,12 +10135,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10158,7 +10158,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10173,12 +10173,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10197,7 +10197,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10212,12 +10212,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10237,7 +10237,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10252,12 +10252,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10278,7 +10278,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10293,12 +10293,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10320,7 +10320,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10335,12 +10335,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10363,7 +10363,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10378,12 +10378,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10407,7 +10407,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10422,12 +10422,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10452,7 +10452,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10467,12 +10467,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10498,7 +10498,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -10509,7 +10509,7 @@ class Keyframe:
         ...
 
     def repeat_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.repeatKeyframes helper result
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -10519,7 +10519,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -10528,7 +10528,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10540,7 +10540,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10553,7 +10553,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10567,7 +10567,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10582,7 +10582,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10598,7 +10598,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10615,7 +10615,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10633,7 +10633,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10652,7 +10652,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10672,7 +10672,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10693,7 +10693,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10715,7 +10715,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10738,7 +10738,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10753,7 +10753,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -10762,7 +10762,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10777,7 +10777,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -10787,7 +10787,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10802,7 +10802,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -10813,7 +10813,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10828,7 +10828,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -10840,7 +10840,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10855,7 +10855,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -10868,7 +10868,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10883,12 +10883,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -10897,7 +10897,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10912,12 +10912,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -10927,7 +10927,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10942,12 +10942,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -10958,7 +10958,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -10973,12 +10973,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -10990,7 +10990,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11005,12 +11005,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11023,7 +11023,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11038,12 +11038,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11057,7 +11057,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11072,12 +11072,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11092,7 +11092,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11107,12 +11107,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11128,7 +11128,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11143,12 +11143,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11165,7 +11165,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11180,12 +11180,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11203,7 +11203,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11218,12 +11218,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11242,7 +11242,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11257,12 +11257,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11282,7 +11282,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11297,12 +11297,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11323,7 +11323,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11338,12 +11338,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11365,7 +11365,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11380,12 +11380,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11408,7 +11408,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11423,12 +11423,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11452,7 +11452,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11467,12 +11467,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11497,7 +11497,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11512,12 +11512,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -11543,7 +11543,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -11554,7 +11554,7 @@ class Keyframe:
         ...
 
     def resample_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.resampleKeyframes helper result
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -11564,7 +11564,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -11573,7 +11573,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11585,7 +11585,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11598,7 +11598,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11612,7 +11612,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11627,7 +11627,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11643,7 +11643,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11660,7 +11660,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11678,7 +11678,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11697,7 +11697,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11717,7 +11717,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11738,7 +11738,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11760,7 +11760,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11783,7 +11783,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11798,7 +11798,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -11807,7 +11807,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11822,7 +11822,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -11832,7 +11832,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11847,7 +11847,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -11858,7 +11858,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11873,7 +11873,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -11885,7 +11885,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11900,7 +11900,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -11913,7 +11913,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11928,12 +11928,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -11942,7 +11942,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11957,12 +11957,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -11972,7 +11972,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -11987,12 +11987,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -12003,7 +12003,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12018,12 +12018,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12035,7 +12035,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12050,12 +12050,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12068,7 +12068,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12083,12 +12083,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12102,7 +12102,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12117,12 +12117,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12137,7 +12137,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12152,12 +12152,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12173,7 +12173,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12188,12 +12188,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12210,7 +12210,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12225,12 +12225,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12248,7 +12248,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12263,12 +12263,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12287,7 +12287,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12302,12 +12302,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12327,7 +12327,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12342,12 +12342,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12368,7 +12368,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12383,12 +12383,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12410,7 +12410,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12425,12 +12425,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12453,7 +12453,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12468,12 +12468,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12497,7 +12497,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12512,12 +12512,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12542,7 +12542,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12557,12 +12557,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -12588,7 +12588,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -12599,7 +12599,7 @@ class Keyframe:
         ...
 
     def reverse_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.reverseKeyframes helper result
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -12609,7 +12609,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -12618,7 +12618,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12630,7 +12630,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12643,7 +12643,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12657,7 +12657,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12672,7 +12672,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12688,7 +12688,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12705,7 +12705,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12723,7 +12723,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12742,7 +12742,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12762,7 +12762,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12783,7 +12783,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12805,7 +12805,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12828,7 +12828,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12843,7 +12843,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -12852,7 +12852,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12867,7 +12867,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -12877,7 +12877,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12892,7 +12892,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -12903,7 +12903,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12918,7 +12918,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -12930,7 +12930,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12945,7 +12945,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -12958,7 +12958,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -12973,12 +12973,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -12987,7 +12987,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13002,12 +13002,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -13017,7 +13017,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13032,12 +13032,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -13048,7 +13048,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13063,12 +13063,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13080,7 +13080,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13095,12 +13095,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13113,7 +13113,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13128,12 +13128,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13147,7 +13147,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13162,12 +13162,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13182,7 +13182,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13197,12 +13197,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13218,7 +13218,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13233,12 +13233,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13255,7 +13255,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13270,12 +13270,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13293,7 +13293,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13308,12 +13308,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13332,7 +13332,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13347,12 +13347,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13372,7 +13372,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13387,12 +13387,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13413,7 +13413,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13428,12 +13428,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13455,7 +13455,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13470,12 +13470,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13498,7 +13498,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13513,12 +13513,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13542,7 +13542,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13557,12 +13557,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13587,7 +13587,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13602,12 +13602,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -13633,7 +13633,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -13644,7 +13644,7 @@ class Keyframe:
         ...
 
     def scale_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scaleKeyframes helper result
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -13654,7 +13654,7 @@ class Keyframe:
 
     @overload
     def scatter(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Returns:
             The Keyframe.scatter helper result
@@ -13663,7 +13663,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13675,7 +13675,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13688,7 +13688,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13702,7 +13702,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13717,7 +13717,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13733,7 +13733,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13750,7 +13750,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13768,7 +13768,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13787,7 +13787,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13807,7 +13807,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13828,7 +13828,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13850,7 +13850,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13873,7 +13873,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13888,7 +13888,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.scatter helper result
@@ -13897,7 +13897,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13912,7 +13912,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -13922,7 +13922,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13937,7 +13937,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -13948,7 +13948,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13963,7 +13963,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -13975,7 +13975,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -13990,7 +13990,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -14003,7 +14003,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14018,12 +14018,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.scatter helper result
@@ -14032,7 +14032,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14047,12 +14047,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -14062,7 +14062,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14077,12 +14077,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -14093,7 +14093,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14108,12 +14108,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14125,7 +14125,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14140,12 +14140,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14158,7 +14158,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14173,12 +14173,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14192,7 +14192,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14207,12 +14207,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14227,7 +14227,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14242,12 +14242,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14263,7 +14263,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14278,12 +14278,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14300,7 +14300,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14315,12 +14315,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14338,7 +14338,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14353,12 +14353,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14377,7 +14377,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14392,12 +14392,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14417,7 +14417,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14432,12 +14432,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14458,7 +14458,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14473,12 +14473,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14500,7 +14500,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14515,12 +14515,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14543,7 +14543,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14558,12 +14558,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14587,7 +14587,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14602,12 +14602,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14632,7 +14632,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14647,12 +14647,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -14678,7 +14678,7 @@ class Keyframe:
 
     @overload
     def scatter(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -14689,7 +14689,7 @@ class Keyframe:
         ...
 
     def scatter(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.scatter helper result
 
         Returns:
             The Keyframe.scatter helper result
@@ -14699,7 +14699,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -14708,7 +14708,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14720,7 +14720,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14733,7 +14733,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14747,7 +14747,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14762,7 +14762,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14778,7 +14778,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14795,7 +14795,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14813,7 +14813,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14832,7 +14832,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14852,7 +14852,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14873,7 +14873,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14895,7 +14895,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14918,7 +14918,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14933,7 +14933,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -14942,7 +14942,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14957,7 +14957,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -14967,7 +14967,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -14982,7 +14982,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -14993,7 +14993,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15008,7 +15008,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -15020,7 +15020,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15035,7 +15035,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -15048,7 +15048,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15063,12 +15063,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -15077,7 +15077,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15092,12 +15092,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -15107,7 +15107,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15122,12 +15122,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -15138,7 +15138,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15153,12 +15153,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15170,7 +15170,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15185,12 +15185,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15203,7 +15203,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15218,12 +15218,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15237,7 +15237,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15252,12 +15252,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15272,7 +15272,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15287,12 +15287,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15308,7 +15308,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15323,12 +15323,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15345,7 +15345,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15360,12 +15360,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15383,7 +15383,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15398,12 +15398,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15422,7 +15422,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15437,12 +15437,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15462,7 +15462,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15477,12 +15477,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15503,7 +15503,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15518,12 +15518,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15545,7 +15545,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15560,12 +15560,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15588,7 +15588,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15603,12 +15603,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15632,7 +15632,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15647,12 +15647,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15677,7 +15677,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15692,12 +15692,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -15723,7 +15723,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -15734,7 +15734,7 @@ class Keyframe:
         ...
 
     def simplify_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.simplifyKeyframes helper result
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -15744,7 +15744,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -15753,7 +15753,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15765,7 +15765,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15778,7 +15778,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15792,7 +15792,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15807,7 +15807,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15823,7 +15823,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15840,7 +15840,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15858,7 +15858,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15877,7 +15877,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15897,7 +15897,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15918,7 +15918,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15940,7 +15940,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15963,7 +15963,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -15978,7 +15978,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -15987,7 +15987,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16002,7 +16002,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -16012,7 +16012,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16027,7 +16027,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -16038,7 +16038,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16053,7 +16053,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -16065,7 +16065,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16080,7 +16080,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -16093,7 +16093,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16108,12 +16108,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -16122,7 +16122,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16137,12 +16137,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -16152,7 +16152,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16167,12 +16167,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -16183,7 +16183,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16198,12 +16198,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16215,7 +16215,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16230,12 +16230,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16248,7 +16248,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16263,12 +16263,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16282,7 +16282,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16297,12 +16297,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16317,7 +16317,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16332,12 +16332,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16353,7 +16353,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16368,12 +16368,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16390,7 +16390,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16405,12 +16405,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16428,7 +16428,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16443,12 +16443,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16467,7 +16467,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16482,12 +16482,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16507,7 +16507,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16522,12 +16522,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16548,7 +16548,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16563,12 +16563,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16590,7 +16590,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16605,12 +16605,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16633,7 +16633,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16648,12 +16648,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16677,7 +16677,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16692,12 +16692,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16722,7 +16722,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16737,12 +16737,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -16768,7 +16768,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -16779,7 +16779,7 @@ class Keyframe:
         ...
 
     def smooth_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.smoothKeyframes helper result
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -16789,7 +16789,7 @@ class Keyframe:
 
     @overload
     def stagger(self) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Returns:
             The Keyframe.stagger helper result
@@ -16798,7 +16798,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16810,7 +16810,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16823,7 +16823,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16837,7 +16837,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16852,7 +16852,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16868,7 +16868,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16885,7 +16885,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16903,7 +16903,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16922,7 +16922,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16942,7 +16942,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16963,7 +16963,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -16985,7 +16985,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17008,7 +17008,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17023,7 +17023,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
 
         Returns:
             The Keyframe.stagger helper result
@@ -17032,7 +17032,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17047,7 +17047,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
 
         Returns:
@@ -17057,7 +17057,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17072,7 +17072,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
 
@@ -17083,7 +17083,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17098,7 +17098,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -17110,7 +17110,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17125,7 +17125,7 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
@@ -17138,7 +17138,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17153,12 +17153,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
 
         Returns:
             The Keyframe.stagger helper result
@@ -17167,7 +17167,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17182,12 +17182,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
 
         Returns:
@@ -17197,7 +17197,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17212,12 +17212,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
 
@@ -17228,7 +17228,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17243,12 +17243,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17260,7 +17260,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17275,12 +17275,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17293,7 +17293,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17308,12 +17308,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17327,7 +17327,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17342,12 +17342,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17362,7 +17362,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17377,12 +17377,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17398,7 +17398,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17413,12 +17413,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17435,7 +17435,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17450,12 +17450,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17473,7 +17473,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17488,12 +17488,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17512,7 +17512,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17527,12 +17527,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17552,7 +17552,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17567,12 +17567,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17593,7 +17593,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17608,12 +17608,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17635,7 +17635,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17650,12 +17650,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17678,7 +17678,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17693,12 +17693,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17722,7 +17722,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17737,12 +17737,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17767,7 +17767,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             amount: The merge/blend amount.
@@ -17782,12 +17782,12 @@ class Keyframe:
             delta: The offset delta.
             deltaChannel: A delta channel for offsetKeyframes.
             duration: The pulse duration.
-            easing: The easing function.
+            easing: The `easing` value.
             end: The range end time.
             factor: The scaling factor.
             frequency: The pulse frequency.
             index: The stagger index.
-            kind: The command kind for command-based transforms.
+            kind: The `kind` value.
             max: The maximum randomization value (number or vec3 array depending on op).
             min: The minimum randomization value (number or vec3 array depending on op).
             mode: The flatten mode (`mean`, `first`, `last` or `value`).
@@ -17813,7 +17813,7 @@ class Keyframe:
 
     @overload
     def stagger(self, options: KeyframeOptions) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -17824,7 +17824,7 @@ class Keyframe:
         ...
 
     def stagger(self, *args: object, **kwargs: object) -> Any:
-        """A keyframe helper's typed input (channel/command transforms and constructors).
+        """The Keyframe.stagger helper result
 
         Returns:
             The Keyframe.stagger helper result

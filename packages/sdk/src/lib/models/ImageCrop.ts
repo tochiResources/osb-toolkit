@@ -48,10 +48,16 @@ export function instanceOfImageCrop(value: object): value is ImageCrop {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageCrop`.
+ */
 export function ImageCropFromJSON(json: any): ImageCrop {
     return ImageCropFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageCrop`, optionally ignoring discriminators.
+ */
 export function ImageCropFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageCrop {
     if (json == null) {
         return json;
@@ -65,10 +71,16 @@ export function ImageCropFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     };
 }
 
+/**
+ * Encodes `ImageCrop` as JSON-compatible data.
+ */
 export function ImageCropToJSON(json: any): ImageCrop {
     return ImageCropToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageCrop` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageCropToJSONTyped(value?: ImageCrop | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

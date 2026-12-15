@@ -62,10 +62,16 @@ export function instanceOfEasingSegmentInput(value: object): value is EasingSegm
     return true;
 }
 
+/**
+ * Decodes JSON data into `EasingSegmentInput`.
+ */
 export function EasingSegmentInputFromJSON(json: any): EasingSegmentInput {
     return EasingSegmentInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `EasingSegmentInput`, optionally ignoring discriminators.
+ */
 export function EasingSegmentInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): EasingSegmentInput {
     if (json == null) {
         return json;
@@ -80,10 +86,16 @@ export function EasingSegmentInputFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `EasingSegmentInput` as JSON-compatible data.
+ */
 export function EasingSegmentInputToJSON(json: any): EasingSegmentInput {
     return EasingSegmentInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `EasingSegmentInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function EasingSegmentInputToJSONTyped(value?: EasingSegmentInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -51,10 +51,16 @@ export function instanceOfImageBevel(value: object): value is ImageBevel {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageBevel`.
+ */
 export function ImageBevelFromJSON(json: any): ImageBevel {
     return ImageBevelFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageBevel`, optionally ignoring discriminators.
+ */
 export function ImageBevelFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageBevel {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function ImageBevelFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `ImageBevel` as JSON-compatible data.
+ */
 export function ImageBevelToJSON(json: any): ImageBevel {
     return ImageBevelToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageBevel` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageBevelToJSONTyped(value?: ImageBevel | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

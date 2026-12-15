@@ -61,7 +61,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Scene2dInput:
-        """add_child
+        """The updated scene
 
 
         :param scene2d_add_child_request: (required)
@@ -127,7 +127,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Scene2dInput]:
-        """add_child
+        """The updated scene
 
 
         :param scene2d_add_child_request: (required)
@@ -193,7 +193,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_child
+        """The updated scene
 
 
         :param scene2d_add_child_request: (required)
@@ -330,7 +330,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2dInput:
-        """create_camera
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -392,7 +392,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2dInput]:
-        """create_camera
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -454,7 +454,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_camera
+        """A new 2D camera value
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -573,7 +573,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """create_node
+        """A new group node
 
 
         :param scene2d_create_node_request: (required)
@@ -639,7 +639,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """create_node
+        """A new group node
 
 
         :param scene2d_create_node_request: (required)
@@ -705,7 +705,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_node
+        """A new group node
 
 
         :param scene2d_create_node_request: (required)
@@ -843,7 +843,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """create_sprite
+        """A new sprite node
 
 
         :param scene2d_create_sprite_request: (required)
@@ -909,7 +909,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """create_sprite
+        """A new sprite node
 
 
         :param scene2d_create_sprite_request: (required)
@@ -975,7 +975,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_sprite
+        """A new sprite node
 
 
         :param scene2d_create_sprite_request: (required)
@@ -1113,7 +1113,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Storyboard:
-        """generate
+        """The baked 2D storyboard
 
 
         :param scene2d_generate_request: (required)
@@ -1179,7 +1179,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Storyboard]:
-        """generate
+        """The baked 2D storyboard
 
 
         :param scene2d_generate_request: (required)
@@ -1245,7 +1245,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """generate
+        """The baked 2D storyboard
 
 
         :param scene2d_generate_request: (required)
@@ -1383,7 +1383,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Scene2dTimeRangeResult:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene2d_time_range_request: (required)
@@ -1449,7 +1449,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Scene2dTimeRangeResult]:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene2d_time_range_request: (required)
@@ -1515,7 +1515,7 @@ class Scene2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """time_range
+        """The scene's keyframed span
 
 
         :param scene2d_time_range_request: (required)

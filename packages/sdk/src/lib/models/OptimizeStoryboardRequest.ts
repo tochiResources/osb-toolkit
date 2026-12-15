@@ -64,10 +64,16 @@ export function instanceOfOptimizeStoryboardRequest(value: object): value is Opt
     return true;
 }
 
+/**
+ * Decodes JSON data into `OptimizeStoryboardRequest`.
+ */
 export function OptimizeStoryboardRequestFromJSON(json: any): OptimizeStoryboardRequest {
     return OptimizeStoryboardRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OptimizeStoryboardRequest`, optionally ignoring discriminators.
+ */
 export function OptimizeStoryboardRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OptimizeStoryboardRequest {
     if (json == null) {
         return json;
@@ -80,10 +86,16 @@ export function OptimizeStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
+/**
+ * Encodes `OptimizeStoryboardRequest` as JSON-compatible data.
+ */
 export function OptimizeStoryboardRequestToJSON(json: any): OptimizeStoryboardRequest {
     return OptimizeStoryboardRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OptimizeStoryboardRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OptimizeStoryboardRequestToJSONTyped(value?: OptimizeStoryboardRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

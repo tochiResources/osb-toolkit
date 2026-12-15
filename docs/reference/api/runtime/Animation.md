@@ -8,11 +8,15 @@ unwrapped into ordinary values.
 
 ### `endTime`
 
+The animation's effective end time in milliseconds
+
 ```ts
 endTime(): number
 ```
 
 ### `frameAt`
+
+The active animation frame
 
 ```ts
 frameAt(time: number): FrameIndexResult
@@ -29,17 +33,23 @@ A sprite handle pair plus a sample time.
 
 ### `info`
 
+The animation sprite's initial state and animation metadata
+
 ```ts
 info(): SpriteInfo
 ```
 
 ### `loopDuration`
 
+The duration of one animation loop in milliseconds
+
 ```ts
 loopDuration(): number
 ```
 
 ### `texturePathAt`
+
+The frame-numbered texture path at the time
 
 ```ts
 texturePathAt(time: number): string

@@ -50,10 +50,16 @@ export function instanceOfSampleWriteOsbRequest(value: object): value is SampleW
     return true;
 }
 
+/**
+ * Decodes JSON data into `SampleWriteOsbRequest`.
+ */
 export function SampleWriteOsbRequestFromJSON(json: any): SampleWriteOsbRequest {
     return SampleWriteOsbRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SampleWriteOsbRequest`, optionally ignoring discriminators.
+ */
 export function SampleWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleWriteOsbRequest {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function SampleWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `SampleWriteOsbRequest` as JSON-compatible data.
+ */
 export function SampleWriteOsbRequestToJSON(json: any): SampleWriteOsbRequest {
     return SampleWriteOsbRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SampleWriteOsbRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SampleWriteOsbRequestToJSONTyped(value?: SampleWriteOsbRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

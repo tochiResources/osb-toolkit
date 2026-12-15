@@ -63,10 +63,16 @@ export function instanceOfTriangle2dInput(value: object): value is Triangle2dInp
     return true;
 }
 
+/**
+ * Decodes JSON data into `Triangle2dInput`.
+ */
 export function Triangle2dInputFromJSON(json: any): Triangle2dInput {
     return Triangle2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Triangle2dInput`, optionally ignoring discriminators.
+ */
 export function Triangle2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Triangle2dInput {
     if (json == null) {
         return json;
@@ -80,10 +86,16 @@ export function Triangle2dInputFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `Triangle2dInput` as JSON-compatible data.
+ */
 export function Triangle2dInputToJSON(json: any): Triangle2dInput {
     return Triangle2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Triangle2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Triangle2dInputToJSONTyped(value?: Triangle2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

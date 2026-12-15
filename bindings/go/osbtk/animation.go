@@ -37,7 +37,7 @@ func (r AnimationAPIEndTimeRequest) Execute() (*ScalarResult, *http.Response, er
 }
 
 /*
-EndTime Method for EndTime
+EndTime The animation's effective end time in milliseconds
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIEndTimeRequest
@@ -146,7 +146,7 @@ func (r AnimationAPIFrameAtRequest) Execute() (*FrameIndexResult, *http.Response
 }
 
 /*
-FrameAt Method for FrameAt
+FrameAt The active animation frame
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIFrameAtRequest
@@ -255,7 +255,7 @@ func (r AnimationAPIInfoRequest) Execute() (*SpriteInfo, *http.Response, error) 
 }
 
 /*
-Info Method for Info
+Info The animation sprite's initial state and animation metadata
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIInfoRequest
@@ -364,7 +364,7 @@ func (r AnimationAPILoopDurationRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-LoopDuration Method for LoopDuration
+LoopDuration The duration of one animation loop in milliseconds
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPILoopDurationRequest
@@ -473,7 +473,7 @@ func (r AnimationAPITexturePathAtRequest) Execute() (*StringResult, *http.Respon
 }
 
 /*
-TexturePathAt Method for TexturePathAt
+TexturePathAt The frame-numbered texture path at the time
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPITexturePathAtRequest

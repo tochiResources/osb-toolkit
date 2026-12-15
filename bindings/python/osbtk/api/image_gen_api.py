@@ -55,7 +55,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AtlasResult:
-        """pack_atlas
+        """The packed atlas
 
 
         :param atlas_request: (required)
@@ -121,7 +121,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AtlasResult]:
-        """pack_atlas
+        """The packed atlas
 
 
         :param atlas_request: (required)
@@ -187,7 +187,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """pack_atlas
+        """The packed atlas
 
 
         :param atlas_request: (required)
@@ -325,7 +325,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """render_shapes
+        """The rendered image's metadata
 
 
         :param render_shapes_request: (required)
@@ -391,7 +391,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """render_shapes
+        """The rendered image's metadata
 
 
         :param render_shapes_request: (required)
@@ -457,7 +457,7 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """render_shapes
+        """The rendered image's metadata
 
 
         :param render_shapes_request: (required)

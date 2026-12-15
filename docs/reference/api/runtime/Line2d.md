@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 2D line node
+
 ```ts
 create(texturePath: string): Node2dInput
 create(texturePath: string, bitmapSize: number[] | null): Node2dInput
@@ -23,4 +25,4 @@ A `Line2d.create` request.
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The line texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `origin` | `OsbOrigin | null` | no | The line anchor origin. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |

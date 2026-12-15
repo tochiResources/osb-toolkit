@@ -33,10 +33,16 @@ export function instanceOfSegmentRequest(value: object): value is SegmentRequest
     return true;
 }
 
+/**
+ * Decodes JSON data into `SegmentRequest`.
+ */
 export function SegmentRequestFromJSON(json: any): SegmentRequest {
     return SegmentRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SegmentRequest`, optionally ignoring discriminators.
+ */
 export function SegmentRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentRequest {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function SegmentRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `SegmentRequest` as JSON-compatible data.
+ */
 export function SegmentRequestToJSON(json: any): SegmentRequest {
     return SegmentRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SegmentRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SegmentRequestToJSONTyped(value?: SegmentRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

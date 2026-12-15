@@ -16,7 +16,7 @@ public final class Mesh2dCreateOptions {
      */
     public final String name;
     /**
-     * The texture anchor origin.
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**

@@ -143,7 +143,7 @@ public class Sprite3dAPI {
     }
 
     /**
-     * 
+     * A new 3D sprite node
      * 
      * @param sprite3dCreateRequest  (required)
      * @return Node3dInput
@@ -161,7 +161,7 @@ public class Sprite3dAPI {
     }
 
     /**
-     * 
+     * A new 3D sprite node
      * 
      * @param sprite3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
@@ -180,7 +180,7 @@ public class Sprite3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D sprite node (asynchronously)
      * 
      * @param sprite3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

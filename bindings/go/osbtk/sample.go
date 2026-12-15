@@ -37,7 +37,7 @@ func (r SampleAPICreateRequest) Execute() (*SampleHandle, *http.Response, error)
 }
 
 /*
-Create Method for Create
+Create The new sample handle
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPICreateRequest
@@ -146,7 +146,7 @@ func (r SampleAPIInfoRequest) Execute() (*SampleInfo, *http.Response, error) {
 }
 
 /*
-Info Method for Info
+Info The sample's state and identity
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPIInfoRequest
@@ -255,7 +255,7 @@ func (r SampleAPISetExcludeRequest) Execute() (*OkResult, *http.Response, error)
 }
 
 /*
-SetExclude Method for SetExclude
+SetExclude Acknowledged
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPISetExcludeRequest
@@ -364,7 +364,7 @@ func (r SampleAPIWriteOsbRequest) Execute() (*StringResult, *http.Response, erro
 }
 
 /*
-WriteOsb Method for WriteOsb
+WriteOsb The sample's `.osb` line
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPIWriteOsbRequest

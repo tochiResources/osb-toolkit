@@ -66,6 +66,7 @@ export class ProceduralAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The generated sprite manifest
      */
     protected async _generateRaw(requestParameters: ApiProceduralAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteManifestResult>> {
         const requestOptions = await this._generateRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class ProceduralAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The generated sprite manifest
      */
     async generate(spriteGenerateRequest: SpriteGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteManifestResult> {
         const response = await this._generateRaw({ spriteGenerateRequest: spriteGenerateRequest }, initOverrides);

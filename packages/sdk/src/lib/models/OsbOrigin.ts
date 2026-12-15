@@ -28,9 +28,15 @@ export const OsbOrigin = {
     BottomCentre: 'BottomCentre',
     BottomRight: 'BottomRight',
 } as const;
+/**
+ * The `OsbOrigin` string enum alias.
+ */
 export type OsbOrigin = typeof OsbOrigin[keyof typeof OsbOrigin];
 
 
+/**
+ * Type guard that checks whether `value` matches `OsbOrigin`.
+ */
 export function instanceOfOsbOrigin(value: any): boolean {
     for (const key in OsbOrigin) {
         if (Object.prototype.hasOwnProperty.call(OsbOrigin, key)) {
@@ -42,18 +48,30 @@ export function instanceOfOsbOrigin(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `OsbOrigin`.
+ */
 export function OsbOriginFromJSON(json: any): OsbOrigin {
     return OsbOriginFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OsbOrigin`, optionally ignoring discriminators.
+ */
 export function OsbOriginFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbOrigin {
     return json as OsbOrigin;
 }
 
+/**
+ * Encodes `OsbOrigin` as JSON-compatible data.
+ */
 export function OsbOriginToJSON(value?: OsbOrigin | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `OsbOrigin` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OsbOriginToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbOrigin {
     return value as OsbOrigin;
 }

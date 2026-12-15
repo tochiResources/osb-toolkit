@@ -150,7 +150,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * A new 3D camera value
      * 
      * @param camera3dCreateRequest  (required)
      * @return Camera3dInput
@@ -168,7 +168,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * A new 3D camera value
      * 
      * @param camera3dCreateRequest  (required)
      * @return ApiResponse&lt;Camera3dInput&gt;
@@ -187,7 +187,7 @@ public class Camera3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * A new 3D camera value (asynchronously)
      * 
      * @param camera3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -277,7 +277,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The linearized depth
      * 
      * @param camera3dLinearizeZRequest  (required)
      * @return ScalarResult
@@ -295,7 +295,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The linearized depth
      * 
      * @param camera3dLinearizeZRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -314,7 +314,7 @@ public class Camera3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The linearized depth (asynchronously)
      * 
      * @param camera3dLinearizeZRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -404,7 +404,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The distance fade opacity
      * 
      * @param camera3dOpacityAtRequest  (required)
      * @return ScalarResult
@@ -422,7 +422,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The distance fade opacity
      * 
      * @param camera3dOpacityAtRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -441,7 +441,7 @@ public class Camera3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The distance fade opacity (asynchronously)
      * 
      * @param camera3dOpacityAtRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -531,7 +531,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The sampled 3D camera
      * 
      * @param camera3dStateRequest  (required)
      * @return Camera3dState
@@ -549,7 +549,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The sampled 3D camera
      * 
      * @param camera3dStateRequest  (required)
      * @return ApiResponse&lt;Camera3dState&gt;
@@ -568,7 +568,7 @@ public class Camera3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The sampled 3D camera (asynchronously)
      * 
      * @param camera3dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -658,7 +658,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The projected screen-space point &#x60;(x, y, depth, w)&#x60;
      * 
      * @param camera3dToScreenSpaceRequest  (required)
      * @return Vector4
@@ -676,7 +676,7 @@ public class Camera3dAPI {
     }
 
     /**
-     * 
+     * The projected screen-space point &#x60;(x, y, depth, w)&#x60;
      * 
      * @param camera3dToScreenSpaceRequest  (required)
      * @return ApiResponse&lt;Vector4&gt;
@@ -695,7 +695,7 @@ public class Camera3dAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The projected screen-space point &#x60;(x, y, depth, w)&#x60; (asynchronously)
      * 
      * @param camera3dToScreenSpaceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

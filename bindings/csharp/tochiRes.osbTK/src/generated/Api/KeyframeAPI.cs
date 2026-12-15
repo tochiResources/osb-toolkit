@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The Keyframe.alignKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         HelperResult AlignKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.alignKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The keyframe helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// 
+        /// The keyframe helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -64,7 +64,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.easeKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Api
         HelperResult EaseKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.easeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.flatten helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -89,7 +89,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Flatten(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.flatten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -98,7 +98,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.loopKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -106,7 +106,7 @@ namespace tochiRes.osbTK.Api
         HelperResult LoopKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.loopKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -115,7 +115,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.mergeKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -123,7 +123,7 @@ namespace tochiRes.osbTK.Api
         HelperResult MergeKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.mergeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -132,7 +132,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.mirror helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -140,7 +140,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Mirror(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.mirror helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -149,7 +149,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.offsetKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -157,7 +157,7 @@ namespace tochiRes.osbTK.Api
         HelperResult OffsetKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.offsetKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -166,7 +166,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.pulse helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -174,7 +174,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Pulse(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.pulse helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -183,7 +183,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.randomize helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -191,7 +191,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Randomize(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -200,7 +200,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.repeatKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         HelperResult RepeatKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.repeatKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -217,7 +217,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.resampleKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -225,7 +225,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ResampleKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.resampleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -234,7 +234,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.reverseKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -242,7 +242,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ReverseKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.reverseKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -251,7 +251,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.scaleKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -259,7 +259,7 @@ namespace tochiRes.osbTK.Api
         HelperResult ScaleKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.scaleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -268,7 +268,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.scatter helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -276,7 +276,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Scatter(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.scatter helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -285,7 +285,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.simplifyKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -293,7 +293,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SimplifyKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.simplifyKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -302,7 +302,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.smoothKeyframes helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -310,7 +310,7 @@ namespace tochiRes.osbTK.Api
         HelperResult SmoothKeyframes(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.smoothKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -319,7 +319,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="keyframeRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.stagger helper result
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -327,7 +327,7 @@ namespace tochiRes.osbTK.Api
         HelperResult Stagger(KeyframeRequest keyframeRequest);
 
         /// <summary>
-        /// 
+        /// The Keyframe.stagger helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -345,7 +345,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The Keyframe.alignKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -357,7 +357,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AlignKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.alignKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -367,7 +367,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The keyframe helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -379,7 +379,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The keyframe helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -389,7 +389,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.easeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -401,7 +401,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> EaseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.easeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -411,7 +411,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.flatten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -423,7 +423,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FlattenAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.flatten helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -433,7 +433,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.loopKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -445,7 +445,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> LoopKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.loopKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -455,7 +455,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.mergeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -467,7 +467,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MergeKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.mergeKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -477,7 +477,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.mirror helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -489,7 +489,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MirrorAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.mirror helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -499,7 +499,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.offsetKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -511,7 +511,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> OffsetKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.offsetKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -521,7 +521,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.pulse helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -533,7 +533,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> PulseAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.pulse helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -543,7 +543,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -555,7 +555,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RandomizeAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.randomize helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -565,7 +565,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.repeatKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -577,7 +577,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RepeatKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.repeatKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -587,7 +587,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.resampleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -599,7 +599,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ResampleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.resampleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -609,7 +609,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.reverseKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -621,7 +621,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ReverseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.reverseKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -631,7 +631,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.scaleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -643,7 +643,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScaleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.scaleKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -653,7 +653,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.scatter helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -665,7 +665,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScatterAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.scatter helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -675,7 +675,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.simplifyKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -687,7 +687,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SimplifyKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.simplifyKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -697,7 +697,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.smoothKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -709,7 +709,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SmoothKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.smoothKeyframes helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -719,7 +719,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// 
+        /// The Keyframe.stagger helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -731,7 +731,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> StaggerAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The Keyframe.stagger helper result
         /// </summary>
         /// <remarks>
         /// 
@@ -954,7 +954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.alignKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -966,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.alignKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1010,7 +1010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.alignKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1023,7 +1023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.alignKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1071,7 +1071,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The keyframe helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1083,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The keyframe helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1127,7 +1127,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The keyframe helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1140,7 +1140,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The keyframe helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1188,7 +1188,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.easeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1200,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.easeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1244,7 +1244,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.easeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1257,7 +1257,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.easeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1305,7 +1305,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.flatten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1317,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.flatten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1361,7 +1361,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.flatten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1374,7 +1374,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.flatten helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1422,7 +1422,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.loopKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1434,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.loopKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1478,7 +1478,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.loopKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1491,7 +1491,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.loopKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1539,7 +1539,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mergeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1551,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mergeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1595,7 +1595,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mergeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1608,7 +1608,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mergeKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1656,7 +1656,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mirror helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1668,7 +1668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mirror helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1712,7 +1712,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mirror helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1725,7 +1725,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.mirror helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1773,7 +1773,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.offsetKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1785,7 +1785,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.offsetKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1829,7 +1829,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.offsetKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1842,7 +1842,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.offsetKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1890,7 +1890,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.pulse helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1902,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.pulse helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1946,7 +1946,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.pulse helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -1959,7 +1959,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.pulse helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2007,7 +2007,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2019,7 +2019,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2063,7 +2063,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2076,7 +2076,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.randomize helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2124,7 +2124,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.repeatKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2136,7 +2136,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.repeatKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2180,7 +2180,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.repeatKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2193,7 +2193,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.repeatKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2241,7 +2241,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.resampleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2253,7 +2253,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.resampleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2297,7 +2297,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.resampleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2310,7 +2310,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.resampleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2358,7 +2358,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.reverseKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2370,7 +2370,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.reverseKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2414,7 +2414,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.reverseKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2427,7 +2427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.reverseKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2475,7 +2475,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scaleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2487,7 +2487,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scaleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2531,7 +2531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scaleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2544,7 +2544,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scaleKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2592,7 +2592,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scatter helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2604,7 +2604,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scatter helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2648,7 +2648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scatter helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2661,7 +2661,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.scatter helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2709,7 +2709,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.simplifyKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2721,7 +2721,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.simplifyKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2765,7 +2765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.simplifyKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2778,7 +2778,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.simplifyKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2826,7 +2826,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.smoothKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2838,7 +2838,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.smoothKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2882,7 +2882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.smoothKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2895,7 +2895,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.smoothKeyframes helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2943,7 +2943,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.stagger helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2955,7 +2955,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.stagger helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -2999,7 +2999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.stagger helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>
@@ -3012,7 +3012,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The Keyframe.stagger helper result 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="keyframeRequest"></param>

@@ -41,10 +41,16 @@ export function instanceOfSprite3dCreateRequest(value: object): value is Sprite3
     return true;
 }
 
+/**
+ * Decodes JSON data into `Sprite3dCreateRequest`.
+ */
 export function Sprite3dCreateRequestFromJSON(json: any): Sprite3dCreateRequest {
     return Sprite3dCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Sprite3dCreateRequest`, optionally ignoring discriminators.
+ */
 export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Sprite3dCreateRequest {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function Sprite3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `Sprite3dCreateRequest` as JSON-compatible data.
+ */
 export function Sprite3dCreateRequestToJSON(json: any): Sprite3dCreateRequest {
     return Sprite3dCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Sprite3dCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Sprite3dCreateRequestToJSONTyped(value?: Sprite3dCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

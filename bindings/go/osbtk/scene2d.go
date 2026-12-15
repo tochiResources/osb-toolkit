@@ -37,7 +37,7 @@ func (r Scene2dAPIAddChildRequest) Execute() (*Scene2dInput, *http.Response, err
 }
 
 /*
-AddChild Method for AddChild
+AddChild The updated scene
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPIAddChildRequest
@@ -140,7 +140,7 @@ func (r Scene2dAPICreateCameraRequest) Execute() (*Camera2dInput, *http.Response
 }
 
 /*
-CreateCamera Method for CreateCamera
+CreateCamera A new 2D camera value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateCameraRequest
@@ -244,7 +244,7 @@ func (r Scene2dAPICreateNodeRequest) Execute() (*Node2dInput, *http.Response, er
 }
 
 /*
-CreateNode Method for CreateNode
+CreateNode A new group node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateNodeRequest
@@ -353,7 +353,7 @@ func (r Scene2dAPICreateSpriteRequest) Execute() (*Node2dInput, *http.Response, 
 }
 
 /*
-CreateSprite Method for CreateSprite
+CreateSprite A new sprite node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateSpriteRequest
@@ -462,7 +462,7 @@ func (r Scene2dAPIGenerateRequest) Execute() (*Storyboard, *http.Response, error
 }
 
 /*
-Generate Method for Generate
+Generate The baked 2D storyboard
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPIGenerateRequest
@@ -571,7 +571,7 @@ func (r Scene2dAPITimeRangeRequest) Execute() (*Scene2dTimeRangeResult, *http.Re
 }
 
 /*
-TimeRange Method for TimeRange
+TimeRange The scene's keyframed span
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPITimeRangeRequest

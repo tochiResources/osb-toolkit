@@ -69,7 +69,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """add_index
+        """Acknowledged
 
 
         :param segment_add_index_request: (required)
@@ -135,7 +135,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """add_index
+        """Acknowledged
 
 
         :param segment_add_index_request: (required)
@@ -201,7 +201,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_index
+        """Acknowledged
 
 
         :param segment_add_index_request: (required)
@@ -339,7 +339,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """change_position
+        """Acknowledged
 
 
         :param segment_change_position_request: (required)
@@ -405,7 +405,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """change_position
+        """Acknowledged
 
 
         :param segment_change_position_request: (required)
@@ -471,7 +471,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """change_position
+        """Acknowledged
 
 
         :param segment_change_position_request: (required)
@@ -609,7 +609,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SegmentCleanResult:
-        """clean
+        """The number of sprites removed
 
 
         :param segment_request: (required)
@@ -675,7 +675,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SegmentCleanResult]:
-        """clean
+        """The number of sprites removed
 
 
         :param segment_request: (required)
@@ -741,7 +741,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """clean
+        """The number of sprites removed
 
 
         :param segment_request: (required)
@@ -879,7 +879,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Handle:
-        """create_animation
+        """The new animation handle
 
 
         :param create_animation_request: (required)
@@ -945,7 +945,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Handle]:
-        """create_animation
+        """The new animation handle
 
 
         :param create_animation_request: (required)
@@ -1011,7 +1011,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_animation
+        """The new animation handle
 
 
         :param create_animation_request: (required)
@@ -1149,7 +1149,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleHandle:
-        """create_sample
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -1215,7 +1215,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleHandle]:
-        """create_sample
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -1281,7 +1281,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_sample
+        """The new sample handle
 
 
         :param create_sample_request: (required)
@@ -1419,7 +1419,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LayerHandle:
-        """create_segment
+        """The new segment handle
 
 
         :param segment_request: (required)
@@ -1485,7 +1485,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LayerHandle]:
-        """create_segment
+        """The new segment handle
 
 
         :param segment_request: (required)
@@ -1551,7 +1551,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_segment
+        """The new segment handle
 
 
         :param segment_request: (required)
@@ -1689,7 +1689,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Handle:
-        """create_sprite
+        """The new sprite handle
 
 
         :param create_sprite_request: (required)
@@ -1755,7 +1755,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Handle]:
-        """create_sprite
+        """The new sprite handle
 
 
         :param create_sprite_request: (required)
@@ -1821,7 +1821,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_sprite
+        """The new sprite handle
 
 
         :param create_sprite_request: (required)
@@ -1959,7 +1959,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SegmentDiscardResult:
-        """discard
+        """The remaining top-level layer count
 
 
         :param segment_request: (required)
@@ -2025,7 +2025,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SegmentDiscardResult]:
-        """discard
+        """The remaining top-level layer count
 
 
         :param segment_request: (required)
@@ -2091,7 +2091,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """discard
+        """The remaining top-level layer count
 
 
         :param segment_request: (required)
@@ -2229,7 +2229,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """discard_sprite
+        """Whether the sprite was discarded
 
 
         :param handle_request: (required)
@@ -2295,7 +2295,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """discard_sprite
+        """Whether the sprite was discarded
 
 
         :param handle_request: (required)
@@ -2361,7 +2361,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """discard_sprite
+        """Whether the sprite was discarded
 
 
         :param handle_request: (required)
@@ -2499,7 +2499,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SegmentIndexesResult:
-        """indexes
+        """The segment's indexes and bounds
 
 
         :param segment_request: (required)
@@ -2565,7 +2565,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SegmentIndexesResult]:
-        """indexes
+        """The segment's indexes and bounds
 
 
         :param segment_request: (required)
@@ -2631,7 +2631,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """indexes
+        """The segment's indexes and bounds
 
 
         :param segment_request: (required)
@@ -2769,7 +2769,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """move_to_bottom
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -2835,7 +2835,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """move_to_bottom
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -2901,7 +2901,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """move_to_bottom
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -3039,7 +3039,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """move_to_top
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -3105,7 +3105,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """move_to_top
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -3171,7 +3171,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """move_to_top
+        """Acknowledged
 
 
         :param segment_request: (required)
@@ -3309,7 +3309,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """reverse_depth
+        """Acknowledged
 
 
         :param segment_reverse_depth_request: (required)
@@ -3375,7 +3375,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """reverse_depth
+        """Acknowledged
 
 
         :param segment_reverse_depth_request: (required)
@@ -3441,7 +3441,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """reverse_depth
+        """Acknowledged
 
 
         :param segment_reverse_depth_request: (required)
@@ -3579,7 +3579,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SamplesResult:
-        """samples
+        """The layer's sound samples
 
 
         :param segment_request: (required)
@@ -3645,7 +3645,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SamplesResult]:
-        """samples
+        """The layer's sound samples
 
 
         :param segment_request: (required)
@@ -3711,7 +3711,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """samples
+        """The layer's sound samples
 
 
         :param segment_request: (required)
@@ -3849,7 +3849,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpritesResult:
-        """sprites
+        """The layer's sprites
 
 
         :param segment_request: (required)
@@ -3915,7 +3915,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpritesResult]:
-        """sprites
+        """The layer's sprites
 
 
         :param segment_request: (required)
@@ -3981,7 +3981,7 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sprites
+        """The layer's sprites
 
 
         :param segment_request: (required)

@@ -60,10 +60,16 @@ export function instanceOfBooleanRequest(value: object): value is BooleanRequest
     return true;
 }
 
+/**
+ * Decodes JSON data into `BooleanRequest`.
+ */
 export function BooleanRequestFromJSON(json: any): BooleanRequest {
     return BooleanRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BooleanRequest`, optionally ignoring discriminators.
+ */
 export function BooleanRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): BooleanRequest {
     if (json == null) {
         return json;
@@ -76,10 +82,16 @@ export function BooleanRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `BooleanRequest` as JSON-compatible data.
+ */
 export function BooleanRequestToJSON(json: any): BooleanRequest {
     return BooleanRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BooleanRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BooleanRequestToJSONTyped(value?: BooleanRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

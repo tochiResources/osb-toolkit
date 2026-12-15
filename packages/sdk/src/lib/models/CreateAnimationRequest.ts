@@ -90,10 +90,16 @@ export function instanceOfCreateAnimationRequest(value: object): value is Create
     return true;
 }
 
+/**
+ * Decodes JSON data into `CreateAnimationRequest`.
+ */
 export function CreateAnimationRequestFromJSON(json: any): CreateAnimationRequest {
     return CreateAnimationRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CreateAnimationRequest`, optionally ignoring discriminators.
+ */
 export function CreateAnimationRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateAnimationRequest {
     if (json == null) {
         return json;
@@ -111,10 +117,16 @@ export function CreateAnimationRequestFromJSONTyped(json: any, ignoreDiscriminat
     };
 }
 
+/**
+ * Encodes `CreateAnimationRequest` as JSON-compatible data.
+ */
 export function CreateAnimationRequestToJSON(json: any): CreateAnimationRequest {
     return CreateAnimationRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CreateAnimationRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CreateAnimationRequestToJSONTyped(value?: CreateAnimationRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

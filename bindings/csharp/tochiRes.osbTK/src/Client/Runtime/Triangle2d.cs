@@ -13,15 +13,21 @@ public sealed class Triangle2d
 {
     private readonly Triangle2dAPI api;
 
+    /// <summary>
+    /// Creates a new `Triangle2d` client.
+    /// </summary>
     public Triangle2d(Triangle2dAPI api)
     {
         this.api = api;
     }
 
+    /// <summary>
+    /// Returns whether `value` is a `Triangle2d` instance.
+    /// </summary>
     public static bool InstanceOf(object value) => value is Triangle2d;
 
     /// <summary>
-    /// A `Triangle2d.create` request.
+    /// A new 2D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 2D triangle node</returns>
@@ -29,7 +35,7 @@ public sealed class Triangle2d
         this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A `Triangle2d.create` request.
+    /// A new 2D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -38,17 +44,17 @@ public sealed class Triangle2d
         this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A `Triangle2d.create` request.
+    /// A new 2D triangle node
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
-    /// <param name="Origin">The triangle anchor origin.</param>
+    /// <param name="Origin">The `origin` value.</param>
     /// <returns>A new 2D triangle node</returns>
     public Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
         this.Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A `Triangle2d.create` request.
+    /// A new 2D triangle node
     /// </summary>
     /// <param name="options">A `Triangle2d.create` request.</param>
     /// <returns>A new 2D triangle node</returns>

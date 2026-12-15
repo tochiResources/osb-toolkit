@@ -19,7 +19,7 @@ class Helpers:
 
     @overload
     def call(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The shared motion-graphics helper's result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -31,7 +31,7 @@ class Helpers:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The shared motion-graphics helper's result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -44,7 +44,7 @@ class Helpers:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The shared motion-graphics helper's result
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -55,7 +55,7 @@ class Helpers:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The shared motion-graphics helper's result
 
         Returns:
             The shared motion-graphics helper's result
@@ -65,7 +65,7 @@ class Helpers:
 
     @overload
     def commands(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a command list or scalar)
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -77,7 +77,7 @@ class Helpers:
 
     @overload
     def commands(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a command list or scalar)
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -90,7 +90,7 @@ class Helpers:
 
     @overload
     def commands(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a command list or scalar)
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -101,7 +101,7 @@ class Helpers:
         ...
 
     def commands(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a command list or scalar)
 
         Returns:
             The helper's result (a command list or scalar)
@@ -111,7 +111,7 @@ class Helpers:
 
     @overload
     def keyframes(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a keyframe channel or vectors)
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -123,7 +123,7 @@ class Helpers:
 
     @overload
     def keyframes(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a keyframe channel or vectors)
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -136,7 +136,7 @@ class Helpers:
 
     @overload
     def keyframes(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a keyframe channel or vectors)
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -147,7 +147,7 @@ class Helpers:
         ...
 
     def keyframes(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The helper's result (a keyframe channel or vectors)
 
         Returns:
             The helper's result (a keyframe channel or vectors)

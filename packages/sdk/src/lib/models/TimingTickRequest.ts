@@ -56,10 +56,16 @@ export function instanceOfTimingTickRequest(value: object): value is TimingTickR
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimingTickRequest`.
+ */
 export function TimingTickRequestFromJSON(json: any): TimingTickRequest {
     return TimingTickRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimingTickRequest`, optionally ignoring discriminators.
+ */
 export function TimingTickRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTickRequest {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function TimingTickRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `TimingTickRequest` as JSON-compatible data.
+ */
 export function TimingTickRequestToJSON(json: any): TimingTickRequest {
     return TimingTickRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimingTickRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimingTickRequestToJSONTyped(value?: TimingTickRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

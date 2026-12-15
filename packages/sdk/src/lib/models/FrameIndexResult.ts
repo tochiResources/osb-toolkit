@@ -33,10 +33,16 @@ export function instanceOfFrameIndexResult(value: object): value is FrameIndexRe
     return true;
 }
 
+/**
+ * Decodes JSON data into `FrameIndexResult`.
+ */
 export function FrameIndexResultFromJSON(json: any): FrameIndexResult {
     return FrameIndexResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `FrameIndexResult`, optionally ignoring discriminators.
+ */
 export function FrameIndexResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): FrameIndexResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function FrameIndexResultFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `FrameIndexResult` as JSON-compatible data.
+ */
 export function FrameIndexResultToJSON(json: any): FrameIndexResult {
     return FrameIndexResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `FrameIndexResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function FrameIndexResultToJSONTyped(value?: FrameIndexResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

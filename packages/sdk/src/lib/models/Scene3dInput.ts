@@ -63,10 +63,16 @@ export function instanceOfScene3dInput(value: object): value is Scene3dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Scene3dInput`.
+ */
 export function Scene3dInputFromJSON(json: any): Scene3dInput {
     return Scene3dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Scene3dInput`, optionally ignoring discriminators.
+ */
 export function Scene3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Scene3dInput {
     if (json == null) {
         return json;
@@ -79,10 +85,16 @@ export function Scene3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `Scene3dInput` as JSON-compatible data.
+ */
 export function Scene3dInputToJSON(json: any): Scene3dInput {
     return Scene3dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Scene3dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Scene3dInputToJSONTyped(value?: Scene3dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

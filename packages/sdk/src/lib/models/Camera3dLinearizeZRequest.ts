@@ -46,10 +46,16 @@ export function instanceOfCamera3dLinearizeZRequest(value: object): value is Cam
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dLinearizeZRequest`.
+ */
 export function Camera3dLinearizeZRequestFromJSON(json: any): Camera3dLinearizeZRequest {
     return Camera3dLinearizeZRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dLinearizeZRequest`, optionally ignoring discriminators.
+ */
 export function Camera3dLinearizeZRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dLinearizeZRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Camera3dLinearizeZRequestFromJSONTyped(json: any, ignoreDiscrimi
     };
 }
 
+/**
+ * Encodes `Camera3dLinearizeZRequest` as JSON-compatible data.
+ */
 export function Camera3dLinearizeZRequestToJSON(json: any): Camera3dLinearizeZRequest {
     return Camera3dLinearizeZRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dLinearizeZRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dLinearizeZRequestToJSONTyped(value?: Camera3dLinearizeZRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

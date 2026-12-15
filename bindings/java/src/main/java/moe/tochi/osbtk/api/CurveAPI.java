@@ -159,7 +159,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * Points along a circular arc
      * 
      * @param arcRequest  (required)
      * @return PointListResult
@@ -177,7 +177,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * Points along a circular arc
      * 
      * @param arcRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -196,7 +196,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Points along a circular arc (asynchronously)
      * 
      * @param arcRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -286,7 +286,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curve&#39;s axis-aligned bounding box
      * 
      * @param curveRequest  (required)
      * @return Box2
@@ -304,7 +304,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curve&#39;s axis-aligned bounding box
      * 
      * @param curveRequest  (required)
      * @return ApiResponse&lt;Box2&gt;
@@ -323,7 +323,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The curve&#39;s axis-aligned bounding box (asynchronously)
      * 
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -413,7 +413,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The resulting contours
      * 
      * @param booleanRequest  (required)
      * @return ContourListResult
@@ -431,7 +431,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The resulting contours
      * 
      * @param booleanRequest  (required)
      * @return ApiResponse&lt;ContourListResult&gt;
@@ -450,7 +450,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The resulting contours (asynchronously)
      * 
      * @param booleanRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -540,7 +540,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curvature at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return ScalarResult
@@ -558,7 +558,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curvature at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -577,7 +577,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The curvature at &#x60;t&#x60; (asynchronously)
      * 
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -667,7 +667,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The distance from a point to the curve
      * 
      * @param curveDistanceRequest  (required)
      * @return ScalarResult
@@ -685,7 +685,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The distance from a point to the curve
      * 
      * @param curveDistanceRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -704,7 +704,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The distance from a point to the curve (asynchronously)
      * 
      * @param curveDistanceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -794,7 +794,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * Points around an ellipse
      * 
      * @param ellipseRequest  (required)
      * @return PointListResult
@@ -812,7 +812,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * Points around an ellipse
      * 
      * @param ellipseRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -831,7 +831,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Points around an ellipse (asynchronously)
      * 
      * @param ellipseRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -921,7 +921,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The fitted cubic Bézier segments
      * 
      * @param fitRequest  (required)
      * @return FitResult
@@ -939,7 +939,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The fitted cubic Bézier segments
      * 
      * @param fitRequest  (required)
      * @return ApiResponse&lt;FitResult&gt;
@@ -958,7 +958,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The fitted cubic Bézier segments (asynchronously)
      * 
      * @param fitRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1048,7 +1048,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The flattened polyline
      * 
      * @param curveRequest  (required)
      * @return PointListResult
@@ -1066,7 +1066,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The flattened polyline
      * 
      * @param curveRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -1085,7 +1085,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The flattened polyline (asynchronously)
      * 
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1175,7 +1175,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curve&#39;s arc length
      * 
      * @param curveRequest  (required)
      * @return ScalarResult
@@ -1193,7 +1193,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The curve&#39;s arc length
      * 
      * @param curveRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -1212,7 +1212,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The curve&#39;s arc length (asynchronously)
      * 
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1302,7 +1302,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The intersection point, or null
      * 
      * @param lineIntersectRequest  (required)
      * @return OptionalPointResult
@@ -1320,7 +1320,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The intersection point, or null
      * 
      * @param lineIntersectRequest  (required)
      * @return ApiResponse&lt;OptionalPointResult&gt;
@@ -1339,7 +1339,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The intersection point, or null (asynchronously)
      * 
      * @param lineIntersectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1429,7 +1429,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The unit normal at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return Vector2
@@ -1447,7 +1447,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The unit normal at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
@@ -1466,7 +1466,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The unit normal at &#x60;t&#x60; (asynchronously)
      * 
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1556,7 +1556,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The polyline offset along the curve&#39;s normal
      * 
      * @param curveOffsetRequest  (required)
      * @return PointListResult
@@ -1574,7 +1574,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The polyline offset along the curve&#39;s normal
      * 
      * @param curveOffsetRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -1593,7 +1593,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The polyline offset along the curve&#39;s normal (asynchronously)
      * 
      * @param curveOffsetRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1683,7 +1683,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The point at &#x60;t&#x60;, parametrically or by arc length
      * 
      * @param curvePointRequest  (required)
      * @return Vector2
@@ -1701,7 +1701,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The point at &#x60;t&#x60;, parametrically or by arc length
      * 
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
@@ -1720,7 +1720,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The point at &#x60;t&#x60;, parametrically or by arc length (asynchronously)
      * 
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1810,7 +1810,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * &#x60;count&#x60; points along the curve
      * 
      * @param curveSampleRequest  (required)
      * @return PointListResult
@@ -1828,7 +1828,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * &#x60;count&#x60; points along the curve
      * 
      * @param curveSampleRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -1847,7 +1847,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * &#x60;count&#x60; points along the curve (asynchronously)
      * 
      * @param curveSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -1937,7 +1937,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The closed stroke outline
      * 
      * @param strokeRequest  (required)
      * @return PointListResult
@@ -1955,7 +1955,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The closed stroke outline
      * 
      * @param strokeRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
@@ -1974,7 +1974,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The closed stroke outline (asynchronously)
      * 
      * @param strokeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -2064,7 +2064,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The unit tangent at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return Vector2
@@ -2082,7 +2082,7 @@ public class CurveAPI {
     }
 
     /**
-     * 
+     * The unit tangent at &#x60;t&#x60;
      * 
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
@@ -2101,7 +2101,7 @@ public class CurveAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The unit tangent at &#x60;t&#x60; (asynchronously)
      * 
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

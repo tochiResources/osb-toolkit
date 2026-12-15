@@ -5,14 +5,20 @@ import type { ControlPointValueOptions } from '../options';
  * The clean `ControlPoint` client.
  */
 export class ControlPoint {
+    /**
+     * Creates a new `ControlPoint` client.
+     */
     constructor(private readonly api: ControlPointAPI) {}
 
+    /**
+     * Returns whether `value` is a `ControlPoint` instance.
+     */
     static instanceOf(value: unknown): value is ControlPoint {
         return value instanceof ControlPoint;
     }
 
     /**
-     * A `ControlPoint.*` value query.
+     * The BPM for the control point
      *
      * @returns The BPM for the control point
      */
@@ -21,7 +27,7 @@ export class ControlPoint {
     }
 
     /**
-     * A `ControlPoint.*` value query.
+     * Whether the control point is inherited
      *
      * @returns Whether the control point is inherited
      */

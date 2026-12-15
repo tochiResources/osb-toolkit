@@ -158,10 +158,16 @@ export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteInfo`.
+ */
 export function SpriteInfoFromJSON(json: any): SpriteInfo {
     return SpriteInfoFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteInfo`, optionally ignoring discriminators.
+ */
 export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteInfo {
     if (json == null) {
         return json;
@@ -191,10 +197,16 @@ export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `SpriteInfo` as JSON-compatible data.
+ */
 export function SpriteInfoToJSON(json: any): SpriteInfo {
     return SpriteInfoToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteInfo` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

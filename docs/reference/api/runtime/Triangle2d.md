@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 2D triangle node
+
 ```ts
 create(texturePath: string): Node2dInput
 create(texturePath: string, bitmapSize: number[] | null): Node2dInput
@@ -23,4 +25,4 @@ A `Triangle2d.create` request.
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The triangle texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
-| `origin` | `OsbOrigin | null` | no | The triangle anchor origin. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |

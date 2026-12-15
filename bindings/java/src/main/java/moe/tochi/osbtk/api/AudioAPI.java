@@ -140,7 +140,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration
      * 
      * @return AudioDurationResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -157,7 +157,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The loaded audio duration
      * 
      * @return ApiResponse&lt;AudioDurationResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -175,7 +175,7 @@ public class AudioAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The loaded audio duration (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -264,7 +264,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param fftRequest  (required)
      * @return FftResult
@@ -282,7 +282,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param fftRequest  (required)
      * @return ApiResponse&lt;FftResult&gt;
@@ -301,7 +301,7 @@ public class AudioAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The FFT magnitudes (asynchronously)
      * 
      * @param fftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -391,7 +391,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param getFftRequest  (required)
      * @return FftResult
@@ -409,7 +409,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT magnitudes
      * 
      * @param getFftRequest  (required)
      * @return ApiResponse&lt;FftResult&gt;
@@ -428,7 +428,7 @@ public class AudioAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The FFT magnitudes (asynchronously)
      * 
      * @param getFftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -518,7 +518,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT frequency in hertz
      * 
      * @param fftFrequencyRequest  (required)
      * @return ScalarResult
@@ -536,7 +536,7 @@ public class AudioAPI {
     }
 
     /**
-     * 
+     * The FFT frequency in hertz
      * 
      * @param fftFrequencyRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
@@ -555,7 +555,7 @@ public class AudioAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The FFT frequency in hertz (asynchronously)
      * 
      * @param fftFrequencyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

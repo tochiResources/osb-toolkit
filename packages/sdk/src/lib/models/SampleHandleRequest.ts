@@ -38,10 +38,16 @@ export function instanceOfSampleHandleRequest(value: object): value is SampleHan
     return true;
 }
 
+/**
+ * Decodes JSON data into `SampleHandleRequest`.
+ */
 export function SampleHandleRequestFromJSON(json: any): SampleHandleRequest {
     return SampleHandleRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SampleHandleRequest`, optionally ignoring discriminators.
+ */
 export function SampleHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleHandleRequest {
     if (json == null) {
         return json;
@@ -53,10 +59,16 @@ export function SampleHandleRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `SampleHandleRequest` as JSON-compatible data.
+ */
 export function SampleHandleRequestToJSON(json: any): SampleHandleRequest {
     return SampleHandleRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SampleHandleRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SampleHandleRequestToJSONTyped(value?: SampleHandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

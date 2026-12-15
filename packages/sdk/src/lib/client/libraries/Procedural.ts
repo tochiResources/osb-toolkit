@@ -10,14 +10,20 @@ import { isSpriteGenerateOptions } from '../options';
  * The clean `Procedural` client.
  */
 export class Procedural {
+    /**
+     * Creates a new `Procedural` client.
+     */
     constructor(private readonly api: ProceduralAPI) {}
 
+    /**
+     * Returns whether `value` is a `Procedural` instance.
+     */
     static instanceOf(value: unknown): value is Procedural {
         return value instanceof Procedural;
     }
 
     /**
-     * A `Procedural.generate` request.
+     * The generated sprite manifest
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -30,13 +36,20 @@ export class Procedural {
      */
     async generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): Promise<SpriteManifestResult>;
     /**
-     * A `Procedural.generate` request.
+     * The generated sprite manifest
      *
      * @param options A `Procedural.generate` request.
      *
      * @returns The generated sprite manifest
      */
     async generate(options: SpriteGenerateOptions): Promise<SpriteManifestResult>;
+    /**
+     * The generated sprite manifest
+     *
+     * @param options A `Procedural.generate` request.
+     *
+     * @returns The generated sprite manifest
+     */
     async generate(optionsOrAnchor?: SpriteGenerateOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, outDir?: string, projection?: SpriteProjectionInput, sourcePath?: string): Promise<SpriteManifestResult> {
         const options: SpriteGenerateOptions = isSpriteGenerateOptions(optionsOrAnchor)
             ? optionsOrAnchor

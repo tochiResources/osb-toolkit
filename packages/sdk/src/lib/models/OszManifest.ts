@@ -41,10 +41,16 @@ export function instanceOfOszManifest(value: object): value is OszManifest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `OszManifest`.
+ */
 export function OszManifestFromJSON(json: any): OszManifest {
     return OszManifestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OszManifest`, optionally ignoring discriminators.
+ */
 export function OszManifestFromJSONTyped(json: any, ignoreDiscriminator: boolean): OszManifest {
     if (json == null) {
         return json;
@@ -57,10 +63,16 @@ export function OszManifestFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `OszManifest` as JSON-compatible data.
+ */
 export function OszManifestToJSON(json: any): OszManifest {
     return OszManifestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `OszManifest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OszManifestToJSONTyped(value?: OszManifest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

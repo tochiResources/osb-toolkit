@@ -24,9 +24,15 @@ export const OsbLayer = {
     Foreground: 'Foreground',
     Overlay: 'Overlay',
 } as const;
+/**
+ * The `OsbLayer` string enum alias.
+ */
 export type OsbLayer = typeof OsbLayer[keyof typeof OsbLayer];
 
 
+/**
+ * Type guard that checks whether `value` matches `OsbLayer`.
+ */
 export function instanceOfOsbLayer(value: any): boolean {
     for (const key in OsbLayer) {
         if (Object.prototype.hasOwnProperty.call(OsbLayer, key)) {
@@ -38,18 +44,30 @@ export function instanceOfOsbLayer(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `OsbLayer`.
+ */
 export function OsbLayerFromJSON(json: any): OsbLayer {
     return OsbLayerFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `OsbLayer`, optionally ignoring discriminators.
+ */
 export function OsbLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): OsbLayer {
     return json as OsbLayer;
 }
 
+/**
+ * Encodes `OsbLayer` as JSON-compatible data.
+ */
 export function OsbLayerToJSON(value?: OsbLayer | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `OsbLayer` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function OsbLayerToJSONTyped(value: any, ignoreDiscriminator: boolean): OsbLayer {
     return value as OsbLayer;
 }

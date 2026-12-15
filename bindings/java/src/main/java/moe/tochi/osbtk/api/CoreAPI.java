@@ -151,7 +151,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The eased value
      * 
      * @param applyEasingRequest  (required)
      * @return EasingResult
@@ -169,7 +169,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The eased value
      * 
      * @param applyEasingRequest  (required)
      * @return ApiResponse&lt;EasingResult&gt;
@@ -188,7 +188,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The eased value (asynchronously)
      * 
      * @param applyEasingRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -278,7 +278,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The eased value (named easing or cubic-bezier)
      * 
      * @param easingValueRequest  (required)
      * @return EasingResult
@@ -296,7 +296,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The eased value (named easing or cubic-bezier)
      * 
      * @param easingValueRequest  (required)
      * @return ApiResponse&lt;EasingResult&gt;
@@ -315,7 +315,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The eased value (named easing or cubic-bezier) (asynchronously)
      * 
      * @param easingValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -405,7 +405,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The anchor offset for the origin
      * 
      * @param getOriginVectorRequest  (required)
      * @return Vector2
@@ -423,7 +423,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The anchor offset for the origin
      * 
      * @param getOriginVectorRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
@@ -442,7 +442,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The anchor offset for the origin (asynchronously)
      * 
      * @param getOriginVectorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -532,7 +532,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * Whether the sprite&#39;s bounds intersect the screen
      * 
      * @param inScreenBoundsRequest  (required)
      * @return BoolResult
@@ -550,7 +550,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * Whether the sprite&#39;s bounds intersect the screen
      * 
      * @param inScreenBoundsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
@@ -569,7 +569,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * Whether the sprite&#39;s bounds intersect the screen (asynchronously)
      * 
      * @param inScreenBoundsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -659,7 +659,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The stateless math result
      * 
      * @param mathRequest  (required)
      * @return MathResult
@@ -677,7 +677,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The stateless math result
      * 
      * @param mathRequest  (required)
      * @return ApiResponse&lt;MathResult&gt;
@@ -696,7 +696,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The stateless math result (asynchronously)
      * 
      * @param mathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
@@ -779,7 +779,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The runtime version
      * 
      * @return VersionResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -796,7 +796,7 @@ public class CoreAPI {
     }
 
     /**
-     * 
+     * The runtime version
      * 
      * @return ApiResponse&lt;VersionResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -814,7 +814,7 @@ public class CoreAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The runtime version (asynchronously)
      * 
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

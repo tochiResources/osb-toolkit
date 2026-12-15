@@ -8,11 +8,15 @@ unwrapped into ordinary values.
 
 ### `audioDuration`
 
+The loaded audio duration
+
 ```ts
 audioDuration(): number
 ```
 
 ### `fft`
+
+The FFT magnitudes
 
 ```ts
 fft(path: string): FftResult
@@ -36,7 +40,7 @@ An FFT request against a `.wav` file.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | Path to the audio file. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The easing applied across the bins. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz. |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |
@@ -46,6 +50,8 @@ An FFT request against a `.wav` file.
 | `time` | `number | null` | no | Sample time in milliseconds. |
 
 ### `getFft`
+
+The FFT magnitudes
 
 ```ts
 getFft(time: number, magnitudes: number): FftResult
@@ -69,7 +75,7 @@ An FFT request against the runtime's loaded audio.
 | `time` | `number` | yes | Sample time in milliseconds. |
 | `magnitudes` | `number` | yes | Number of frequency bins. |
 | `cutoff` | `number | null` | no | A normalization cut-off fraction in `0..=1`. |
-| `easing` | `Easing | null` | no | The easing applied across the bins. |
+| `easing` | `Easing | null` | no | The `easing` value. |
 | `floatingPointValues` | `number | null` | no | Number of raw FFT floating-point values (default 1024). |
 | `frequencyCutoff` | `number | null` | no | A frequency cut-off in hertz (enables advanced spectrum sampling). |
 | `lengthMultiplier` | `number | null` | no | Output length multiplier (source default 10 for advanced sampling). |
@@ -79,6 +85,8 @@ the loaded audio. |
 | `stretch` | `number | null` | no | Spectrum stretch factor (1.0 by default). |
 
 ### `getFftFrequency`
+
+The FFT frequency in hertz
 
 ```ts
 getFftFrequency(): number

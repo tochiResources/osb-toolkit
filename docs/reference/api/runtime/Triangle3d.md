@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `create`
 
+A new 3D triangle node
+
 ```ts
 create(texturePath: string): Node3dInput
 create(texturePath: string, bitmapSize: number[] | null): Node3dInput

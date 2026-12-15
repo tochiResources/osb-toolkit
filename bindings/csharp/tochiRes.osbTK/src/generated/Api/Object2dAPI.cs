@@ -30,7 +30,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Api
         Node2dInput AddChild(Node2dAddChildRequest node2dAddChildRequest);
 
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="node2dAddChildRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// 
+        /// The sampled 2D object state
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -55,7 +55,7 @@ namespace tochiRes.osbTK.Api
         Object2dState StateAt(Object2dStateRequest object2dStateRequest);
 
         /// <summary>
-        /// 
+        /// The sampled 2D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -73,7 +73,7 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -85,7 +85,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The updated 2D node
         /// </summary>
         /// <remarks>
         /// 
@@ -95,7 +95,7 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// 
+        /// The sampled 2D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object2dState> StateAtAsync(Object2dStateRequest object2dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// 
+        /// The sampled 2D object state
         /// </summary>
         /// <remarks>
         /// 
@@ -330,7 +330,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -342,7 +342,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -386,7 +386,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -399,7 +399,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The updated 2D node 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -447,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -459,7 +459,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -503,7 +503,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -516,7 +516,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        ///  
+        /// The sampled 2D object state 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>

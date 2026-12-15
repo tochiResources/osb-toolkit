@@ -33,10 +33,16 @@ export function instanceOfLayerHandleRequest(value: object): value is LayerHandl
     return true;
 }
 
+/**
+ * Decodes JSON data into `LayerHandleRequest`.
+ */
 export function LayerHandleRequestFromJSON(json: any): LayerHandleRequest {
     return LayerHandleRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LayerHandleRequest`, optionally ignoring discriminators.
+ */
 export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LayerHandleRequest {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `LayerHandleRequest` as JSON-compatible data.
+ */
 export function LayerHandleRequestToJSON(json: any): LayerHandleRequest {
     return LayerHandleRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LayerHandleRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -77,10 +77,16 @@ export function instanceOfMesh2dInput(value: object): value is Mesh2dInput {
     return true;
 }
 
+/**
+ * Decodes JSON data into `Mesh2dInput`.
+ */
 export function Mesh2dInputFromJSON(json: any): Mesh2dInput {
     return Mesh2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Mesh2dInput`, optionally ignoring discriminators.
+ */
 export function Mesh2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): Mesh2dInput {
     if (json == null) {
         return json;
@@ -96,10 +102,16 @@ export function Mesh2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `Mesh2dInput` as JSON-compatible data.
+ */
 export function Mesh2dInputToJSON(json: any): Mesh2dInput {
     return Mesh2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Mesh2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Mesh2dInputToJSONTyped(value?: Mesh2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

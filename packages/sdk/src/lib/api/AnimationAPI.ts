@@ -114,6 +114,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The animation\'s effective end time in milliseconds
      */
     protected async _endTimeRaw(requestParameters: ApiAnimationAPIEndTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._endTimeRequestOpts(requestParameters);
@@ -123,6 +124,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The animation\'s effective end time in milliseconds
      */
     async endTime(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._endTimeRaw({ handleRequest: handleRequest }, initOverrides);
@@ -159,6 +161,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active animation frame
      */
     protected async _frameAtRaw(requestParameters: ApiAnimationAPIFrameAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameIndexResult>> {
         const requestOptions = await this._frameAtRequestOpts(requestParameters);
@@ -168,6 +171,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active animation frame
      */
     async frameAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameIndexResult> {
         const response = await this._frameAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
@@ -204,6 +208,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The animation sprite\'s initial state and animation metadata
      */
     protected async _infoRaw(requestParameters: ApiAnimationAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -213,6 +218,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The animation sprite\'s initial state and animation metadata
      */
     async info(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteInfo> {
         const response = await this._infoRaw({ handleRequest: handleRequest }, initOverrides);
@@ -249,6 +255,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The duration of one animation loop in milliseconds
      */
     protected async _loopDurationRaw(requestParameters: ApiAnimationAPILoopDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._loopDurationRequestOpts(requestParameters);
@@ -258,6 +265,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The duration of one animation loop in milliseconds
      */
     async loopDuration(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._loopDurationRaw({ handleRequest: handleRequest }, initOverrides);
@@ -294,6 +302,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The frame-numbered texture path at the time
      */
     protected async _texturePathAtRaw(requestParameters: ApiAnimationAPITexturePathAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._texturePathAtRequestOpts(requestParameters);
@@ -303,6 +312,7 @@ export class AnimationAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The frame-numbered texture path at the time
      */
     async texturePathAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._texturePathAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);

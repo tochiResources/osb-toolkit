@@ -23,9 +23,15 @@ export const HitObjectKind = {
     Spinner: 'Spinner',
     Hold: 'Hold',
 } as const;
+/**
+ * The `HitObjectKind` string enum alias.
+ */
 export type HitObjectKind = typeof HitObjectKind[keyof typeof HitObjectKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `HitObjectKind`.
+ */
 export function instanceOfHitObjectKind(value: any): boolean {
     for (const key in HitObjectKind) {
         if (Object.prototype.hasOwnProperty.call(HitObjectKind, key)) {
@@ -37,18 +43,30 @@ export function instanceOfHitObjectKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `HitObjectKind`.
+ */
 export function HitObjectKindFromJSON(json: any): HitObjectKind {
     return HitObjectKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `HitObjectKind`, optionally ignoring discriminators.
+ */
 export function HitObjectKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): HitObjectKind {
     return json as HitObjectKind;
 }
 
+/**
+ * Encodes `HitObjectKind` as JSON-compatible data.
+ */
 export function HitObjectKindToJSON(value?: HitObjectKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `HitObjectKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function HitObjectKindToJSONTyped(value: any, ignoreDiscriminator: boolean): HitObjectKind {
     return value as HitObjectKind;
 }

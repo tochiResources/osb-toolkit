@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `addChild`
 
+The updated scene
+
 ```ts
 addChild(child: Node3dInput, scene: Scene3dInput): Scene3dInput
 addChild(options: Scene3dAddChildOptions): Scene3dInput
@@ -24,6 +26,8 @@ A `Scene3d.addChild` request: append a node to a scene's root list.
 
 ### `createCamera`
 
+A new 3D camera value
+
 ```ts
 createCamera(): Camera3dInput
 createCamera(kind: Camera3dKind | null): Camera3dInput
@@ -36,9 +40,11 @@ A `Camera3d.create` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
+| `kind` | `Camera3dKind | null` | no | The `kind` value. |
 
 ### `createLine`
+
+A new 3D line node
 
 ```ts
 createLine(texturePath: string): Node3dInput
@@ -59,6 +65,8 @@ A `Line3d.create` request.
 
 ### `createMesh`
 
+A new 3D mesh node
+
 ```ts
 createMesh(): Node3dInput
 createMesh(name: string | null): Node3dInput
@@ -75,6 +83,8 @@ A `Mesh3d.create` request.
 
 ### `createNode`
 
+A new 3D node
+
 ```ts
 createNode(): Node3dInput
 createNode(layer: OsbLayer | null): Node3dInput
@@ -88,10 +98,12 @@ A `Node3d.create` request: an empty group node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `layer` | `OsbLayer | null` | no | The osu! layer this node writes to. |
+| `layer` | `OsbLayer | null` | no | The `layer` value. |
 | `name` | `string | null` | no | A label for debugging. |
 
 ### `createSprite`
+
+A new 3D sprite node
 
 ```ts
 createSprite(texturePath: string): Node3dInput
@@ -112,6 +124,8 @@ A `Scene3d.createSprite` request: a sprite node.
 
 ### `createTriangle`
 
+A new 3D triangle node
+
 ```ts
 createTriangle(texturePath: string): Node3dInput
 createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
@@ -131,6 +145,8 @@ A `Triangle3d.create` request.
 
 ### `generate`
 
+Baked command spans
+
 ```ts
 generate(input: Scene3dInput): BakedStoryboard
 generate(options: Scene3dGenerateOptions): BakedStoryboard
@@ -145,6 +161,8 @@ A `Scene3d.generate` request: a plain 3D scene.
 | `input` | `Scene3dInput` | yes | The 3D scene. |
 
 ### `timeRange`
+
+The scene's keyframed span
 
 ```ts
 timeRange(scene: Scene3dInput): Scene3dTimeRangeResult

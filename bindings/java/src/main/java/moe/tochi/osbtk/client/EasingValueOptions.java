@@ -12,7 +12,7 @@ public final class EasingValueOptions {
      */
     public final List<Double> cubicBezier;
     /**
-     * A named easing (used when `cubicBezier` is absent).
+     * The `easing` value.
      */
     public final Easing easing;
     /**

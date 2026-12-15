@@ -43,10 +43,16 @@ export function instanceOfSampleExcludeRequest(value: object): value is SampleEx
     return true;
 }
 
+/**
+ * Decodes JSON data into `SampleExcludeRequest`.
+ */
 export function SampleExcludeRequestFromJSON(json: any): SampleExcludeRequest {
     return SampleExcludeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SampleExcludeRequest`, optionally ignoring discriminators.
+ */
 export function SampleExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SampleExcludeRequest {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function SampleExcludeRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SampleExcludeRequest` as JSON-compatible data.
+ */
 export function SampleExcludeRequestToJSON(json: any): SampleExcludeRequest {
     return SampleExcludeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SampleExcludeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SampleExcludeRequestToJSONTyped(value?: SampleExcludeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

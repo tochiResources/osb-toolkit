@@ -56,10 +56,16 @@ export function instanceOfLineIntersectRequest(value: object): value is LineInte
     return true;
 }
 
+/**
+ * Decodes JSON data into `LineIntersectRequest`.
+ */
 export function LineIntersectRequestFromJSON(json: any): LineIntersectRequest {
     return LineIntersectRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `LineIntersectRequest`, optionally ignoring discriminators.
+ */
 export function LineIntersectRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): LineIntersectRequest {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function LineIntersectRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `LineIntersectRequest` as JSON-compatible data.
+ */
 export function LineIntersectRequestToJSON(json: any): LineIntersectRequest {
     return LineIntersectRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `LineIntersectRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function LineIntersectRequestToJSONTyped(value?: LineIntersectRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

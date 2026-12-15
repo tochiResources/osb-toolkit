@@ -8,7 +8,7 @@ import java.util.List;
  */
 public final class Camera3dCreateOptions {
     /**
-     * The camera projection (default perspective).
+     * The `kind` value.
      */
     public final Camera3dKind kind;
 

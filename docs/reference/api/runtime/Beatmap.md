@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `beatDurationAt`
 
+The beat duration at the time
+
 ```ts
 beatDurationAt(beatmap: Beatmap, time: number): number
 beatDurationAt(options: BeatmapTimeOptions): number
@@ -23,6 +25,8 @@ A `Beatmap.*` value query.
 | `time` | `number` | yes | The query time in milliseconds. |
 
 ### `bpmAt`
+
+The BPM at the time
 
 ```ts
 bpmAt(beatmap: Beatmap, time: number): number
@@ -40,6 +44,8 @@ A `Beatmap.*` value query.
 
 ### `controlPointAt`
 
+The active control point, if any
+
 ```ts
 controlPointAt(beatmap: Beatmap, time: number): OptionalControlPointResult
 controlPointAt(options: BeatmapTimeOptions): OptionalControlPointResult
@@ -56,6 +62,8 @@ A `Beatmap.*` value query.
 
 ### `controlPoints`
 
+The beatmap's control points
+
 ```ts
 controlPoints(beatmap: Beatmap): ControlPointsResult
 controlPoints(options: BeatmapValueOptions): ControlPointsResult
@@ -70,6 +78,8 @@ A value request carrying a beatmap.
 | `beatmap` | `Beatmap` | yes | The beatmap model. |
 
 ### `difficultyRange`
+
+The scaled difficulty value
 
 ```ts
 difficultyRange(difficulty: number, max: number, mid: number, min: number): number
@@ -89,6 +99,8 @@ A `Beatmap.difficultyRange` request.
 
 ### `hitObjectCount`
 
+The number of hit objects
+
 ```ts
 hitObjectCount(beatmap: Beatmap): number
 hitObjectCount(options: BeatmapValueOptions): number
@@ -103,6 +115,8 @@ A value request carrying a beatmap.
 | `beatmap` | `Beatmap` | yes | The beatmap model. |
 
 ### `hitObjects`
+
+The beatmap's hit objects
 
 ```ts
 hitObjects(beatmap: Beatmap): HitObjectsResult
@@ -119,6 +133,8 @@ A value request carrying a beatmap.
 
 ### `info`
 
+The beatmap model
+
 ```ts
 info(beatmap: Beatmap): BeatmapModel
 info(options: BeatmapValueOptions): BeatmapModel
@@ -133,6 +149,8 @@ A value request carrying a beatmap.
 | `beatmap` | `Beatmap` | yes | The beatmap model. |
 
 ### `timingPointAt`
+
+The active red timing point
 
 ```ts
 timingPointAt(beatmap: Beatmap, time: number): ControlPoint
@@ -150,6 +168,8 @@ A `Beatmap.*` value query.
 
 ### `timingPoints`
 
+The beatmap's red timing points
+
 ```ts
 timingPoints(beatmap: Beatmap): TimingPointsResult
 timingPoints(options: BeatmapValueOptions): TimingPointsResult
@@ -164,6 +184,8 @@ A value request carrying a beatmap.
 | `beatmap` | `Beatmap` | yes | The beatmap model. |
 
 ### `timingTicks`
+
+The timing ticks in the requested range
 
 ```ts
 timingTicks(beatmap: Beatmap, endTime: number, snapDivisor: number, startTime: number): TimingTicksResult

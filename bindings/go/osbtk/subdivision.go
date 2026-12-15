@@ -37,7 +37,7 @@ func (r SubdivisionAPISpriteRequest) Execute() (*SubdivisionResult, *http.Respon
 }
 
 /*
-Sprite Method for Sprite
+Sprite The subdivision cells
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SubdivisionAPISpriteRequest

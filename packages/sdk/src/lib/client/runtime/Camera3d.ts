@@ -12,34 +12,47 @@ import { isCamera3dCreateOptions, isCamera3dLinearizeZOptions, isCamera3dOpacity
  * The clean `Camera3d` client.
  */
 export class Camera3d {
+    /**
+     * Creates a new `Camera3d` client.
+     */
     constructor(private readonly api: Camera3dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Camera3d` instance.
+     */
     static instanceOf(value: unknown): value is Camera3d {
         return value instanceof Camera3d;
     }
 
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @returns A new 3D camera value
      */
     async create(): Promise<Camera3dInput>;
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
-     * @param kind The camera projection (default perspective).
+     * @param kind The `kind` value.
      *
      * @returns A new 3D camera value
      */
     async create(kind: Camera3dKind | null): Promise<Camera3dInput>;
     /**
-     * A `Camera3d.create` request.
+     * A new 3D camera value
      *
      * @param options A `Camera3d.create` request.
      *
      * @returns A new 3D camera value
      */
     async create(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    /**
+     * A new 3D camera value
+     *
+     * @param options A `Camera3d.create` request.
+     *
+     * @returns A new 3D camera value
+     */
     async create(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
@@ -48,7 +61,7 @@ export class Camera3d {
     }
 
     /**
-     * A `Camera3d.linearizeZ` request.
+     * The linearized depth
      *
      * @param camera The sampled camera state.
      * @param z The normalized device depth.
@@ -57,13 +70,20 @@ export class Camera3d {
      */
     async linearizeZ(camera: Camera3dState, z: number): Promise<number>;
     /**
-     * A `Camera3d.linearizeZ` request.
+     * The linearized depth
      *
      * @param options A `Camera3d.linearizeZ` request.
      *
      * @returns The linearized depth
      */
     async linearizeZ(options: Camera3dLinearizeZOptions): Promise<number>;
+    /**
+     * The linearized depth
+     *
+     * @param options A `Camera3d.linearizeZ` request.
+     *
+     * @returns The linearized depth
+     */
     async linearizeZ(optionsOrCamera?: Camera3dLinearizeZOptions | Camera3dState, z?: number): Promise<number> {
         const options: Camera3dLinearizeZOptions = isCamera3dLinearizeZOptions(optionsOrCamera)
             ? optionsOrCamera
@@ -72,7 +92,7 @@ export class Camera3d {
     }
 
     /**
-     * A `Camera3d.opacityAt` request.
+     * The distance fade opacity
      *
      * @param camera The sampled camera state.
      * @param distance The projected `w` distance.
@@ -81,13 +101,20 @@ export class Camera3d {
      */
     async opacityAt(camera: Camera3dState, distance: number): Promise<number>;
     /**
-     * A `Camera3d.opacityAt` request.
+     * The distance fade opacity
      *
      * @param options A `Camera3d.opacityAt` request.
      *
      * @returns The distance fade opacity
      */
     async opacityAt(options: Camera3dOpacityAtOptions): Promise<number>;
+    /**
+     * The distance fade opacity
+     *
+     * @param options A `Camera3d.opacityAt` request.
+     *
+     * @returns The distance fade opacity
+     */
     async opacityAt(optionsOrCamera?: Camera3dOpacityAtOptions | Camera3dState, distance?: number): Promise<number> {
         const options: Camera3dOpacityAtOptions = isCamera3dOpacityAtOptions(optionsOrCamera)
             ? optionsOrCamera
@@ -96,7 +123,7 @@ export class Camera3d {
     }
 
     /**
-     * A request to sample a 3D camera.
+     * The sampled 3D camera
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -105,13 +132,20 @@ export class Camera3d {
      */
     async stateAt(camera: Camera3dInput, time: number): Promise<Camera3dState>;
     /**
-     * A request to sample a 3D camera.
+     * The sampled 3D camera
      *
      * @param options A request to sample a 3D camera.
      *
      * @returns The sampled 3D camera
      */
     async stateAt(options: Camera3dStateOptions): Promise<Camera3dState>;
+    /**
+     * The sampled 3D camera
+     *
+     * @param options A request to sample a 3D camera.
+     *
+     * @returns The sampled 3D camera
+     */
     async stateAt(optionsOrCamera?: Camera3dStateOptions | Camera3dInput, time?: number): Promise<Camera3dState> {
         const options: Camera3dStateOptions = isCamera3dStateOptions(optionsOrCamera)
             ? optionsOrCamera
@@ -120,7 +154,7 @@ export class Camera3d {
     }
 
     /**
-     * A `Camera3d.toScreenSpace` request.
+     * The projected screen-space point `(x, y, depth, w)`
      *
      * @param camera The sampled camera state.
      * @param point The world-space point to project.
@@ -130,13 +164,20 @@ export class Camera3d {
      */
     async toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Promise<Vector4>;
     /**
-     * A `Camera3d.toScreenSpace` request.
+     * The projected screen-space point `(x, y, depth, w)`
      *
      * @param options A `Camera3d.toScreenSpace` request.
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
     async toScreenSpace(options: Camera3dToScreenSpaceOptions): Promise<Vector4>;
+    /**
+     * The projected screen-space point `(x, y, depth, w)`
+     *
+     * @param options A `Camera3d.toScreenSpace` request.
+     *
+     * @returns The projected screen-space point `(x, y, depth, w)`
+     */
     async toScreenSpace(optionsOrCamera?: Camera3dToScreenSpaceOptions | Camera3dState, point?: Vector3, transform?: Matrix4): Promise<Vector4> {
         const options: Camera3dToScreenSpaceOptions = isCamera3dToScreenSpaceOptions(optionsOrCamera)
             ? optionsOrCamera

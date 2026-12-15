@@ -29,7 +29,7 @@ class Camera3d:
 
     @overload
     def create(self) -> Camera3dInput:
-        """A `Camera3d.create` request.
+        """A new 3D camera value
 
         Returns:
             A new 3D camera value
@@ -38,10 +38,10 @@ class Camera3d:
 
     @overload
     def create(self, kind: Optional[Camera3dKind]) -> Camera3dInput:
-        """A `Camera3d.create` request.
+        """A new 3D camera value
 
         Args:
-            kind: The camera projection (default perspective).
+            kind: The `kind` value.
 
         Returns:
             A new 3D camera value
@@ -50,7 +50,7 @@ class Camera3d:
 
     @overload
     def create(self, options: Camera3dCreateOptions) -> Camera3dInput:
-        """A `Camera3d.create` request.
+        """A new 3D camera value
 
         Args:
             options: A `Camera3d.create` request.
@@ -61,7 +61,7 @@ class Camera3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Camera3dInput:
-        """A `Camera3d.create` request.
+        """A new 3D camera value
 
         Returns:
             A new 3D camera value
@@ -71,7 +71,7 @@ class Camera3d:
 
     @overload
     def linearize_z(self, camera: Camera3dState, z: float) -> float:
-        """A `Camera3d.linearizeZ` request.
+        """The linearized depth
 
         Args:
             camera: The sampled camera state.
@@ -84,7 +84,7 @@ class Camera3d:
 
     @overload
     def linearize_z(self, options: Camera3dLinearizeZOptions) -> float:
-        """A `Camera3d.linearizeZ` request.
+        """The linearized depth
 
         Args:
             options: A `Camera3d.linearizeZ` request.
@@ -95,7 +95,7 @@ class Camera3d:
         ...
 
     def linearize_z(self, *args: object, **kwargs: object) -> float:
-        """A `Camera3d.linearizeZ` request.
+        """The linearized depth
 
         Returns:
             The linearized depth
@@ -105,7 +105,7 @@ class Camera3d:
 
     @overload
     def opacity_at(self, camera: Camera3dState, distance: float) -> float:
-        """A `Camera3d.opacityAt` request.
+        """The distance fade opacity
 
         Args:
             camera: The sampled camera state.
@@ -118,7 +118,7 @@ class Camera3d:
 
     @overload
     def opacity_at(self, options: Camera3dOpacityAtOptions) -> float:
-        """A `Camera3d.opacityAt` request.
+        """The distance fade opacity
 
         Args:
             options: A `Camera3d.opacityAt` request.
@@ -129,7 +129,7 @@ class Camera3d:
         ...
 
     def opacity_at(self, *args: object, **kwargs: object) -> float:
-        """A `Camera3d.opacityAt` request.
+        """The distance fade opacity
 
         Returns:
             The distance fade opacity
@@ -139,7 +139,7 @@ class Camera3d:
 
     @overload
     def state_at(self, camera: Camera3dInput, time: float) -> Camera3dState:
-        """A request to sample a 3D camera.
+        """The sampled 3D camera
 
         Args:
             camera: The camera to sample.
@@ -152,7 +152,7 @@ class Camera3d:
 
     @overload
     def state_at(self, options: Camera3dStateOptions) -> Camera3dState:
-        """A request to sample a 3D camera.
+        """The sampled 3D camera
 
         Args:
             options: A request to sample a 3D camera.
@@ -163,7 +163,7 @@ class Camera3d:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> Camera3dState:
-        """A request to sample a 3D camera.
+        """The sampled 3D camera
 
         Returns:
             The sampled 3D camera
@@ -173,7 +173,7 @@ class Camera3d:
 
     @overload
     def to_screen_space(self, camera: Camera3dState, point: Vector3, transform: Matrix4) -> Vector4:
-        """A `Camera3d.toScreenSpace` request.
+        """The projected screen-space point `(x, y, depth, w)`
 
         Args:
             camera: The sampled camera state.
@@ -187,7 +187,7 @@ class Camera3d:
 
     @overload
     def to_screen_space(self, options: Camera3dToScreenSpaceOptions) -> Vector4:
-        """A `Camera3d.toScreenSpace` request.
+        """The projected screen-space point `(x, y, depth, w)`
 
         Args:
             options: A `Camera3d.toScreenSpace` request.
@@ -198,7 +198,7 @@ class Camera3d:
         ...
 
     def to_screen_space(self, *args: object, **kwargs: object) -> Vector4:
-        """A `Camera3d.toScreenSpace` request.
+        """The projected screen-space point `(x, y, depth, w)`
 
         Returns:
             The projected screen-space point `(x, y, depth, w)`

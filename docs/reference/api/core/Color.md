@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `adjustHue`
 
+The Color.adjustHue helper result
+
 ```ts
 adjustHue(): unknown
 adjustHue(alpha: number | null): unknown
@@ -44,7 +46,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -54,7 +56,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -65,6 +67,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `apply`
+
+The Color.apply helper result
 
 ```ts
 apply(): unknown
@@ -102,7 +106,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -112,7 +116,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -123,6 +127,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `applyChannel`
+
+The Color.applyChannel helper result
 
 ```ts
 applyChannel(): unknown
@@ -160,7 +166,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -170,7 +176,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -181,6 +187,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `call`
+
+The color helper result
 
 ```ts
 call(name: string): unknown
@@ -198,6 +206,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `complement`
+
+The Color.complement helper result
 
 ```ts
 complement(): unknown
@@ -235,7 +245,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -245,7 +255,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -256,6 +266,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `darken`
+
+The Color.darken helper result
 
 ```ts
 darken(): unknown
@@ -293,7 +305,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -303,7 +315,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -314,6 +326,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `desaturate`
+
+The Color.desaturate helper result
 
 ```ts
 desaturate(): unknown
@@ -351,7 +365,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -361,7 +375,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -372,6 +386,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `fade`
+
+The Color.fade helper result
 
 ```ts
 fade(): unknown
@@ -409,7 +425,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -419,7 +435,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -430,6 +446,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `fadeIn`
+
+The Color.fadeIn helper result
 
 ```ts
 fadeIn(): unknown
@@ -467,7 +485,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -477,7 +495,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -488,6 +506,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `fadeOut`
+
+The Color.fadeOut helper result
 
 ```ts
 fadeOut(): unknown
@@ -525,7 +545,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -535,7 +555,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -546,6 +566,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `fromSpace`
+
+The Color.fromSpace helper result
 
 ```ts
 fromSpace(): unknown
@@ -583,7 +605,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -593,7 +615,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -604,6 +626,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `gradient`
+
+The Color.gradient helper result
 
 ```ts
 gradient(): unknown
@@ -641,7 +665,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -651,7 +675,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -662,6 +686,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `gradientChannel`
+
+The Color.gradientChannel helper result
 
 ```ts
 gradientChannel(): unknown
@@ -699,7 +725,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -709,7 +735,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -720,6 +746,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `grayscale`
+
+The Color.grayscale helper result
 
 ```ts
 grayscale(): unknown
@@ -757,7 +785,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -767,7 +795,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -778,6 +806,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `invert`
+
+The Color.invert helper result
 
 ```ts
 invert(): unknown
@@ -815,7 +845,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -825,7 +855,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -836,6 +866,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `lighten`
+
+The Color.lighten helper result
 
 ```ts
 lighten(): unknown
@@ -873,7 +905,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -883,7 +915,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -894,6 +926,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `mix`
+
+The Color.mix helper result
 
 ```ts
 mix(): unknown
@@ -931,7 +965,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -941,7 +975,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -952,6 +986,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `offset`
+
+The Color.offset helper result
 
 ```ts
 offset(): unknown
@@ -989,7 +1025,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -999,7 +1035,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1010,6 +1046,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `offsetChannel`
+
+The Color.offsetChannel helper result
 
 ```ts
 offsetChannel(): unknown
@@ -1047,7 +1085,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1057,7 +1095,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1068,6 +1106,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `opacify`
+
+The Color.opacify helper result
 
 ```ts
 opacify(): unknown
@@ -1105,7 +1145,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1115,7 +1155,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1126,6 +1166,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `randomize`
+
+The Color.randomize helper result
 
 ```ts
 randomize(): unknown
@@ -1163,7 +1205,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1173,7 +1215,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1184,6 +1226,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `randomizeChannel`
+
+The Color.randomizeChannel helper result
 
 ```ts
 randomizeChannel(): unknown
@@ -1221,7 +1265,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1231,7 +1275,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1242,6 +1286,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `rotateHue`
+
+The Color.rotateHue helper result
 
 ```ts
 rotateHue(): unknown
@@ -1279,7 +1325,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1289,7 +1335,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1300,6 +1346,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `saturate`
+
+The Color.saturate helper result
 
 ```ts
 saturate(): unknown
@@ -1337,7 +1385,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1347,7 +1395,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1358,6 +1406,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `scale`
+
+The Color.scale helper result
 
 ```ts
 scale(): unknown
@@ -1395,7 +1445,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1405,7 +1455,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1416,6 +1466,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `scaleChannel`
+
+The Color.scaleChannel helper result
 
 ```ts
 scaleChannel(): unknown
@@ -1453,7 +1505,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1463,7 +1515,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1474,6 +1526,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `setComponent`
+
+The Color.setComponent helper result
 
 ```ts
 setComponent(): unknown
@@ -1511,7 +1565,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1521,7 +1575,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1532,6 +1586,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `shade`
+
+The Color.shade helper result
 
 ```ts
 shade(): unknown
@@ -1569,7 +1625,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1579,7 +1635,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1590,6 +1646,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `tint`
+
+The Color.tint helper result
 
 ```ts
 tint(): unknown
@@ -1627,7 +1685,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1637,7 +1695,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1648,6 +1706,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `toSpace`
+
+The Color.toSpace helper result
 
 ```ts
 toSpace(): unknown
@@ -1685,7 +1745,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1695,7 +1755,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1706,6 +1766,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `transparentize`
+
+The Color.transparentize helper result
 
 ```ts
 transparentize(): unknown
@@ -1743,7 +1805,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1753,7 +1815,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |
@@ -1764,6 +1826,8 @@ A color helper's typed input.
 | `weight` | `number | null` | no | The mixing/tint weight. |
 
 ### `withAlpha`
+
+The Color.withAlpha helper result
 
 ```ts
 withAlpha(): unknown
@@ -1801,7 +1865,7 @@ A color helper's typed input.
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount/weight. |
 | `channel` | `unknown` | no | A color keyframe channel. |
-| `color` | `Color4 | null` | no | The input color. |
+| `color` | `Color4 | null` | no | The `color` value. |
 | `component` | `number | null` | no | The component index for setComponent. |
 | `count` | `number | null` | no | The gradient channel sample count. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
@@ -1811,7 +1875,7 @@ A color helper's typed input.
 | `max` | `unknown` | no | The maximum vec4 for randomize. |
 | `min` | `unknown` | no | The minimum vec4 for randomize. |
 | `op` | `string | null` | no | The named color operation for `apply`/`applyChannel`. |
-| `other` | `Color4 | null` | no | The second color for mixing. |
+| `other` | `Color4 | null` | no | The `other` value. |
 | `repeat` | `boolean | null` | no | Whether gradients repeat. |
 | `seed` | `number | null` | no | The randomization seed. |
 | `space` | `string | null` | no | The color space (`rgb`, `hsl`, `hsv`, `oklab`). |

@@ -24,7 +24,7 @@ export interface SpriteProjectionInputOneOf3 {
      */
     maxSlices?: number;
     /**
-     * 
+     * The `mode` property.
      */
     mode: SpriteProjectionInputOneOf3ModeEnum;
     /**
@@ -40,6 +40,9 @@ export interface SpriteProjectionInputOneOf3 {
 export const SpriteProjectionInputOneOf3ModeEnum = {
     Adaptive: 'adaptive',
 } as const;
+/**
+ * The `SpriteProjectionInputOneOf3ModeEnum` string enum alias.
+ */
 export type SpriteProjectionInputOneOf3ModeEnum = typeof SpriteProjectionInputOneOf3ModeEnum[keyof typeof SpriteProjectionInputOneOf3ModeEnum];
 
 
@@ -53,10 +56,16 @@ export function instanceOfSpriteProjectionInputOneOf3(value: object): value is S
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteProjectionInputOneOf3`.
+ */
 export function SpriteProjectionInputOneOf3FromJSON(json: any): SpriteProjectionInputOneOf3 {
     return SpriteProjectionInputOneOf3FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteProjectionInputOneOf3`, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputOneOf3FromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteProjectionInputOneOf3 {
     if (json == null) {
         return json;
@@ -69,10 +78,16 @@ export function SpriteProjectionInputOneOf3FromJSONTyped(json: any, ignoreDiscri
     };
 }
 
+/**
+ * Encodes `SpriteProjectionInputOneOf3` as JSON-compatible data.
+ */
 export function SpriteProjectionInputOneOf3ToJSON(json: any): SpriteProjectionInputOneOf3 {
     return SpriteProjectionInputOneOf3ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteProjectionInputOneOf3` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteProjectionInputOneOf3ToJSONTyped(value?: SpriteProjectionInputOneOf3 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

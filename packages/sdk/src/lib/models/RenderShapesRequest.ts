@@ -71,10 +71,16 @@ export function instanceOfRenderShapesRequest(value: object): value is RenderSha
     return true;
 }
 
+/**
+ * Decodes JSON data into `RenderShapesRequest`.
+ */
 export function RenderShapesRequestFromJSON(json: any): RenderShapesRequest {
     return RenderShapesRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `RenderShapesRequest`, optionally ignoring discriminators.
+ */
 export function RenderShapesRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): RenderShapesRequest {
     if (json == null) {
         return json;
@@ -90,10 +96,16 @@ export function RenderShapesRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `RenderShapesRequest` as JSON-compatible data.
+ */
 export function RenderShapesRequestToJSON(json: any): RenderShapesRequest {
     return RenderShapesRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `RenderShapesRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function RenderShapesRequestToJSONTyped(value?: RenderShapesRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

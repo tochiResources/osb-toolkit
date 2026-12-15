@@ -12,7 +12,7 @@ public final class Line2dCreateOptions {
      */
     public final List<Double> bitmapSize;
     /**
-     * The line anchor origin.
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**

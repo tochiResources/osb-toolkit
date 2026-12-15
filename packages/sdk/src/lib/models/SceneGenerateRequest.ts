@@ -41,10 +41,16 @@ export function instanceOfSceneGenerateRequest(value: object): value is SceneGen
     return true;
 }
 
+/**
+ * Decodes JSON data into `SceneGenerateRequest`.
+ */
 export function SceneGenerateRequestFromJSON(json: any): SceneGenerateRequest {
     return SceneGenerateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SceneGenerateRequest`, optionally ignoring discriminators.
+ */
 export function SceneGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneGenerateRequest {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function SceneGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `SceneGenerateRequest` as JSON-compatible data.
+ */
 export function SceneGenerateRequestToJSON(json: any): SceneGenerateRequest {
     return SceneGenerateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SceneGenerateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SceneGenerateRequestToJSONTyped(value?: SceneGenerateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

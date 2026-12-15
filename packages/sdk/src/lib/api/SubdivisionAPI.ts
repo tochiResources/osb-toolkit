@@ -66,6 +66,7 @@ export class SubdivisionAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The subdivision cells
      */
     protected async _spriteRaw(requestParameters: ApiSubdivisionAPISpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubdivisionResult>> {
         const requestOptions = await this._spriteRequestOpts(requestParameters);
@@ -75,6 +76,7 @@ export class SubdivisionAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The subdivision cells
      */
     async sprite(subdivisionRequest: SubdivisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubdivisionResult> {
         const response = await this._spriteRaw({ subdivisionRequest: subdivisionRequest }, initOverrides);

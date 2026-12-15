@@ -161,10 +161,16 @@ export function instanceOfCommandHelperRequest(value: object): value is CommandH
     return true;
 }
 
+/**
+ * Decodes JSON data into `CommandHelperRequest`.
+ */
 export function CommandHelperRequestFromJSON(json: any): CommandHelperRequest {
     return CommandHelperRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandHelperRequest`, optionally ignoring discriminators.
+ */
 export function CommandHelperRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandHelperRequest {
     if (json == null) {
         return json;
@@ -201,10 +207,16 @@ export function CommandHelperRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `CommandHelperRequest` as JSON-compatible data.
+ */
 export function CommandHelperRequestToJSON(json: any): CommandHelperRequest {
     return CommandHelperRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandHelperRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandHelperRequestToJSONTyped(value?: CommandHelperRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -46,10 +46,16 @@ export function instanceOfImageOutline(value: object): value is ImageOutline {
     return true;
 }
 
+/**
+ * Decodes JSON data into `ImageOutline`.
+ */
 export function ImageOutlineFromJSON(json: any): ImageOutline {
     return ImageOutlineFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImageOutline`, optionally ignoring discriminators.
+ */
 export function ImageOutlineFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImageOutline {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function ImageOutlineFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `ImageOutline` as JSON-compatible data.
+ */
 export function ImageOutlineToJSON(json: any): ImageOutline {
     return ImageOutlineToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ImageOutline` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImageOutlineToJSONTyped(value?: ImageOutline | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

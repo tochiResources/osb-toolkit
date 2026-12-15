@@ -54,7 +54,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """align_keyframes
+        """The Keyframe.alignKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -120,7 +120,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """align_keyframes
+        """The Keyframe.alignKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -186,7 +186,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """align_keyframes
+        """The Keyframe.alignKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -324,7 +324,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """call
+        """The keyframe helper result
 
 
         :param helper_request: (required)
@@ -390,7 +390,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """call
+        """The keyframe helper result
 
 
         :param helper_request: (required)
@@ -456,7 +456,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """call
+        """The keyframe helper result
 
 
         :param helper_request: (required)
@@ -594,7 +594,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """ease_keyframes
+        """The Keyframe.easeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -660,7 +660,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """ease_keyframes
+        """The Keyframe.easeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -726,7 +726,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """ease_keyframes
+        """The Keyframe.easeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -864,7 +864,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """flatten
+        """The Keyframe.flatten helper result
 
 
         :param keyframe_request: (required)
@@ -930,7 +930,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """flatten
+        """The Keyframe.flatten helper result
 
 
         :param keyframe_request: (required)
@@ -996,7 +996,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """flatten
+        """The Keyframe.flatten helper result
 
 
         :param keyframe_request: (required)
@@ -1134,7 +1134,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """loop_keyframes
+        """The Keyframe.loopKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1200,7 +1200,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """loop_keyframes
+        """The Keyframe.loopKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1266,7 +1266,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """loop_keyframes
+        """The Keyframe.loopKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1404,7 +1404,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """merge_keyframes
+        """The Keyframe.mergeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1470,7 +1470,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """merge_keyframes
+        """The Keyframe.mergeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1536,7 +1536,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """merge_keyframes
+        """The Keyframe.mergeKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -1674,7 +1674,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """mirror
+        """The Keyframe.mirror helper result
 
 
         :param keyframe_request: (required)
@@ -1740,7 +1740,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """mirror
+        """The Keyframe.mirror helper result
 
 
         :param keyframe_request: (required)
@@ -1806,7 +1806,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """mirror
+        """The Keyframe.mirror helper result
 
 
         :param keyframe_request: (required)
@@ -1944,7 +1944,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """offset_keyframes
+        """The Keyframe.offsetKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -2010,7 +2010,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """offset_keyframes
+        """The Keyframe.offsetKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -2076,7 +2076,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """offset_keyframes
+        """The Keyframe.offsetKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -2214,7 +2214,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """pulse
+        """The Keyframe.pulse helper result
 
 
         :param keyframe_request: (required)
@@ -2280,7 +2280,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """pulse
+        """The Keyframe.pulse helper result
 
 
         :param keyframe_request: (required)
@@ -2346,7 +2346,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """pulse
+        """The Keyframe.pulse helper result
 
 
         :param keyframe_request: (required)
@@ -2484,7 +2484,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """randomize
+        """The Keyframe.randomize helper result
 
 
         :param keyframe_request: (required)
@@ -2550,7 +2550,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """randomize
+        """The Keyframe.randomize helper result
 
 
         :param keyframe_request: (required)
@@ -2616,7 +2616,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """randomize
+        """The Keyframe.randomize helper result
 
 
         :param keyframe_request: (required)
@@ -2754,7 +2754,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """repeat_keyframes
+        """The Keyframe.repeatKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -2820,7 +2820,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """repeat_keyframes
+        """The Keyframe.repeatKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -2886,7 +2886,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """repeat_keyframes
+        """The Keyframe.repeatKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3024,7 +3024,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """resample_keyframes
+        """The Keyframe.resampleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3090,7 +3090,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """resample_keyframes
+        """The Keyframe.resampleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3156,7 +3156,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """resample_keyframes
+        """The Keyframe.resampleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3294,7 +3294,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """reverse_keyframes
+        """The Keyframe.reverseKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3360,7 +3360,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """reverse_keyframes
+        """The Keyframe.reverseKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3426,7 +3426,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """reverse_keyframes
+        """The Keyframe.reverseKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3564,7 +3564,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scale_keyframes
+        """The Keyframe.scaleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3630,7 +3630,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scale_keyframes
+        """The Keyframe.scaleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3696,7 +3696,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scale_keyframes
+        """The Keyframe.scaleKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -3834,7 +3834,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """scatter
+        """The Keyframe.scatter helper result
 
 
         :param keyframe_request: (required)
@@ -3900,7 +3900,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """scatter
+        """The Keyframe.scatter helper result
 
 
         :param keyframe_request: (required)
@@ -3966,7 +3966,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """scatter
+        """The Keyframe.scatter helper result
 
 
         :param keyframe_request: (required)
@@ -4104,7 +4104,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """simplify_keyframes
+        """The Keyframe.simplifyKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4170,7 +4170,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """simplify_keyframes
+        """The Keyframe.simplifyKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4236,7 +4236,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """simplify_keyframes
+        """The Keyframe.simplifyKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4374,7 +4374,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """smooth_keyframes
+        """The Keyframe.smoothKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4440,7 +4440,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """smooth_keyframes
+        """The Keyframe.smoothKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4506,7 +4506,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """smooth_keyframes
+        """The Keyframe.smoothKeyframes helper result
 
 
         :param keyframe_request: (required)
@@ -4644,7 +4644,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """stagger
+        """The Keyframe.stagger helper result
 
 
         :param keyframe_request: (required)
@@ -4710,7 +4710,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """stagger
+        """The Keyframe.stagger helper result
 
 
         :param keyframe_request: (required)
@@ -4776,7 +4776,7 @@ class KeyframeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """stagger
+        """The Keyframe.stagger helper result
 
 
         :param keyframe_request: (required)

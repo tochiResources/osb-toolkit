@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `call`
 
+The origin helper result
+
 ```ts
 call(name: string): unknown
 call(name: string, input: unknown): unknown
@@ -24,6 +26,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 | `input` | `unknown` | no | The helper's input (a keyframe channel, a command list, or its parameters). |
 
 ### `getOriginVector`
+
+The Origin.getOriginVector helper result
 
 ```ts
 getOriginVector(): unknown
@@ -44,16 +48,18 @@ An origin helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The anchor offset (2D or 3D) in texture pixels. |
+| `anchor` | `Vector3 | null` | no | The `anchor` value. |
 | `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The anchor origin enum. |
-| `originOffset` | `Vector2 | null` | no | The resolved origin vector for inScreenBounds. |
-| `position` | `Vector2 | null` | no | The sprite centre for inScreenBounds. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `position` | `Vector2 | null` | no | The `position` value. |
 | `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The sprite size for inScreenBounds. |
+| `size` | `Vector2 | null` | no | The `size` value. |
 | `width` | `number | null` | no | The image width. |
 
 ### `inScreenBounds`
+
+The Origin.inScreenBounds helper result
 
 ```ts
 inScreenBounds(): unknown
@@ -74,16 +80,18 @@ An origin helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The anchor offset (2D or 3D) in texture pixels. |
+| `anchor` | `Vector3 | null` | no | The `anchor` value. |
 | `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The anchor origin enum. |
-| `originOffset` | `Vector2 | null` | no | The resolved origin vector for inScreenBounds. |
-| `position` | `Vector2 | null` | no | The sprite centre for inScreenBounds. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `position` | `Vector2 | null` | no | The `position` value. |
 | `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The sprite size for inScreenBounds. |
+| `size` | `Vector2 | null` | no | The `size` value. |
 | `width` | `number | null` | no | The image width. |
 
 ### `resolveAnchor`
+
+The Origin.resolveAnchor helper result
 
 ```ts
 resolveAnchor(): unknown
@@ -104,16 +112,18 @@ An origin helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The anchor offset (2D or 3D) in texture pixels. |
+| `anchor` | `Vector3 | null` | no | The `anchor` value. |
 | `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The anchor origin enum. |
-| `originOffset` | `Vector2 | null` | no | The resolved origin vector for inScreenBounds. |
-| `position` | `Vector2 | null` | no | The sprite centre for inScreenBounds. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `position` | `Vector2 | null` | no | The `position` value. |
 | `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The sprite size for inScreenBounds. |
+| `size` | `Vector2 | null` | no | The `size` value. |
 | `width` | `number | null` | no | The image width. |
 
 ### `resolveAnchor3d`
+
+The Origin.resolveAnchor3d helper result
 
 ```ts
 resolveAnchor3d(): unknown
@@ -134,11 +144,11 @@ An origin helper's typed input.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The anchor offset (2D or 3D) in texture pixels. |
+| `anchor` | `Vector3 | null` | no | The `anchor` value. |
 | `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The anchor origin enum. |
-| `originOffset` | `Vector2 | null` | no | The resolved origin vector for inScreenBounds. |
-| `position` | `Vector2 | null` | no | The sprite centre for inScreenBounds. |
+| `origin` | `OsbOrigin | null` | no | The `origin` value. |
+| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
+| `position` | `Vector2 | null` | no | The `position` value. |
 | `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The sprite size for inScreenBounds. |
+| `size` | `Vector2 | null` | no | The `size` value. |
 | `width` | `number | null` | no | The image width. |

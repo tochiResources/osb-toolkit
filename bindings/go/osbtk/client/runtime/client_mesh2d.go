@@ -22,7 +22,7 @@ func IsMesh2d(value any) bool {
 	return ok
 }
 
-// Create: A `Mesh2d.create` request.
+// Create: A new 2D mesh node
 //
 // ctx: The request context.
 // options: A `Mesh2d.create` request.

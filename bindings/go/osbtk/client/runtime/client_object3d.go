@@ -22,7 +22,7 @@ func IsObject3d(value any) bool {
 	return ok
 }
 
-// AddChild: A `Node3d.addChild` request.
+// AddChild: The updated 3D node
 //
 // ctx: The request context.
 // options: A `Node3d.addChild` request.
@@ -33,7 +33,7 @@ func (c *Object3d) AddChild(ctx context.Context, options clean.Node3dAddChildOpt
 	return c.api.AddChild(ctx).Node3dAddChildRequest(*body).Execute()
 }
 
-// ParseGltf: A binary STL/GLB parsing request.
+// ParseGltf: The parsed mesh node
 //
 // ctx: The request context.
 // options: A binary STL/GLB parsing request.
@@ -47,7 +47,7 @@ func (c *Object3d) ParseGltf(ctx context.Context, options clean.ParseBytesOption
 	return c.api.ParseGltf(ctx).ParseBytesRequest(*body).Execute()
 }
 
-// ParseObj: A text-based OBJ parsing request.
+// ParseObj: The parsed mesh node
 //
 // ctx: The request context.
 // options: A text-based OBJ parsing request.
@@ -61,7 +61,7 @@ func (c *Object3d) ParseObj(ctx context.Context, options clean.ParseObjOptions) 
 	return c.api.ParseObj(ctx).ParseObjRequest(*body).Execute()
 }
 
-// ParseStl: A binary STL/GLB parsing request.
+// ParseStl: The parsed mesh node
 //
 // ctx: The request context.
 // options: A binary STL/GLB parsing request.
@@ -75,7 +75,7 @@ func (c *Object3d) ParseStl(ctx context.Context, options clean.ParseBytesOptions
 	return c.api.ParseStl(ctx).ParseBytesRequest(*body).Execute()
 }
 
-// RotationFlip: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+// RotationFlip: The updated 3D object state
 //
 // ctx: The request context.
 // options: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
@@ -89,7 +89,7 @@ func (c *Object3d) RotationFlip(ctx context.Context, options clean.Object3dRotat
 	return c.api.RotationFlip(ctx).Object3dRotationFlipRequest(*body).Execute()
 }
 
-// StateAt: A request to sample a 3D node.
+// StateAt: The sampled 3D object state
 //
 // ctx: The request context.
 // options: A request to sample a 3D node.

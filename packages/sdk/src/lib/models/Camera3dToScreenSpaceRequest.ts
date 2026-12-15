@@ -65,10 +65,16 @@ export function instanceOfCamera3dToScreenSpaceRequest(value: object): value is 
     return true;
 }
 
+/**
+ * Decodes JSON data into `Camera3dToScreenSpaceRequest`.
+ */
 export function Camera3dToScreenSpaceRequestFromJSON(json: any): Camera3dToScreenSpaceRequest {
     return Camera3dToScreenSpaceRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Camera3dToScreenSpaceRequest`, optionally ignoring discriminators.
+ */
 export function Camera3dToScreenSpaceRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Camera3dToScreenSpaceRequest {
     if (json == null) {
         return json;
@@ -81,10 +87,16 @@ export function Camera3dToScreenSpaceRequestFromJSONTyped(json: any, ignoreDiscr
     };
 }
 
+/**
+ * Encodes `Camera3dToScreenSpaceRequest` as JSON-compatible data.
+ */
 export function Camera3dToScreenSpaceRequestToJSON(json: any): Camera3dToScreenSpaceRequest {
     return Camera3dToScreenSpaceRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Camera3dToScreenSpaceRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Camera3dToScreenSpaceRequestToJSONTyped(value?: Camera3dToScreenSpaceRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -8,6 +8,8 @@ unwrapped into ordinary values.
 
 ### `arc`
 
+Points along a circular arc
+
 ```ts
 arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): PointListResult
 arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): PointListResult
@@ -28,6 +30,8 @@ A circular-arc sampling request.
 
 ### `boolean`
 
+The resulting contours
+
 ```ts
 boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): ContourListResult
 boolean(options: BooleanOptions): ContourListResult
@@ -45,6 +49,8 @@ A polygon boolean request.
 
 ### `boundingBox`
 
+The curve's axis-aligned bounding box
+
 ```ts
 boundingBox(curve: CurveSpec): Box2
 boundingBox(options: CurveOptions): Box2
@@ -59,6 +65,8 @@ A curve query.
 | `curve` | `CurveSpec` | yes | The curve. |
 
 ### `curvature`
+
+The curvature at `t`
 
 ```ts
 curvature(curve: CurveSpec, t: number): number
@@ -78,6 +86,8 @@ A curve query at a parametric or arc-length position.
 
 ### `distanceTo`
 
+The distance from a point to the curve
+
 ```ts
 distanceTo(curve: CurveSpec, point: Vector2): number
 distanceTo(options: CurveDistanceOptions): number
@@ -93,6 +103,8 @@ A curve hit-test request.
 | `point` | `Vector2` | yes | The query point. |
 
 ### `ellipse`
+
+Points around an ellipse
 
 ```ts
 ellipse(center: Vector2, radiusX: number, radiusY: number): PointListResult
@@ -113,6 +125,8 @@ An ellipse sampling request.
 
 ### `fit`
 
+The fitted cubic Bézier segments
+
 ```ts
 fit(points: Vector2[], tolerance: number): FitResult
 fit(options: FitOptions): FitResult
@@ -129,6 +143,8 @@ A curve-fitting request: approximate a polyline with cubic Béziers.
 
 ### `flatten`
 
+The flattened polyline
+
 ```ts
 flatten(curve: CurveSpec): PointListResult
 flatten(options: CurveOptions): PointListResult
@@ -144,6 +160,8 @@ A curve query.
 
 ### `length`
 
+The curve's arc length
+
 ```ts
 length(curve: CurveSpec): number
 length(options: CurveOptions): number
@@ -158,6 +176,8 @@ A curve query.
 | `curve` | `CurveSpec` | yes | The curve. |
 
 ### `lineIntersect`
+
+The intersection point, or null
 
 ```ts
 lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Vector2 | null
@@ -177,6 +197,8 @@ A line-segment intersection request.
 
 ### `normal`
 
+The unit normal at `t`
+
 ```ts
 normal(curve: CurveSpec, t: number): Vector2
 normal(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
@@ -195,6 +217,8 @@ A curve query at a parametric or arc-length position.
 
 ### `offset`
 
+The polyline offset along the curve's normal
+
 ```ts
 offset(curve: CurveSpec, distance: number): PointListResult
 offset(options: CurveOffsetOptions): PointListResult
@@ -210,6 +234,8 @@ A curve offset request.
 | `distance` | `number` | yes | The signed offset along the curve's local normal. |
 
 ### `point`
+
+The point at `t`, parametrically or by arc length
 
 ```ts
 point(curve: CurveSpec, t: number): Vector2
@@ -229,6 +255,8 @@ A curve query at a parametric or arc-length position.
 
 ### `sample`
 
+`count` points along the curve
+
 ```ts
 sample(count: number, curve: CurveSpec): PointListResult
 sample(count: number, curve: CurveSpec, byArcLength: boolean | null): PointListResult
@@ -247,6 +275,8 @@ A curve sampling request.
 
 ### `stroke`
 
+The closed stroke outline
+
 ```ts
 stroke(points: Vector2[], width: number): PointListResult
 stroke(points: Vector2[], width: number, closed: boolean | null): PointListResult
@@ -264,6 +294,8 @@ A polyline stroking request.
 | `closed` | `boolean | null` | no | Whether the centreline is closed (default `false`). |
 
 ### `tangent`
+
+The unit tangent at `t`
 
 ```ts
 tangent(curve: CurveSpec, t: number): Vector2

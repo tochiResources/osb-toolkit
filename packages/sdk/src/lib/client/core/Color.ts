@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Color` client.
  */
 export class Color {
+    /**
+     * Creates a new `Color` client.
+     */
     constructor(private readonly api: ColorAPI) {}
 
+    /**
+     * Returns whether `value` is a `Color` instance.
+     */
     static instanceOf(value: unknown): value is Color {
         return value instanceof Color;
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.adjustHue helper result
      *
      * @returns The Color.adjustHue helper result
      */
@@ -22,7 +28,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.apply helper result
      *
      * @returns The Color.apply helper result
      */
@@ -31,7 +37,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.applyChannel helper result
      *
      * @returns The Color.applyChannel helper result
      */
@@ -40,7 +46,7 @@ export class Color {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -48,7 +54,7 @@ export class Color {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -57,13 +63,20 @@ export class Color {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The color helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The color helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The color helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The color helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -72,7 +85,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.complement helper result
      *
      * @returns The Color.complement helper result
      */
@@ -81,7 +94,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.darken helper result
      *
      * @returns The Color.darken helper result
      */
@@ -90,7 +103,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.desaturate helper result
      *
      * @returns The Color.desaturate helper result
      */
@@ -99,7 +112,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fade helper result
      *
      * @returns The Color.fade helper result
      */
@@ -108,7 +121,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeIn helper result
      *
      * @returns The Color.fadeIn helper result
      */
@@ -117,7 +130,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fadeOut helper result
      *
      * @returns The Color.fadeOut helper result
      */
@@ -126,7 +139,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.fromSpace helper result
      *
      * @returns The Color.fromSpace helper result
      */
@@ -135,7 +148,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradient helper result
      *
      * @returns The Color.gradient helper result
      */
@@ -144,7 +157,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.gradientChannel helper result
      *
      * @returns The Color.gradientChannel helper result
      */
@@ -153,7 +166,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.grayscale helper result
      *
      * @returns The Color.grayscale helper result
      */
@@ -162,7 +175,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.invert helper result
      *
      * @returns The Color.invert helper result
      */
@@ -171,7 +184,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.lighten helper result
      *
      * @returns The Color.lighten helper result
      */
@@ -180,7 +193,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.mix helper result
      *
      * @returns The Color.mix helper result
      */
@@ -189,7 +202,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offset helper result
      *
      * @returns The Color.offset helper result
      */
@@ -198,7 +211,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.offsetChannel helper result
      *
      * @returns The Color.offsetChannel helper result
      */
@@ -207,7 +220,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.opacify helper result
      *
      * @returns The Color.opacify helper result
      */
@@ -216,7 +229,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomize helper result
      *
      * @returns The Color.randomize helper result
      */
@@ -225,7 +238,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.randomizeChannel helper result
      *
      * @returns The Color.randomizeChannel helper result
      */
@@ -234,7 +247,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.rotateHue helper result
      *
      * @returns The Color.rotateHue helper result
      */
@@ -243,7 +256,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.saturate helper result
      *
      * @returns The Color.saturate helper result
      */
@@ -252,7 +265,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scale helper result
      *
      * @returns The Color.scale helper result
      */
@@ -261,7 +274,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.scaleChannel helper result
      *
      * @returns The Color.scaleChannel helper result
      */
@@ -270,7 +283,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.setComponent helper result
      *
      * @returns The Color.setComponent helper result
      */
@@ -279,7 +292,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.shade helper result
      *
      * @returns The Color.shade helper result
      */
@@ -288,7 +301,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.tint helper result
      *
      * @returns The Color.tint helper result
      */
@@ -297,7 +310,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.toSpace helper result
      *
      * @returns The Color.toSpace helper result
      */
@@ -306,7 +319,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.transparentize helper result
      *
      * @returns The Color.transparentize helper result
      */
@@ -315,7 +328,7 @@ export class Color {
     }
 
     /**
-     * A color helper's typed input.
+     * The Color.withAlpha helper result
      *
      * @returns The Color.withAlpha helper result
      */

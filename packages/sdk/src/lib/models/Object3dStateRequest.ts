@@ -46,10 +46,16 @@ export function instanceOfObject3dStateRequest(value: object): value is Object3d
     return true;
 }
 
+/**
+ * Decodes JSON data into `Object3dStateRequest`.
+ */
 export function Object3dStateRequestFromJSON(json: any): Object3dStateRequest {
     return Object3dStateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Object3dStateRequest`, optionally ignoring discriminators.
+ */
 export function Object3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Object3dStateRequest {
     if (json == null) {
         return json;
@@ -61,10 +67,16 @@ export function Object3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
     };
 }
 
+/**
+ * Encodes `Object3dStateRequest` as JSON-compatible data.
+ */
 export function Object3dStateRequestToJSON(json: any): Object3dStateRequest {
     return Object3dStateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Object3dStateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Object3dStateRequestToJSONTyped(value?: Object3dStateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

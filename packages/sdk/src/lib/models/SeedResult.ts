@@ -33,10 +33,16 @@ export function instanceOfSeedResult(value: object): value is SeedResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SeedResult`.
+ */
 export function SeedResultFromJSON(json: any): SeedResult {
     return SeedResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SeedResult`, optionally ignoring discriminators.
+ */
 export function SeedResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): SeedResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function SeedResultFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `SeedResult` as JSON-compatible data.
+ */
 export function SeedResultToJSON(json: any): SeedResult {
     return SeedResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SeedResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SeedResultToJSONTyped(value?: SeedResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

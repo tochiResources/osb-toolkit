@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface BakedValueOneOf {
     /**
-     * 
+     * The `kind` property.
      */
     kind: BakedValueOneOfKindEnum;
     /**
@@ -36,6 +36,9 @@ export interface BakedValueOneOf {
 export const BakedValueOneOfKindEnum = {
     Scalar: 'scalar',
 } as const;
+/**
+ * The `BakedValueOneOfKindEnum` string enum alias.
+ */
 export type BakedValueOneOfKindEnum = typeof BakedValueOneOfKindEnum[keyof typeof BakedValueOneOfKindEnum];
 
 
@@ -50,10 +53,16 @@ export function instanceOfBakedValueOneOf(value: object): value is BakedValueOne
     return true;
 }
 
+/**
+ * Decodes JSON data into `BakedValueOneOf`.
+ */
 export function BakedValueOneOfFromJSON(json: any): BakedValueOneOf {
     return BakedValueOneOfFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakedValueOneOf`, optionally ignoring discriminators.
+ */
 export function BakedValueOneOfFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedValueOneOf {
     if (json == null) {
         return json;
@@ -65,10 +74,16 @@ export function BakedValueOneOfFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `BakedValueOneOf` as JSON-compatible data.
+ */
 export function BakedValueOneOfToJSON(json: any): BakedValueOneOf {
     return BakedValueOneOfToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakedValueOneOf` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakedValueOneOfToJSONTyped(value?: BakedValueOneOf | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

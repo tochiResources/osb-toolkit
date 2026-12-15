@@ -21,7 +21,7 @@ class Animation:
         return isinstance(value, Animation)
 
     def end_time(self) -> float:
-        """A sprite handle pair.
+        """The animation's effective end time in milliseconds
 
         Returns:
             The animation's effective end time in milliseconds
@@ -30,7 +30,7 @@ class Animation:
 
     @overload
     def frame_at(self, time: float) -> FrameIndexResult:
-        """A sprite handle pair plus a sample time.
+        """The active animation frame
 
         Args:
             time: The sample time in milliseconds.
@@ -42,7 +42,7 @@ class Animation:
 
     @overload
     def frame_at(self, options: SpriteTimeOptions) -> FrameIndexResult:
-        """A sprite handle pair plus a sample time.
+        """The active animation frame
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -53,7 +53,7 @@ class Animation:
         ...
 
     def frame_at(self, *args: object, **kwargs: object) -> FrameIndexResult:
-        """A sprite handle pair plus a sample time.
+        """The active animation frame
 
         Returns:
             The active animation frame
@@ -62,7 +62,7 @@ class Animation:
         return self._api.frame_at(SpriteTimeRequest(**to_kwargs(options)))
 
     def info(self) -> SpriteInfo:
-        """A sprite handle pair.
+        """The animation sprite's initial state and animation metadata
 
         Returns:
             The animation sprite's initial state and animation metadata
@@ -70,7 +70,7 @@ class Animation:
         return self._api.info(HandleRequest())
 
     def loop_duration(self) -> float:
-        """A sprite handle pair.
+        """The duration of one animation loop in milliseconds
 
         Returns:
             The duration of one animation loop in milliseconds
@@ -79,7 +79,7 @@ class Animation:
 
     @overload
     def texture_path_at(self, time: float) -> str:
-        """A sprite handle pair plus a sample time.
+        """The frame-numbered texture path at the time
 
         Args:
             time: The sample time in milliseconds.
@@ -91,7 +91,7 @@ class Animation:
 
     @overload
     def texture_path_at(self, options: SpriteTimeOptions) -> str:
-        """A sprite handle pair plus a sample time.
+        """The frame-numbered texture path at the time
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -102,7 +102,7 @@ class Animation:
         ...
 
     def texture_path_at(self, *args: object, **kwargs: object) -> str:
-        """A sprite handle pair plus a sample time.
+        """The frame-numbered texture path at the time
 
         Returns:
             The frame-numbered texture path at the time

@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Command` client.
  */
 export class Command {
+    /**
+     * Creates a new `Command` client.
+     */
     constructor(private readonly api: CommandAPI) {}
 
+    /**
+     * Returns whether `value` is a `Command` instance.
+     */
     static instanceOf(value: unknown): value is Command {
         return value instanceof Command;
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.alignCommands helper result
      *
      * @returns The Command.alignCommands helper result
      */
@@ -22,7 +28,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyBezier helper result
      *
      * @returns The Command.applyBezier helper result
      */
@@ -31,7 +37,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.applyEasing helper result
      *
      * @returns The Command.applyEasing helper result
      */
@@ -40,7 +46,7 @@ export class Command {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -48,7 +54,7 @@ export class Command {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -57,13 +63,20 @@ export class Command {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The command helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The command helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The command helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The command helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -72,7 +85,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.duplicateCommands helper result
      *
      * @returns The Command.duplicateCommands helper result
      */
@@ -81,7 +94,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.filterCommands helper result
      *
      * @returns The Command.filterCommands helper result
      */
@@ -90,7 +103,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.flattenCommands helper result
      *
      * @returns The Command.flattenCommands helper result
      */
@@ -99,7 +112,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mapCommands helper result
      *
      * @returns The Command.mapCommands helper result
      */
@@ -108,7 +121,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.mergeCommands helper result
      *
      * @returns The Command.mergeCommands helper result
      */
@@ -117,7 +130,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.quantizeCommands helper result
      *
      * @returns The Command.quantizeCommands helper result
      */
@@ -126,7 +139,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.randomizeCommands helper result
      *
      * @returns The Command.randomizeCommands helper result
      */
@@ -135,7 +148,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.removeCommands helper result
      *
      * @returns The Command.removeCommands helper result
      */
@@ -144,7 +157,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.reverseCommands helper result
      *
      * @returns The Command.reverseCommands helper result
      */
@@ -153,7 +166,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.scaleCommands helper result
      *
      * @returns The Command.scaleCommands helper result
      */
@@ -162,7 +175,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.selectCommands helper result
      *
      * @returns The Command.selectCommands helper result
      */
@@ -171,7 +184,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.setEasing helper result
      *
      * @returns The Command.setEasing helper result
      */
@@ -180,7 +193,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.shiftCommands helper result
      *
      * @returns The Command.shiftCommands helper result
      */
@@ -189,7 +202,7 @@ export class Command {
     }
 
     /**
-     * A 2D command helper's typed input.
+     * The Command.splitCommands helper result
      *
      * @returns The Command.splitCommands helper result
      */

@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Easing` client.
  */
 export class Easing {
+    /**
+     * Creates a new `Easing` client.
+     */
     constructor(private readonly api: EasingAPI) {}
 
+    /**
+     * Returns whether `value` is a `Easing` instance.
+     */
     static instanceOf(value: unknown): value is Easing {
         return value instanceof Easing;
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.amplifyBezier helper result
      *
      * @returns The Easing.amplifyBezier helper result
      */
@@ -22,7 +28,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.amplifyEasing helper result
      *
      * @returns The Easing.amplifyEasing helper result
      */
@@ -31,7 +37,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.bezierValue helper result
      *
      * @returns The Easing.bezierValue helper result
      */
@@ -40,7 +46,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.blendEasing helper result
      *
      * @returns The Easing.blendEasing helper result
      */
@@ -49,7 +55,7 @@ export class Easing {
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -57,7 +63,7 @@ export class Easing {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -66,13 +72,20 @@ export class Easing {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The easing helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The easing helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The easing helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The easing helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -81,7 +94,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.composeEasing helper result
      *
      * @returns The Easing.composeEasing helper result
      */
@@ -90,7 +103,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.mirrorEasing helper result
      *
      * @returns The Easing.mirrorEasing helper result
      */
@@ -99,7 +112,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.pingPongEasing helper result
      *
      * @returns The Easing.pingPongEasing helper result
      */
@@ -108,7 +121,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.remapEasing helper result
      *
      * @returns The Easing.remapEasing helper result
      */
@@ -117,7 +130,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.repeatEasing helper result
      *
      * @returns The Easing.repeatEasing helper result
      */
@@ -126,7 +139,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.reverseEasing helper result
      *
      * @returns The Easing.reverseEasing helper result
      */
@@ -135,7 +148,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.sampleBezier helper result
      *
      * @returns The Easing.sampleBezier helper result
      */
@@ -144,7 +157,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.sampleEasing helper result
      *
      * @returns The Easing.sampleEasing helper result
      */
@@ -153,7 +166,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.staggerEasing helper result
      *
      * @returns The Easing.staggerEasing helper result
      */
@@ -162,7 +175,7 @@ export class Easing {
     }
 
     /**
-     * An easing helper's typed input.
+     * The Easing.stretchEasing helper result
      *
      * @returns The Easing.stretchEasing helper result
      */

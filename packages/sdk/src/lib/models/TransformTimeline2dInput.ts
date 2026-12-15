@@ -60,10 +60,16 @@ export function instanceOfTransformTimeline2dInput(value: object): value is Tran
     return true;
 }
 
+/**
+ * Decodes JSON data into `TransformTimeline2dInput`.
+ */
 export function TransformTimeline2dInputFromJSON(json: any): TransformTimeline2dInput {
     return TransformTimeline2dInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TransformTimeline2dInput`, optionally ignoring discriminators.
+ */
 export function TransformTimeline2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): TransformTimeline2dInput {
     if (json == null) {
         return json;
@@ -79,10 +85,16 @@ export function TransformTimeline2dInputFromJSONTyped(json: any, ignoreDiscrimin
     };
 }
 
+/**
+ * Encodes `TransformTimeline2dInput` as JSON-compatible data.
+ */
 export function TransformTimeline2dInputToJSON(json: any): TransformTimeline2dInput {
     return TransformTimeline2dInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TransformTimeline2dInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TransformTimeline2dInputToJSONTyped(value?: TransformTimeline2dInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

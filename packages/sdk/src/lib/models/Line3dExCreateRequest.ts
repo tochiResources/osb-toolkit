@@ -77,10 +77,16 @@ export function instanceOfLine3dExCreateRequest(value: object): value is Line3dE
     return true;
 }
 
+/**
+ * Decodes JSON data into `Line3dExCreateRequest`.
+ */
 export function Line3dExCreateRequestFromJSON(json: any): Line3dExCreateRequest {
     return Line3dExCreateRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `Line3dExCreateRequest`, optionally ignoring discriminators.
+ */
 export function Line3dExCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): Line3dExCreateRequest {
     if (json == null) {
         return json;
@@ -102,10 +108,16 @@ export function Line3dExCreateRequestFromJSONTyped(json: any, ignoreDiscriminato
     };
 }
 
+/**
+ * Encodes `Line3dExCreateRequest` as JSON-compatible data.
+ */
 export function Line3dExCreateRequestToJSON(json: any): Line3dExCreateRequest {
     return Line3dExCreateRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `Line3dExCreateRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function Line3dExCreateRequestToJSONTyped(value?: Line3dExCreateRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

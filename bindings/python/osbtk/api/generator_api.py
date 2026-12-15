@@ -99,7 +99,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """add_dependency
+        """Acknowledged
 
 
         :param path_request: (required)
@@ -165,7 +165,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """add_dependency
+        """Acknowledged
 
 
         :param path_request: (required)
@@ -231,7 +231,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """add_dependency
+        """Acknowledged
 
 
         :param path_request: (required)
@@ -368,7 +368,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AudioDurationResult:
-        """audio_duration
+        """The loaded audio duration in milliseconds
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -430,7 +430,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AudioDurationResult]:
-        """audio_duration
+        """The loaded audio duration in milliseconds
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -492,7 +492,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """audio_duration
+        """The loaded audio duration in milliseconds
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -610,7 +610,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """beatmap
+        """The loaded beatmap, or null
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -672,7 +672,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """beatmap
+        """The loaded beatmap, or null
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -734,7 +734,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """beatmap
+        """The loaded beatmap, or null
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -852,7 +852,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """beatmap_count
+        """The number of loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -914,7 +914,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """beatmap_count
+        """The number of loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -976,7 +976,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """beatmap_count
+        """The number of loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1094,7 +1094,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BeatmapsResult:
-        """beatmaps
+        """The loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1156,7 +1156,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BeatmapsResult]:
-        """beatmaps
+        """The loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1218,7 +1218,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """beatmaps
+        """The loaded beatmaps
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1336,7 +1336,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """begin_transaction
+        """Acknowledged
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1398,7 +1398,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """begin_transaction
+        """Acknowledged
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1460,7 +1460,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """begin_transaction
+        """Acknowledged
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1578,7 +1578,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """commit_transaction
+        """Whether a transaction was committed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1640,7 +1640,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """commit_transaction
+        """Whether a transaction was committed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1702,7 +1702,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """commit_transaction
+        """Whether a transaction was committed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -1821,7 +1821,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GeneratorContextInfo:
-        """configure_context
+        """The updated generator context metadata
 
 
         :param generator_context_request: (required)
@@ -1887,7 +1887,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GeneratorContextInfo]:
-        """configure_context
+        """The updated generator context metadata
 
 
         :param generator_context_request: (required)
@@ -1953,7 +1953,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """configure_context
+        """The updated generator context metadata
 
 
         :param generator_context_request: (required)
@@ -2090,7 +2090,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> GeneratorContextInfo:
-        """context_info
+        """The generator context metadata
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2152,7 +2152,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[GeneratorContextInfo]:
-        """context_info
+        """The generator context metadata
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2214,7 +2214,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """context_info
+        """The generator context metadata
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2333,7 +2333,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ControlPoint:
-        """control_point_at
+        """The active control point, or null
 
 
         :param time_request: (required)
@@ -2399,7 +2399,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ControlPoint]:
-        """control_point_at
+        """The active control point, or null
 
 
         :param time_request: (required)
@@ -2465,7 +2465,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """control_point_at
+        """The active control point, or null
 
 
         :param time_request: (required)
@@ -2602,7 +2602,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ControlPointsResult:
-        """control_points
+        """The active beatmap's control points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2664,7 +2664,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ControlPointsResult]:
-        """control_points
+        """The active beatmap's control points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2726,7 +2726,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """control_points
+        """The active beatmap's control points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -2845,7 +2845,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneCameraValue:
-        """create_camera
+        """A new 2D or 3D camera value
 
 
         :param generator_camera_create_request: (required)
@@ -2911,7 +2911,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneCameraValue]:
-        """create_camera
+        """A new 2D or 3D camera value
 
 
         :param generator_camera_create_request: (required)
@@ -2977,7 +2977,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_camera
+        """A new 2D or 3D camera value
 
 
         :param generator_camera_create_request: (required)
@@ -3115,7 +3115,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LayerHandle:
-        """create_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -3181,7 +3181,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LayerHandle]:
-        """create_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -3247,7 +3247,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -3385,7 +3385,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -3451,7 +3451,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -3517,7 +3517,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_line
+        """A new 3D line node
 
 
         :param line3d_create_request: (required)
@@ -3655,7 +3655,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -3721,7 +3721,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -3787,7 +3787,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_mesh
+        """A new 3D mesh node
 
 
         :param mesh3d_create_request: (required)
@@ -3925,7 +3925,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneNodeValue:
-        """create_node
+        """A new 2D or 3D node value
 
 
         :param generator_node_create_request: (required)
@@ -3991,7 +3991,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneNodeValue]:
-        """create_node
+        """A new 2D or 3D node value
 
 
         :param generator_node_create_request: (required)
@@ -4057,7 +4057,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_node
+        """A new 2D or 3D node value
 
 
         :param generator_node_create_request: (required)
@@ -4195,7 +4195,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneInput:
-        """create_scene
+        """An empty scene value
 
 
         :param scene_create_request: (required)
@@ -4261,7 +4261,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneInput]:
-        """create_scene
+        """An empty scene value
 
 
         :param scene_create_request: (required)
@@ -4327,7 +4327,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_scene
+        """An empty scene value
 
 
         :param scene_create_request: (required)
@@ -4465,7 +4465,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LayerHandle:
-        """create_segment
+        """The new segment handle
 
 
         :param generator_segment_request: (required)
@@ -4531,7 +4531,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LayerHandle]:
-        """create_segment
+        """The new segment handle
 
 
         :param generator_segment_request: (required)
@@ -4597,7 +4597,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_segment
+        """The new segment handle
 
 
         :param generator_segment_request: (required)
@@ -4735,7 +4735,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneNodeValue:
-        """create_sprite
+        """A new 2D or 3D sprite node value
 
 
         :param generator_sprite_create_request: (required)
@@ -4801,7 +4801,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneNodeValue]:
-        """create_sprite
+        """A new 2D or 3D sprite node value
 
 
         :param generator_sprite_create_request: (required)
@@ -4867,7 +4867,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_sprite
+        """A new 2D or 3D sprite node value
 
 
         :param generator_sprite_create_request: (required)
@@ -5005,7 +5005,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -5071,7 +5071,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -5137,7 +5137,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_triangle
+        """A new 3D triangle node
 
 
         :param triangle3d_create_request: (required)
@@ -5275,7 +5275,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneInput:
-        """create_world
+        """An empty world value
 
 
         :param scene_create_request: (required)
@@ -5341,7 +5341,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneInput]:
-        """create_world
+        """An empty world value
 
 
         :param scene_create_request: (required)
@@ -5407,7 +5407,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """create_world
+        """An empty world value
 
 
         :param scene_create_request: (required)
@@ -5544,7 +5544,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Storyboard:
-        """generate
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -5606,7 +5606,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Storyboard]:
-        """generate
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -5668,7 +5668,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """generate
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -5787,7 +5787,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Storyboard:
-        """generate_scene
+        """The baked storyboard model
 
 
         :param scene_generate_request: (required)
@@ -5853,7 +5853,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Storyboard]:
-        """generate_scene
+        """The baked storyboard model
 
 
         :param scene_generate_request: (required)
@@ -5919,7 +5919,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """generate_scene
+        """The baked storyboard model
 
 
         :param scene_generate_request: (required)
@@ -6057,7 +6057,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """get_beatmap
+        """The named beatmap, or null
 
 
         :param beatmap_name_request: (required)
@@ -6123,7 +6123,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """get_beatmap
+        """The named beatmap, or null
 
 
         :param beatmap_name_request: (required)
@@ -6189,7 +6189,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_beatmap
+        """The named beatmap, or null
 
 
         :param beatmap_name_request: (required)
@@ -6327,7 +6327,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BitmapInfo:
-        """get_bitmap
+        """The image dimensions at an arbitrary path
 
 
         :param path_request: (required)
@@ -6393,7 +6393,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BitmapInfo]:
-        """get_bitmap
+        """The image dimensions at an arbitrary path
 
 
         :param path_request: (required)
@@ -6459,7 +6459,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_bitmap
+        """The image dimensions at an arbitrary path
 
 
         :param path_request: (required)
@@ -6597,7 +6597,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FftResult:
-        """get_fft
+        """The FFT magnitudes
 
 
         :param get_fft_request: (required)
@@ -6663,7 +6663,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FftResult]:
-        """get_fft
+        """The FFT magnitudes
 
 
         :param get_fft_request: (required)
@@ -6729,7 +6729,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_fft
+        """The FFT magnitudes
 
 
         :param get_fft_request: (required)
@@ -6867,7 +6867,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """get_fft_frequency
+        """The FFT frequency in hertz
 
 
         :param fft_frequency_request: (required)
@@ -6933,7 +6933,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """get_fft_frequency
+        """The FFT frequency in hertz
 
 
         :param fft_frequency_request: (required)
@@ -6999,7 +6999,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_fft_frequency
+        """The FFT frequency in hertz
 
 
         :param fft_frequency_request: (required)
@@ -7137,7 +7137,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LayerHandle:
-        """get_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -7203,7 +7203,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LayerHandle]:
-        """get_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -7269,7 +7269,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_layer
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -7407,7 +7407,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BitmapInfo:
-        """get_mapset_bitmap
+        """The mapset image dimensions
 
 
         :param path_request: (required)
@@ -7473,7 +7473,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BitmapInfo]:
-        """get_mapset_bitmap
+        """The mapset image dimensions
 
 
         :param path_request: (required)
@@ -7539,7 +7539,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_mapset_bitmap
+        """The mapset image dimensions
 
 
         :param path_request: (required)
@@ -7677,7 +7677,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BitmapInfo:
-        """get_project_bitmap
+        """The project image dimensions
 
 
         :param path_request: (required)
@@ -7743,7 +7743,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BitmapInfo]:
-        """get_project_bitmap
+        """The project image dimensions
 
 
         :param path_request: (required)
@@ -7809,7 +7809,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_project_bitmap
+        """The project image dimensions
 
 
         :param path_request: (required)
@@ -7946,7 +7946,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HitObjectsResult:
-        """hit_objects
+        """The active beatmap's hit objects
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -8008,7 +8008,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HitObjectsResult]:
-        """hit_objects
+        """The active beatmap's hit objects
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -8070,7 +8070,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """hit_objects
+        """The active beatmap's hit objects
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -8189,7 +8189,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImportOsbResult:
-        """import_osb
+        """The sprite count after import
 
 
         :param text_request: (required)
@@ -8255,7 +8255,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImportOsbResult]:
-        """import_osb
+        """The sprite count after import
 
 
         :param text_request: (required)
@@ -8321,7 +8321,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """import_osb
+        """The sprite count after import
 
 
         :param text_request: (required)
@@ -8459,7 +8459,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """is_watched
+        """Whether the path is a registered dependency
 
 
         :param path_request: (required)
@@ -8525,7 +8525,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """is_watched
+        """Whether the path is a registered dependency
 
 
         :param path_request: (required)
@@ -8591,7 +8591,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """is_watched
+        """Whether the path is a registered dependency
 
 
         :param path_request: (required)
@@ -8729,7 +8729,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LayerHandle:
-        """layer_handle
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -8795,7 +8795,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LayerHandle]:
-        """layer_handle
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -8861,7 +8861,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """layer_handle
+        """The layer handle
 
 
         :param layer_handle_request: (required)
@@ -8999,7 +8999,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AudioDurationResult:
-        """load_audio
+        """The loaded audio duration in milliseconds
 
 
         :param path_request: (required)
@@ -9065,7 +9065,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AudioDurationResult]:
-        """load_audio
+        """The loaded audio duration in milliseconds
 
 
         :param path_request: (required)
@@ -9131,7 +9131,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """load_audio
+        """The loaded audio duration in milliseconds
 
 
         :param path_request: (required)
@@ -9269,7 +9269,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LoadBeatmapResult:
-        """load_beatmap
+        """A summary of the loaded beatmap
 
 
         :param text_request: (required)
@@ -9335,7 +9335,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LoadBeatmapResult]:
-        """load_beatmap
+        """A summary of the loaded beatmap
 
 
         :param text_request: (required)
@@ -9401,7 +9401,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """load_beatmap
+        """A summary of the loaded beatmap
 
 
         :param text_request: (required)
@@ -9539,7 +9539,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LoadBeatmapResult:
-        """load_beatmap_file
+        """A summary of the loaded beatmap
 
 
         :param path_request: (required)
@@ -9605,7 +9605,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LoadBeatmapResult]:
-        """load_beatmap_file
+        """A summary of the loaded beatmap
 
 
         :param path_request: (required)
@@ -9671,7 +9671,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """load_beatmap_file
+        """A summary of the loaded beatmap
 
 
         :param path_request: (required)
@@ -9809,7 +9809,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BeatmapsResult:
-        """load_mapset
+        """The beatmaps loaded from the mapset directory
 
 
         :param path_request: (required)
@@ -9875,7 +9875,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BeatmapsResult]:
-        """load_mapset
+        """The beatmaps loaded from the mapset directory
 
 
         :param path_request: (required)
@@ -9941,7 +9941,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """load_mapset
+        """The beatmaps loaded from the mapset directory
 
 
         :param path_request: (required)
@@ -10079,7 +10079,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -10145,7 +10145,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -10211,7 +10211,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -10348,7 +10348,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """log_text
+        """The generator log text
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -10410,7 +10410,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """log_text
+        """The generator log text
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -10472,7 +10472,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """log_text
+        """The generator log text
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -10591,7 +10591,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RandomResult:
-        """random
+        """A deterministic random value
 
 
         :param random_request: (required)
@@ -10657,7 +10657,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[RandomResult]:
-        """random
+        """A deterministic random value
 
 
         :param random_request: (required)
@@ -10723,7 +10723,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """random
+        """A deterministic random value
 
 
         :param random_request: (required)
@@ -10861,7 +10861,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> IntResult:
-        """random_int
+        """A deterministic random integer in min..max
 
 
         :param random_int_request: (required)
@@ -10927,7 +10927,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[IntResult]:
-        """random_int
+        """A deterministic random integer in min..max
 
 
         :param random_int_request: (required)
@@ -10993,7 +10993,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """random_int
+        """A deterministic random integer in min..max
 
 
         :param random_int_request: (required)
@@ -11130,7 +11130,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SeedResult:
-        """random_seed
+        """The current RNG seed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -11192,7 +11192,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SeedResult]:
-        """random_seed
+        """The current RNG seed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -11254,7 +11254,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """random_seed
+        """The current RNG seed
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -11373,7 +11373,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """read_mapset_file
+        """The mapset file's text contents
 
 
         :param path_request: (required)
@@ -11439,7 +11439,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """read_mapset_file
+        """The mapset file's text contents
 
 
         :param path_request: (required)
@@ -11505,7 +11505,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """read_mapset_file
+        """The mapset file's text contents
 
 
         :param path_request: (required)
@@ -11643,7 +11643,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """read_project_file
+        """The project file's text contents
 
 
         :param path_request: (required)
@@ -11709,7 +11709,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """read_project_file
+        """The project file's text contents
 
 
         :param path_request: (required)
@@ -11775,7 +11775,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """read_project_file
+        """The project file's text contents
 
 
         :param path_request: (required)
@@ -11912,7 +11912,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """rollback_transaction
+        """Whether a transaction was rolled back
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -11974,7 +11974,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """rollback_transaction
+        """Whether a transaction was rolled back
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -12036,7 +12036,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """rollback_transaction
+        """Whether a transaction was rolled back
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -12155,7 +12155,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SeedResult:
-        """seed
+        """The applied RNG seed
 
 
         :param random_seed_request: (required)
@@ -12221,7 +12221,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SeedResult]:
-        """seed
+        """The applied RNG seed
 
 
         :param random_seed_request: (required)
@@ -12287,7 +12287,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """seed
+        """The applied RNG seed
 
 
         :param random_seed_request: (required)
@@ -12425,7 +12425,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """select_beatmap
+        """Whether a beatmap with the name exists and is now active
 
 
         :param beatmap_name_request: (required)
@@ -12491,7 +12491,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """select_beatmap
+        """Whether a beatmap with the name exists and is now active
 
 
         :param beatmap_name_request: (required)
@@ -12557,7 +12557,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """select_beatmap
+        """Whether a beatmap with the name exists and is now active
 
 
         :param beatmap_name_request: (required)
@@ -12695,7 +12695,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """set_log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -12761,7 +12761,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """set_log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -12827,7 +12827,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """set_log
+        """Acknowledged
 
 
         :param text_request: (required)
@@ -12964,7 +12964,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteCountResult:
-        """sprite_count
+        """The storyboard sprite count
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13026,7 +13026,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteCountResult]:
-        """sprite_count
+        """The storyboard sprite count
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13088,7 +13088,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """sprite_count
+        """The storyboard sprite count
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13206,7 +13206,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Storyboard:
-        """storyboard
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13268,7 +13268,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Storyboard]:
-        """storyboard
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13330,7 +13330,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """storyboard
+        """The built storyboard model
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13449,7 +13449,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ControlPoint:
-        """timing_point_at
+        """The active red timing point
 
 
         :param time_request: (required)
@@ -13515,7 +13515,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ControlPoint]:
-        """timing_point_at
+        """The active red timing point
 
 
         :param time_request: (required)
@@ -13581,7 +13581,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_point_at
+        """The active red timing point
 
 
         :param time_request: (required)
@@ -13718,7 +13718,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimingPointsResult:
-        """timing_points
+        """The active beatmap's red timing points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13780,7 +13780,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimingPointsResult]:
-        """timing_points
+        """The active beatmap's red timing points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13842,7 +13842,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_points
+        """The active beatmap's red timing points
 
 
         :param _request_timeout: timeout setting for this request. If one
@@ -13961,7 +13961,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimingTicksResult:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_span_request: (required)
@@ -14027,7 +14027,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimingTicksResult]:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_span_request: (required)
@@ -14093,7 +14093,7 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_span_request: (required)

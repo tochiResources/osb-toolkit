@@ -23,7 +23,7 @@ public final class Triangle2d {
     }
 
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      *
@@ -34,7 +34,7 @@ public final class Triangle2d {
     }
 
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -46,11 +46,11 @@ public final class Triangle2d {
     }
 
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
-     * @param origin The triangle anchor origin.
+     * @param origin The `origin` value.
      *
      * @return A new 2D triangle node
      */
@@ -59,7 +59,7 @@ public final class Triangle2d {
     }
 
     /**
-     * A `Triangle2d.create` request.
+     * A new 2D triangle node
      *
      * @param options A `Triangle2d.create` request.
      *

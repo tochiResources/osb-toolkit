@@ -56,10 +56,16 @@ export function instanceOfDiagnosticReport(value: object): value is DiagnosticRe
     return true;
 }
 
+/**
+ * Decodes JSON data into `DiagnosticReport`.
+ */
 export function DiagnosticReportFromJSON(json: any): DiagnosticReport {
     return DiagnosticReportFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `DiagnosticReport`, optionally ignoring discriminators.
+ */
 export function DiagnosticReportFromJSONTyped(json: any, ignoreDiscriminator: boolean): DiagnosticReport {
     if (json == null) {
         return json;
@@ -73,10 +79,16 @@ export function DiagnosticReportFromJSONTyped(json: any, ignoreDiscriminator: bo
     };
 }
 
+/**
+ * Encodes `DiagnosticReport` as JSON-compatible data.
+ */
 export function DiagnosticReportToJSON(json: any): DiagnosticReport {
     return DiagnosticReportToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `DiagnosticReport` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function DiagnosticReportToJSONTyped(value?: DiagnosticReport | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

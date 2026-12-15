@@ -22,7 +22,7 @@ func IsColor(value any) bool {
 	return ok
 }
 
-// AdjustHue: A color helper's typed input.
+// AdjustHue: The Color.adjustHue helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -103,7 +103,7 @@ func (c *Color) AdjustHue(ctx context.Context, options clean.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Apply: A color helper's typed input.
+// Apply: The Color.apply helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -184,7 +184,7 @@ func (c *Color) Apply(ctx context.Context, options clean.ColorOptions) (any, *ht
 	return value.Value, resp, nil
 }
 
-// ApplyChannel: A color helper's typed input.
+// ApplyChannel: The Color.applyChannel helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -265,7 +265,7 @@ func (c *Color) ApplyChannel(ctx context.Context, options clean.ColorOptions) (a
 	return value.Value, resp, nil
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The color helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -283,7 +283,7 @@ func (c *Color) Call(ctx context.Context, options clean.HelperOptions) (any, *ht
 	return value.Value, resp, nil
 }
 
-// Complement: A color helper's typed input.
+// Complement: The Color.complement helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -364,7 +364,7 @@ func (c *Color) Complement(ctx context.Context, options clean.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// Darken: A color helper's typed input.
+// Darken: The Color.darken helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -445,7 +445,7 @@ func (c *Color) Darken(ctx context.Context, options clean.ColorOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// Desaturate: A color helper's typed input.
+// Desaturate: The Color.desaturate helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -526,7 +526,7 @@ func (c *Color) Desaturate(ctx context.Context, options clean.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// Fade: A color helper's typed input.
+// Fade: The Color.fade helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -607,7 +607,7 @@ func (c *Color) Fade(ctx context.Context, options clean.ColorOptions) (any, *htt
 	return value.Value, resp, nil
 }
 
-// FadeIn: A color helper's typed input.
+// FadeIn: The Color.fadeIn helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -688,7 +688,7 @@ func (c *Color) FadeIn(ctx context.Context, options clean.ColorOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// FadeOut: A color helper's typed input.
+// FadeOut: The Color.fadeOut helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -769,7 +769,7 @@ func (c *Color) FadeOut(ctx context.Context, options clean.ColorOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// FromSpace: A color helper's typed input.
+// FromSpace: The Color.fromSpace helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -850,7 +850,7 @@ func (c *Color) FromSpace(ctx context.Context, options clean.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Gradient: A color helper's typed input.
+// Gradient: The Color.gradient helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -931,7 +931,7 @@ func (c *Color) Gradient(ctx context.Context, options clean.ColorOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// GradientChannel: A color helper's typed input.
+// GradientChannel: The Color.gradientChannel helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1012,7 +1012,7 @@ func (c *Color) GradientChannel(ctx context.Context, options clean.ColorOptions)
 	return value.Value, resp, nil
 }
 
-// Grayscale: A color helper's typed input.
+// Grayscale: The Color.grayscale helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1093,7 +1093,7 @@ func (c *Color) Grayscale(ctx context.Context, options clean.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Invert: A color helper's typed input.
+// Invert: The Color.invert helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1174,7 +1174,7 @@ func (c *Color) Invert(ctx context.Context, options clean.ColorOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// Lighten: A color helper's typed input.
+// Lighten: The Color.lighten helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1255,7 +1255,7 @@ func (c *Color) Lighten(ctx context.Context, options clean.ColorOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// Mix: A color helper's typed input.
+// Mix: The Color.mix helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1336,7 +1336,7 @@ func (c *Color) Mix(ctx context.Context, options clean.ColorOptions) (any, *http
 	return value.Value, resp, nil
 }
 
-// Offset: A color helper's typed input.
+// Offset: The Color.offset helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1417,7 +1417,7 @@ func (c *Color) Offset(ctx context.Context, options clean.ColorOptions) (any, *h
 	return value.Value, resp, nil
 }
 
-// OffsetChannel: A color helper's typed input.
+// OffsetChannel: The Color.offsetChannel helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1498,7 +1498,7 @@ func (c *Color) OffsetChannel(ctx context.Context, options clean.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// Opacify: A color helper's typed input.
+// Opacify: The Color.opacify helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1579,7 +1579,7 @@ func (c *Color) Opacify(ctx context.Context, options clean.ColorOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// Randomize: A color helper's typed input.
+// Randomize: The Color.randomize helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1660,7 +1660,7 @@ func (c *Color) Randomize(ctx context.Context, options clean.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// RandomizeChannel: A color helper's typed input.
+// RandomizeChannel: The Color.randomizeChannel helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1741,7 +1741,7 @@ func (c *Color) RandomizeChannel(ctx context.Context, options clean.ColorOptions
 	return value.Value, resp, nil
 }
 
-// RotateHue: A color helper's typed input.
+// RotateHue: The Color.rotateHue helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1822,7 +1822,7 @@ func (c *Color) RotateHue(ctx context.Context, options clean.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Saturate: A color helper's typed input.
+// Saturate: The Color.saturate helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1903,7 +1903,7 @@ func (c *Color) Saturate(ctx context.Context, options clean.ColorOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// Scale: A color helper's typed input.
+// Scale: The Color.scale helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1984,7 +1984,7 @@ func (c *Color) Scale(ctx context.Context, options clean.ColorOptions) (any, *ht
 	return value.Value, resp, nil
 }
 
-// ScaleChannel: A color helper's typed input.
+// ScaleChannel: The Color.scaleChannel helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2065,7 +2065,7 @@ func (c *Color) ScaleChannel(ctx context.Context, options clean.ColorOptions) (a
 	return value.Value, resp, nil
 }
 
-// SetComponent: A color helper's typed input.
+// SetComponent: The Color.setComponent helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2146,7 +2146,7 @@ func (c *Color) SetComponent(ctx context.Context, options clean.ColorOptions) (a
 	return value.Value, resp, nil
 }
 
-// Shade: A color helper's typed input.
+// Shade: The Color.shade helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2227,7 +2227,7 @@ func (c *Color) Shade(ctx context.Context, options clean.ColorOptions) (any, *ht
 	return value.Value, resp, nil
 }
 
-// Tint: A color helper's typed input.
+// Tint: The Color.tint helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2308,7 +2308,7 @@ func (c *Color) Tint(ctx context.Context, options clean.ColorOptions) (any, *htt
 	return value.Value, resp, nil
 }
 
-// ToSpace: A color helper's typed input.
+// ToSpace: The Color.toSpace helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2389,7 +2389,7 @@ func (c *Color) ToSpace(ctx context.Context, options clean.ColorOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// Transparentize: A color helper's typed input.
+// Transparentize: The Color.transparentize helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2470,7 +2470,7 @@ func (c *Color) Transparentize(ctx context.Context, options clean.ColorOptions) 
 	return value.Value, resp, nil
 }
 
-// WithAlpha: A color helper's typed input.
+// WithAlpha: The Color.withAlpha helper result
 //
 // ctx: The request context.
 // options: A color helper's typed input.

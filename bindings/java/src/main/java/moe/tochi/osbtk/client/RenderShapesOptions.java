@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class RenderShapesOptions {
     /**
-     * The background colour (default transparent).
+     * The `background` value.
      */
     public final RgbaColor background;
     /**

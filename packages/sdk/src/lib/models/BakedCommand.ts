@@ -70,10 +70,16 @@ export function instanceOfBakedCommand(value: object): value is BakedCommand {
     return true;
 }
 
+/**
+ * Decodes JSON data into `BakedCommand`.
+ */
 export function BakedCommandFromJSON(json: any): BakedCommand {
     return BakedCommandFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `BakedCommand`, optionally ignoring discriminators.
+ */
 export function BakedCommandFromJSONTyped(json: any, ignoreDiscriminator: boolean): BakedCommand {
     if (json == null) {
         return json;
@@ -88,10 +94,16 @@ export function BakedCommandFromJSONTyped(json: any, ignoreDiscriminator: boolea
     };
 }
 
+/**
+ * Encodes `BakedCommand` as JSON-compatible data.
+ */
 export function BakedCommandToJSON(json: any): BakedCommand {
     return BakedCommandToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `BakedCommand` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function BakedCommandToJSONTyped(value?: BakedCommand | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

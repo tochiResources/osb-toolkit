@@ -54,7 +54,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """bpm
+        """The BPM for the control point
 
 
         :param control_point_value_request: (required)
@@ -120,7 +120,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """bpm
+        """The BPM for the control point
 
 
         :param control_point_value_request: (required)
@@ -186,7 +186,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """bpm
+        """The BPM for the control point
 
 
         :param control_point_value_request: (required)
@@ -324,7 +324,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """is_inherited
+        """Whether the control point is inherited
 
 
         :param control_point_value_request: (required)
@@ -390,7 +390,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """is_inherited
+        """Whether the control point is inherited
 
 
         :param control_point_value_request: (required)
@@ -456,7 +456,7 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """is_inherited
+        """Whether the control point is inherited
 
 
         :param control_point_value_request: (required)

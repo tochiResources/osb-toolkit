@@ -21,7 +21,7 @@ class Mesh2d:
 
     @overload
     def create(self) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Returns:
             A new 2D mesh node
@@ -30,7 +30,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]]) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -42,7 +42,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -55,12 +55,12 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Args:
             bitmapSize: The texture size used for scale conversion.
             name: A label for debugging.
-            origin: The texture anchor origin.
+            origin: The `origin` value.
 
         Returns:
             A new 2D mesh node
@@ -69,12 +69,12 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Args:
             bitmapSize: The texture size used for scale conversion.
             name: A label for debugging.
-            origin: The texture anchor origin.
+            origin: The `origin` value.
             texturePath: The default texture path.
 
         Returns:
@@ -84,7 +84,7 @@ class Mesh2d:
 
     @overload
     def create(self, options: Mesh2dCreateOptions) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Args:
             options: A `Mesh2d.create` request.
@@ -95,7 +95,7 @@ class Mesh2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A `Mesh2d.create` request.
+        """A new 2D mesh node
 
         Returns:
             A new 2D mesh node

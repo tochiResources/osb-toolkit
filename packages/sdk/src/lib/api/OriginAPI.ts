@@ -99,6 +99,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The origin helper result
      */
     protected async _callRaw(requestParameters: ApiOriginAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -108,6 +109,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The origin helper result
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -144,6 +146,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.getOriginVector helper result
      */
     protected async _getOriginVectorRaw(requestParameters: ApiOriginAPIGetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._getOriginVectorRequestOpts(requestParameters);
@@ -153,6 +156,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.getOriginVector helper result
      */
     async getOriginVector(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._getOriginVectorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -189,6 +193,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.inScreenBounds helper result
      */
     protected async _inScreenBoundsRaw(requestParameters: ApiOriginAPIInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
@@ -198,6 +203,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.inScreenBounds helper result
      */
     async inScreenBounds(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._inScreenBoundsRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -234,6 +240,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.resolveAnchor helper result
      */
     protected async _resolveAnchorRaw(requestParameters: ApiOriginAPIResolveAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._resolveAnchorRequestOpts(requestParameters);
@@ -243,6 +250,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.resolveAnchor helper result
      */
     async resolveAnchor(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._resolveAnchorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -279,6 +287,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.resolveAnchor3d helper result
      */
     protected async _resolveAnchor3dRaw(requestParameters: ApiOriginAPIResolveAnchor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._resolveAnchor3dRequestOpts(requestParameters);
@@ -288,6 +297,7 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The Origin.resolveAnchor3d helper result
      */
     async resolveAnchor3d(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._resolveAnchor3dRaw({ originHelperRequest: originHelperRequest }, initOverrides);

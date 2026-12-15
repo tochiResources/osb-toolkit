@@ -129,6 +129,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D camera value
      */
     protected async _createRaw(requestParameters: ApiCamera3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -138,6 +139,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * A new 3D camera value
      */
     async create(camera3dCreateRequest: Camera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInput> {
         const response = await this._createRaw({ camera3dCreateRequest: camera3dCreateRequest }, initOverrides);
@@ -174,6 +176,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The linearized depth
      */
     protected async _linearizeZRaw(requestParameters: ApiCamera3dAPILinearizeZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._linearizeZRequestOpts(requestParameters);
@@ -183,6 +186,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The linearized depth
      */
     async linearizeZ(camera3dLinearizeZRequest: Camera3dLinearizeZRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._linearizeZRaw({ camera3dLinearizeZRequest: camera3dLinearizeZRequest }, initOverrides);
@@ -219,6 +223,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The distance fade opacity
      */
     protected async _opacityAtRaw(requestParameters: ApiCamera3dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._opacityAtRequestOpts(requestParameters);
@@ -228,6 +233,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The distance fade opacity
      */
     async opacityAt(camera3dOpacityAtRequest: Camera3dOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._opacityAtRaw({ camera3dOpacityAtRequest: camera3dOpacityAtRequest }, initOverrides);
@@ -264,6 +270,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled 3D camera
      */
     protected async _stateAtRaw(requestParameters: ApiCamera3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3dState>> {
         const requestOptions = await this._stateAtRequestOpts(requestParameters);
@@ -273,6 +280,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The sampled 3D camera
      */
     async stateAt(camera3dStateRequest: Camera3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dState> {
         const response = await this._stateAtRaw({ camera3dStateRequest: camera3dStateRequest }, initOverrides);
@@ -309,6 +317,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The projected screen-space point `(x, y, depth, w)`
      */
     protected async _toScreenSpaceRaw(requestParameters: ApiCamera3dAPIToScreenSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector4>> {
         const requestOptions = await this._toScreenSpaceRequestOpts(requestParameters);
@@ -318,6 +327,7 @@ export class Camera3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The projected screen-space point `(x, y, depth, w)`
      */
     async toScreenSpace(camera3dToScreenSpaceRequest: Camera3dToScreenSpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector4> {
         const response = await this._toScreenSpaceRaw({ camera3dToScreenSpaceRequest: camera3dToScreenSpaceRequest }, initOverrides);

@@ -22,7 +22,7 @@ func IsSprite2d(value any) bool {
 	return ok
 }
 
-// Create: A `Scene2d.createSprite` request: a sprite leaf.
+// Create: A new 2D sprite node
 //
 // ctx: The request context.
 // options: A `Scene2d.createSprite` request: a sprite leaf.

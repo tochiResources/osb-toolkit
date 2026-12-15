@@ -134,6 +134,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The eased value
      */
     protected async _applyEasingRaw(requestParameters: ApiCoreAPIApplyEasingOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EasingResult>> {
         const requestOptions = await this._applyEasingRequestOpts(requestParameters);
@@ -143,6 +144,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The eased value
      */
     async applyEasing(applyEasingRequest: ApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
         const response = await this._applyEasingRaw({ applyEasingRequest: applyEasingRequest }, initOverrides);
@@ -179,6 +181,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The eased value (named easing or cubic-bezier)
      */
     protected async _easingValueRaw(requestParameters: ApiCoreAPIEasingValueOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EasingResult>> {
         const requestOptions = await this._easingValueRequestOpts(requestParameters);
@@ -188,6 +191,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The eased value (named easing or cubic-bezier)
      */
     async easingValue(easingValueRequest: EasingValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
         const response = await this._easingValueRaw({ easingValueRequest: easingValueRequest }, initOverrides);
@@ -224,6 +228,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The anchor offset for the origin
      */
     protected async _getOriginVectorRaw(requestParameters: ApiCoreAPIGetOriginVectorOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
         const requestOptions = await this._getOriginVectorRequestOpts(requestParameters);
@@ -233,6 +238,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The anchor offset for the origin
      */
     async getOriginVector(getOriginVectorRequest: GetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
         const response = await this._getOriginVectorRaw({ getOriginVectorRequest: getOriginVectorRequest }, initOverrides);
@@ -269,6 +275,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite\'s bounds intersect the screen
      */
     protected async _inScreenBoundsRaw(requestParameters: ApiCoreAPIInScreenBoundsOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
@@ -278,6 +285,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Whether the sprite\'s bounds intersect the screen
      */
     async inScreenBounds(inScreenBoundsRequest: InScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._inScreenBoundsRaw({ inScreenBoundsRequest: inScreenBoundsRequest }, initOverrides);
@@ -314,6 +322,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The stateless math result
      */
     protected async _mathRaw(requestParameters: ApiCoreAPIMathOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MathResult>> {
         const requestOptions = await this._mathRequestOpts(requestParameters);
@@ -323,6 +332,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The stateless math result
      */
     async math(mathRequest: MathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MathResult> {
         const response = await this._mathRaw({ mathRequest: mathRequest }, initOverrides);
@@ -349,6 +359,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The runtime version
      */
     protected async _versionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<VersionResult>> {
         const requestOptions = await this._versionRequestOpts();
@@ -358,6 +369,7 @@ export class CoreAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The runtime version
      */
     async version(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<VersionResult> {
         const response = await this._versionRaw(initOverrides);

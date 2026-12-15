@@ -67,10 +67,16 @@ export function instanceOfCreateSpriteRequest(value: object): value is CreateSpr
     return true;
 }
 
+/**
+ * Decodes JSON data into `CreateSpriteRequest`.
+ */
 export function CreateSpriteRequestFromJSON(json: any): CreateSpriteRequest {
     return CreateSpriteRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CreateSpriteRequest`, optionally ignoring discriminators.
+ */
 export function CreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): CreateSpriteRequest {
     if (json == null) {
         return json;
@@ -85,10 +91,16 @@ export function CreateSpriteRequestFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `CreateSpriteRequest` as JSON-compatible data.
+ */
 export function CreateSpriteRequestToJSON(json: any): CreateSpriteRequest {
     return CreateSpriteRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CreateSpriteRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CreateSpriteRequestToJSONTyped(value?: CreateSpriteRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

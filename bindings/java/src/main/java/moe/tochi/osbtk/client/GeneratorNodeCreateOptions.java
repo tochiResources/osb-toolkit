@@ -13,7 +13,7 @@ public final class GeneratorNodeCreateOptions {
      */
     public final SceneKind dimension;
     /**
-     * The osu! layer.
+     * The `layer` value.
      */
     public final OsbLayer layer;
     /**

@@ -63,7 +63,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """beat_duration_at
+        """The beat duration at the time
 
 
         :param beatmap_time_request: (required)
@@ -129,7 +129,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """beat_duration_at
+        """The beat duration at the time
 
 
         :param beatmap_time_request: (required)
@@ -195,7 +195,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """beat_duration_at
+        """The beat duration at the time
 
 
         :param beatmap_time_request: (required)
@@ -333,7 +333,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """bpm_at
+        """The BPM at the time
 
 
         :param beatmap_time_request: (required)
@@ -399,7 +399,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """bpm_at
+        """The BPM at the time
 
 
         :param beatmap_time_request: (required)
@@ -465,7 +465,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """bpm_at
+        """The BPM at the time
 
 
         :param beatmap_time_request: (required)
@@ -603,7 +603,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OptionalControlPointResult:
-        """control_point_at
+        """The active control point, if any
 
 
         :param beatmap_time_request: (required)
@@ -669,7 +669,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OptionalControlPointResult]:
-        """control_point_at
+        """The active control point, if any
 
 
         :param beatmap_time_request: (required)
@@ -735,7 +735,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """control_point_at
+        """The active control point, if any
 
 
         :param beatmap_time_request: (required)
@@ -873,7 +873,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ControlPointsResult:
-        """control_points
+        """The beatmap's control points
 
 
         :param beatmap_value_request: (required)
@@ -939,7 +939,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ControlPointsResult]:
-        """control_points
+        """The beatmap's control points
 
 
         :param beatmap_value_request: (required)
@@ -1005,7 +1005,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """control_points
+        """The beatmap's control points
 
 
         :param beatmap_value_request: (required)
@@ -1143,7 +1143,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """difficulty_range
+        """The scaled difficulty value
 
 
         :param difficulty_range_request: (required)
@@ -1209,7 +1209,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """difficulty_range
+        """The scaled difficulty value
 
 
         :param difficulty_range_request: (required)
@@ -1275,7 +1275,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """difficulty_range
+        """The scaled difficulty value
 
 
         :param difficulty_range_request: (required)
@@ -1413,7 +1413,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """hit_object_count
+        """The number of hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1479,7 +1479,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """hit_object_count
+        """The number of hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1545,7 +1545,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """hit_object_count
+        """The number of hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1683,7 +1683,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HitObjectsResult:
-        """hit_objects
+        """The beatmap's hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1749,7 +1749,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HitObjectsResult]:
-        """hit_objects
+        """The beatmap's hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1815,7 +1815,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """hit_objects
+        """The beatmap's hit objects
 
 
         :param beatmap_value_request: (required)
@@ -1953,7 +1953,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """info
+        """The beatmap model
 
 
         :param beatmap_value_request: (required)
@@ -2019,7 +2019,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """info
+        """The beatmap model
 
 
         :param beatmap_value_request: (required)
@@ -2085,7 +2085,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """info
+        """The beatmap model
 
 
         :param beatmap_value_request: (required)
@@ -2223,7 +2223,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ControlPoint:
-        """timing_point_at
+        """The active red timing point
 
 
         :param beatmap_time_request: (required)
@@ -2289,7 +2289,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ControlPoint]:
-        """timing_point_at
+        """The active red timing point
 
 
         :param beatmap_time_request: (required)
@@ -2355,7 +2355,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_point_at
+        """The active red timing point
 
 
         :param beatmap_time_request: (required)
@@ -2493,7 +2493,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimingPointsResult:
-        """timing_points
+        """The beatmap's red timing points
 
 
         :param beatmap_value_request: (required)
@@ -2559,7 +2559,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimingPointsResult]:
-        """timing_points
+        """The beatmap's red timing points
 
 
         :param beatmap_value_request: (required)
@@ -2625,7 +2625,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_points
+        """The beatmap's red timing points
 
 
         :param beatmap_value_request: (required)
@@ -2763,7 +2763,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimingTicksResult:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_request: (required)
@@ -2829,7 +2829,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimingTicksResult]:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_request: (required)
@@ -2895,7 +2895,7 @@ class BeatmapAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """timing_ticks
+        """The timing ticks in the requested range
 
 
         :param timing_tick_request: (required)

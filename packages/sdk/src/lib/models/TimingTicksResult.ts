@@ -41,10 +41,16 @@ export function instanceOfTimingTicksResult(value: object): value is TimingTicks
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimingTicksResult`.
+ */
 export function TimingTicksResultFromJSON(json: any): TimingTicksResult {
     return TimingTicksResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimingTicksResult`, optionally ignoring discriminators.
+ */
 export function TimingTicksResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingTicksResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function TimingTicksResultFromJSONTyped(json: any, ignoreDiscriminator: b
     };
 }
 
+/**
+ * Encodes `TimingTicksResult` as JSON-compatible data.
+ */
 export function TimingTicksResultToJSON(json: any): TimingTicksResult {
     return TimingTicksResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimingTicksResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimingTicksResultToJSONTyped(value?: TimingTicksResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

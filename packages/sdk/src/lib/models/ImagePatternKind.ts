@@ -23,9 +23,15 @@ export const ImagePatternKind = {
     Dots: 'dots',
     Stripes: 'stripes',
 } as const;
+/**
+ * The `ImagePatternKind` string enum alias.
+ */
 export type ImagePatternKind = typeof ImagePatternKind[keyof typeof ImagePatternKind];
 
 
+/**
+ * Type guard that checks whether `value` matches `ImagePatternKind`.
+ */
 export function instanceOfImagePatternKind(value: any): boolean {
     for (const key in ImagePatternKind) {
         if (Object.prototype.hasOwnProperty.call(ImagePatternKind, key)) {
@@ -37,18 +43,30 @@ export function instanceOfImagePatternKind(value: any): boolean {
     return false;
 }
 
+/**
+ * Decodes JSON data into `ImagePatternKind`.
+ */
 export function ImagePatternKindFromJSON(json: any): ImagePatternKind {
     return ImagePatternKindFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ImagePatternKind`, optionally ignoring discriminators.
+ */
 export function ImagePatternKindFromJSONTyped(json: any, ignoreDiscriminator: boolean): ImagePatternKind {
     return json as ImagePatternKind;
 }
 
+/**
+ * Encodes `ImagePatternKind` as JSON-compatible data.
+ */
 export function ImagePatternKindToJSON(value?: ImagePatternKind | null): any {
     return value as any;
 }
 
+/**
+ * Encodes `ImagePatternKind` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ImagePatternKindToJSONTyped(value: any, ignoreDiscriminator: boolean): ImagePatternKind {
     return value as ImagePatternKind;
 }

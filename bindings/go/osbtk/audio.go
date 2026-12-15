@@ -31,7 +31,7 @@ func (r AudioAPIAudioDurationRequest) Execute() (*AudioDurationResult, *http.Res
 }
 
 /*
-AudioDuration Method for AudioDuration
+AudioDuration The loaded audio duration
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIAudioDurationRequest
@@ -135,7 +135,7 @@ func (r AudioAPIFftRequest) Execute() (*FftResult, *http.Response, error) {
 }
 
 /*
-Fft Method for Fft
+Fft The FFT magnitudes
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIFftRequest
@@ -244,7 +244,7 @@ func (r AudioAPIGetFftRequest) Execute() (*FftResult, *http.Response, error) {
 }
 
 /*
-GetFft Method for GetFft
+GetFft The FFT magnitudes
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIGetFftRequest
@@ -353,7 +353,7 @@ func (r AudioAPIGetFftFrequencyRequest) Execute() (*ScalarResult, *http.Response
 }
 
 /*
-GetFftFrequency Method for GetFftFrequency
+GetFftFrequency The FFT frequency in hertz
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIGetFftFrequencyRequest

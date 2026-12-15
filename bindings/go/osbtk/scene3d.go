@@ -37,7 +37,7 @@ func (r Scene3dAPIAddChildRequest) Execute() (*Scene3dInput, *http.Response, err
 }
 
 /*
-AddChild Method for AddChild
+AddChild The updated scene
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIAddChildRequest
@@ -146,7 +146,7 @@ func (r Scene3dAPICreateCameraRequest) Execute() (*Camera3dInput, *http.Response
 }
 
 /*
-CreateCamera Method for CreateCamera
+CreateCamera A new 3D camera value
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateCameraRequest
@@ -255,7 +255,7 @@ func (r Scene3dAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateLine Method for CreateLine
+CreateLine A new 3D line node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateLineRequest
@@ -364,7 +364,7 @@ func (r Scene3dAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateMesh Method for CreateMesh
+CreateMesh A new 3D mesh node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateMeshRequest
@@ -473,7 +473,7 @@ func (r Scene3dAPICreateNodeRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateNode Method for CreateNode
+CreateNode A new 3D node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateNodeRequest
@@ -582,7 +582,7 @@ func (r Scene3dAPICreateSpriteRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateSprite Method for CreateSprite
+CreateSprite A new 3D sprite node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateSpriteRequest
@@ -691,7 +691,7 @@ func (r Scene3dAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Response
 }
 
 /*
-CreateTriangle Method for CreateTriangle
+CreateTriangle A new 3D triangle node
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateTriangleRequest
@@ -800,7 +800,7 @@ func (r Scene3dAPIGenerateRequest) Execute() (*BakedStoryboard, *http.Response, 
 }
 
 /*
-Generate Method for Generate
+Generate Baked command spans
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIGenerateRequest
@@ -909,7 +909,7 @@ func (r Scene3dAPITimeRangeRequest) Execute() (*Scene3dTimeRangeResult, *http.Re
 }
 
 /*
-TimeRange Method for TimeRange
+TimeRange The scene's keyframed span
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPITimeRangeRequest

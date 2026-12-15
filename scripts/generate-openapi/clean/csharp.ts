@@ -114,10 +114,12 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
             },
             contract
           );
-          return `${xml(property.description)}    public ${type} ${pascal(property.name)} { get; set; }`;
+          const description = property.description || `The \`${property.name}\` value.`;
+          return `${xml(description)}    public ${type} ${pascal(property.name)} { get; set; }`;
         })
         .join('\n\n');
-      return `${xml(option.description, '')}public sealed class ${option.name}\n{\n${properties}\n}`;
+      const description = option.description || `Options for the ${option.name}.`;
+      return `${xml(description, '')}public sealed class ${option.name}\n{\n${properties}\n}`;
     })
     .join('\n\n');
   const text = `#nullable disable\nusing System.Collections.Generic;\nusing tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client;\n\n${classes}\n`;
@@ -140,59 +142,62 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
 
 /** The typed command helpers on the clean `Sprite` client (the three shapes). */
 function csharpSpriteExtras(): string {
-  const scalar = (
-    name: string,
-    kind: string
-  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, double start, double end)
+  const doc = (summary: string) => `    /// <summary>\n    /// ${summary}\n    /// </summary>\n`;
+  const scalar = (name: string, kind: string) => {
+    const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
+    return `${d}    public Sprite ${name}(Easing easing, double startTime, double endTime, double start, double end)
     {
         Command("${kind}", startTime, endTime, easing, start, end);
         return this;
     }
 
-    public Sprite ${name}(double startTime, double endTime, double start, double end) =>
+${d}    public Sprite ${name}(double startTime, double endTime, double start, double end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public Sprite ${name}(double time, double value) =>
+${d}    public Sprite ${name}(double time, double value) =>
         ${name}(Easing.None, time, time, value, value);`;
-  const vector = (
-    name: string,
-    kind: string
-  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+  };
+  const vector = (name: string, kind: string) => {
+    const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
+    return `${d}    public Sprite ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
         Command("${kind}", startTime, endTime, easing, start, end);
         return this;
     }
 
-    public Sprite ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
+${d}    public Sprite ${name}(double startTime, double endTime, Vector2 start, Vector2 end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public Sprite ${name}(double time, Vector2 value) =>
+${d}    public Sprite ${name}(double time, Vector2 value) =>
         ${name}(Easing.None, time, time, value, value);`;
-  const color = (
-    name: string,
-    kind: string
-  ) => `    public Sprite ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
+  };
+  const color = (name: string, kind: string) => {
+    const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
+    return `${d}    public Sprite ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
         Command("${kind}", startTime, endTime, easing, start, end);
         return this;
     }
 
-    public Sprite ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
+${d}    public Sprite ${name}(double startTime, double endTime, Color4 start, Color4 end) =>
         ${name}(Easing.None, startTime, endTime, start, end);
 
-    public Sprite ${name}(double time, Color4 value) =>
+${d}    public Sprite ${name}(double time, Color4 value) =>
         ${name}(Easing.None, time, time, value, value);`;
-  const parameter = (
-    name: string,
-    parameter: string
-  ) => `    public Sprite ${name}(double startTime, double endTime)
+  };
+  const parameter = (name: string, parameter: string) => {
+    const d = doc(`Adds a \`${parameter}\` parameter command.`);
+    return `${d}    public Sprite ${name}(double startTime, double endTime)
     {
         Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.${parameter});
         return this;
     }
 
-    public Sprite ${name}(double time) =>
+${d}    public Sprite ${name}(double time) =>
         ${name}(time, time);`;
+  };
+  const getter = (signature: string, summary: string, body: string) =>
+    `${doc(summary)}    public ${signature} => ${body};`;
   return [
     scalar('MoveX', 'moveX'),
     scalar('MoveY', 'moveY'),
@@ -207,30 +212,61 @@ function csharpSpriteExtras(): string {
     parameter('Additive', 'Additive'),
     parameter('FlipH', 'FlipHorizontal'),
     parameter('FlipV', 'FlipVertical'),
-    `    public Sprite Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
+    `${doc('Adds a parameter command with an explicit parameter kind.')}    public Sprite Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
     {
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);
         return this;
     }`,
-    `    public Model.Vector2 PositionAt(double time) => StateAt(time).Position;
-
-    public Model.Vector2 ScaleAt(double time) => StateAt(time).Scale;
-
-    public double RotationAt(double time) => StateAt(time).Rotation;
-
-    public double OpacityAt(double time) => StateAt(time).Opacity;
-
-    public Model.Color4 ColorAt(double time) => StateAt(time).Color;
-
-    public Model.Vector2 AnchorAt(double time) => StateAt(time).Anchor;
-
-    public Sprite SetAnchor(Model.Vector2 anchor) => Anchor(0, anchor);
-
-    public bool AdditiveAt(double time) => StateAt(time).Additive;
-
-    public bool FlipHAt(double time) => StateAt(time).FlipH;
-
-    public bool FlipVAt(double time) => StateAt(time).FlipV;`,
+    getter(
+      'Model.Vector2 PositionAt(double time)',
+      'The sprite position at `time`.',
+      'StateAt(time).Position'
+    ),
+    getter(
+      'Model.Vector2 ScaleAt(double time)',
+      'The sprite scale at `time`.',
+      'StateAt(time).Scale'
+    ),
+    getter(
+      'double RotationAt(double time)',
+      'The sprite rotation at `time` in radians.',
+      'StateAt(time).Rotation'
+    ),
+    getter(
+      'double OpacityAt(double time)',
+      'The sprite opacity at `time`.',
+      'StateAt(time).Opacity'
+    ),
+    getter(
+      'Model.Color4 ColorAt(double time)',
+      'The sprite color at `time`.',
+      'StateAt(time).Color'
+    ),
+    getter(
+      'Model.Vector2 AnchorAt(double time)',
+      'The sprite origin anchor offset at `time`.',
+      'StateAt(time).Anchor'
+    ),
+    getter(
+      'Sprite SetAnchor(Model.Vector2 anchor)',
+      'Sets the sprite origin anchor offset from time zero.',
+      'Anchor(0, anchor)'
+    ),
+    getter(
+      'bool AdditiveAt(double time)',
+      'Whether the sprite is additive at `time`.',
+      'StateAt(time).Additive'
+    ),
+    getter(
+      'bool FlipHAt(double time)',
+      'Whether the sprite is horizontally flipped at `time`.',
+      'StateAt(time).FlipH'
+    ),
+    getter(
+      'bool FlipVAt(double time)',
+      'Whether the sprite is vertically flipped at `time`.',
+      'StateAt(time).FlipV'
+    ),
   ].join('\n\n');
 }
 
@@ -358,18 +394,20 @@ function emitCSharp(contract: Contract): void {
         return [...overloads, `${doc}${text}`].join('\n\n');
       })
       .join('\n\n');
+    const ctorDoc = `    /// <summary>\n    /// Creates a new \`${tag}\` client.\n    /// </summary>\n`;
+    const instanceDoc = `    /// <summary>\n    /// Returns whether \`value\` is a \`${tag}\` instance.\n    /// </summary>\n`;
     const member = isLayer
-      ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n${ctorDoc}    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
       : tag === 'Animation'
-        ? `    private readonly AnimationAPI animationApi;\n\n    public Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
+        ? `    private readonly AnimationAPI animationApi;\n\n${ctorDoc}    public Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
         : tag === 'Sample'
-          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n    public Sample(SampleAPI api, int layer = 0, int sample = 0)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${ctorDoc}    public Sample(SampleAPI api, int layer = 0, int sample = 0)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
           : bound
-            ? `    private readonly ${tag}API api;\n    protected readonly int layer;\n    protected readonly int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-            : `    private readonly ${tag}API api;\n\n    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
+            ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${ctorDoc}    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+            : `    private readonly ${tag}API api;\n\n${ctorDoc}    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
     const modifiers = tag === 'Sprite' || tag === 'Animation' ? '' : ' sealed';
     const inheritance = tag === 'Animation' ? ' : Sprite' : '';
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The clean \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }

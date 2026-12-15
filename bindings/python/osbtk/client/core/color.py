@@ -22,7 +22,7 @@ class Color:
 
     @overload
     def adjust_hue(self) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Returns:
             The Color.adjustHue helper result
@@ -31,7 +31,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
@@ -43,7 +43,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
@@ -56,7 +56,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
@@ -70,13 +70,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.adjustHue helper result
@@ -85,13 +85,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -101,13 +101,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -118,13 +118,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -136,13 +136,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -155,13 +155,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -175,13 +175,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -196,13 +196,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -218,13 +218,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -241,13 +241,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -265,13 +265,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -281,7 +281,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.adjustHue helper result
@@ -290,13 +290,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -306,7 +306,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -316,13 +316,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -332,7 +332,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -343,13 +343,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -359,7 +359,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -371,13 +371,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -387,7 +387,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -400,13 +400,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -416,7 +416,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -430,13 +430,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -446,7 +446,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -461,13 +461,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -477,7 +477,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -493,13 +493,13 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -509,7 +509,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -526,7 +526,7 @@ class Color:
 
     @overload
     def adjust_hue(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Args:
             options: A color helper's typed input.
@@ -537,7 +537,7 @@ class Color:
         ...
 
     def adjust_hue(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.adjustHue helper result
 
         Returns:
             The Color.adjustHue helper result
@@ -547,7 +547,7 @@ class Color:
 
     @overload
     def apply(self) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Returns:
             The Color.apply helper result
@@ -556,7 +556,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
@@ -568,7 +568,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
@@ -581,7 +581,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
@@ -595,13 +595,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.apply helper result
@@ -610,13 +610,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -626,13 +626,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -643,13 +643,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -661,13 +661,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -680,13 +680,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -700,13 +700,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -721,13 +721,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -743,13 +743,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -766,13 +766,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -790,13 +790,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -806,7 +806,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.apply helper result
@@ -815,13 +815,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -831,7 +831,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -841,13 +841,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -857,7 +857,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -868,13 +868,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -884,7 +884,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -896,13 +896,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -912,7 +912,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -925,13 +925,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -941,7 +941,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -955,13 +955,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -971,7 +971,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -986,13 +986,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1002,7 +1002,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1018,13 +1018,13 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1034,7 +1034,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1051,7 +1051,7 @@ class Color:
 
     @overload
     def apply(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Args:
             options: A color helper's typed input.
@@ -1062,7 +1062,7 @@ class Color:
         ...
 
     def apply(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.apply helper result
 
         Returns:
             The Color.apply helper result
@@ -1072,7 +1072,7 @@ class Color:
 
     @overload
     def apply_channel(self) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Returns:
             The Color.applyChannel helper result
@@ -1081,7 +1081,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -1093,7 +1093,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -1106,7 +1106,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -1120,13 +1120,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.applyChannel helper result
@@ -1135,13 +1135,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -1151,13 +1151,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -1168,13 +1168,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1186,13 +1186,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1205,13 +1205,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1225,13 +1225,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1246,13 +1246,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1268,13 +1268,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1291,13 +1291,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1315,13 +1315,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1331,7 +1331,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.applyChannel helper result
@@ -1340,13 +1340,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1356,7 +1356,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -1366,13 +1366,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1382,7 +1382,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -1393,13 +1393,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1409,7 +1409,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1421,13 +1421,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1437,7 +1437,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1450,13 +1450,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1466,7 +1466,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1480,13 +1480,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1496,7 +1496,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1511,13 +1511,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1527,7 +1527,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1543,13 +1543,13 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1559,7 +1559,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1576,7 +1576,7 @@ class Color:
 
     @overload
     def apply_channel(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Args:
             options: A color helper's typed input.
@@ -1587,7 +1587,7 @@ class Color:
         ...
 
     def apply_channel(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.applyChannel helper result
 
         Returns:
             The Color.applyChannel helper result
@@ -1597,7 +1597,7 @@ class Color:
 
     @overload
     def call(self, name: str) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The color helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1609,7 +1609,7 @@ class Color:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The color helper result
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1622,7 +1622,7 @@ class Color:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The color helper result
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -1633,7 +1633,7 @@ class Color:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """A motion-graphics helper call: a helper `name` plus its input.
+        """The color helper result
 
         Returns:
             The color helper result
@@ -1643,7 +1643,7 @@ class Color:
 
     @overload
     def complement(self) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Returns:
             The Color.complement helper result
@@ -1652,7 +1652,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
@@ -1664,7 +1664,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
@@ -1677,7 +1677,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
@@ -1691,13 +1691,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.complement helper result
@@ -1706,13 +1706,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -1722,13 +1722,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -1739,13 +1739,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1757,13 +1757,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1776,13 +1776,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1796,13 +1796,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1817,13 +1817,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1839,13 +1839,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1862,13 +1862,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1886,13 +1886,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1902,7 +1902,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.complement helper result
@@ -1911,13 +1911,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1927,7 +1927,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -1937,13 +1937,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1953,7 +1953,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -1964,13 +1964,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -1980,7 +1980,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -1992,13 +1992,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2008,7 +2008,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2021,13 +2021,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2037,7 +2037,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2051,13 +2051,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2067,7 +2067,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2082,13 +2082,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2098,7 +2098,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2114,13 +2114,13 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2130,7 +2130,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2147,7 +2147,7 @@ class Color:
 
     @overload
     def complement(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Args:
             options: A color helper's typed input.
@@ -2158,7 +2158,7 @@ class Color:
         ...
 
     def complement(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.complement helper result
 
         Returns:
             The Color.complement helper result
@@ -2168,7 +2168,7 @@ class Color:
 
     @overload
     def darken(self) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Returns:
             The Color.darken helper result
@@ -2177,7 +2177,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
@@ -2189,7 +2189,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
@@ -2202,7 +2202,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
@@ -2216,13 +2216,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.darken helper result
@@ -2231,13 +2231,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -2247,13 +2247,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -2264,13 +2264,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2282,13 +2282,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2301,13 +2301,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2321,13 +2321,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2342,13 +2342,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2364,13 +2364,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2387,13 +2387,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2411,13 +2411,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2427,7 +2427,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.darken helper result
@@ -2436,13 +2436,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2452,7 +2452,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -2462,13 +2462,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2478,7 +2478,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -2489,13 +2489,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2505,7 +2505,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2517,13 +2517,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2533,7 +2533,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2546,13 +2546,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2562,7 +2562,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2576,13 +2576,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2592,7 +2592,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2607,13 +2607,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2623,7 +2623,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2639,13 +2639,13 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2655,7 +2655,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -2672,7 +2672,7 @@ class Color:
 
     @overload
     def darken(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Args:
             options: A color helper's typed input.
@@ -2683,7 +2683,7 @@ class Color:
         ...
 
     def darken(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.darken helper result
 
         Returns:
             The Color.darken helper result
@@ -2693,7 +2693,7 @@ class Color:
 
     @overload
     def desaturate(self) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Returns:
             The Color.desaturate helper result
@@ -2702,7 +2702,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
@@ -2714,7 +2714,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
@@ -2727,7 +2727,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
@@ -2741,13 +2741,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.desaturate helper result
@@ -2756,13 +2756,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -2772,13 +2772,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -2789,13 +2789,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2807,13 +2807,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2826,13 +2826,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2846,13 +2846,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2867,13 +2867,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2889,13 +2889,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2912,13 +2912,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2936,13 +2936,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2952,7 +2952,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.desaturate helper result
@@ -2961,13 +2961,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -2977,7 +2977,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -2987,13 +2987,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3003,7 +3003,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -3014,13 +3014,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3030,7 +3030,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3042,13 +3042,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3058,7 +3058,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3071,13 +3071,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3087,7 +3087,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3101,13 +3101,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3117,7 +3117,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3132,13 +3132,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3148,7 +3148,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3164,13 +3164,13 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3180,7 +3180,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3197,7 +3197,7 @@ class Color:
 
     @overload
     def desaturate(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Args:
             options: A color helper's typed input.
@@ -3208,7 +3208,7 @@ class Color:
         ...
 
     def desaturate(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.desaturate helper result
 
         Returns:
             The Color.desaturate helper result
@@ -3218,7 +3218,7 @@ class Color:
 
     @overload
     def fade(self) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Returns:
             The Color.fade helper result
@@ -3227,7 +3227,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
@@ -3239,7 +3239,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
@@ -3252,7 +3252,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
@@ -3266,13 +3266,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.fade helper result
@@ -3281,13 +3281,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -3297,13 +3297,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -3314,13 +3314,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3332,13 +3332,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3351,13 +3351,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3371,13 +3371,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3392,13 +3392,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3414,13 +3414,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3437,13 +3437,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3461,13 +3461,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3477,7 +3477,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.fade helper result
@@ -3486,13 +3486,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3502,7 +3502,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -3512,13 +3512,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3528,7 +3528,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -3539,13 +3539,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3555,7 +3555,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3567,13 +3567,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3583,7 +3583,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3596,13 +3596,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3612,7 +3612,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3626,13 +3626,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3642,7 +3642,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3657,13 +3657,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3673,7 +3673,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3689,13 +3689,13 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3705,7 +3705,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -3722,7 +3722,7 @@ class Color:
 
     @overload
     def fade(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Args:
             options: A color helper's typed input.
@@ -3733,7 +3733,7 @@ class Color:
         ...
 
     def fade(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.fade helper result
 
         Returns:
             The Color.fade helper result
@@ -3743,7 +3743,7 @@ class Color:
 
     @overload
     def fade_in(self) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Returns:
             The Color.fadeIn helper result
@@ -3752,7 +3752,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
@@ -3764,7 +3764,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
@@ -3777,7 +3777,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
@@ -3791,13 +3791,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.fadeIn helper result
@@ -3806,13 +3806,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -3822,13 +3822,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -3839,13 +3839,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3857,13 +3857,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3876,13 +3876,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3896,13 +3896,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3917,13 +3917,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3939,13 +3939,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3962,13 +3962,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -3986,13 +3986,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4002,7 +4002,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.fadeIn helper result
@@ -4011,13 +4011,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4027,7 +4027,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -4037,13 +4037,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4053,7 +4053,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -4064,13 +4064,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4080,7 +4080,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4092,13 +4092,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4108,7 +4108,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4121,13 +4121,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4137,7 +4137,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4151,13 +4151,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4167,7 +4167,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4182,13 +4182,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4198,7 +4198,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4214,13 +4214,13 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4230,7 +4230,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4247,7 +4247,7 @@ class Color:
 
     @overload
     def fade_in(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Args:
             options: A color helper's typed input.
@@ -4258,7 +4258,7 @@ class Color:
         ...
 
     def fade_in(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeIn helper result
 
         Returns:
             The Color.fadeIn helper result
@@ -4268,7 +4268,7 @@ class Color:
 
     @overload
     def fade_out(self) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Returns:
             The Color.fadeOut helper result
@@ -4277,7 +4277,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
@@ -4289,7 +4289,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
@@ -4302,7 +4302,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
@@ -4316,13 +4316,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.fadeOut helper result
@@ -4331,13 +4331,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -4347,13 +4347,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -4364,13 +4364,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4382,13 +4382,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4401,13 +4401,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4421,13 +4421,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4442,13 +4442,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4464,13 +4464,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4487,13 +4487,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4511,13 +4511,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4527,7 +4527,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.fadeOut helper result
@@ -4536,13 +4536,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4552,7 +4552,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -4562,13 +4562,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4578,7 +4578,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -4589,13 +4589,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4605,7 +4605,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4617,13 +4617,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4633,7 +4633,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4646,13 +4646,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4662,7 +4662,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4676,13 +4676,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4692,7 +4692,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4707,13 +4707,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4723,7 +4723,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4739,13 +4739,13 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4755,7 +4755,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -4772,7 +4772,7 @@ class Color:
 
     @overload
     def fade_out(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Args:
             options: A color helper's typed input.
@@ -4783,7 +4783,7 @@ class Color:
         ...
 
     def fade_out(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.fadeOut helper result
 
         Returns:
             The Color.fadeOut helper result
@@ -4793,7 +4793,7 @@ class Color:
 
     @overload
     def from_space(self) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Returns:
             The Color.fromSpace helper result
@@ -4802,7 +4802,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -4814,7 +4814,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -4827,7 +4827,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -4841,13 +4841,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.fromSpace helper result
@@ -4856,13 +4856,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -4872,13 +4872,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -4889,13 +4889,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4907,13 +4907,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4926,13 +4926,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4946,13 +4946,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4967,13 +4967,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -4989,13 +4989,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5012,13 +5012,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5036,13 +5036,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5052,7 +5052,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.fromSpace helper result
@@ -5061,13 +5061,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5077,7 +5077,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -5087,13 +5087,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5103,7 +5103,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -5114,13 +5114,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5130,7 +5130,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5142,13 +5142,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5158,7 +5158,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5171,13 +5171,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5187,7 +5187,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5201,13 +5201,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5217,7 +5217,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5232,13 +5232,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5248,7 +5248,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5264,13 +5264,13 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5280,7 +5280,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5297,7 +5297,7 @@ class Color:
 
     @overload
     def from_space(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Args:
             options: A color helper's typed input.
@@ -5308,7 +5308,7 @@ class Color:
         ...
 
     def from_space(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.fromSpace helper result
 
         Returns:
             The Color.fromSpace helper result
@@ -5318,7 +5318,7 @@ class Color:
 
     @overload
     def gradient(self) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Returns:
             The Color.gradient helper result
@@ -5327,7 +5327,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
@@ -5339,7 +5339,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
@@ -5352,7 +5352,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
@@ -5366,13 +5366,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.gradient helper result
@@ -5381,13 +5381,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -5397,13 +5397,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -5414,13 +5414,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5432,13 +5432,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5451,13 +5451,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5471,13 +5471,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5492,13 +5492,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5514,13 +5514,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5537,13 +5537,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5561,13 +5561,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5577,7 +5577,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.gradient helper result
@@ -5586,13 +5586,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5602,7 +5602,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -5612,13 +5612,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5628,7 +5628,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -5639,13 +5639,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5655,7 +5655,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5667,13 +5667,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5683,7 +5683,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5696,13 +5696,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5712,7 +5712,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5726,13 +5726,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5742,7 +5742,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5757,13 +5757,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5773,7 +5773,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5789,13 +5789,13 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5805,7 +5805,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -5822,7 +5822,7 @@ class Color:
 
     @overload
     def gradient(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Args:
             options: A color helper's typed input.
@@ -5833,7 +5833,7 @@ class Color:
         ...
 
     def gradient(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.gradient helper result
 
         Returns:
             The Color.gradient helper result
@@ -5843,7 +5843,7 @@ class Color:
 
     @overload
     def gradient_channel(self) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Returns:
             The Color.gradientChannel helper result
@@ -5852,7 +5852,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -5864,7 +5864,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -5877,7 +5877,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -5891,13 +5891,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.gradientChannel helper result
@@ -5906,13 +5906,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -5922,13 +5922,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -5939,13 +5939,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5957,13 +5957,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5976,13 +5976,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -5996,13 +5996,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6017,13 +6017,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6039,13 +6039,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6062,13 +6062,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6086,13 +6086,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6102,7 +6102,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.gradientChannel helper result
@@ -6111,13 +6111,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6127,7 +6127,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -6137,13 +6137,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6153,7 +6153,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -6164,13 +6164,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6180,7 +6180,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6192,13 +6192,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6208,7 +6208,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6221,13 +6221,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6237,7 +6237,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6251,13 +6251,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6267,7 +6267,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6282,13 +6282,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6298,7 +6298,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6314,13 +6314,13 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6330,7 +6330,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6347,7 +6347,7 @@ class Color:
 
     @overload
     def gradient_channel(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Args:
             options: A color helper's typed input.
@@ -6358,7 +6358,7 @@ class Color:
         ...
 
     def gradient_channel(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.gradientChannel helper result
 
         Returns:
             The Color.gradientChannel helper result
@@ -6368,7 +6368,7 @@ class Color:
 
     @overload
     def grayscale(self) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Returns:
             The Color.grayscale helper result
@@ -6377,7 +6377,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
@@ -6389,7 +6389,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
@@ -6402,7 +6402,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
@@ -6416,13 +6416,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.grayscale helper result
@@ -6431,13 +6431,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -6447,13 +6447,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -6464,13 +6464,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6482,13 +6482,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6501,13 +6501,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6521,13 +6521,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6542,13 +6542,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6564,13 +6564,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6587,13 +6587,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6611,13 +6611,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6627,7 +6627,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.grayscale helper result
@@ -6636,13 +6636,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6652,7 +6652,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -6662,13 +6662,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6678,7 +6678,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -6689,13 +6689,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6705,7 +6705,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6717,13 +6717,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6733,7 +6733,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6746,13 +6746,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6762,7 +6762,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6776,13 +6776,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6792,7 +6792,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6807,13 +6807,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6823,7 +6823,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6839,13 +6839,13 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -6855,7 +6855,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -6872,7 +6872,7 @@ class Color:
 
     @overload
     def grayscale(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Args:
             options: A color helper's typed input.
@@ -6883,7 +6883,7 @@ class Color:
         ...
 
     def grayscale(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.grayscale helper result
 
         Returns:
             The Color.grayscale helper result
@@ -6893,7 +6893,7 @@ class Color:
 
     @overload
     def invert(self) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Returns:
             The Color.invert helper result
@@ -6902,7 +6902,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
@@ -6914,7 +6914,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
@@ -6927,7 +6927,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
@@ -6941,13 +6941,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.invert helper result
@@ -6956,13 +6956,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -6972,13 +6972,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -6989,13 +6989,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7007,13 +7007,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7026,13 +7026,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7046,13 +7046,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7067,13 +7067,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7089,13 +7089,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7112,13 +7112,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7136,13 +7136,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7152,7 +7152,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.invert helper result
@@ -7161,13 +7161,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7177,7 +7177,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -7187,13 +7187,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7203,7 +7203,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -7214,13 +7214,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7230,7 +7230,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7242,13 +7242,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7258,7 +7258,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7271,13 +7271,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7287,7 +7287,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7301,13 +7301,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7317,7 +7317,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7332,13 +7332,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7348,7 +7348,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7364,13 +7364,13 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7380,7 +7380,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7397,7 +7397,7 @@ class Color:
 
     @overload
     def invert(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Args:
             options: A color helper's typed input.
@@ -7408,7 +7408,7 @@ class Color:
         ...
 
     def invert(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.invert helper result
 
         Returns:
             The Color.invert helper result
@@ -7418,7 +7418,7 @@ class Color:
 
     @overload
     def lighten(self) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Returns:
             The Color.lighten helper result
@@ -7427,7 +7427,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
@@ -7439,7 +7439,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
@@ -7452,7 +7452,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
@@ -7466,13 +7466,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.lighten helper result
@@ -7481,13 +7481,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -7497,13 +7497,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -7514,13 +7514,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7532,13 +7532,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7551,13 +7551,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7571,13 +7571,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7592,13 +7592,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7614,13 +7614,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7637,13 +7637,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7661,13 +7661,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7677,7 +7677,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.lighten helper result
@@ -7686,13 +7686,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7702,7 +7702,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -7712,13 +7712,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7728,7 +7728,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -7739,13 +7739,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7755,7 +7755,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7767,13 +7767,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7783,7 +7783,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7796,13 +7796,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7812,7 +7812,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7826,13 +7826,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7842,7 +7842,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7857,13 +7857,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7873,7 +7873,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7889,13 +7889,13 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -7905,7 +7905,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -7922,7 +7922,7 @@ class Color:
 
     @overload
     def lighten(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Args:
             options: A color helper's typed input.
@@ -7933,7 +7933,7 @@ class Color:
         ...
 
     def lighten(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.lighten helper result
 
         Returns:
             The Color.lighten helper result
@@ -7943,7 +7943,7 @@ class Color:
 
     @overload
     def mix(self) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Returns:
             The Color.mix helper result
@@ -7952,7 +7952,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
@@ -7964,7 +7964,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
@@ -7977,7 +7977,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
@@ -7991,13 +7991,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.mix helper result
@@ -8006,13 +8006,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -8022,13 +8022,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -8039,13 +8039,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8057,13 +8057,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8076,13 +8076,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8096,13 +8096,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8117,13 +8117,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8139,13 +8139,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8162,13 +8162,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8186,13 +8186,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8202,7 +8202,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.mix helper result
@@ -8211,13 +8211,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8227,7 +8227,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -8237,13 +8237,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8253,7 +8253,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -8264,13 +8264,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8280,7 +8280,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8292,13 +8292,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8308,7 +8308,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8321,13 +8321,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8337,7 +8337,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8351,13 +8351,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8367,7 +8367,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8382,13 +8382,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8398,7 +8398,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8414,13 +8414,13 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8430,7 +8430,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8447,7 +8447,7 @@ class Color:
 
     @overload
     def mix(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Args:
             options: A color helper's typed input.
@@ -8458,7 +8458,7 @@ class Color:
         ...
 
     def mix(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.mix helper result
 
         Returns:
             The Color.mix helper result
@@ -8468,7 +8468,7 @@ class Color:
 
     @overload
     def offset(self) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Returns:
             The Color.offset helper result
@@ -8477,7 +8477,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
@@ -8489,7 +8489,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
@@ -8502,7 +8502,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
@@ -8516,13 +8516,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.offset helper result
@@ -8531,13 +8531,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -8547,13 +8547,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -8564,13 +8564,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8582,13 +8582,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8601,13 +8601,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8621,13 +8621,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8642,13 +8642,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8664,13 +8664,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8687,13 +8687,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8711,13 +8711,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8727,7 +8727,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.offset helper result
@@ -8736,13 +8736,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8752,7 +8752,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -8762,13 +8762,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8778,7 +8778,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -8789,13 +8789,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8805,7 +8805,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8817,13 +8817,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8833,7 +8833,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8846,13 +8846,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8862,7 +8862,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8876,13 +8876,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8892,7 +8892,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8907,13 +8907,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8923,7 +8923,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8939,13 +8939,13 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -8955,7 +8955,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -8972,7 +8972,7 @@ class Color:
 
     @overload
     def offset(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Args:
             options: A color helper's typed input.
@@ -8983,7 +8983,7 @@ class Color:
         ...
 
     def offset(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.offset helper result
 
         Returns:
             The Color.offset helper result
@@ -8993,7 +8993,7 @@ class Color:
 
     @overload
     def offset_channel(self) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Returns:
             The Color.offsetChannel helper result
@@ -9002,7 +9002,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -9014,7 +9014,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -9027,7 +9027,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -9041,13 +9041,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.offsetChannel helper result
@@ -9056,13 +9056,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -9072,13 +9072,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -9089,13 +9089,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9107,13 +9107,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9126,13 +9126,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9146,13 +9146,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9167,13 +9167,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9189,13 +9189,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9212,13 +9212,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9236,13 +9236,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9252,7 +9252,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.offsetChannel helper result
@@ -9261,13 +9261,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9277,7 +9277,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -9287,13 +9287,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9303,7 +9303,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -9314,13 +9314,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9330,7 +9330,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9342,13 +9342,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9358,7 +9358,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9371,13 +9371,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9387,7 +9387,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9401,13 +9401,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9417,7 +9417,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9432,13 +9432,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9448,7 +9448,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9464,13 +9464,13 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9480,7 +9480,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9497,7 +9497,7 @@ class Color:
 
     @overload
     def offset_channel(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Args:
             options: A color helper's typed input.
@@ -9508,7 +9508,7 @@ class Color:
         ...
 
     def offset_channel(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.offsetChannel helper result
 
         Returns:
             The Color.offsetChannel helper result
@@ -9518,7 +9518,7 @@ class Color:
 
     @overload
     def opacify(self) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Returns:
             The Color.opacify helper result
@@ -9527,7 +9527,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
@@ -9539,7 +9539,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
@@ -9552,7 +9552,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
@@ -9566,13 +9566,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.opacify helper result
@@ -9581,13 +9581,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -9597,13 +9597,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -9614,13 +9614,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9632,13 +9632,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9651,13 +9651,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9671,13 +9671,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9692,13 +9692,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9714,13 +9714,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9737,13 +9737,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9761,13 +9761,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9777,7 +9777,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.opacify helper result
@@ -9786,13 +9786,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9802,7 +9802,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -9812,13 +9812,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9828,7 +9828,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -9839,13 +9839,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9855,7 +9855,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9867,13 +9867,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9883,7 +9883,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9896,13 +9896,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9912,7 +9912,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9926,13 +9926,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9942,7 +9942,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9957,13 +9957,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -9973,7 +9973,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -9989,13 +9989,13 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10005,7 +10005,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10022,7 +10022,7 @@ class Color:
 
     @overload
     def opacify(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Args:
             options: A color helper's typed input.
@@ -10033,7 +10033,7 @@ class Color:
         ...
 
     def opacify(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.opacify helper result
 
         Returns:
             The Color.opacify helper result
@@ -10043,7 +10043,7 @@ class Color:
 
     @overload
     def randomize(self) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Returns:
             The Color.randomize helper result
@@ -10052,7 +10052,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
@@ -10064,7 +10064,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
@@ -10077,7 +10077,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
@@ -10091,13 +10091,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.randomize helper result
@@ -10106,13 +10106,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -10122,13 +10122,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -10139,13 +10139,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10157,13 +10157,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10176,13 +10176,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10196,13 +10196,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10217,13 +10217,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10239,13 +10239,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10262,13 +10262,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10286,13 +10286,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10302,7 +10302,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.randomize helper result
@@ -10311,13 +10311,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10327,7 +10327,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -10337,13 +10337,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10353,7 +10353,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -10364,13 +10364,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10380,7 +10380,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10392,13 +10392,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10408,7 +10408,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10421,13 +10421,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10437,7 +10437,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10451,13 +10451,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10467,7 +10467,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10482,13 +10482,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10498,7 +10498,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10514,13 +10514,13 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10530,7 +10530,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10547,7 +10547,7 @@ class Color:
 
     @overload
     def randomize(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Args:
             options: A color helper's typed input.
@@ -10558,7 +10558,7 @@ class Color:
         ...
 
     def randomize(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.randomize helper result
 
         Returns:
             The Color.randomize helper result
@@ -10568,7 +10568,7 @@ class Color:
 
     @overload
     def randomize_channel(self) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Returns:
             The Color.randomizeChannel helper result
@@ -10577,7 +10577,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -10589,7 +10589,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -10602,7 +10602,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -10616,13 +10616,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.randomizeChannel helper result
@@ -10631,13 +10631,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -10647,13 +10647,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -10664,13 +10664,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10682,13 +10682,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10701,13 +10701,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10721,13 +10721,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10742,13 +10742,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10764,13 +10764,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10787,13 +10787,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10811,13 +10811,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10827,7 +10827,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.randomizeChannel helper result
@@ -10836,13 +10836,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10852,7 +10852,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -10862,13 +10862,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10878,7 +10878,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -10889,13 +10889,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10905,7 +10905,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10917,13 +10917,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10933,7 +10933,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10946,13 +10946,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10962,7 +10962,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -10976,13 +10976,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -10992,7 +10992,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11007,13 +11007,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11023,7 +11023,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11039,13 +11039,13 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11055,7 +11055,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11072,7 +11072,7 @@ class Color:
 
     @overload
     def randomize_channel(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Args:
             options: A color helper's typed input.
@@ -11083,7 +11083,7 @@ class Color:
         ...
 
     def randomize_channel(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.randomizeChannel helper result
 
         Returns:
             The Color.randomizeChannel helper result
@@ -11093,7 +11093,7 @@ class Color:
 
     @overload
     def rotate_hue(self) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Returns:
             The Color.rotateHue helper result
@@ -11102,7 +11102,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
@@ -11114,7 +11114,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
@@ -11127,7 +11127,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
@@ -11141,13 +11141,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.rotateHue helper result
@@ -11156,13 +11156,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -11172,13 +11172,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -11189,13 +11189,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11207,13 +11207,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11226,13 +11226,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11246,13 +11246,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11267,13 +11267,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11289,13 +11289,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11312,13 +11312,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11336,13 +11336,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11352,7 +11352,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.rotateHue helper result
@@ -11361,13 +11361,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11377,7 +11377,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -11387,13 +11387,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11403,7 +11403,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -11414,13 +11414,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11430,7 +11430,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11442,13 +11442,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11458,7 +11458,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11471,13 +11471,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11487,7 +11487,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11501,13 +11501,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11517,7 +11517,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11532,13 +11532,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11548,7 +11548,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11564,13 +11564,13 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11580,7 +11580,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11597,7 +11597,7 @@ class Color:
 
     @overload
     def rotate_hue(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Args:
             options: A color helper's typed input.
@@ -11608,7 +11608,7 @@ class Color:
         ...
 
     def rotate_hue(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.rotateHue helper result
 
         Returns:
             The Color.rotateHue helper result
@@ -11618,7 +11618,7 @@ class Color:
 
     @overload
     def saturate(self) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Returns:
             The Color.saturate helper result
@@ -11627,7 +11627,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
@@ -11639,7 +11639,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
@@ -11652,7 +11652,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
@@ -11666,13 +11666,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.saturate helper result
@@ -11681,13 +11681,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -11697,13 +11697,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -11714,13 +11714,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11732,13 +11732,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11751,13 +11751,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11771,13 +11771,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11792,13 +11792,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11814,13 +11814,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11837,13 +11837,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11861,13 +11861,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11877,7 +11877,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.saturate helper result
@@ -11886,13 +11886,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11902,7 +11902,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -11912,13 +11912,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11928,7 +11928,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -11939,13 +11939,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11955,7 +11955,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11967,13 +11967,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -11983,7 +11983,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -11996,13 +11996,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12012,7 +12012,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12026,13 +12026,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12042,7 +12042,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12057,13 +12057,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12073,7 +12073,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12089,13 +12089,13 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12105,7 +12105,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12122,7 +12122,7 @@ class Color:
 
     @overload
     def saturate(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Args:
             options: A color helper's typed input.
@@ -12133,7 +12133,7 @@ class Color:
         ...
 
     def saturate(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.saturate helper result
 
         Returns:
             The Color.saturate helper result
@@ -12143,7 +12143,7 @@ class Color:
 
     @overload
     def scale(self) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Returns:
             The Color.scale helper result
@@ -12152,7 +12152,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
@@ -12164,7 +12164,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
@@ -12177,7 +12177,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
@@ -12191,13 +12191,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.scale helper result
@@ -12206,13 +12206,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -12222,13 +12222,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -12239,13 +12239,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12257,13 +12257,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12276,13 +12276,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12296,13 +12296,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12317,13 +12317,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12339,13 +12339,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12362,13 +12362,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12386,13 +12386,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12402,7 +12402,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.scale helper result
@@ -12411,13 +12411,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12427,7 +12427,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -12437,13 +12437,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12453,7 +12453,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -12464,13 +12464,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12480,7 +12480,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12492,13 +12492,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12508,7 +12508,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12521,13 +12521,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12537,7 +12537,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12551,13 +12551,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12567,7 +12567,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12582,13 +12582,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12598,7 +12598,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12614,13 +12614,13 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12630,7 +12630,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -12647,7 +12647,7 @@ class Color:
 
     @overload
     def scale(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Args:
             options: A color helper's typed input.
@@ -12658,7 +12658,7 @@ class Color:
         ...
 
     def scale(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.scale helper result
 
         Returns:
             The Color.scale helper result
@@ -12668,7 +12668,7 @@ class Color:
 
     @overload
     def scale_channel(self) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Returns:
             The Color.scaleChannel helper result
@@ -12677,7 +12677,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -12689,7 +12689,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -12702,7 +12702,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
@@ -12716,13 +12716,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.scaleChannel helper result
@@ -12731,13 +12731,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -12747,13 +12747,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -12764,13 +12764,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12782,13 +12782,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12801,13 +12801,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12821,13 +12821,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12842,13 +12842,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12864,13 +12864,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12887,13 +12887,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12911,13 +12911,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12927,7 +12927,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.scaleChannel helper result
@@ -12936,13 +12936,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12952,7 +12952,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -12962,13 +12962,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -12978,7 +12978,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -12989,13 +12989,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13005,7 +13005,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13017,13 +13017,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13033,7 +13033,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13046,13 +13046,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13062,7 +13062,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13076,13 +13076,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13092,7 +13092,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13107,13 +13107,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13123,7 +13123,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13139,13 +13139,13 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13155,7 +13155,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13172,7 +13172,7 @@ class Color:
 
     @overload
     def scale_channel(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Args:
             options: A color helper's typed input.
@@ -13183,7 +13183,7 @@ class Color:
         ...
 
     def scale_channel(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.scaleChannel helper result
 
         Returns:
             The Color.scaleChannel helper result
@@ -13193,7 +13193,7 @@ class Color:
 
     @overload
     def set_component(self) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Returns:
             The Color.setComponent helper result
@@ -13202,7 +13202,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
@@ -13214,7 +13214,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
@@ -13227,7 +13227,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
@@ -13241,13 +13241,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.setComponent helper result
@@ -13256,13 +13256,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -13272,13 +13272,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -13289,13 +13289,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13307,13 +13307,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13326,13 +13326,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13346,13 +13346,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13367,13 +13367,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13389,13 +13389,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13412,13 +13412,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13436,13 +13436,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13452,7 +13452,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.setComponent helper result
@@ -13461,13 +13461,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13477,7 +13477,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -13487,13 +13487,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13503,7 +13503,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -13514,13 +13514,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13530,7 +13530,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13542,13 +13542,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13558,7 +13558,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13571,13 +13571,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13587,7 +13587,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13601,13 +13601,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13617,7 +13617,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13632,13 +13632,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13648,7 +13648,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13664,13 +13664,13 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13680,7 +13680,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -13697,7 +13697,7 @@ class Color:
 
     @overload
     def set_component(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Args:
             options: A color helper's typed input.
@@ -13708,7 +13708,7 @@ class Color:
         ...
 
     def set_component(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.setComponent helper result
 
         Returns:
             The Color.setComponent helper result
@@ -13718,7 +13718,7 @@ class Color:
 
     @overload
     def shade(self) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Returns:
             The Color.shade helper result
@@ -13727,7 +13727,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
@@ -13739,7 +13739,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
@@ -13752,7 +13752,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
@@ -13766,13 +13766,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.shade helper result
@@ -13781,13 +13781,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -13797,13 +13797,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -13814,13 +13814,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13832,13 +13832,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13851,13 +13851,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13871,13 +13871,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13892,13 +13892,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13914,13 +13914,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13937,13 +13937,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13961,13 +13961,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -13977,7 +13977,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.shade helper result
@@ -13986,13 +13986,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14002,7 +14002,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -14012,13 +14012,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14028,7 +14028,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -14039,13 +14039,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14055,7 +14055,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14067,13 +14067,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14083,7 +14083,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14096,13 +14096,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14112,7 +14112,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14126,13 +14126,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14142,7 +14142,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14157,13 +14157,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14173,7 +14173,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14189,13 +14189,13 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14205,7 +14205,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14222,7 +14222,7 @@ class Color:
 
     @overload
     def shade(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Args:
             options: A color helper's typed input.
@@ -14233,7 +14233,7 @@ class Color:
         ...
 
     def shade(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.shade helper result
 
         Returns:
             The Color.shade helper result
@@ -14243,7 +14243,7 @@ class Color:
 
     @overload
     def tint(self) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Returns:
             The Color.tint helper result
@@ -14252,7 +14252,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
@@ -14264,7 +14264,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
@@ -14277,7 +14277,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
@@ -14291,13 +14291,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.tint helper result
@@ -14306,13 +14306,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -14322,13 +14322,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -14339,13 +14339,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14357,13 +14357,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14376,13 +14376,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14396,13 +14396,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14417,13 +14417,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14439,13 +14439,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14462,13 +14462,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14486,13 +14486,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14502,7 +14502,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.tint helper result
@@ -14511,13 +14511,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14527,7 +14527,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -14537,13 +14537,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14553,7 +14553,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -14564,13 +14564,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14580,7 +14580,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14592,13 +14592,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14608,7 +14608,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14621,13 +14621,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14637,7 +14637,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14651,13 +14651,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14667,7 +14667,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14682,13 +14682,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14698,7 +14698,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14714,13 +14714,13 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14730,7 +14730,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -14747,7 +14747,7 @@ class Color:
 
     @overload
     def tint(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Args:
             options: A color helper's typed input.
@@ -14758,7 +14758,7 @@ class Color:
         ...
 
     def tint(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.tint helper result
 
         Returns:
             The Color.tint helper result
@@ -14768,7 +14768,7 @@ class Color:
 
     @overload
     def to_space(self) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Returns:
             The Color.toSpace helper result
@@ -14777,7 +14777,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -14789,7 +14789,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -14802,7 +14802,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
@@ -14816,13 +14816,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.toSpace helper result
@@ -14831,13 +14831,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -14847,13 +14847,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -14864,13 +14864,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14882,13 +14882,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14901,13 +14901,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14921,13 +14921,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14942,13 +14942,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14964,13 +14964,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -14987,13 +14987,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15011,13 +15011,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15027,7 +15027,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.toSpace helper result
@@ -15036,13 +15036,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15052,7 +15052,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -15062,13 +15062,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15078,7 +15078,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -15089,13 +15089,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15105,7 +15105,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15117,13 +15117,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15133,7 +15133,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15146,13 +15146,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15162,7 +15162,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15176,13 +15176,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15192,7 +15192,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15207,13 +15207,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15223,7 +15223,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15239,13 +15239,13 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15255,7 +15255,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15272,7 +15272,7 @@ class Color:
 
     @overload
     def to_space(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Args:
             options: A color helper's typed input.
@@ -15283,7 +15283,7 @@ class Color:
         ...
 
     def to_space(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.toSpace helper result
 
         Returns:
             The Color.toSpace helper result
@@ -15293,7 +15293,7 @@ class Color:
 
     @overload
     def transparentize(self) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Returns:
             The Color.transparentize helper result
@@ -15302,7 +15302,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
@@ -15314,7 +15314,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
@@ -15327,7 +15327,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
@@ -15341,13 +15341,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.transparentize helper result
@@ -15356,13 +15356,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -15372,13 +15372,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -15389,13 +15389,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15407,13 +15407,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15426,13 +15426,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15446,13 +15446,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15467,13 +15467,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15489,13 +15489,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15512,13 +15512,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15536,13 +15536,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15552,7 +15552,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.transparentize helper result
@@ -15561,13 +15561,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15577,7 +15577,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -15587,13 +15587,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15603,7 +15603,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -15614,13 +15614,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15630,7 +15630,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15642,13 +15642,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15658,7 +15658,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15671,13 +15671,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15687,7 +15687,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15701,13 +15701,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15717,7 +15717,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15732,13 +15732,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15748,7 +15748,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15764,13 +15764,13 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15780,7 +15780,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -15797,7 +15797,7 @@ class Color:
 
     @overload
     def transparentize(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Args:
             options: A color helper's typed input.
@@ -15808,7 +15808,7 @@ class Color:
         ...
 
     def transparentize(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.transparentize helper result
 
         Returns:
             The Color.transparentize helper result
@@ -15818,7 +15818,7 @@ class Color:
 
     @overload
     def with_alpha(self) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Returns:
             The Color.withAlpha helper result
@@ -15827,7 +15827,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
@@ -15839,7 +15839,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
@@ -15852,7 +15852,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
@@ -15866,13 +15866,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
 
         Returns:
             The Color.withAlpha helper result
@@ -15881,13 +15881,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
 
         Returns:
@@ -15897,13 +15897,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
 
@@ -15914,13 +15914,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15932,13 +15932,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15951,13 +15951,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15971,13 +15971,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -15992,13 +15992,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16014,13 +16014,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16037,13 +16037,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16061,13 +16061,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16077,7 +16077,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
 
         Returns:
             The Color.withAlpha helper result
@@ -16086,13 +16086,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16102,7 +16102,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
 
         Returns:
@@ -16112,13 +16112,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16128,7 +16128,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
 
@@ -16139,13 +16139,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16155,7 +16155,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16167,13 +16167,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16183,7 +16183,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16196,13 +16196,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16212,7 +16212,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16226,13 +16226,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16242,7 +16242,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16257,13 +16257,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16273,7 +16273,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16289,13 +16289,13 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             alpha: The target alpha.
             amount: The operation amount/weight.
             channel: A color keyframe channel.
-            color: The input color.
+            color: The `color` value.
             component: The component index for setComponent.
             count: The gradient channel sample count.
             degrees: The hue rotation in degrees.
@@ -16305,7 +16305,7 @@ class Color:
             max: The maximum vec4 for randomize.
             min: The minimum vec4 for randomize.
             op: The named color operation for `apply`/`applyChannel`.
-            other: The second color for mixing.
+            other: The `other` value.
             repeat: Whether gradients repeat.
             seed: The randomization seed.
             space: The color space (`rgb`, `hsl`, `hsv`, `oklab`).
@@ -16322,7 +16322,7 @@ class Color:
 
     @overload
     def with_alpha(self, options: ColorOptions) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Args:
             options: A color helper's typed input.
@@ -16333,7 +16333,7 @@ class Color:
         ...
 
     def with_alpha(self, *args: object, **kwargs: object) -> Any:
-        """A color helper's typed input.
+        """The Color.withAlpha helper result
 
         Returns:
             The Color.withAlpha helper result

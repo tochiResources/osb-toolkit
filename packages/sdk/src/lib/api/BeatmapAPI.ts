@@ -186,6 +186,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beat duration at the time
      */
     protected async _beatDurationAtRaw(requestParameters: ApiBeatmapAPIBeatDurationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._beatDurationAtRequestOpts(requestParameters);
@@ -195,6 +196,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beat duration at the time
      */
     async beatDurationAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._beatDurationAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
@@ -231,6 +233,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The BPM at the time
      */
     protected async _bpmAtRaw(requestParameters: ApiBeatmapAPIBpmAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._bpmAtRequestOpts(requestParameters);
@@ -240,6 +243,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The BPM at the time
      */
     async bpmAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._bpmAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
@@ -276,6 +280,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active control point, if any
      */
     protected async _controlPointAtRaw(requestParameters: ApiBeatmapAPIControlPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalControlPointResult>> {
         const requestOptions = await this._controlPointAtRequestOpts(requestParameters);
@@ -285,6 +290,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active control point, if any
      */
     async controlPointAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalControlPointResult> {
         const response = await this._controlPointAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
@@ -321,6 +327,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s control points
      */
     protected async _controlPointsRaw(requestParameters: ApiBeatmapAPIControlPointsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPointsResult>> {
         const requestOptions = await this._controlPointsRequestOpts(requestParameters);
@@ -330,6 +337,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s control points
      */
     async controlPoints(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPointsResult> {
         const response = await this._controlPointsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
@@ -366,6 +374,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scaled difficulty value
      */
     protected async _difficultyRangeRaw(requestParameters: ApiBeatmapAPIDifficultyRangeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._difficultyRangeRequestOpts(requestParameters);
@@ -375,6 +384,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The scaled difficulty value
      */
     async difficultyRange(difficultyRangeRequest: DifficultyRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._difficultyRangeRaw({ difficultyRangeRequest: difficultyRangeRequest }, initOverrides);
@@ -411,6 +421,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The number of hit objects
      */
     protected async _hitObjectCountRaw(requestParameters: ApiBeatmapAPIHitObjectCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._hitObjectCountRequestOpts(requestParameters);
@@ -420,6 +431,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The number of hit objects
      */
     async hitObjectCount(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._hitObjectCountRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
@@ -456,6 +468,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s hit objects
      */
     protected async _hitObjectsRaw(requestParameters: ApiBeatmapAPIHitObjectsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HitObjectsResult>> {
         const requestOptions = await this._hitObjectsRequestOpts(requestParameters);
@@ -465,6 +478,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s hit objects
      */
     async hitObjects(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HitObjectsResult> {
         const response = await this._hitObjectsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
@@ -501,6 +515,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap model
      */
     protected async _infoRaw(requestParameters: ApiBeatmapAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -510,6 +525,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap model
      */
     async info(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._infoRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
@@ -546,6 +562,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active red timing point
      */
     protected async _timingPointAtRaw(requestParameters: ApiBeatmapAPITimingPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
         const requestOptions = await this._timingPointAtRequestOpts(requestParameters);
@@ -555,6 +572,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The active red timing point
      */
     async timingPointAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
         const response = await this._timingPointAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
@@ -591,6 +609,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s red timing points
      */
     protected async _timingPointsRaw(requestParameters: ApiBeatmapAPITimingPointsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingPointsResult>> {
         const requestOptions = await this._timingPointsRequestOpts(requestParameters);
@@ -600,6 +619,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The beatmap\'s red timing points
      */
     async timingPoints(beatmapValueRequest: BeatmapValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingPointsResult> {
         const response = await this._timingPointsRaw({ beatmapValueRequest: beatmapValueRequest }, initOverrides);
@@ -636,6 +656,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The timing ticks in the requested range
      */
     protected async _timingTicksRaw(requestParameters: ApiBeatmapAPITimingTicksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingTicksResult>> {
         const requestOptions = await this._timingTicksRequestOpts(requestParameters);
@@ -645,6 +666,7 @@ export class BeatmapAPI extends runtime.BaseAPI {
     }
 
     /**
+     * The timing ticks in the requested range
      */
     async timingTicks(timingTickRequest: TimingTickRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingTicksResult> {
         const response = await this._timingTicksRaw({ timingTickRequest: timingTickRequest }, initOverrides);

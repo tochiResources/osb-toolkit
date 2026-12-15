@@ -41,10 +41,16 @@ export function instanceOfTimingPointsResult(value: object): value is TimingPoin
     return true;
 }
 
+/**
+ * Decodes JSON data into `TimingPointsResult`.
+ */
 export function TimingPointsResultFromJSON(json: any): TimingPointsResult {
     return TimingPointsResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `TimingPointsResult`, optionally ignoring discriminators.
+ */
 export function TimingPointsResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): TimingPointsResult {
     if (json == null) {
         return json;
@@ -55,10 +61,16 @@ export function TimingPointsResultFromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `TimingPointsResult` as JSON-compatible data.
+ */
 export function TimingPointsResultToJSON(json: any): TimingPointsResult {
     return TimingPointsResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `TimingPointsResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function TimingPointsResultToJSONTyped(value?: TimingPointsResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

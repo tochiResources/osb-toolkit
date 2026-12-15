@@ -44,10 +44,16 @@ export function instanceOfGlyphAtlasInput(value: object): value is GlyphAtlasInp
     return true;
 }
 
+/**
+ * Decodes JSON data into `GlyphAtlasInput`.
+ */
 export function GlyphAtlasInputFromJSON(json: any): GlyphAtlasInput {
     return GlyphAtlasInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `GlyphAtlasInput`, optionally ignoring discriminators.
+ */
 export function GlyphAtlasInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): GlyphAtlasInput {
     if (json == null) {
         return json;
@@ -59,10 +65,16 @@ export function GlyphAtlasInputFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `GlyphAtlasInput` as JSON-compatible data.
+ */
 export function GlyphAtlasInputToJSON(json: any): GlyphAtlasInput {
     return GlyphAtlasInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `GlyphAtlasInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function GlyphAtlasInputToJSONTyped(value?: GlyphAtlasInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

@@ -6,14 +6,20 @@ import { isHelperOptions } from '../options';
  * The clean `Origin` client.
  */
 export class Origin {
+    /**
+     * Creates a new `Origin` client.
+     */
     constructor(private readonly api: OriginAPI) {}
 
+    /**
+     * Returns whether `value` is a `Origin` instance.
+     */
     static instanceOf(value: unknown): value is Origin {
         return value instanceof Origin;
     }
 
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -21,7 +27,7 @@ export class Origin {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -30,13 +36,20 @@ export class Origin {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * A motion-graphics helper call: a helper `name` plus its input.
+     * The origin helper result
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
      * @returns The origin helper result
      */
     async call(options: HelperOptions): Promise<unknown>;
+    /**
+     * The origin helper result
+     *
+     * @param options A motion-graphics helper call: a helper `name` plus its input.
+     *
+     * @returns The origin helper result
+     */
     async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
@@ -45,7 +58,7 @@ export class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.getOriginVector helper result
      *
      * @returns The Origin.getOriginVector helper result
      */
@@ -54,7 +67,7 @@ export class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.inScreenBounds helper result
      *
      * @returns The Origin.inScreenBounds helper result
      */
@@ -63,7 +76,7 @@ export class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor helper result
      *
      * @returns The Origin.resolveAnchor helper result
      */
@@ -72,7 +85,7 @@ export class Origin {
     }
 
     /**
-     * An origin helper's typed input.
+     * The Origin.resolveAnchor3d helper result
      *
      * @returns The Origin.resolveAnchor3d helper result
      */

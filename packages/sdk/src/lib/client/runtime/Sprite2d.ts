@@ -8,14 +8,20 @@ import { isScene2dCreateSpriteOptions } from '../options';
  * The clean `Sprite2d` client.
  */
 export class Sprite2d {
+    /**
+     * Creates a new `Sprite2d` client.
+     */
     constructor(private readonly api: Sprite2dAPI) {}
 
+    /**
+     * Returns whether `value` is a `Sprite2d` instance.
+     */
     static instanceOf(value: unknown): value is Sprite2d {
         return value instanceof Sprite2d;
     }
 
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -24,7 +30,7 @@ export class Sprite2d {
      */
     async create(origin: OsbOrigin, texturePath: string): Promise<Node2dInput>;
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -34,13 +40,20 @@ export class Sprite2d {
      */
     async create(origin: OsbOrigin, texturePath: string, additive: boolean | null): Promise<Node2dInput>;
     /**
-     * A `Scene2d.createSprite` request: a sprite leaf.
+     * A new 2D sprite node
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *
      * @returns A new 2D sprite node
      */
     async create(options: Scene2dCreateSpriteOptions): Promise<Node2dInput>;
+    /**
+     * A new 2D sprite node
+     *
+     * @param options A `Scene2d.createSprite` request: a sprite leaf.
+     *
+     * @returns A new 2D sprite node
+     */
     async create(optionsOrOrigin?: Scene2dCreateSpriteOptions | OsbOrigin, texturePath?: string, additive?: boolean | null): Promise<Node2dInput> {
         const options: Scene2dCreateSpriteOptions = isScene2dCreateSpriteOptions(optionsOrOrigin)
             ? optionsOrOrigin

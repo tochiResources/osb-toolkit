@@ -143,7 +143,7 @@ public class LoopAPI {
     }
 
     /**
-     * 
+     * The detected loop period, if any
      * 
      * @param loopDetectRequest  (required)
      * @return LoopDetectResult
@@ -161,7 +161,7 @@ public class LoopAPI {
     }
 
     /**
-     * 
+     * The detected loop period, if any
      * 
      * @param loopDetectRequest  (required)
      * @return ApiResponse&lt;LoopDetectResult&gt;
@@ -180,7 +180,7 @@ public class LoopAPI {
     }
 
     /**
-     *  (asynchronously)
+     * The detected loop period, if any (asynchronously)
      * 
      * @param loopDetectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes

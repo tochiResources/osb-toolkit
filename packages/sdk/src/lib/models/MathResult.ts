@@ -33,10 +33,16 @@ export function instanceOfMathResult(value: object): value is MathResult {
     return true;
 }
 
+/**
+ * Decodes JSON data into `MathResult`.
+ */
 export function MathResultFromJSON(json: any): MathResult {
     return MathResultFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `MathResult`, optionally ignoring discriminators.
+ */
 export function MathResultFromJSONTyped(json: any, ignoreDiscriminator: boolean): MathResult {
     if (json == null) {
         return json;
@@ -47,10 +53,16 @@ export function MathResultFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     };
 }
 
+/**
+ * Encodes `MathResult` as JSON-compatible data.
+ */
 export function MathResultToJSON(json: any): MathResult {
     return MathResultToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `MathResult` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function MathResultToJSONTyped(value?: MathResult | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

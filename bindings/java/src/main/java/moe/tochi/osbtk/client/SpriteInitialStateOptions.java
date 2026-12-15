@@ -14,7 +14,7 @@ public final class SpriteInitialStateOptions {
      */
     public final Boolean additive;
     /**
-     * The new initial color.
+     * The `color` value.
      */
     public final Color4 color;
     /**
@@ -42,11 +42,11 @@ public final class SpriteInitialStateOptions {
      */
     public final Double opacity;
     /**
-     * The new anchor origin.
+     * The `origin` value.
      */
     public final OsbOrigin origin;
     /**
-     * The new initial position.
+     * The `position` value.
      */
     public final Vector2 position;
     /**
@@ -54,7 +54,7 @@ public final class SpriteInitialStateOptions {
      */
     public final Double rotation;
     /**
-     * The new initial scale.
+     * The `scale` value.
      */
     public final Vector2 scale;
     /**

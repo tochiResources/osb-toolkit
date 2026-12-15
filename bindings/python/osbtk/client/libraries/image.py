@@ -22,7 +22,7 @@ class Image:
 
     @overload
     def info(self, path: str) -> ImageInfo:
-        """A request carrying a single file path.
+        """The image's metadata
 
         Args:
             path: The input file path.
@@ -34,7 +34,7 @@ class Image:
 
     @overload
     def info(self, options: PathOptions) -> ImageInfo:
-        """A request carrying a single file path.
+        """The image's metadata
 
         Args:
             options: A request carrying a single file path.
@@ -45,7 +45,7 @@ class Image:
         ...
 
     def info(self, *args: object, **kwargs: object) -> ImageInfo:
-        """A request carrying a single file path.
+        """The image's metadata
 
         Returns:
             The image's metadata
@@ -55,7 +55,7 @@ class Image:
 
     @overload
     def process(self, options: ImageOptions, output: str, path: str) -> ImageInfo:
-        """An image processing request: read `path`, apply `options`, write `output`.
+        """The processed image's metadata
 
         Args:
             options: The processing options.
@@ -69,7 +69,7 @@ class Image:
 
     @overload
     def process(self, options: ImageProcessOptions) -> ImageInfo:
-        """An image processing request: read `path`, apply `options`, write `output`.
+        """The processed image's metadata
 
         Args:
             options: An image processing request: read `path`, apply `options`, write `output`.
@@ -80,7 +80,7 @@ class Image:
         ...
 
     def process(self, *args: object, **kwargs: object) -> ImageInfo:
-        """An image processing request: read `path`, apply `options`, write `output`.
+        """The processed image's metadata
 
         Returns:
             The processed image's metadata

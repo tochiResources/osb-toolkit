@@ -49,10 +49,16 @@ export function instanceOfExportSettingsInput(value: object): value is ExportSet
     return true;
 }
 
+/**
+ * Decodes JSON data into `ExportSettingsInput`.
+ */
 export function ExportSettingsInputFromJSON(json: any): ExportSettingsInput {
     return ExportSettingsInputFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `ExportSettingsInput`, optionally ignoring discriminators.
+ */
 export function ExportSettingsInputFromJSONTyped(json: any, ignoreDiscriminator: boolean): ExportSettingsInput {
     if (json == null) {
         return json;
@@ -67,10 +73,16 @@ export function ExportSettingsInputFromJSONTyped(json: any, ignoreDiscriminator:
     };
 }
 
+/**
+ * Encodes `ExportSettingsInput` as JSON-compatible data.
+ */
 export function ExportSettingsInputToJSON(json: any): ExportSettingsInput {
     return ExportSettingsInputToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `ExportSettingsInput` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function ExportSettingsInputToJSONTyped(value?: ExportSettingsInput | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

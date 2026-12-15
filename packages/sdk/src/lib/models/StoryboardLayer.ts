@@ -77,10 +77,16 @@ export function instanceOfStoryboardLayer(value: object): value is StoryboardLay
     return true;
 }
 
+/**
+ * Decodes JSON data into `StoryboardLayer`.
+ */
 export function StoryboardLayerFromJSON(json: any): StoryboardLayer {
     return StoryboardLayerFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StoryboardLayer`, optionally ignoring discriminators.
+ */
 export function StoryboardLayerFromJSONTyped(json: any, ignoreDiscriminator: boolean): StoryboardLayer {
     if (json == null) {
         return json;
@@ -95,10 +101,16 @@ export function StoryboardLayerFromJSONTyped(json: any, ignoreDiscriminator: boo
     };
 }
 
+/**
+ * Encodes `StoryboardLayer` as JSON-compatible data.
+ */
 export function StoryboardLayerToJSON(json: any): StoryboardLayer {
     return StoryboardLayerToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StoryboardLayer` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StoryboardLayerToJSONTyped(value?: StoryboardLayer | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

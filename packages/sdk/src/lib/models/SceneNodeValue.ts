@@ -51,10 +51,16 @@ export function instanceOfSceneNodeValue(value: object): value is SceneNodeValue
     return true;
 }
 
+/**
+ * Decodes JSON data into `SceneNodeValue`.
+ */
 export function SceneNodeValueFromJSON(json: any): SceneNodeValue {
     return SceneNodeValueFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SceneNodeValue`, optionally ignoring discriminators.
+ */
 export function SceneNodeValueFromJSONTyped(json: any, ignoreDiscriminator: boolean): SceneNodeValue {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function SceneNodeValueFromJSONTyped(json: any, ignoreDiscriminator: bool
     };
 }
 
+/**
+ * Encodes `SceneNodeValue` as JSON-compatible data.
+ */
 export function SceneNodeValueToJSON(json: any): SceneNodeValue {
     return SceneNodeValueToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SceneNodeValue` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SceneNodeValueToJSONTyped(value?: SceneNodeValue | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

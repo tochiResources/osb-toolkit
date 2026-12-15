@@ -89,10 +89,16 @@ export function instanceOfSpriteState(value: object): value is SpriteState {
     return true;
 }
 
+/**
+ * Decodes JSON data into `SpriteState`.
+ */
 export function SpriteStateFromJSON(json: any): SpriteState {
     return SpriteStateFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `SpriteState`, optionally ignoring discriminators.
+ */
 export function SpriteStateFromJSONTyped(json: any, ignoreDiscriminator: boolean): SpriteState {
     if (json == null) {
         return json;
@@ -111,10 +117,16 @@ export function SpriteStateFromJSONTyped(json: any, ignoreDiscriminator: boolean
     };
 }
 
+/**
+ * Encodes `SpriteState` as JSON-compatible data.
+ */
 export function SpriteStateToJSON(json: any): SpriteState {
     return SpriteStateToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `SpriteState` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function SpriteStateToJSONTyped(value?: SpriteState | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

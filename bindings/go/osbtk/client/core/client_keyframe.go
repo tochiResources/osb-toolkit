@@ -22,7 +22,7 @@ func IsKeyframe(value any) bool {
 	return ok
 }
 
-// AlignKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// AlignKeyframes: The Keyframe.alignKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -142,7 +142,7 @@ func (c *Keyframe) AlignKeyframes(ctx context.Context, options clean.KeyframeOpt
 	return value.Value, resp, nil
 }
 
-// Call: A motion-graphics helper call: a helper `name` plus its input.
+// Call: The keyframe helper result
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -160,7 +160,7 @@ func (c *Keyframe) Call(ctx context.Context, options clean.HelperOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// EaseKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// EaseKeyframes: The Keyframe.easeKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -280,7 +280,7 @@ func (c *Keyframe) EaseKeyframes(ctx context.Context, options clean.KeyframeOpti
 	return value.Value, resp, nil
 }
 
-// Flatten: A keyframe helper's typed input (channel/command transforms and constructors).
+// Flatten: The Keyframe.flatten helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -400,7 +400,7 @@ func (c *Keyframe) Flatten(ctx context.Context, options clean.KeyframeOptions) (
 	return value.Value, resp, nil
 }
 
-// LoopKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// LoopKeyframes: The Keyframe.loopKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -520,7 +520,7 @@ func (c *Keyframe) LoopKeyframes(ctx context.Context, options clean.KeyframeOpti
 	return value.Value, resp, nil
 }
 
-// MergeKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// MergeKeyframes: The Keyframe.mergeKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -640,7 +640,7 @@ func (c *Keyframe) MergeKeyframes(ctx context.Context, options clean.KeyframeOpt
 	return value.Value, resp, nil
 }
 
-// Mirror: A keyframe helper's typed input (channel/command transforms and constructors).
+// Mirror: The Keyframe.mirror helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -760,7 +760,7 @@ func (c *Keyframe) Mirror(ctx context.Context, options clean.KeyframeOptions) (a
 	return value.Value, resp, nil
 }
 
-// OffsetKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// OffsetKeyframes: The Keyframe.offsetKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -880,7 +880,7 @@ func (c *Keyframe) OffsetKeyframes(ctx context.Context, options clean.KeyframeOp
 	return value.Value, resp, nil
 }
 
-// Pulse: A keyframe helper's typed input (channel/command transforms and constructors).
+// Pulse: The Keyframe.pulse helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1000,7 +1000,7 @@ func (c *Keyframe) Pulse(ctx context.Context, options clean.KeyframeOptions) (an
 	return value.Value, resp, nil
 }
 
-// Randomize: A keyframe helper's typed input (channel/command transforms and constructors).
+// Randomize: The Keyframe.randomize helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1120,7 +1120,7 @@ func (c *Keyframe) Randomize(ctx context.Context, options clean.KeyframeOptions)
 	return value.Value, resp, nil
 }
 
-// RepeatKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// RepeatKeyframes: The Keyframe.repeatKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1240,7 +1240,7 @@ func (c *Keyframe) RepeatKeyframes(ctx context.Context, options clean.KeyframeOp
 	return value.Value, resp, nil
 }
 
-// ResampleKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// ResampleKeyframes: The Keyframe.resampleKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1360,7 +1360,7 @@ func (c *Keyframe) ResampleKeyframes(ctx context.Context, options clean.Keyframe
 	return value.Value, resp, nil
 }
 
-// ReverseKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// ReverseKeyframes: The Keyframe.reverseKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1480,7 +1480,7 @@ func (c *Keyframe) ReverseKeyframes(ctx context.Context, options clean.KeyframeO
 	return value.Value, resp, nil
 }
 
-// ScaleKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// ScaleKeyframes: The Keyframe.scaleKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1600,7 +1600,7 @@ func (c *Keyframe) ScaleKeyframes(ctx context.Context, options clean.KeyframeOpt
 	return value.Value, resp, nil
 }
 
-// Scatter: A keyframe helper's typed input (channel/command transforms and constructors).
+// Scatter: The Keyframe.scatter helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1720,7 +1720,7 @@ func (c *Keyframe) Scatter(ctx context.Context, options clean.KeyframeOptions) (
 	return value.Value, resp, nil
 }
 
-// SimplifyKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// SimplifyKeyframes: The Keyframe.simplifyKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1840,7 +1840,7 @@ func (c *Keyframe) SimplifyKeyframes(ctx context.Context, options clean.Keyframe
 	return value.Value, resp, nil
 }
 
-// SmoothKeyframes: A keyframe helper's typed input (channel/command transforms and constructors).
+// SmoothKeyframes: The Keyframe.smoothKeyframes helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1960,7 +1960,7 @@ func (c *Keyframe) SmoothKeyframes(ctx context.Context, options clean.KeyframeOp
 	return value.Value, resp, nil
 }
 
-// Stagger: A keyframe helper's typed input (channel/command transforms and constructors).
+// Stagger: The Keyframe.stagger helper result
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).

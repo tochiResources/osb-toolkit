@@ -50,10 +50,16 @@ export function instanceOfStrokeRequest(value: object): value is StrokeRequest {
     return true;
 }
 
+/**
+ * Decodes JSON data into `StrokeRequest`.
+ */
 export function StrokeRequestFromJSON(json: any): StrokeRequest {
     return StrokeRequestFromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `StrokeRequest`, optionally ignoring discriminators.
+ */
 export function StrokeRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): StrokeRequest {
     if (json == null) {
         return json;
@@ -66,10 +72,16 @@ export function StrokeRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
     };
 }
 
+/**
+ * Encodes `StrokeRequest` as JSON-compatible data.
+ */
 export function StrokeRequestToJSON(json: any): StrokeRequest {
     return StrokeRequestToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `StrokeRequest` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function StrokeRequestToJSONTyped(value?: StrokeRequest | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;

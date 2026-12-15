@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface CommandValueOneOf2 {
     /**
-     * 
+     * The `kind` property.
      */
     kind: CommandValueOneOf2KindEnum;
 }
@@ -32,6 +32,9 @@ export interface CommandValueOneOf2 {
 export const CommandValueOneOf2KindEnum = {
     None: 'none',
 } as const;
+/**
+ * The `CommandValueOneOf2KindEnum` string enum alias.
+ */
 export type CommandValueOneOf2KindEnum = typeof CommandValueOneOf2KindEnum[keyof typeof CommandValueOneOf2KindEnum];
 
 
@@ -45,10 +48,16 @@ export function instanceOfCommandValueOneOf2(value: object): value is CommandVal
     return true;
 }
 
+/**
+ * Decodes JSON data into `CommandValueOneOf2`.
+ */
 export function CommandValueOneOf2FromJSON(json: any): CommandValueOneOf2 {
     return CommandValueOneOf2FromJSONTyped(json, false);
 }
 
+/**
+ * Decodes JSON data into `CommandValueOneOf2`, optionally ignoring discriminators.
+ */
 export function CommandValueOneOf2FromJSONTyped(json: any, ignoreDiscriminator: boolean): CommandValueOneOf2 {
     if (json == null) {
         return json;
@@ -59,10 +68,16 @@ export function CommandValueOneOf2FromJSONTyped(json: any, ignoreDiscriminator: 
     };
 }
 
+/**
+ * Encodes `CommandValueOneOf2` as JSON-compatible data.
+ */
 export function CommandValueOneOf2ToJSON(json: any): CommandValueOneOf2 {
     return CommandValueOneOf2ToJSONTyped(json, false);
 }
 
+/**
+ * Encodes `CommandValueOneOf2` as JSON-compatible data, optionally ignoring discriminators.
+ */
 export function CommandValueOneOf2ToJSONTyped(value?: CommandValueOneOf2 | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
