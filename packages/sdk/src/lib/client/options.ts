@@ -1,3 +1,4 @@
+import type { BakeOptionsInput } from '../models/BakeOptionsInput';
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
 import type { Box2 } from '../models/Box2';
@@ -19,6 +20,7 @@ import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
 import type { LoopSampleInput } from '../models/LoopSampleInput';
+import type { MapsetInput } from '../models/MapsetInput';
 import type { Matrix4 } from '../models/Matrix4';
 import type { Node2dInput } from '../models/Node2dInput';
 import type { Node3dInput } from '../models/Node3dInput';
@@ -33,6 +35,7 @@ import type { ProjectionContextInput } from '../models/ProjectionContextInput';
 import type { RgbaColor } from '../models/RgbaColor';
 import type { Scene2dInput } from '../models/Scene2dInput';
 import type { Scene3dInput } from '../models/Scene3dInput';
+import type { SceneCameraValue } from '../models/SceneCameraValue';
 import type { SceneInput } from '../models/SceneInput';
 import type { SceneKind } from '../models/SceneKind';
 import type { Shape } from '../models/Shape';
@@ -42,9 +45,12 @@ import type { Storyboard } from '../models/Storyboard';
 import type { StoryboardCommand } from '../models/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
 import type { TextOptionsInput } from '../models/TextOptionsInput';
+import type { TimelineContextInput } from '../models/TimelineContextInput';
 import type { TimelineTree } from '../models/TimelineTree';
 import type { Vector2 } from '../models/Vector2';
 import type { Vector3 } from '../models/Vector3';
+import type { WorldInput } from '../models/WorldInput';
+import type { WorldSpaceInput } from '../models/WorldSpaceInput';
 
 /**
  * An easing evaluation request.
@@ -2407,6 +2413,56 @@ export function isFitOptions(value: unknown): value is FitOptions {
 }
 
 /**
+ * A generator runtime difficulty assignment request.
+ */
+export interface GeneratorAssignDifficultyOptions {
+    /**
+     * The `.osu` beatmap difficulty to assign.
+     */
+    beatmap: Beatmap;
+    /**
+     * The target mapset name (defaults to the active mapset).
+     */
+    mapset?: string | null;
+    /**
+     * Whether to activate the difficulty (default `true`).
+     */
+    select?: boolean | null;
+    /**
+     * The target timeline index (defaults to the active timeline).
+     */
+    timeline?: number | null;
+}
+
+/** Type guard for {@link GeneratorAssignDifficultyOptions}. */
+export function isGeneratorAssignDifficultyOptions(value: unknown): value is GeneratorAssignDifficultyOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value);
+}
+
+/**
+ * A generator runtime mapset assignment request.
+ */
+export interface GeneratorAssignMapsetOptions {
+    /**
+     * The mapset to assign.
+     */
+    mapset: MapsetInput;
+    /**
+     * Whether to activate the mapset (default `true`).
+     */
+    select?: boolean | null;
+    /**
+     * The target timeline index (defaults to the active timeline).
+     */
+    timeline?: number | null;
+}
+
+/** Type guard for {@link GeneratorAssignMapsetOptions}. */
+export function isGeneratorAssignMapsetOptions(value: unknown): value is GeneratorAssignMapsetOptions {
+    return typeof value === 'object' && value !== null && ('mapset' in value);
+}
+
+/**
  * Create a 2D or 3D camera reference value for use in a scene.
  */
 export interface GeneratorCameraCreateOptions {
@@ -2503,6 +2559,48 @@ export function isGeneratorNodeCreateOptions(value: unknown): value is Generator
 }
 
 /**
+ * A generator runtime difficulty selection request.
+ */
+export interface GeneratorSelectDifficultyOptions {
+    /**
+     * The difficulty name (`.osu` `version`) to activate.
+     */
+    difficulty: string;
+    /**
+     * The mapset name (defaults to the active mapset).
+     */
+    mapset?: string | null;
+    /**
+     * The target timeline index (defaults to the active timeline).
+     */
+    timeline?: number | null;
+}
+
+/** Type guard for {@link GeneratorSelectDifficultyOptions}. */
+export function isGeneratorSelectDifficultyOptions(value: unknown): value is GeneratorSelectDifficultyOptions {
+    return typeof value === 'object' && value !== null && ('difficulty' in value);
+}
+
+/**
+ * A generator runtime mapset selection request.
+ */
+export interface GeneratorSelectMapsetOptions {
+    /**
+     * The mapset name to activate.
+     */
+    name: string;
+    /**
+     * The target timeline index (defaults to the active timeline).
+     */
+    timeline?: number | null;
+}
+
+/** Type guard for {@link GeneratorSelectMapsetOptions}. */
+export function isGeneratorSelectMapsetOptions(value: unknown): value is GeneratorSelectMapsetOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
  * Create a 2D or 3D sprite node value of the requested dimension.
  */
 export interface GeneratorSpriteCreateOptions {
@@ -2531,6 +2629,63 @@ export interface GeneratorSpriteCreateOptions {
 /** Type guard for {@link GeneratorSpriteCreateOptions}. */
 export function isGeneratorSpriteCreateOptions(value: unknown): value is GeneratorSpriteCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value && 'texturePath' in value);
+}
+
+/**
+ * Wire request for `Generator.createTimeline` with its payload fields.
+ */
+export interface GeneratorTimelineCreateOptions {
+    /**
+     * The timeline's selection index.
+     */
+    index?: number | null;
+    /**
+     * An optional label for the timeline.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link GeneratorTimelineCreateOptions}. */
+export function isGeneratorTimelineCreateOptions(value: unknown): value is GeneratorTimelineCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
+ * A generator runtime timeline context info query.
+ */
+export interface GeneratorTimelineInfoOptions {
+    /**
+     * The time in milliseconds used for the BPM sample (default `0`).
+     */
+    time?: number | null;
+    /**
+     * The target timeline index (defaults to the active timeline).
+     */
+    timeline?: number | null;
+}
+
+/** Type guard for {@link GeneratorTimelineInfoOptions}. */
+export function isGeneratorTimelineInfoOptions(value: unknown): value is GeneratorTimelineInfoOptions {
+    return typeof value === 'object' && value !== null && ('time' in value || 'timeline' in value);
+}
+
+/**
+ * A generator runtime timeline reference/selection request.
+ */
+export interface GeneratorTimelineSelectOptions {
+    /**
+     * The timeline index to select (by list position when `name` is absent).
+     */
+    index?: number | null;
+    /**
+     * The timeline name to select.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link GeneratorTimelineSelectOptions}. */
+export function isGeneratorTimelineSelectOptions(value: unknown): value is GeneratorTimelineSelectOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
 }
 
 /**
@@ -4260,6 +4415,44 @@ export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsb
 }
 
 /**
+ * Wire request for `Scene2d.activeCamera` with its payload fields.
+ */
+export interface Scene2dActiveCameraOptions {
+    /**
+     * The scene to inspect.
+     */
+    scene: Scene2dInput;
+    /**
+     * The query time in milliseconds (any time when omitted).
+     */
+    time?: number | null;
+}
+
+/** Type guard for {@link Scene2dActiveCameraOptions}. */
+export function isScene2dActiveCameraOptions(value: unknown): value is Scene2dActiveCameraOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value);
+}
+
+/**
+ * Wire request for `Scene2d.addCamera` with its payload fields.
+ */
+export interface Scene2dAddCameraOptions {
+    /**
+     * The camera to add.
+     */
+    camera: Camera2dInput;
+    /**
+     * The scene to update.
+     */
+    scene: Scene2dInput;
+}
+
+/** Type guard for {@link Scene2dAddCameraOptions}. */
+export function isScene2dAddCameraOptions(value: unknown): value is Scene2dAddCameraOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'scene' in value);
+}
+
+/**
  * A `Scene2d.addChild` request: append a node to a scene's root.
  */
 export interface Scene2dAddChildOptions {
@@ -4276,6 +4469,25 @@ export interface Scene2dAddChildOptions {
 /** Type guard for {@link Scene2dAddChildOptions}. */
 export function isScene2dAddChildOptions(value: unknown): value is Scene2dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * Wire request for `Scene2d.addTimeline` with its payload fields.
+ */
+export interface Scene2dAddTimelineOptions {
+    /**
+     * The scene to update.
+     */
+    scene: Scene2dInput;
+    /**
+     * The timeline to add.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link Scene2dAddTimelineOptions}. */
+export function isScene2dAddTimelineOptions(value: unknown): value is Scene2dAddTimelineOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value && 'timeline' in value);
 }
 
 /**
@@ -4328,6 +4540,44 @@ export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeR
 }
 
 /**
+ * Wire request for `Scene3d.activeCamera` with its payload fields.
+ */
+export interface Scene3dActiveCameraOptions {
+    /**
+     * The scene to inspect.
+     */
+    scene: Scene3dInput;
+    /**
+     * The query time in milliseconds (any time when omitted).
+     */
+    time?: number | null;
+}
+
+/** Type guard for {@link Scene3dActiveCameraOptions}. */
+export function isScene3dActiveCameraOptions(value: unknown): value is Scene3dActiveCameraOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value);
+}
+
+/**
+ * Wire request for `Scene3d.addCamera` with its payload fields.
+ */
+export interface Scene3dAddCameraOptions {
+    /**
+     * The camera to add.
+     */
+    camera: Camera3dInput;
+    /**
+     * The scene to update.
+     */
+    scene: Scene3dInput;
+}
+
+/** Type guard for {@link Scene3dAddCameraOptions}. */
+export function isScene3dAddCameraOptions(value: unknown): value is Scene3dAddCameraOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'scene' in value);
+}
+
+/**
  * A `Scene3d.addChild` request: append a node to a scene's root list.
  */
 export interface Scene3dAddChildOptions {
@@ -4344,6 +4594,25 @@ export interface Scene3dAddChildOptions {
 /** Type guard for {@link Scene3dAddChildOptions}. */
 export function isScene3dAddChildOptions(value: unknown): value is Scene3dAddChildOptions {
     return typeof value === 'object' && value !== null && ('child' in value && 'scene' in value);
+}
+
+/**
+ * Wire request for `Scene3d.addTimeline` with its payload fields.
+ */
+export interface Scene3dAddTimelineOptions {
+    /**
+     * The scene to update.
+     */
+    scene: Scene3dInput;
+    /**
+     * The timeline to add.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link Scene3dAddTimelineOptions}. */
+export function isScene3dAddTimelineOptions(value: unknown): value is Scene3dAddTimelineOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value && 'timeline' in value);
 }
 
 /**
@@ -4941,6 +5210,197 @@ export function isTimelineClipCountOptions(value: unknown): value is TimelineCli
 }
 
 /**
+ * Wire request for `TimelineContext.addCamera` with its payload fields.
+ */
+export interface TimelineContextAddCameraOptions {
+    /**
+     * The camera to add.
+     */
+    camera: SceneCameraValue;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextAddCameraOptions}. */
+export function isTimelineContextAddCameraOptions(value: unknown): value is TimelineContextAddCameraOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.addScene` with its payload fields.
+ */
+export interface TimelineContextAddSceneOptions {
+    /**
+     * The scene to add.
+     */
+    scene: SceneInput;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextAddSceneOptions}. */
+export function isTimelineContextAddSceneOptions(value: unknown): value is TimelineContextAddSceneOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value && 'timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.assignDifficulty` with its payload fields.
+ */
+export interface TimelineContextAssignDifficultyOptions {
+    /**
+     * The `.osu` beatmap to assign as a difficulty.
+     */
+    beatmap: Beatmap;
+    /**
+     * The target mapset name (defaults to the active mapset).
+     */
+    mapset?: string | null;
+    /**
+     * Whether to select the newly assigned difficulty (default `true`).
+     */
+    select?: boolean | null;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextAssignDifficultyOptions}. */
+export function isTimelineContextAssignDifficultyOptions(value: unknown): value is TimelineContextAssignDifficultyOptions {
+    return typeof value === 'object' && value !== null && ('beatmap' in value && 'timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.assignMapset` with its payload fields.
+ */
+export interface TimelineContextAssignMapsetOptions {
+    /**
+     * The mapset to assign (replaces a same-named mapset).
+     */
+    mapset: MapsetInput;
+    /**
+     * Whether to select the newly assigned mapset (default `true`).
+     */
+    select?: boolean | null;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextAssignMapsetOptions}. */
+export function isTimelineContextAssignMapsetOptions(value: unknown): value is TimelineContextAssignMapsetOptions {
+    return typeof value === 'object' && value !== null && ('mapset' in value && 'timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.create` with its payload fields.
+ */
+export interface TimelineContextCreateOptions {
+    /**
+     * The timeline's end time in milliseconds.
+     */
+    endTime?: number | null;
+    /**
+     * The timeline's selection index.
+     */
+    index?: number | null;
+    /**
+     * An optional label for the timeline.
+     */
+    name?: string | null;
+    /**
+     * The timeline's start time in milliseconds.
+     */
+    startTime?: number | null;
+}
+
+/** Type guard for {@link TimelineContextCreateOptions}. */
+export function isTimelineContextCreateOptions(value: unknown): value is TimelineContextCreateOptions {
+    return typeof value === 'object' && value !== null && ('endTime' in value || 'index' in value || 'name' in value || 'startTime' in value);
+}
+
+/**
+ * A timeline inspection request.
+ */
+export interface TimelineContextOptions {
+    /**
+     * The timeline to inspect.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextOptions}. */
+export function isTimelineContextOptions(value: unknown): value is TimelineContextOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.selectDifficulty` with its payload fields.
+ */
+export interface TimelineContextSelectDifficultyOptions {
+    /**
+     * The difficulty name (`.osu` `version`) to activate.
+     */
+    difficulty: string;
+    /**
+     * The mapset name (defaults to the active mapset).
+     */
+    mapset?: string | null;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextSelectDifficultyOptions}. */
+export function isTimelineContextSelectDifficultyOptions(value: unknown): value is TimelineContextSelectDifficultyOptions {
+    return typeof value === 'object' && value !== null && ('difficulty' in value && 'timeline' in value);
+}
+
+/**
+ * Wire request for `TimelineContext.selectMapset` with its payload fields.
+ */
+export interface TimelineContextSelectMapsetOptions {
+    /**
+     * The mapset name to activate.
+     */
+    name: string;
+    /**
+     * The timeline to update.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextSelectMapsetOptions}. */
+export function isTimelineContextSelectMapsetOptions(value: unknown): value is TimelineContextSelectMapsetOptions {
+    return typeof value === 'object' && value !== null && ('name' in value && 'timeline' in value);
+}
+
+/**
+ * A timeline context info query at a time.
+ */
+export interface TimelineContextTimeOptions {
+    /**
+     * The time in milliseconds used for the BPM sample (default `0`).
+     */
+    time?: number | null;
+    /**
+     * The timeline to inspect.
+     */
+    timeline: TimelineContextInput;
+}
+
+/** Type guard for {@link TimelineContextTimeOptions}. */
+export function isTimelineContextTimeOptions(value: unknown): value is TimelineContextTimeOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
  * Return a timeline tree's latest clip end time.
  */
 export interface TimelineDurationOptions {
@@ -5247,6 +5707,158 @@ export interface Triangle3dCreateOptions {
 /** Type guard for {@link Triangle3dCreateOptions}. */
 export function isTriangle3dCreateOptions(value: unknown): value is Triangle3dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Wire request for `World.addCamera` with its payload fields.
+ */
+export interface WorldAddCameraOptions {
+    /**
+     * The camera to add.
+     */
+    camera: SceneCameraValue;
+    /**
+     * The world to update.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldAddCameraOptions}. */
+export function isWorldAddCameraOptions(value: unknown): value is WorldAddCameraOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'world' in value);
+}
+
+/**
+ * Wire request for `World.addScene` with its payload fields.
+ */
+export interface WorldAddSceneOptions {
+    /**
+     * The scene to add.
+     */
+    scene: SceneInput;
+    /**
+     * The world to update.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldAddSceneOptions}. */
+export function isWorldAddSceneOptions(value: unknown): value is WorldAddSceneOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value && 'world' in value);
+}
+
+/**
+ * Wire request for `World.addTimeline` with its payload fields.
+ */
+export interface WorldAddTimelineOptions {
+    /**
+     * The timeline to add.
+     */
+    timeline: TimelineContextInput;
+    /**
+     * The world to update.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldAddTimelineOptions}. */
+export function isWorldAddTimelineOptions(value: unknown): value is WorldAddTimelineOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value && 'world' in value);
+}
+
+/**
+ * Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+ */
+export interface WorldCreateOptions {
+    /**
+     * Optionally create an initial empty scene of this dimension in the world.
+     */
+    kind?: SceneKind | null;
+    /**
+     * An optional label for the world.
+     */
+    name?: string | null;
+    /**
+     * The world space configuration.
+     */
+    space?: WorldSpaceInput | null;
+}
+
+/** Type guard for {@link WorldCreateOptions}. */
+export function isWorldCreateOptions(value: unknown): value is WorldCreateOptions {
+    return typeof value === 'object' && value !== null && ('kind' in value || 'name' in value || 'space' in value);
+}
+
+/**
+ * A world distance query (LOD/DOF).
+ */
+export interface WorldDistanceOptions {
+    /**
+     * The distance in world units.
+     */
+    distance: number;
+    /**
+     * The world to inspect.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldDistanceOptions}. */
+export function isWorldDistanceOptions(value: unknown): value is WorldDistanceOptions {
+    return typeof value === 'object' && value !== null && ('distance' in value && 'world' in value);
+}
+
+/**
+ * Wire request for `World.generate` with its payload fields.
+ */
+export interface WorldGenerateOptions {
+    /**
+     * The bake options.
+     */
+    options?: BakeOptionsInput;
+    /**
+     * The world to bake.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldGenerateOptions}. */
+export function isWorldGenerateOptions(value: unknown): value is WorldGenerateOptions {
+    return typeof value === 'object' && value !== null && ('world' in value);
+}
+
+/**
+ * A world inspection request.
+ */
+export interface WorldOptions {
+    /**
+     * The world to inspect.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldOptions}. */
+export function isWorldOptions(value: unknown): value is WorldOptions {
+    return typeof value === 'object' && value !== null && ('world' in value);
+}
+
+/**
+ * A world active-selection query at a time.
+ */
+export interface WorldTimeOptions {
+    /**
+     * The query time in milliseconds (any time when omitted).
+     */
+    time?: number | null;
+    /**
+     * The world to inspect.
+     */
+    world: WorldInput;
+}
+
+/** Type guard for {@link WorldTimeOptions}. */
+export function isWorldTimeOptions(value: unknown): value is WorldTimeOptions {
+    return typeof value === 'object' && value !== null && ('world' in value);
 }
 
 /** A cubic-bezier easing input: the `CubicBezierEasing` model or `[x1, y1, x2, y2]`. */

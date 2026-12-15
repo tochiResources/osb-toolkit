@@ -17,8 +17,12 @@ import (
 // checks if the Camera3dInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera3dInput{}
 
-// Camera3dInput A keyframed 3D camera (perspective or orthographic).
+// Camera3dInput A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
 type Camera3dInput struct {
+	// Child nodes attached to the camera node.
+	Children []Node3dInput `json:"children,omitempty"`
+	// Node-local colour keyframes.
+	Color []Keyframe4 `json:"color,omitempty"`
 	// Depth-of-field focus keyframes.
 	DofFocus []Keyframe1 `json:"dofFocus,omitempty"`
 	// Depth-of-field max-blur keyframes.
@@ -31,26 +35,38 @@ type Camera3dInput struct {
 	FarFade []Keyframe1 `json:"farFade,omitempty"`
 	// Horizontal FOV keyframes (degrees).
 	HorizontalFov []Keyframe1 `json:"horizontalFov,omitempty"`
+	// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+	Index NullableInt64 `json:"index,omitempty"`
 	// The projection kind (default perspective).
 	Kind NullableCamera3dKind `json:"kind,omitempty"`
+	// A label for debugging.
+	Name NullableString `json:"name,omitempty"`
 	// Near-clip keyframes.
 	NearClip []Keyframe1 `json:"nearClip,omitempty"`
 	// Near-fade keyframes.
 	NearFade []Keyframe1 `json:"nearFade,omitempty"`
+	// Node-local opacity keyframes.
+	Opacity []Keyframe1 `json:"opacity,omitempty"`
 	// Camera position keyframes.
 	Position []Keyframe3 `json:"position,omitempty"`
 	// The output resolution `[width, height]`.
 	Resolution []float64 `json:"resolution,omitempty"`
 	// Camera roll keyframes (radians).
 	Roll []Keyframe1 `json:"roll,omitempty"`
+	// Node-local scale keyframes (applied to the camera node transform).
+	Scale []Keyframe3 `json:"scale,omitempty"`
 	// Camera target keyframes.
 	Target []Keyframe3 `json:"target,omitempty"`
+	// The camera node's per-field transform timeline.
+	Timeline NullableTransformTimeline3dInput `json:"timeline,omitempty"`
 	// Camera up-vector keyframes.
 	Up []Keyframe3 `json:"up,omitempty"`
 	// Vertical FOV keyframes (degrees).
 	VerticalFov []Keyframe1 `json:"verticalFov,omitempty"`
 	// Orthographic view-height keyframes in world units.
 	ViewHeight []Keyframe1 `json:"viewHeight,omitempty"`
+	// Node-local depth offset keyframes.
+	ZDepth []Keyframe1 `json:"zDepth,omitempty"`
 }
 
 // NewCamera3dInput instantiates a new Camera3dInput object
@@ -68,6 +84,70 @@ func NewCamera3dInput() *Camera3dInput {
 func NewCamera3dInputWithDefaults() *Camera3dInput {
 	this := Camera3dInput{}
 	return &this
+}
+
+// GetChildren returns the Children field value if set, zero value otherwise.
+func (o *Camera3dInput) GetChildren() []Node3dInput {
+	if o == nil || IsNil(o.Children) {
+		var ret []Node3dInput
+		return ret
+	}
+	return o.Children
+}
+
+// GetChildrenOk returns a tuple with the Children field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetChildrenOk() ([]Node3dInput, bool) {
+	if o == nil || IsNil(o.Children) {
+		return nil, false
+	}
+	return o.Children, true
+}
+
+// HasChildren returns a boolean if a field has been set.
+func (o *Camera3dInput) HasChildren() bool {
+	if o != nil && !IsNil(o.Children) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildren gets a reference to the given []Node3dInput and assigns it to the Children field.
+func (o *Camera3dInput) SetChildren(v []Node3dInput) {
+	o.Children = v
+}
+
+// GetColor returns the Color field value if set, zero value otherwise.
+func (o *Camera3dInput) GetColor() []Keyframe4 {
+	if o == nil || IsNil(o.Color) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.Color
+}
+
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetColorOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.Color) {
+		return nil, false
+	}
+	return o.Color, true
+}
+
+// HasColor returns a boolean if a field has been set.
+func (o *Camera3dInput) HasColor() bool {
+	if o != nil && !IsNil(o.Color) {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given []Keyframe4 and assigns it to the Color field.
+func (o *Camera3dInput) SetColor(v []Keyframe4) {
+	o.Color = v
 }
 
 // GetDofFocus returns the DofFocus field value if set, zero value otherwise.
@@ -262,6 +342,49 @@ func (o *Camera3dInput) SetHorizontalFov(v []Keyframe1) {
 	o.HorizontalFov = v
 }
 
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dInput) GetIndex() int64 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dInput) GetIndexOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *Camera3dInput) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableInt64 and assigns it to the Index field.
+func (o *Camera3dInput) SetIndex(v int64) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *Camera3dInput) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *Camera3dInput) UnsetIndex() {
+	o.Index.Unset()
+}
+
 // GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Camera3dInput) GetKind() Camera3dKind {
 	if o == nil || IsNil(o.Kind.Get()) {
@@ -303,6 +426,49 @@ func (o *Camera3dInput) SetKindNil() {
 // UnsetKind ensures that no value is present for Kind, not even an explicit nil
 func (o *Camera3dInput) UnsetKind() {
 	o.Kind.Unset()
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dInput) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dInput) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *Camera3dInput) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *Camera3dInput) SetName(v string) {
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *Camera3dInput) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *Camera3dInput) UnsetName() {
+	o.Name.Unset()
 }
 
 // GetNearClip returns the NearClip field value if set, zero value otherwise.
@@ -367,6 +533,38 @@ func (o *Camera3dInput) HasNearFade() bool {
 // SetNearFade gets a reference to the given []Keyframe1 and assigns it to the NearFade field.
 func (o *Camera3dInput) SetNearFade(v []Keyframe1) {
 	o.NearFade = v
+}
+
+// GetOpacity returns the Opacity field value if set, zero value otherwise.
+func (o *Camera3dInput) GetOpacity() []Keyframe1 {
+	if o == nil || IsNil(o.Opacity) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.Opacity
+}
+
+// GetOpacityOk returns a tuple with the Opacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetOpacityOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.Opacity) {
+		return nil, false
+	}
+	return o.Opacity, true
+}
+
+// HasOpacity returns a boolean if a field has been set.
+func (o *Camera3dInput) HasOpacity() bool {
+	if o != nil && !IsNil(o.Opacity) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpacity gets a reference to the given []Keyframe1 and assigns it to the Opacity field.
+func (o *Camera3dInput) SetOpacity(v []Keyframe1) {
+	o.Opacity = v
 }
 
 // GetPosition returns the Position field value if set, zero value otherwise.
@@ -466,6 +664,38 @@ func (o *Camera3dInput) SetRoll(v []Keyframe1) {
 	o.Roll = v
 }
 
+// GetScale returns the Scale field value if set, zero value otherwise.
+func (o *Camera3dInput) GetScale() []Keyframe3 {
+	if o == nil || IsNil(o.Scale) {
+		var ret []Keyframe3
+		return ret
+	}
+	return o.Scale
+}
+
+// GetScaleOk returns a tuple with the Scale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetScaleOk() ([]Keyframe3, bool) {
+	if o == nil || IsNil(o.Scale) {
+		return nil, false
+	}
+	return o.Scale, true
+}
+
+// HasScale returns a boolean if a field has been set.
+func (o *Camera3dInput) HasScale() bool {
+	if o != nil && !IsNil(o.Scale) {
+		return true
+	}
+
+	return false
+}
+
+// SetScale gets a reference to the given []Keyframe3 and assigns it to the Scale field.
+func (o *Camera3dInput) SetScale(v []Keyframe3) {
+	o.Scale = v
+}
+
 // GetTarget returns the Target field value if set, zero value otherwise.
 func (o *Camera3dInput) GetTarget() []Keyframe3 {
 	if o == nil || IsNil(o.Target) {
@@ -496,6 +726,49 @@ func (o *Camera3dInput) HasTarget() bool {
 // SetTarget gets a reference to the given []Keyframe3 and assigns it to the Target field.
 func (o *Camera3dInput) SetTarget(v []Keyframe3) {
 	o.Target = v
+}
+
+// GetTimeline returns the Timeline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera3dInput) GetTimeline() TransformTimeline3dInput {
+	if o == nil || IsNil(o.Timeline.Get()) {
+		var ret TransformTimeline3dInput
+		return ret
+	}
+	return *o.Timeline.Get()
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera3dInput) GetTimelineOk() (*TransformTimeline3dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timeline.Get(), o.Timeline.IsSet()
+}
+
+// HasTimeline returns a boolean if a field has been set.
+func (o *Camera3dInput) HasTimeline() bool {
+	if o != nil && o.Timeline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeline gets a reference to the given NullableTransformTimeline3dInput and assigns it to the Timeline field.
+func (o *Camera3dInput) SetTimeline(v TransformTimeline3dInput) {
+	o.Timeline.Set(&v)
+}
+
+// SetTimelineNil sets the value for Timeline to be an explicit nil
+func (o *Camera3dInput) SetTimelineNil() {
+	o.Timeline.Set(nil)
+}
+
+// UnsetTimeline ensures that no value is present for Timeline, not even an explicit nil
+func (o *Camera3dInput) UnsetTimeline() {
+	o.Timeline.Unset()
 }
 
 // GetUp returns the Up field value if set, zero value otherwise.
@@ -594,6 +867,38 @@ func (o *Camera3dInput) SetViewHeight(v []Keyframe1) {
 	o.ViewHeight = v
 }
 
+// GetZDepth returns the ZDepth field value if set, zero value otherwise.
+func (o *Camera3dInput) GetZDepth() []Keyframe1 {
+	if o == nil || IsNil(o.ZDepth) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.ZDepth
+}
+
+// GetZDepthOk returns a tuple with the ZDepth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera3dInput) GetZDepthOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.ZDepth) {
+		return nil, false
+	}
+	return o.ZDepth, true
+}
+
+// HasZDepth returns a boolean if a field has been set.
+func (o *Camera3dInput) HasZDepth() bool {
+	if o != nil && !IsNil(o.ZDepth) {
+		return true
+	}
+
+	return false
+}
+
+// SetZDepth gets a reference to the given []Keyframe1 and assigns it to the ZDepth field.
+func (o *Camera3dInput) SetZDepth(v []Keyframe1) {
+	o.ZDepth = v
+}
+
 func (o Camera3dInput) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -604,6 +909,12 @@ func (o Camera3dInput) MarshalJSON() ([]byte, error) {
 
 func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Children) {
+		toSerialize["children"] = o.Children
+	}
+	if !IsNil(o.Color) {
+		toSerialize["color"] = o.Color
+	}
 	if !IsNil(o.DofFocus) {
 		toSerialize["dofFocus"] = o.DofFocus
 	}
@@ -622,14 +933,23 @@ func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.HorizontalFov) {
 		toSerialize["horizontalFov"] = o.HorizontalFov
 	}
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
+	}
 	if o.Kind.IsSet() {
 		toSerialize["kind"] = o.Kind.Get()
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
 	}
 	if !IsNil(o.NearClip) {
 		toSerialize["nearClip"] = o.NearClip
 	}
 	if !IsNil(o.NearFade) {
 		toSerialize["nearFade"] = o.NearFade
+	}
+	if !IsNil(o.Opacity) {
+		toSerialize["opacity"] = o.Opacity
 	}
 	if !IsNil(o.Position) {
 		toSerialize["position"] = o.Position
@@ -640,8 +960,14 @@ func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Roll) {
 		toSerialize["roll"] = o.Roll
 	}
+	if !IsNil(o.Scale) {
+		toSerialize["scale"] = o.Scale
+	}
 	if !IsNil(o.Target) {
 		toSerialize["target"] = o.Target
+	}
+	if o.Timeline.IsSet() {
+		toSerialize["timeline"] = o.Timeline.Get()
 	}
 	if !IsNil(o.Up) {
 		toSerialize["up"] = o.Up
@@ -651,6 +977,9 @@ func (o Camera3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.ViewHeight) {
 		toSerialize["viewHeight"] = o.ViewHeight
+	}
+	if !IsNil(o.ZDepth) {
+		toSerialize["zDepth"] = o.ZDepth
 	}
 	return toSerialize, nil
 }

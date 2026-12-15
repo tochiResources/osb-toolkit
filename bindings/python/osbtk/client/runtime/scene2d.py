@@ -1,17 +1,22 @@
 from __future__ import annotations
 
 from ...api.scene2d_api import Scene2dAPI
+from ...models.active_item_result import ActiveItemResult
 from ...models.camera2d_input import Camera2dInput
 from ...models.node2d_input import Node2dInput
 from ...models.osb_layer import OsbLayer
+from ...models.scene2d_active_camera_request import Scene2dActiveCameraRequest
+from ...models.scene2d_add_camera_request import Scene2dAddCameraRequest
 from ...models.scene2d_add_child_request import Scene2dAddChildRequest
+from ...models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from ...models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from ...models.scene2d_generate_request import Scene2dGenerateRequest
 from ...models.scene2d_input import Scene2dInput
 from ...models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from ...models.scene2d_time_range_result import Scene2dTimeRangeResult
 from ...models.storyboard import Storyboard
-from ..options import Scene2dAddChildOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
+from ...models.timeline_context_input import TimelineContextInput
+from ..options import Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -27,6 +32,86 @@ class Scene2d:
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Scene2d` client."""
         return isinstance(value, Scene2d)
+
+    @overload
+    def active_camera(self, scene: Scene2dInput) -> ActiveItemResult:
+        """Select a 2D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            scene: The scene to inspect.
+
+        Returns:
+            The active 2D scene camera selection
+        """
+        ...
+
+    @overload
+    def active_camera(self, scene: Scene2dInput, time: Optional[float]) -> ActiveItemResult:
+        """Select a 2D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            scene: The scene to inspect.
+            time: The query time in milliseconds (any time when omitted).
+
+        Returns:
+            The active 2D scene camera selection
+        """
+        ...
+
+    @overload
+    def active_camera(self, options: Scene2dActiveCameraOptions) -> ActiveItemResult:
+        """Select a 2D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            options: Wire request for `Scene2d.activeCamera` with its payload fields.
+
+        Returns:
+            The active 2D scene camera selection
+        """
+        ...
+
+    def active_camera(self, *args: object, **kwargs: object) -> ActiveItemResult:
+        """Select a 2D scene's active camera: the active-command camera with the largest index.
+
+        Returns:
+            The active 2D scene camera selection
+        """
+        options = args[0] if args and isinstance(args[0], Scene2dActiveCameraOptions) else Scene2dActiveCameraOptions(*args, **kwargs)
+        return self._api.active_camera(Scene2dActiveCameraRequest(**to_kwargs(options)))
+
+    @overload
+    def add_camera(self, camera: Camera2dInput, scene: Scene2dInput) -> Scene2dInput:
+        """Add a 2D camera node to a scene and return the updated scene.
+
+        Args:
+            camera: The camera to add.
+            scene: The scene to update.
+
+        Returns:
+            The scene with the camera added
+        """
+        ...
+
+    @overload
+    def add_camera(self, options: Scene2dAddCameraOptions) -> Scene2dInput:
+        """Add a 2D camera node to a scene and return the updated scene.
+
+        Args:
+            options: Wire request for `Scene2d.addCamera` with its payload fields.
+
+        Returns:
+            The scene with the camera added
+        """
+        ...
+
+    def add_camera(self, *args: object, **kwargs: object) -> Scene2dInput:
+        """Add a 2D camera node to a scene and return the updated scene.
+
+        Returns:
+            The scene with the camera added
+        """
+        options = args[0] if args and isinstance(args[0], Scene2dAddCameraOptions) else Scene2dAddCameraOptions(*args, **kwargs)
+        return self._api.add_camera(Scene2dAddCameraRequest(**to_kwargs(options)))
 
     @overload
     def add_child(self, child: Node2dInput, scene: Scene2dInput) -> Scene2dInput:
@@ -61,6 +146,40 @@ class Scene2d:
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildOptions) else Scene2dAddChildOptions(*args, **kwargs)
         return self._api.add_child(Scene2dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    def add_timeline(self, scene: Scene2dInput, timeline: TimelineContextInput) -> Scene2dInput:
+        """Add a timeline context to a 2D scene and return the updated scene.
+
+        Args:
+            scene: The scene to update.
+            timeline: The timeline to add.
+
+        Returns:
+            The scene with the timeline added
+        """
+        ...
+
+    @overload
+    def add_timeline(self, options: Scene2dAddTimelineOptions) -> Scene2dInput:
+        """Add a timeline context to a 2D scene and return the updated scene.
+
+        Args:
+            options: Wire request for `Scene2d.addTimeline` with its payload fields.
+
+        Returns:
+            The scene with the timeline added
+        """
+        ...
+
+    def add_timeline(self, *args: object, **kwargs: object) -> Scene2dInput:
+        """Add a timeline context to a 2D scene and return the updated scene.
+
+        Returns:
+            The scene with the timeline added
+        """
+        options = args[0] if args and isinstance(args[0], Scene2dAddTimelineOptions) else Scene2dAddTimelineOptions(*args, **kwargs)
+        return self._api.add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
 
     def create_camera(self) -> Camera2dInput:
         """Create an empty 2D camera value for a 2D scene.

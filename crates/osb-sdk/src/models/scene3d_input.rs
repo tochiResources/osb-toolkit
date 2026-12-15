@@ -11,27 +11,53 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene3dInput : A plain 3D scene: nodes, a camera and bake options.
+/// Scene3dInput : A plain 3D scene: nodes, ordered cameras, timelines and bake options.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene3dInput {
-    /// The camera.
+    /// The legacy/single camera (used when `cameras` is empty).
     #[serde(rename = "camera", skip_serializing_if = "Option::is_none")]
     pub camera: Option<Box<models::Camera3dInput>>,
+    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
+    pub cameras: Option<Vec<models::Camera3dInput>>,
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<i64>>,
+    /// A label for debugging.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
     /// The root nodes.
     #[serde(rename = "nodes")]
     pub nodes: Vec<models::Node3dInput>,
     /// The bake options.
     #[serde(rename = "options", skip_serializing_if = "Option::is_none")]
     pub options: Option<Box<models::BakeOptionsInput>>,
+    /// Timelines hosted by this scene.
+    #[serde(rename = "timelines", skip_serializing_if = "Option::is_none")]
+    pub timelines: Option<Vec<models::TimelineContextInput>>,
 }
 
 impl Scene3dInput {
-    /// A plain 3D scene: nodes, a camera and bake options.
+    /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
     pub fn new(nodes: Vec<models::Node3dInput>) -> Scene3dInput {
         Scene3dInput {
             camera: None,
+            cameras: None,
+            index: None,
+            name: None,
             nodes,
             options: None,
+            timelines: None,
         }
     }
 }

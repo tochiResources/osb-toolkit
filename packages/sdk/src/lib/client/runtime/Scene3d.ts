@@ -1,4 +1,5 @@
 import { Scene3dAPI } from '../../api/Scene3dAPI';
+import type { ActiveItemResult } from '../../models/ActiveItemResult';
 import type { BakedStoryboard } from '../../models/BakedStoryboard';
 import type { Camera3dInput } from '../../models/Camera3dInput';
 import type { Camera3dKind } from '../../models/Camera3dKind';
@@ -6,8 +7,9 @@ import type { Node3dInput } from '../../models/Node3dInput';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { Scene3dInput } from '../../models/Scene3dInput';
 import type { Scene3dTimeRangeResult } from '../../models/Scene3dTimeRangeResult';
-import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../options';
-import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
+import type { TimelineContextInput } from '../../models/TimelineContextInput';
+import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../options';
+import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dActiveCameraOptions, isScene3dAddCameraOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The osbClient `Scene3d` client.
@@ -23,6 +25,76 @@ export class Scene3d {
      */
     static instanceOf(value: unknown): value is Scene3d {
         return value instanceof Scene3d;
+    }
+
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param scene The scene to inspect.
+     *
+     * @returns The active 3D scene camera selection
+     */
+    async activeCamera(scene: Scene3dInput): Promise<ActiveItemResult>;
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param scene The scene to inspect.
+     * @param time The query time in milliseconds (any time when omitted).
+     *
+     * @returns The active 3D scene camera selection
+     */
+    async activeCamera(scene: Scene3dInput, time: number | null): Promise<ActiveItemResult>;
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
+     *
+     * @returns The active 3D scene camera selection
+     */
+    async activeCamera(options: Scene3dActiveCameraOptions): Promise<ActiveItemResult>;
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
+     *
+     * @returns The active 3D scene camera selection
+     */
+    async activeCamera(optionsOrScene?: Scene3dActiveCameraOptions | Scene3dInput, time?: number | null): Promise<ActiveItemResult> {
+        const options: Scene3dActiveCameraOptions = isScene3dActiveCameraOptions(optionsOrScene)
+            ? optionsOrScene
+            : ({ scene: optionsOrScene, time: time } as Scene3dActiveCameraOptions);
+        return this.api.activeCamera(options);
+    }
+
+    /**
+     * Add a 3D camera node to a scene and return the updated scene.
+     *
+     * @param camera The camera to add.
+     * @param scene The scene to update.
+     *
+     * @returns The scene with the camera added
+     */
+    async addCamera(camera: Camera3dInput, scene: Scene3dInput): Promise<Scene3dInput>;
+    /**
+     * Add a 3D camera node to a scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
+     *
+     * @returns The scene with the camera added
+     */
+    async addCamera(options: Scene3dAddCameraOptions): Promise<Scene3dInput>;
+    /**
+     * Add a 3D camera node to a scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
+     *
+     * @returns The scene with the camera added
+     */
+    async addCamera(optionsOrCamera?: Scene3dAddCameraOptions | Camera3dInput, scene?: Scene3dInput): Promise<Scene3dInput> {
+        const options: Scene3dAddCameraOptions = isScene3dAddCameraOptions(optionsOrCamera)
+            ? optionsOrCamera
+            : ({ camera: optionsOrCamera, scene: scene } as Scene3dAddCameraOptions);
+        return this.api.addCamera(options);
     }
 
     /**
@@ -54,6 +126,37 @@ export class Scene3d {
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene3dAddChildOptions);
         return this.api.addChild(options);
+    }
+
+    /**
+     * Add a timeline context to a 3D scene and return the updated scene.
+     *
+     * @param scene The scene to update.
+     * @param timeline The timeline to add.
+     *
+     * @returns The scene with the timeline added
+     */
+    async addTimeline(scene: Scene3dInput, timeline: TimelineContextInput): Promise<Scene3dInput>;
+    /**
+     * Add a timeline context to a 3D scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addTimeline` with its payload fields.
+     *
+     * @returns The scene with the timeline added
+     */
+    async addTimeline(options: Scene3dAddTimelineOptions): Promise<Scene3dInput>;
+    /**
+     * Add a timeline context to a 3D scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addTimeline` with its payload fields.
+     *
+     * @returns The scene with the timeline added
+     */
+    async addTimeline(optionsOrScene?: Scene3dAddTimelineOptions | Scene3dInput, timeline?: TimelineContextInput): Promise<Scene3dInput> {
+        const options: Scene3dAddTimelineOptions = isScene3dAddTimelineOptions(optionsOrScene)
+            ? optionsOrScene
+            : ({ scene: optionsOrScene, timeline: timeline } as Scene3dAddTimelineOptions);
+        return this.api.addTimeline(options);
     }
 
     /**

@@ -27,6 +27,68 @@ public sealed class Generator
     public static bool InstanceOf(object value) => value is Generator;
 
     /// <summary>
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    /// </summary>
+    /// <returns>The active timeline context information</returns>
+    public Model.TimelineContextInfo ActiveContext() =>
+        this.ActiveContext(new GeneratorTimelineInfoOptions {  });
+
+    /// <summary>
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds used for the BPM sample (default `0`).</param>
+    /// <returns>The active timeline context information</returns>
+    public Model.TimelineContextInfo ActiveContext(double? Time) =>
+        this.ActiveContext(new GeneratorTimelineInfoOptions { Time = Time });
+
+    /// <summary>
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds used for the BPM sample (default `0`).</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>The active timeline context information</returns>
+    public Model.TimelineContextInfo ActiveContext(double? Time, int? Timeline) =>
+        this.ActiveContext(new GeneratorTimelineInfoOptions { Time = Time, Timeline = Timeline });
+
+    /// <summary>
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    /// </summary>
+    /// <param name="options">A generator runtime timeline context info query.</param>
+    /// <returns>The active timeline context information</returns>
+    public Model.TimelineContextInfo ActiveContext(GeneratorTimelineInfoOptions options) => api.ActiveContext(new Model.GeneratorTimelineInfoRequest(options.Time, options.Timeline));
+
+    /// <summary>
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    /// </summary>
+    /// <returns>The active timeline selection</returns>
+    public Model.ActiveItemResult ActiveTimeline() =>
+        this.ActiveTimeline(new GeneratorTimelineInfoOptions {  });
+
+    /// <summary>
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds used for the BPM sample (default `0`).</param>
+    /// <returns>The active timeline selection</returns>
+    public Model.ActiveItemResult ActiveTimeline(double? Time) =>
+        this.ActiveTimeline(new GeneratorTimelineInfoOptions { Time = Time });
+
+    /// <summary>
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds used for the BPM sample (default `0`).</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>The active timeline selection</returns>
+    public Model.ActiveItemResult ActiveTimeline(double? Time, int? Timeline) =>
+        this.ActiveTimeline(new GeneratorTimelineInfoOptions { Time = Time, Timeline = Timeline });
+
+    /// <summary>
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    /// </summary>
+    /// <param name="options">A generator runtime timeline context info query.</param>
+    /// <returns>The active timeline selection</returns>
+    public Model.ActiveItemResult ActiveTimeline(GeneratorTimelineInfoOptions options) => api.ActiveTimeline(new Model.GeneratorTimelineInfoRequest(options.Time, options.Timeline));
+
+    /// <summary>
     /// Register a project-relative path as a generator dependency for host watching.
     /// </summary>
     /// <param name="Path">The input file path.</param>
@@ -43,10 +105,104 @@ public sealed class Generator
     }
 
     /// <summary>
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    /// </summary>
+    /// <param name="Beatmap">The `.osu` beatmap difficulty to assign.</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignDifficulty(Model.Beatmap Beatmap) =>
+        this.AssignDifficulty(new GeneratorAssignDifficultyOptions { Beatmap = Beatmap });
+
+    /// <summary>
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    /// </summary>
+    /// <param name="Beatmap">The `.osu` beatmap difficulty to assign.</param>
+    /// <param name="Mapset">The target mapset name (defaults to the active mapset).</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignDifficulty(Model.Beatmap Beatmap, string Mapset) =>
+        this.AssignDifficulty(new GeneratorAssignDifficultyOptions { Beatmap = Beatmap, Mapset = Mapset });
+
+    /// <summary>
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    /// </summary>
+    /// <param name="Beatmap">The `.osu` beatmap difficulty to assign.</param>
+    /// <param name="Mapset">The target mapset name (defaults to the active mapset).</param>
+    /// <param name="Select">Whether to activate the difficulty (default `true`).</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignDifficulty(Model.Beatmap Beatmap, string Mapset, bool? Select) =>
+        this.AssignDifficulty(new GeneratorAssignDifficultyOptions { Beatmap = Beatmap, Mapset = Mapset, Select = Select });
+
+    /// <summary>
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    /// </summary>
+    /// <param name="Beatmap">The `.osu` beatmap difficulty to assign.</param>
+    /// <param name="Mapset">The target mapset name (defaults to the active mapset).</param>
+    /// <param name="Select">Whether to activate the difficulty (default `true`).</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignDifficulty(Model.Beatmap Beatmap, string Mapset, bool? Select, int? Timeline) =>
+        this.AssignDifficulty(new GeneratorAssignDifficultyOptions { Beatmap = Beatmap, Mapset = Mapset, Select = Select, Timeline = Timeline });
+
+    /// <summary>
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    /// </summary>
+    /// <param name="options">A generator runtime difficulty assignment request.</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignDifficulty(GeneratorAssignDifficultyOptions options) => api.AssignDifficulty(new Model.GeneratorAssignDifficultyRequest(options.Beatmap, options.Mapset, options.Select, options.Timeline));
+
+    /// <summary>
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    /// </summary>
+    /// <param name="Mapset">The mapset to assign.</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset) =>
+        this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset });
+
+    /// <summary>
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    /// </summary>
+    /// <param name="Mapset">The mapset to assign.</param>
+    /// <param name="Select">Whether to activate the mapset (default `true`).</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset, bool? Select) =>
+        this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset, Select = Select });
+
+    /// <summary>
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    /// </summary>
+    /// <param name="Mapset">The mapset to assign.</param>
+    /// <param name="Select">Whether to activate the mapset (default `true`).</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset, bool? Select, int? Timeline) =>
+        this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset, Select = Select, Timeline = Timeline });
+
+    /// <summary>
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    /// </summary>
+    /// <param name="options">A generator runtime mapset assignment request.</param>
+    /// <returns>The updated timeline context information</returns>
+    public Model.TimelineContextInfo AssignMapset(GeneratorAssignMapsetOptions options) => api.AssignMapset(new Model.GeneratorAssignMapsetRequest(options.Mapset, options.Select, options.Timeline));
+
+    /// <summary>
     /// Return the duration of the runtime's loaded audio in milliseconds.
     /// </summary>
     /// <returns>The loaded audio duration in milliseconds</returns>
     public double AudioDuration() => api.AudioDuration().AudioDuration;
+
+    /// <summary>
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds.</param>
+    /// <returns>The active beatmap beat duration at the queried time</returns>
+    public double BeatDurationAt(double Time) =>
+        this.BeatDurationAt(new TimeOptions { Time = Time });
+
+    /// <summary>
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    /// </summary>
+    /// <param name="options">A time query.</param>
+    /// <returns>The active beatmap beat duration at the queried time</returns>
+    public double BeatDurationAt(TimeOptions options) => api.BeatDurationAt(new Model.TimeRequest(options.Time)).Value;
 
     /// <summary>
     /// Return the currently selected beatmap, or null when none is loaded.
@@ -73,6 +229,21 @@ public sealed class Generator
     {
         api.BeginTransaction();
     }
+
+    /// <summary>
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    /// </summary>
+    /// <param name="Time">The time in milliseconds.</param>
+    /// <returns>The active beatmap BPM at the queried time</returns>
+    public double BpmAt(double Time) =>
+        this.BpmAt(new TimeOptions { Time = Time });
+
+    /// <summary>
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    /// </summary>
+    /// <param name="options">A time query.</param>
+    /// <returns>The active beatmap BPM at the queried time</returns>
+    public double BpmAt(TimeOptions options) => api.BpmAt(new Model.TimeRequest(options.Time)).Value;
 
     /// <summary>
     /// Accept the most recent transaction snapshot and keep its changes.
@@ -416,6 +587,37 @@ public sealed class Generator
     public Model.SceneNodeValue CreateSprite(GeneratorSpriteCreateOptions options) => api.CreateSprite(new Model.GeneratorSpriteCreateRequest(options.Additive, options.Dimension, options.Origin, options.Origin3d, options.TexturePath));
 
     /// <summary>
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    /// </summary>
+    /// <returns>The new timeline context</returns>
+    public Model.TimelineContextInput CreateTimeline() =>
+        this.CreateTimeline(new GeneratorTimelineCreateOptions {  });
+
+    /// <summary>
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    /// </summary>
+    /// <param name="Index">The timeline's selection index.</param>
+    /// <returns>The new timeline context</returns>
+    public Model.TimelineContextInput CreateTimeline(int? Index) =>
+        this.CreateTimeline(new GeneratorTimelineCreateOptions { Index = Index });
+
+    /// <summary>
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    /// </summary>
+    /// <param name="Index">The timeline's selection index.</param>
+    /// <param name="Name">An optional label for the timeline.</param>
+    /// <returns>The new timeline context</returns>
+    public Model.TimelineContextInput CreateTimeline(int? Index, string Name) =>
+        this.CreateTimeline(new GeneratorTimelineCreateOptions { Index = Index, Name = Name });
+
+    /// <summary>
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    /// </summary>
+    /// <param name="options">Wire request for `Generator.createTimeline` with its payload fields.</param>
+    /// <returns>The new timeline context</returns>
+    public Model.TimelineContextInput CreateTimeline(GeneratorTimelineCreateOptions options) => api.CreateTimeline(new Model.GeneratorTimelineCreateRequest(options.Index, options.Name));
+
+    /// <summary>
     /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
@@ -450,19 +652,45 @@ public sealed class Generator
     public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// Create an empty world value for composing scene geometry.
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
-    /// <param name="Kind">The dimension of the empty scene.</param>
-    /// <returns>An empty world value</returns>
-    public Model.SceneInput CreateWorld(Model.SceneKind Kind) =>
-        this.CreateWorld(new SceneCreateOptions { Kind = Kind });
+    /// <returns>The created world value</returns>
+    public Model.WorldInput CreateWorld() =>
+        this.CreateWorld(new WorldCreateOptions {  });
 
     /// <summary>
-    /// Create an empty world value for composing scene geometry.
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
-    /// <param name="options">A `Generator.createScene` request: the scene dimension.</param>
-    /// <returns>An empty world value</returns>
-    public Model.SceneInput CreateWorld(SceneCreateOptions options) => api.CreateWorld(new Model.SceneCreateRequest(options.Kind));
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.WorldInput CreateWorld(Model.SceneKind? Kind) =>
+        this.CreateWorld(new WorldCreateOptions { Kind = Kind });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.WorldInput CreateWorld(Model.SceneKind? Kind, string Name) =>
+        this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Space">The world space configuration.</param>
+    /// <returns>The created world value</returns>
+    public Model.WorldInput CreateWorld(Model.SceneKind? Kind, string Name, Model.WorldSpaceInput Space) =>
+        this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name, Space = Space });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="options">Wire request for `World.create` / `Generator.createWorld` with its payload fields.</param>
+    /// <returns>The created world value</returns>
+    public Model.WorldInput CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
 
     /// <summary>
     /// Build and return the storyboard model authored through the generator runtime.
@@ -941,6 +1169,12 @@ public sealed class Generator
     public bool RollbackTransaction() => api.RollbackTransaction().Value;
 
     /// <summary>
+    /// Return the scenes created in the runtime and their count.
+    /// </summary>
+    /// <returns>The runtime's scenes and count</returns>
+    public Model.SceneListResult Scenes() => api.Scenes();
+
+    /// <summary>
     /// Set the generator's deterministic RNG seed and return it.
     /// </summary>
     /// <param name="Seed">The new RNG seed.</param>
@@ -969,6 +1203,95 @@ public sealed class Generator
     /// <param name="options">A request naming a beatmap difficulty.</param>
     /// <returns>Whether a beatmap with the name exists and is now active</returns>
     public bool SelectBeatmap(BeatmapNameOptions options) => api.SelectBeatmap(new Model.BeatmapNameRequest(options.Name)).Value;
+
+    /// <summary>
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="Difficulty">The difficulty name (`.osu` `version`) to activate.</param>
+    /// <returns>Whether the difficulty was selected</returns>
+    public bool SelectDifficulty(string Difficulty) =>
+        this.SelectDifficulty(new GeneratorSelectDifficultyOptions { Difficulty = Difficulty });
+
+    /// <summary>
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="Difficulty">The difficulty name (`.osu` `version`) to activate.</param>
+    /// <param name="Mapset">The mapset name (defaults to the active mapset).</param>
+    /// <returns>Whether the difficulty was selected</returns>
+    public bool SelectDifficulty(string Difficulty, string Mapset) =>
+        this.SelectDifficulty(new GeneratorSelectDifficultyOptions { Difficulty = Difficulty, Mapset = Mapset });
+
+    /// <summary>
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="Difficulty">The difficulty name (`.osu` `version`) to activate.</param>
+    /// <param name="Mapset">The mapset name (defaults to the active mapset).</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>Whether the difficulty was selected</returns>
+    public bool SelectDifficulty(string Difficulty, string Mapset, int? Timeline) =>
+        this.SelectDifficulty(new GeneratorSelectDifficultyOptions { Difficulty = Difficulty, Mapset = Mapset, Timeline = Timeline });
+
+    /// <summary>
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="options">A generator runtime difficulty selection request.</param>
+    /// <returns>Whether the difficulty was selected</returns>
+    public bool SelectDifficulty(GeneratorSelectDifficultyOptions options) => api.SelectDifficulty(new Model.GeneratorSelectDifficultyRequest(options.Difficulty, options.Mapset, options.Timeline)).Value;
+
+    /// <summary>
+    /// Switch the active mapset of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="Name">The mapset name to activate.</param>
+    /// <returns>Whether the mapset was selected</returns>
+    public bool SelectMapset(string Name) =>
+        this.SelectMapset(new GeneratorSelectMapsetOptions { Name = Name });
+
+    /// <summary>
+    /// Switch the active mapset of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="Name">The mapset name to activate.</param>
+    /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
+    /// <returns>Whether the mapset was selected</returns>
+    public bool SelectMapset(string Name, int? Timeline) =>
+        this.SelectMapset(new GeneratorSelectMapsetOptions { Name = Name, Timeline = Timeline });
+
+    /// <summary>
+    /// Switch the active mapset of a runtime timeline context by name.
+    /// </summary>
+    /// <param name="options">A generator runtime mapset selection request.</param>
+    /// <returns>Whether the mapset was selected</returns>
+    public bool SelectMapset(GeneratorSelectMapsetOptions options) => api.SelectMapset(new Model.GeneratorSelectMapsetRequest(options.Name, options.Timeline)).Value;
+
+    /// <summary>
+    /// Select the active timeline context by index or name for generator context queries.
+    /// </summary>
+    /// <returns>Whether a matching timeline was selected</returns>
+    public bool SelectTimeline() =>
+        this.SelectTimeline(new GeneratorTimelineSelectOptions {  });
+
+    /// <summary>
+    /// Select the active timeline context by index or name for generator context queries.
+    /// </summary>
+    /// <param name="Index">The timeline index to select (by list position when `name` is absent).</param>
+    /// <returns>Whether a matching timeline was selected</returns>
+    public bool SelectTimeline(int? Index) =>
+        this.SelectTimeline(new GeneratorTimelineSelectOptions { Index = Index });
+
+    /// <summary>
+    /// Select the active timeline context by index or name for generator context queries.
+    /// </summary>
+    /// <param name="Index">The timeline index to select (by list position when `name` is absent).</param>
+    /// <param name="Name">The timeline name to select.</param>
+    /// <returns>Whether a matching timeline was selected</returns>
+    public bool SelectTimeline(int? Index, string Name) =>
+        this.SelectTimeline(new GeneratorTimelineSelectOptions { Index = Index, Name = Name });
+
+    /// <summary>
+    /// Select the active timeline context by index or name for generator context queries.
+    /// </summary>
+    /// <param name="options">A generator runtime timeline reference/selection request.</param>
+    /// <returns>Whether a matching timeline was selected</returns>
+    public bool SelectTimeline(GeneratorTimelineSelectOptions options) => api.SelectTimeline(new Model.GeneratorTimelineSelectRequest(options.Index, options.Name)).Value;
 
     /// <summary>
     /// Replace the generator log text.
@@ -1035,4 +1358,10 @@ public sealed class Generator
     /// <param name="options">A runtime `Generator.timingTicks` request against the active beatmap.</param>
     /// <returns>The timing ticks in the requested range</returns>
     public Model.TimingTicksResult TimingTicks(TimingTickSpanOptions options) => api.TimingTicks(new Model.TimingTickSpanRequest(options.EndTime, options.SnapDivisor, options.StartTime));
+
+    /// <summary>
+    /// Return the runtime's single world, or null when no world has been created yet.
+    /// </summary>
+    /// <returns>The runtime's world, or null</returns>
+    public Model.OptionalWorldResult World() => api.World();
 }

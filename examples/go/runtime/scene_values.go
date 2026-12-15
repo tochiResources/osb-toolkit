@@ -68,8 +68,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	world, _, err := client.Generator.CreateWorld(ctx, options.SceneCreateOptions{
-		Kind: osbtk.SCENEKIND_SCENE3D,
+	world, _, err := client.Generator.CreateWorld(ctx, options.WorldCreateOptions{
+		Kind: shared.Ptr(osbtk.SCENEKIND_SCENE3D),
 	})
 	if err != nil {
 		panic(err)
@@ -102,7 +102,7 @@ func main() {
 		"node":           node.HasNode3d(),
 		"camera":         camera.HasCamera3d(),
 		"scene2d":        scene2d.HasScene2d(),
-		"world":          world.HasScene3d(),
+		"world":          world.HasSpace(),
 		"generatedScene": len(generatedScene.Layers),
 	})
 }

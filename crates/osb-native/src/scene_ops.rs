@@ -81,6 +81,11 @@ pub fn node3d_add_child(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    if request.child.is_scene.unwrap_or(false) || request.child.is_camera.unwrap_or(false) {
+        return error_json(
+            "a camera or scene may only be added to a world, scene or timeline, not to another node",
+        );
+    }
     let mut node = serde_json::to_value(request.node).unwrap_or_default();
     let Some(object) = node.as_object_mut() else {
         return error_json("Node3d.addChild requires an object node");
@@ -538,10 +543,13 @@ pub fn generator_generate_scene(value: &Value) -> String {
             &scene.bake(&Scene2dOptions::default()),
         ));
     }
-    let Some(scene) = request.scene.scene3d else {
+    let Some(mut scene) = request.scene.scene3d else {
         return error_json("Generator.generateScene requires a 2d or 3d scene");
     };
-    let scene_value = match serde_json::to_value(scene) {
+    let camera = crate::world_ops::select_active_camera3d(&scene, scene.options.start_time);
+    scene.camera = camera;
+    scene.cameras = Vec::new();
+    let scene_value = match serde_json::to_value(&scene) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };

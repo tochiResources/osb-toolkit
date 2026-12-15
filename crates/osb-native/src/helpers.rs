@@ -1351,30 +1351,56 @@ fn node2d_json(object: &dyn Object2d) -> Value {
 
 pub(crate) fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {
     let mut camera = Camera2d::identity();
-    let Some(value) = value else {
+    let Some(value) = value.filter(|value| !value.is_null()) else {
         return Ok(camera);
     };
-    if let Some(channel) = value.get("position") {
+    camera.name = value
+        .get("name")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    camera.index = value.get("index").and_then(Value::as_i64);
+    if let Some(channel) = value.get("position").filter(|value| !value.is_null()) {
         camera.position = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("zoom") {
+    if let Some(channel) = value.get("zoom").filter(|value| !value.is_null()) {
         camera.zoom = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("rotation") {
+    if let Some(channel) = value.get("rotation").filter(|value| !value.is_null()) {
         camera.rotation = parse_channel(channel)?;
     }
-    if let Some(channel) = value.get("anchor") {
+    if let Some(channel) = value.get("anchor").filter(|value| !value.is_null()) {
         camera.anchor = parse_channel(channel)?;
+    }
+    if let Some(channel) = value.get("opacity").filter(|value| !value.is_null()) {
+        camera.opacity = parse_channel(channel)?;
+    }
+    if let Some(channel) = value.get("color").filter(|value| !value.is_null()) {
+        camera.color = parse_channel(channel)?;
+    }
+    if let Some(timeline) = value.get("timeline").filter(|value| !value.is_null()) {
+        camera.timeline = Some(parse_transform_timeline2d(timeline)?);
+    }
+    if let Some(children) = value.get("children").and_then(Value::as_array) {
+        for child in children {
+            camera.children.push(parse_node2d(child)?);
+        }
     }
     Ok(camera)
 }
 
 fn camera2d_json(camera: &Camera2d) -> Value {
     json!({
+        "name": camera.name,
+        "index": camera.index,
         "position": channel_json(&camera.position),
         "zoom": channel_json(&camera.zoom),
         "rotation": channel_json(&camera.rotation),
         "anchor": channel_json(&camera.anchor),
+        "opacity": channel_json(&camera.opacity),
+        "color": channel_json(&camera.color),
+        "timeline": camera.timeline.as_ref().map(transform_timeline2d_json),
+        "children": camera.children.iter().map(|child| node2d_json(child.as_ref())).collect::<Vec<Value>>(),
     })
 }
 
@@ -1387,14 +1413,22 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
         .map(parse_node2d_base)
         .transpose()?
         .unwrap_or_default();
+    let mut cameras = Vec::new();
+    if let Some(list) = value.get("cameras").and_then(Value::as_array) {
+        for camera in list {
+            cameras.push(parse_camera2d(Some(camera))?);
+        }
+    }
     Ok(Scene2d {
         name: value
             .get("name")
             .and_then(Value::as_str)
             .unwrap_or("")
             .to_string(),
+        index: value.get("index").and_then(Value::as_i64),
         root,
         camera: parse_camera2d(value.get("camera"))?,
+        cameras,
         start_time: number(value, "startTime", 0.0),
         end_time: number(value, "endTime", 0.0),
     })
@@ -1403,8 +1437,10 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
 fn scene2d_json(scene: &Scene2d) -> Value {
     json!({
         "name": scene.name,
+        "index": scene.index,
         "root": node2d_json(&scene.root),
         "camera": camera2d_json(&scene.camera),
+        "cameras": scene.cameras.iter().map(camera2d_json).collect::<Vec<Value>>(),
         "startTime": scene.start_time,
         "endTime": scene.end_time,
     })

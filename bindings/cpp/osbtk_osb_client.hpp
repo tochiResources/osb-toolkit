@@ -309,14 +309,208 @@ struct Channel2d {
     std::vector<Keyframe2d> keys = {};
 };
 
-/// A 2D camera: pan, zoom, roll and anchor channels.
+/// A line/capsule leaf inside a 2D scene.
+struct Line2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The line end point in local coordinates.
+    std::optional<Channel2d> end;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The line start point in local coordinates.
+    std::optional<Channel2d> start;
+    /// The line texture path (relative to the mapset).
+    std::string texture_path = "";
+    /// The line thickness in pixels.
+    std::optional<Channel2d> thickness;
+};
+
+/// One face in a plain mesh input.
+struct MeshFaceInput {
+    /// The triangle/quad vertex indices.
+    std::optional<std::vector<int>> indices;
+    /// The material name (mapped by the node's `materials`).
+    std::optional<std::string> material;
+};
+
+/// An indexed mesh leaf inside a 2D scene.
+struct Mesh2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFaceInput>> faces;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The default texture path (used when a face has no material).
+    std::optional<std::string> texture_path;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector2>> vertices;
+};
+
+/// A CSS-style cubic-bezier easing with optional amplification about linear. The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
+struct CubicBezierEasing {
+    /// An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).
+    std::optional<double> amplify;
+    /// The first control point's x coordinate.
+    double x1 = 0.0;
+    /// The second control point's x coordinate.
+    double x2 = 0.0;
+    /// The first control point's y coordinate.
+    double y1 = 0.0;
+    /// The second control point's y coordinate.
+    double y2 = 0.0;
+};
+
+/// A single time-based command on a sprite timeline.
+struct StoryboardCommand {
+    /// An optional CSS-style cubic-bezier custom easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::string easing = "None";
+    /// The value at the command end time.
+    std::string end = "";
+    /// The end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    std::string kind = "move";
+    /// The value at the command start time.
+    std::string start = "";
+    /// The start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A sprite leaf inside a 2D scene.
+struct Sprite2dInput {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite's command list.
+    std::optional<std::vector<StoryboardCommand>> commands;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A timeline keyframe: a time, a value vector and an optional easing id.
+struct TimelineKeyInput {
+    /// The easing id applied from this key.
+    std::optional<int> easing;
+    /// The key time in milliseconds.
+    double time = 0.0;
+    /// The key value (1-4 components depending on the channel).
+    std::optional<std::vector<double>> value;
+};
+
+/// A timeline clip: a channel placed at `start` (key times are clip-relative).
+struct TimelineClipInput {
+    /// The clip's keys.
+    std::optional<std::vector<TimelineKeyInput>> keys;
+    /// The clip start time in milliseconds.
+    std::optional<double> start;
+};
+
+/// A timeline: clips plus nested groups sharing the same time coordinate.
+struct TimelineInput {
+    /// Nested timelines.
+    std::optional<std::vector<TimelineInput>> children;
+    /// The timeline clips.
+    std::optional<std::vector<TimelineClipInput>> clips;
+};
+
+/// A 2D node's per-field transform timeline.
+struct TransformTimeline2dInput {
+    /// Anchor offset over time.
+    std::optional<TimelineInput> anchor;
+    /// Colour multiplier over time.
+    std::optional<TimelineInput> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineInput> opacity;
+    /// Position offset over time.
+    std::optional<TimelineInput> position;
+    /// Additional rotation over time.
+    std::optional<TimelineInput> rotation;
+    /// Additional scale over time.
+    std::optional<TimelineInput> scale;
+};
+
+/// A node's static transform channels.
+struct Transform2dInput {
+    /// The rotation/scale pivot.
+    std::optional<Channel2d> anchor;
+    /// Tint color.
+    std::optional<Channel2d> color;
+    /// Opacity in `0..=1`.
+    std::optional<Channel2d> opacity;
+    /// Translation in storyboard pixels.
+    std::optional<Channel2d> position;
+    /// Rotation in radians.
+    std::optional<Channel2d> rotation;
+    /// Per-axis scale.
+    std::optional<Channel2d> scale;
+};
+
+/// A filled triangle leaf inside a 2D scene.
+struct Triangle2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The three triangle points in local coordinates.
+    std::optional<std::vector<Channel2d>> points;
+    /// The triangle texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A node in a plain 2D scene tree.
+struct Node2dInput {
+    /// Child nodes.
+    std::optional<std::vector<Node2dInput>> children;
+    /// Whether children inherit this node's tint.
+    std::optional<bool> inherits_color;
+    /// Whether children inherit this node's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether children inherit this node's transform.
+    std::optional<bool> inherits_transform;
+    /// The osu! layer this node's sprites are written to.
+    std::optional<sdk::OsbLayer> layer;
+    /// A line leaf; absent for other node kinds.
+    std::optional<Line2dInput> line;
+    /// A mesh leaf; absent for other node kinds.
+    std::optional<Mesh2dInput> mesh;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// A sprite leaf; absent for a group node.
+    std::optional<Sprite2dInput> sprite;
+    /// The node's per-field transform timeline.
+    std::optional<TransformTimeline2dInput> timeline;
+    /// The node's static transform channels.
+    std::optional<Transform2dInput> transform;
+    /// A triangle leaf; absent for other node kinds.
+    std::optional<Triangle2dInput> triangle;
+};
+
+/// A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
 struct Camera2dInput {
     /// Camera anchor.
     std::optional<Channel2d> anchor;
+    /// Child nodes attached to the camera node.
+    std::optional<std::vector<Node2dInput>> children;
+    /// Camera tint channel.
+    std::optional<Channel2d> color;
+    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Camera opacity channel (node opacities compose with camera children).
+    std::optional<Channel2d> opacity;
     /// Camera translation.
     std::optional<Channel2d> position;
     /// Camera roll in radians.
     std::optional<Channel2d> rotation;
+    /// The camera node's per-field transform timeline.
+    std::optional<TransformTimeline2dInput> timeline;
     /// Camera zoom.
     std::optional<Channel2d> zoom;
 };
@@ -353,12 +547,12 @@ struct Camera3dState {
     Matrix4 view_projection = {};
 };
 
-/// A keyframed scalar.
-struct Keyframe1 {
+/// A keyframed RGBA colour.
+struct Keyframe4 {
     /// The keyframe time in milliseconds.
     double time = 0.0;
-    /// The scalar keyframe value.
-    double value = 0.0;
+    /// The value `[r, g, b, a]`.
+    std::vector<double> value = {};
 };
 
 /// A keyframed 3D value.
@@ -369,8 +563,190 @@ struct Keyframe3 {
     std::vector<double> value = {};
 };
 
-/// A keyframed 3D camera (perspective or orthographic).
+/// A keyframed scalar.
+struct Keyframe1 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The scalar keyframe value.
+    double value = 0.0;
+};
+
+/// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+struct Scene2dInput {
+    /// The legacy/single camera (used when `cameras` is empty).
+    std::optional<Camera2dInput> camera;
+    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+    std::optional<std::vector<Camera2dInput>> cameras;
+    /// The bake end time in milliseconds.
+    std::optional<double> end_time;
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The root node.
+    std::optional<Node2dInput> root;
+    /// The bake start time in milliseconds.
+    std::optional<double> start_time;
+    /// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
+    std::optional<std::string> timelines;
+};
+
+/// A keyframed 2D value.
+struct Keyframe2 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[x, y]`.
+    std::vector<double> value = {};
+};
+
+/// A 3D node's per-field transform timeline.
+struct TransformTimeline3dInput {
+    /// Colour multiplier over time.
+    std::optional<TimelineInput> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineInput> opacity;
+    /// Pivot offset over time.
+    std::optional<TimelineInput> pivot;
+    /// Position offset over time.
+    std::optional<TimelineInput> position;
+    /// Additional rotation over time.
+    std::optional<TimelineInput> rotation;
+    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+    std::optional<TimelineInput> rotation_quaternion;
+    /// Additional per-axis X rotation over time (overrides `rotation.x`).
+    std::optional<TimelineInput> rotation_x;
+    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
+    std::optional<TimelineInput> rotation_y;
+    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
+    std::optional<TimelineInput> rotation_z;
+    /// Additional scale over time.
+    std::optional<TimelineInput> scale;
+    /// Depth offset over time.
+    std::optional<TimelineInput> z_depth;
+};
+
+/// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
+struct Node3dInput {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite bitmap size used for primitive scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Cap overlap distance for Line3dEx.
+    std::optional<double> cap_overlap;
+    /// Optional Line3dEx cap sprite path.
+    std::optional<std::string> cap_sprite;
+    /// Child nodes.
+    std::optional<std::vector<Node3dInput>> children;
+    /// Whether this object's children inherit its osu! layer.
+    std::optional<bool> children_inherit_layer;
+    /// Tint colour keyframes.
+    std::optional<std::vector<Keyframe4>> color;
+    /// Whether this object draws below its parent sprite.
+    std::optional<bool> draw_below_parent;
+    /// Minimum visible edge height for Line3dEx.
+    std::optional<double> edge_overlap;
+    /// Optional Line3dEx edge sprite path.
+    std::optional<std::string> edge_sprite;
+    /// Whether the Line3dEx end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the Line3dEx start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// The line end point.
+    std::optional<std::vector<Keyframe3>> end;
+    /// Line3dEx thickness multiplier near the end.
+    std::optional<std::vector<Keyframe1>> end_thickness;
+    /// Mesh faces.
+    std::optional<std::vector<MeshFaceInput>> faces;
+    /// Delay between animation frames, in milliseconds.
+    std::optional<double> frame_delay;
+    /// Animation frame paths (empty = a still sprite).
+    std::optional<std::vector<std::string>> frames;
+    /// Whether this node carries 3D content.
+    std::optional<bool> has3d;
+    /// The node's sort key used by index sorters.
+    std::optional<double> index;
+    /// Whether the node inherits its parent's tint.
+    std::optional<bool> inherits_color;
+    /// Whether the node inherits its parent's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether the node inherits its parent's rotation.
+    std::optional<bool> inherits_rotation;
+    /// Whether the node inherits its parent's depth.
+    std::optional<bool> inherits_z_depth;
+    /// Whether this node is a camera (not itself drawn).
+    std::optional<bool> is_camera;
+    /// Whether this node is a scene root (not itself drawn).
+    std::optional<bool> is_scene;
+    /// The object kind; omitted inputs are inferred from their fields.
+    std::optional<std::string> kind;
+    /// The osu! layer this object's sprites are written to.
+    std::optional<sdk::OsbLayer> layer;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Opacity keyframes.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// Whether Line3dEx caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot rotation/scale act about.
+    std::optional<std::vector<Keyframe3>> pivot;
+    /// The triangle points `[p0, p1, p2]`.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// World position keyframes.
+    std::optional<std::vector<Keyframe3>> position;
+    /// Euler rotation keyframes in radians.
+    std::optional<std::vector<Keyframe3>> rotation;
+    /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
+    std::optional<std::string> rotation_mode;
+    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+    std::optional<std::vector<Keyframe4>> rotation_quaternion;
+    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+    std::optional<std::vector<Keyframe1>> rotation_x;
+    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+    std::optional<std::vector<Keyframe1>> rotation_y;
+    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+    std::optional<std::vector<Keyframe1>> rotation_z;
+    /// World scale keyframes.
+    std::optional<std::vector<Keyframe3>> scale;
+    /// A 2D scene drawn in this node's local space.
+    std::optional<Scene2dInput> scene2d;
+    /// The child ordering strategy used during traversal.
+    std::optional<std::string> sorter;
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    std::optional<std::string> sprite;
+    /// Per-sprite rotation keyframes (radians).
+    std::optional<std::vector<Keyframe1>> sprite_rotation;
+    /// Per-sprite scale keyframes.
+    std::optional<std::vector<Keyframe2>> sprite_scale;
+    /// The line start point.
+    std::optional<std::vector<Keyframe3>> start;
+    /// Line3dEx thickness multiplier near the start.
+    std::optional<std::vector<Keyframe1>> start_thickness;
+    /// The line thickness.
+    std::optional<std::vector<Keyframe1>> thickness;
+    /// The node's per-field transform timeline.
+    std::optional<TransformTimeline3dInput> timeline;
+    /// Whether distance fade applies to the node's sprite leaves.
+    std::optional<bool> use_distance_fade;
+    /// Mesh vertices.
+    std::optional<std::vector<sdk::Vector3>> vertices;
+    /// Whether this node was authored as 3D (used by sorter strategies).
+    std::optional<bool> was3d;
+    /// Whether this object belongs to a composition group.
+    std::optional<bool> within_composition;
+    /// Painter's-algorithm depth keyframes.
+    std::optional<std::vector<Keyframe1>> z_depth;
+};
+
+/// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
 struct Camera3dInput {
+    /// Child nodes attached to the camera node.
+    std::optional<std::vector<Node3dInput>> children;
+    /// Node-local colour keyframes.
+    std::optional<std::vector<Keyframe4>> color;
     /// Depth-of-field focus keyframes.
     std::optional<std::vector<Keyframe1>> dof_focus;
     /// Depth-of-field max-blur keyframes.
@@ -383,26 +759,38 @@ struct Camera3dInput {
     std::optional<std::vector<Keyframe1>> far_fade;
     /// Horizontal FOV keyframes (degrees).
     std::optional<std::vector<Keyframe1>> horizontal_fov;
+    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+    std::optional<int> index;
     /// The projection kind (default perspective).
     std::optional<std::string> kind;
+    /// A label for debugging.
+    std::optional<std::string> name;
     /// Near-clip keyframes.
     std::optional<std::vector<Keyframe1>> near_clip;
     /// Near-fade keyframes.
     std::optional<std::vector<Keyframe1>> near_fade;
+    /// Node-local opacity keyframes.
+    std::optional<std::vector<Keyframe1>> opacity;
     /// Camera position keyframes.
     std::optional<std::vector<Keyframe3>> position;
     /// The output resolution `[width, height]`.
     std::optional<std::vector<double>> resolution;
     /// Camera roll keyframes (radians).
     std::optional<std::vector<Keyframe1>> roll;
+    /// Node-local scale keyframes (applied to the camera node transform).
+    std::optional<std::vector<Keyframe3>> scale;
     /// Camera target keyframes.
     std::optional<std::vector<Keyframe3>> target;
+    /// The camera node's per-field transform timeline.
+    std::optional<TransformTimeline3dInput> timeline;
     /// Camera up-vector keyframes.
     std::optional<std::vector<Keyframe3>> up;
     /// Vertical FOV keyframes (degrees).
     std::optional<std::vector<Keyframe1>> vertical_fov;
     /// Orthographic view-height keyframes in world units.
     std::optional<std::vector<Keyframe1>> view_height;
+    /// Node-local depth offset keyframes.
+    std::optional<std::vector<Keyframe1>> z_depth;
 };
 
 /// A gradient stop input for color helpers.
@@ -411,38 +799,6 @@ struct ColorStopInput {
     sdk::Color4 color = {};
     /// The stop offset in `0..=1`.
     double offset = 0.0;
-};
-
-/// A CSS-style cubic-bezier easing with optional amplification about linear. The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
-struct CubicBezierEasing {
-    /// An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).
-    std::optional<double> amplify;
-    /// The first control point's x coordinate.
-    double x1 = 0.0;
-    /// The second control point's x coordinate.
-    double x2 = 0.0;
-    /// The first control point's y coordinate.
-    double y1 = 0.0;
-    /// The second control point's y coordinate.
-    double y2 = 0.0;
-};
-
-/// A single time-based command on a sprite timeline.
-struct StoryboardCommand {
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
-    /// The easing function.
-    std::string easing = "None";
-    /// The value at the command end time.
-    std::string end = "";
-    /// The end time in milliseconds.
-    double end_time = 0.0;
-    /// The command kind.
-    std::string kind = "move";
-    /// The value at the command start time.
-    std::string start = "";
-    /// The start time in milliseconds.
-    double start_time = 0.0;
 };
 
 /// A sound sample on a layer.
@@ -581,6 +937,14 @@ struct ExportSettingsInput {
     std::optional<bool> use_float_for_move;
     /// Emit command/sample times as floats (`false` truncates to whole ms).
     std::optional<bool> use_float_for_time;
+};
+
+/// A mapset assigned to a timeline: a named group of `.osu` difficulties.
+struct MapsetInput {
+    /// The `.osu` difficulties in this mapset.
+    std::optional<std::vector<BeatmapModel>> beatmaps;
+    /// The mapset name used for assignment and selection.
+    std::string name = "";
 };
 
 /// A stable handle to a layer in a runtime's storyboard.
@@ -745,328 +1109,6 @@ struct LoopSampleInput {
     double value = 0.0;
 };
 
-/// A line/capsule leaf inside a 2D scene.
-struct Line2dInput {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The line end point in local coordinates.
-    std::optional<Channel2d> end;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The line start point in local coordinates.
-    std::optional<Channel2d> start;
-    /// The line texture path (relative to the mapset).
-    std::string texture_path = "";
-    /// The line thickness in pixels.
-    std::optional<Channel2d> thickness;
-};
-
-/// One face in a plain mesh input.
-struct MeshFaceInput {
-    /// The triangle/quad vertex indices.
-    std::optional<std::vector<int>> indices;
-    /// The material name (mapped by the node's `materials`).
-    std::optional<std::string> material;
-};
-
-/// An indexed mesh leaf inside a 2D scene.
-struct Mesh2dInput {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The mesh faces.
-    std::optional<std::vector<MeshFaceInput>> faces;
-    /// Material name -> sprite path.
-    std::optional<std::string> materials;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The default texture path (used when a face has no material).
-    std::optional<std::string> texture_path;
-    /// The mesh vertices.
-    std::optional<std::vector<sdk::Vector2>> vertices;
-};
-
-/// A sprite leaf inside a 2D scene.
-struct Sprite2dInput {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The sprite's command list.
-    std::optional<std::vector<StoryboardCommand>> commands;
-    /// The sprite anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The texture path (relative to the mapset).
-    std::string texture_path = "";
-};
-
-/// A timeline keyframe: a time, a value vector and an optional easing id.
-struct TimelineKeyInput {
-    /// The easing id applied from this key.
-    std::optional<int> easing;
-    /// The key time in milliseconds.
-    double time = 0.0;
-    /// The key value (1-4 components depending on the channel).
-    std::optional<std::vector<double>> value;
-};
-
-/// A timeline clip: a channel placed at `start` (key times are clip-relative).
-struct TimelineClipInput {
-    /// The clip's keys.
-    std::optional<std::vector<TimelineKeyInput>> keys;
-    /// The clip start time in milliseconds.
-    std::optional<double> start;
-};
-
-/// A timeline: clips plus nested groups sharing the same time coordinate.
-struct TimelineInput {
-    /// Nested timelines.
-    std::optional<std::vector<TimelineInput>> children;
-    /// The timeline clips.
-    std::optional<std::vector<TimelineClipInput>> clips;
-};
-
-/// A 2D node's per-field transform timeline.
-struct TransformTimeline2dInput {
-    /// Anchor offset over time.
-    std::optional<TimelineInput> anchor;
-    /// Colour multiplier over time.
-    std::optional<TimelineInput> color;
-    /// Opacity multiplier over time.
-    std::optional<TimelineInput> opacity;
-    /// Position offset over time.
-    std::optional<TimelineInput> position;
-    /// Additional rotation over time.
-    std::optional<TimelineInput> rotation;
-    /// Additional scale over time.
-    std::optional<TimelineInput> scale;
-};
-
-/// A node's static transform channels.
-struct Transform2dInput {
-    /// The rotation/scale pivot.
-    std::optional<Channel2d> anchor;
-    /// Tint color.
-    std::optional<Channel2d> color;
-    /// Opacity in `0..=1`.
-    std::optional<Channel2d> opacity;
-    /// Translation in storyboard pixels.
-    std::optional<Channel2d> position;
-    /// Rotation in radians.
-    std::optional<Channel2d> rotation;
-    /// Per-axis scale.
-    std::optional<Channel2d> scale;
-};
-
-/// A filled triangle leaf inside a 2D scene.
-struct Triangle2dInput {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The three triangle points in local coordinates.
-    std::optional<std::vector<Channel2d>> points;
-    /// The triangle texture path (relative to the mapset).
-    std::string texture_path = "";
-};
-
-/// A node in a plain 2D scene tree.
-struct Node2dInput {
-    /// Child nodes.
-    std::optional<std::vector<Node2dInput>> children;
-    /// Whether children inherit this node's tint.
-    std::optional<bool> inherits_color;
-    /// Whether children inherit this node's opacity.
-    std::optional<bool> inherits_opacity;
-    /// Whether children inherit this node's transform.
-    std::optional<bool> inherits_transform;
-    /// The osu! layer this node's sprites are written to.
-    std::optional<sdk::OsbLayer> layer;
-    /// A line leaf; absent for other node kinds.
-    std::optional<Line2dInput> line;
-    /// A mesh leaf; absent for other node kinds.
-    std::optional<Mesh2dInput> mesh;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// A sprite leaf; absent for a group node.
-    std::optional<Sprite2dInput> sprite;
-    /// The node's per-field transform timeline.
-    std::optional<TransformTimeline2dInput> timeline;
-    /// The node's static transform channels.
-    std::optional<Transform2dInput> transform;
-    /// A triangle leaf; absent for other node kinds.
-    std::optional<Triangle2dInput> triangle;
-};
-
-/// A keyframed RGBA colour.
-struct Keyframe4 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value `[r, g, b, a]`.
-    std::vector<double> value = {};
-};
-
-/// A plain 2D scene: a node tree, a camera and a time range.
-struct Scene2dInput {
-    /// The camera.
-    std::optional<Camera2dInput> camera;
-    /// The bake end time in milliseconds.
-    std::optional<double> end_time;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The root node.
-    std::optional<Node2dInput> root;
-    /// The bake start time in milliseconds.
-    std::optional<double> start_time;
-};
-
-/// A keyframed 2D value.
-struct Keyframe2 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value `[x, y]`.
-    std::vector<double> value = {};
-};
-
-/// A 3D node's per-field transform timeline.
-struct TransformTimeline3dInput {
-    /// Colour multiplier over time.
-    std::optional<TimelineInput> color;
-    /// Opacity multiplier over time.
-    std::optional<TimelineInput> opacity;
-    /// Pivot offset over time.
-    std::optional<TimelineInput> pivot;
-    /// Position offset over time.
-    std::optional<TimelineInput> position;
-    /// Additional rotation over time.
-    std::optional<TimelineInput> rotation;
-    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
-    std::optional<TimelineInput> rotation_quaternion;
-    /// Additional per-axis X rotation over time (overrides `rotation.x`).
-    std::optional<TimelineInput> rotation_x;
-    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
-    std::optional<TimelineInput> rotation_y;
-    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
-    std::optional<TimelineInput> rotation_z;
-    /// Additional scale over time.
-    std::optional<TimelineInput> scale;
-    /// Depth offset over time.
-    std::optional<TimelineInput> z_depth;
-};
-
-/// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
-struct Node3dInput {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The sprite bitmap size used for primitive scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// Cap overlap distance for Line3dEx.
-    std::optional<double> cap_overlap;
-    /// Optional Line3dEx cap sprite path.
-    std::optional<std::string> cap_sprite;
-    /// Child nodes.
-    std::optional<std::vector<Node3dInput>> children;
-    /// Whether this object's children inherit its osu! layer.
-    std::optional<bool> children_inherit_layer;
-    /// Tint colour keyframes.
-    std::optional<std::vector<Keyframe4>> color;
-    /// Whether this object draws below its parent sprite.
-    std::optional<bool> draw_below_parent;
-    /// Minimum visible edge height for Line3dEx.
-    std::optional<double> edge_overlap;
-    /// Optional Line3dEx edge sprite path.
-    std::optional<std::string> edge_sprite;
-    /// Whether the Line3dEx end cap is enabled.
-    std::optional<bool> enable_end_cap;
-    /// Whether the Line3dEx start cap is enabled.
-    std::optional<bool> enable_start_cap;
-    /// The line end point.
-    std::optional<std::vector<Keyframe3>> end;
-    /// Line3dEx thickness multiplier near the end.
-    std::optional<std::vector<Keyframe1>> end_thickness;
-    /// Mesh faces.
-    std::optional<std::vector<MeshFaceInput>> faces;
-    /// Delay between animation frames, in milliseconds.
-    std::optional<double> frame_delay;
-    /// Animation frame paths (empty = a still sprite).
-    std::optional<std::vector<std::string>> frames;
-    /// Whether this node carries 3D content.
-    std::optional<bool> has3d;
-    /// The node's sort key used by index sorters.
-    std::optional<double> index;
-    /// Whether the node inherits its parent's tint.
-    std::optional<bool> inherits_color;
-    /// Whether the node inherits its parent's opacity.
-    std::optional<bool> inherits_opacity;
-    /// Whether the node inherits its parent's rotation.
-    std::optional<bool> inherits_rotation;
-    /// Whether the node inherits its parent's depth.
-    std::optional<bool> inherits_z_depth;
-    /// Whether this node is a camera (not itself drawn).
-    std::optional<bool> is_camera;
-    /// Whether this node is a scene root (not itself drawn).
-    std::optional<bool> is_scene;
-    /// The object kind; omitted inputs are inferred from their fields.
-    std::optional<std::string> kind;
-    /// The osu! layer this object's sprites are written to.
-    std::optional<sdk::OsbLayer> layer;
-    /// Material name -> sprite path.
-    std::optional<std::string> materials;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// Opacity keyframes.
-    std::optional<std::vector<Keyframe1>> opacity;
-    /// Whether Line3dEx caps rotate with the line direction.
-    std::optional<bool> oriented_caps;
-    /// The sprite anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The local pivot rotation/scale act about.
-    std::optional<std::vector<Keyframe3>> pivot;
-    /// The triangle points `[p0, p1, p2]`.
-    std::optional<std::vector<std::vector<Keyframe3>>> points;
-    /// World position keyframes.
-    std::optional<std::vector<Keyframe3>> position;
-    /// Euler rotation keyframes in radians.
-    std::optional<std::vector<Keyframe3>> rotation;
-    /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
-    std::optional<std::string> rotation_mode;
-    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
-    std::optional<std::vector<Keyframe4>> rotation_quaternion;
-    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
-    std::optional<std::vector<Keyframe1>> rotation_x;
-    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
-    std::optional<std::vector<Keyframe1>> rotation_y;
-    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
-    std::optional<std::vector<Keyframe1>> rotation_z;
-    /// World scale keyframes.
-    std::optional<std::vector<Keyframe3>> scale;
-    /// A 2D scene drawn in this node's local space.
-    std::optional<Scene2dInput> scene2d;
-    /// The child ordering strategy used during traversal.
-    std::optional<std::string> sorter;
-    /// The sprite texture path (required for a sprite, optional otherwise).
-    std::optional<std::string> sprite;
-    /// Per-sprite rotation keyframes (radians).
-    std::optional<std::vector<Keyframe1>> sprite_rotation;
-    /// Per-sprite scale keyframes.
-    std::optional<std::vector<Keyframe2>> sprite_scale;
-    /// The line start point.
-    std::optional<std::vector<Keyframe3>> start;
-    /// Line3dEx thickness multiplier near the start.
-    std::optional<std::vector<Keyframe1>> start_thickness;
-    /// The line thickness.
-    std::optional<std::vector<Keyframe1>> thickness;
-    /// The node's per-field transform timeline.
-    std::optional<TransformTimeline3dInput> timeline;
-    /// Whether distance fade applies to the node's sprite leaves.
-    std::optional<bool> use_distance_fade;
-    /// Mesh vertices.
-    std::optional<std::vector<sdk::Vector3>> vertices;
-    /// Whether this node was authored as 3D (used by sorter strategies).
-    std::optional<bool> was3d;
-    /// Whether this object belongs to a composition group.
-    std::optional<bool> within_composition;
-    /// Painter's-algorithm depth keyframes.
-    std::optional<std::vector<Keyframe1>> z_depth;
-};
-
 /// A sampled 3D object state.
 struct Object3dState {
     /// The inherited tint.
@@ -1189,6 +1231,14 @@ struct Shape {
     std::optional<std::string> text;
 };
 
+/// A 2D-or-3D camera value returned by the common generator factories.
+struct SceneCameraValue {
+    /// A 2D camera.
+    std::optional<Camera2dInput> camera2d;
+    /// A 3D camera.
+    std::optional<Camera3dInput> camera3d;
+};
+
 /// Bake options.
 struct BakeOptionsInput {
     /// Use adaptive time sampling (default).
@@ -1215,14 +1265,22 @@ struct BakeOptionsInput {
     std::optional<double> tolerance2d;
 };
 
-/// A plain 3D scene: nodes, a camera and bake options.
+/// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
 struct Scene3dInput {
-    /// The camera.
+    /// The legacy/single camera (used when `cameras` is empty).
     std::optional<Camera3dInput> camera;
+    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+    std::optional<std::vector<Camera3dInput>> cameras;
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
     /// The root nodes.
     std::vector<Node3dInput> nodes = {};
     /// The bake options.
     std::optional<BakeOptionsInput> options;
+    /// Timelines hosted by this scene.
+    std::optional<std::string> timelines;
 };
 
 /// A 2D-or-3D scene value. Exactly one field is expected.
@@ -1231,6 +1289,28 @@ struct SceneInput {
     std::optional<Scene2dInput> scene2d;
     /// A 3D scene.
     std::optional<Scene3dInput> scene3d;
+};
+
+/// A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+struct TimelineContextInput {
+    /// The selected difficulty name (`.osu` `version`) in the active mapset.
+    std::optional<std::string> active_difficulty;
+    /// The selected mapset name.
+    std::optional<std::string> active_mapset;
+    /// Cameras hosted by the timeline.
+    std::optional<std::vector<SceneCameraValue>> cameras;
+    /// The timeline's end time in milliseconds.
+    std::optional<double> end_time;
+    /// The timeline's selection index (largest active index wins).
+    std::optional<int> index;
+    /// Mapsets assigned to the timeline.
+    std::optional<std::vector<MapsetInput>> mapsets;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Scenes hosted by the timeline.
+    std::optional<std::vector<SceneInput>> scenes;
+    /// The timeline's start time in milliseconds.
+    std::optional<double> start_time;
 };
 
 /// A bitmap glyph atlas keyed by character.
@@ -1271,6 +1351,44 @@ struct TimelineTree {
     std::optional<std::vector<TimelineTree>> children;
     /// The timeline clips.
     std::optional<std::vector<TimelineClipItem>> clips;
+};
+
+/// Configuration for the world's initial space.
+struct WorldSpaceInput {
+    /// Default depth-of-field focus distance in world units.
+    std::optional<double> dof_focus;
+    /// Default depth-of-field maximum blur radius in pixels.
+    std::optional<double> dof_max_blur;
+    /// Default depth-of-field sharp-band half-width in world units.
+    std::optional<double> dof_range;
+    /// Default camera far clip plane in world units.
+    std::optional<double> far_clip;
+    /// Explicit LOD distance thresholds in world units (ascending).
+    std::optional<std::vector<double>> lod_distances;
+    /// Default camera near clip plane in world units.
+    std::optional<double> near_clip;
+    /// The uniform world/scene scale factor (default `20`, expected `10..=50`).
+    std::optional<double> scale;
+    /// An explicit world extent `[x, y, z]`; overrides `scale` when present.
+    std::optional<sdk::Vector3> size;
+};
+
+/// A world container: the single root space hosting scenes, cameras and timelines.
+struct WorldInput {
+    /// Cameras hosted by the world.
+    std::optional<std::vector<SceneCameraValue>> cameras;
+    /// The world's end time in milliseconds.
+    std::optional<double> end_time;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Scenes hosted by the world.
+    std::optional<std::vector<SceneInput>> scenes;
+    /// The world space configuration.
+    std::optional<WorldSpaceInput> space;
+    /// The world's start time in milliseconds.
+    std::optional<double> start_time;
+    /// Timelines hosted by the world.
+    std::optional<std::vector<TimelineContextInput>> timelines;
 };
 
 /// An easing evaluation request.
@@ -2285,6 +2403,28 @@ struct FitOptions {
     double tolerance = 0.0;
 };
 
+/// A generator runtime difficulty assignment request.
+struct GeneratorAssignDifficultyOptions {
+    /// The `.osu` beatmap difficulty to assign.
+    BeatmapModel beatmap = {};
+    /// The target mapset name (defaults to the active mapset).
+    std::optional<std::string> mapset;
+    /// Whether to activate the difficulty (default `true`).
+    std::optional<bool> select;
+    /// The target timeline index (defaults to the active timeline).
+    std::optional<int> timeline;
+};
+
+/// A generator runtime mapset assignment request.
+struct GeneratorAssignMapsetOptions {
+    /// The mapset to assign.
+    MapsetInput mapset = {};
+    /// Whether to activate the mapset (default `true`).
+    std::optional<bool> select;
+    /// The target timeline index (defaults to the active timeline).
+    std::optional<int> timeline;
+};
+
 /// Create a 2D or 3D camera reference value for use in a scene.
 struct GeneratorCameraCreateOptions {
     /// The scene dimension.
@@ -2327,6 +2467,24 @@ struct GeneratorNodeCreateOptions {
     std::optional<std::string> name;
 };
 
+/// A generator runtime difficulty selection request.
+struct GeneratorSelectDifficultyOptions {
+    /// The difficulty name (`.osu` `version`) to activate.
+    std::string difficulty = "";
+    /// The mapset name (defaults to the active mapset).
+    std::optional<std::string> mapset;
+    /// The target timeline index (defaults to the active timeline).
+    std::optional<int> timeline;
+};
+
+/// A generator runtime mapset selection request.
+struct GeneratorSelectMapsetOptions {
+    /// The mapset name to activate.
+    std::string name = "";
+    /// The target timeline index (defaults to the active timeline).
+    std::optional<int> timeline;
+};
+
 /// Create a 2D or 3D sprite node value of the requested dimension.
 struct GeneratorSpriteCreateOptions {
     /// Whether the sprite composites additively.
@@ -2339,6 +2497,30 @@ struct GeneratorSpriteCreateOptions {
     std::optional<int> origin3d;
     /// The sprite texture path.
     std::string texture_path = "";
+};
+
+/// Wire request for `Generator.createTimeline` with its payload fields.
+struct GeneratorTimelineCreateOptions {
+    /// The timeline's selection index.
+    std::optional<int> index;
+    /// An optional label for the timeline.
+    std::optional<std::string> name;
+};
+
+/// A generator runtime timeline context info query.
+struct GeneratorTimelineInfoOptions {
+    /// The time in milliseconds used for the BPM sample (default `0`).
+    std::optional<double> time;
+    /// The target timeline index (defaults to the active timeline).
+    std::optional<int> timeline;
+};
+
+/// A generator runtime timeline reference/selection request.
+struct GeneratorTimelineSelectOptions {
+    /// The timeline index to select (by list position when `name` is absent).
+    std::optional<int> index;
+    /// The timeline name to select.
+    std::optional<std::string> name;
 };
 
 /// An FFT request against the runtime's loaded audio.
@@ -3093,12 +3275,36 @@ struct SampleWriteOsbOptions {
     std::optional<ExportSettingsInput> export_settings;
 };
 
+/// Wire request for `Scene2d.activeCamera` with its payload fields.
+struct Scene2dActiveCameraOptions {
+    /// The scene to inspect.
+    Scene2dInput scene = {};
+    /// The query time in milliseconds (any time when omitted).
+    std::optional<double> time;
+};
+
+/// Wire request for `Scene2d.addCamera` with its payload fields.
+struct Scene2dAddCameraOptions {
+    /// The camera to add.
+    Camera2dInput camera = {};
+    /// The scene to update.
+    Scene2dInput scene = {};
+};
+
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 struct Scene2dAddChildOptions {
     /// The scene as JSON.
     std::string scene_json = "{}";
     /// The child node as JSON.
     std::string child_json = "{}";
+};
+
+/// Wire request for `Scene2d.addTimeline` with its payload fields.
+struct Scene2dAddTimelineOptions {
+    /// The scene to update.
+    Scene2dInput scene = {};
+    /// The timeline to add.
+    TimelineContextInput timeline = {};
 };
 
 /// A `Scene2d.createNode` request: an empty group node.
@@ -3121,12 +3327,36 @@ struct Scene2dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
+/// Wire request for `Scene3d.activeCamera` with its payload fields.
+struct Scene3dActiveCameraOptions {
+    /// The scene to inspect.
+    Scene3dInput scene = {};
+    /// The query time in milliseconds (any time when omitted).
+    std::optional<double> time;
+};
+
+/// Wire request for `Scene3d.addCamera` with its payload fields.
+struct Scene3dAddCameraOptions {
+    /// The camera to add.
+    Camera3dInput camera = {};
+    /// The scene to update.
+    Scene3dInput scene = {};
+};
+
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
 struct Scene3dAddChildOptions {
     /// The scene as JSON.
     std::string scene_json = "{}";
     /// The child node as JSON.
     std::string child_json = "{}";
+};
+
+/// Wire request for `Scene3d.addTimeline` with its payload fields.
+struct Scene3dAddTimelineOptions {
+    /// The scene to update.
+    Scene3dInput scene = {};
+    /// The timeline to add.
+    TimelineContextInput timeline = {};
 };
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -3381,6 +3611,88 @@ struct TimelineClipCountOptions {
     TimelineTree timeline = {};
 };
 
+/// Wire request for `TimelineContext.addCamera` with its payload fields.
+struct TimelineContextAddCameraOptions {
+    /// The camera to add.
+    SceneCameraValue camera = {};
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.addScene` with its payload fields.
+struct TimelineContextAddSceneOptions {
+    /// The scene to add.
+    SceneInput scene = {};
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
+struct TimelineContextAssignDifficultyOptions {
+    /// The `.osu` beatmap to assign as a difficulty.
+    BeatmapModel beatmap = {};
+    /// The target mapset name (defaults to the active mapset).
+    std::optional<std::string> mapset;
+    /// Whether to select the newly assigned difficulty (default `true`).
+    std::optional<bool> select;
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.assignMapset` with its payload fields.
+struct TimelineContextAssignMapsetOptions {
+    /// The mapset to assign (replaces a same-named mapset).
+    MapsetInput mapset = {};
+    /// Whether to select the newly assigned mapset (default `true`).
+    std::optional<bool> select;
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.create` with its payload fields.
+struct TimelineContextCreateOptions {
+    /// The timeline's end time in milliseconds.
+    std::optional<double> end_time;
+    /// The timeline's selection index.
+    std::optional<int> index;
+    /// An optional label for the timeline.
+    std::optional<std::string> name;
+    /// The timeline's start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A timeline inspection request.
+struct TimelineContextOptions {
+    /// The timeline to inspect.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
+struct TimelineContextSelectDifficultyOptions {
+    /// The difficulty name (`.osu` `version`) to activate.
+    std::string difficulty = "";
+    /// The mapset name (defaults to the active mapset).
+    std::optional<std::string> mapset;
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// Wire request for `TimelineContext.selectMapset` with its payload fields.
+struct TimelineContextSelectMapsetOptions {
+    /// The mapset name to activate.
+    std::string name = "";
+    /// The timeline to update.
+    TimelineContextInput timeline = {};
+};
+
+/// A timeline context info query at a time.
+struct TimelineContextTimeOptions {
+    /// The time in milliseconds used for the BPM sample (default `0`).
+    std::optional<double> time;
+    /// The timeline to inspect.
+    TimelineContextInput timeline = {};
+};
+
 /// Return a timeline tree's latest clip end time.
 struct TimelineDurationOptions {
     /// The timeline tree.
@@ -3519,6 +3831,70 @@ struct Triangle3dCreateOptions {
     std::string texture_path = "";
 };
 
+/// Wire request for `World.addCamera` with its payload fields.
+struct WorldAddCameraOptions {
+    /// The camera to add.
+    SceneCameraValue camera = {};
+    /// The world to update.
+    WorldInput world = {};
+};
+
+/// Wire request for `World.addScene` with its payload fields.
+struct WorldAddSceneOptions {
+    /// The scene to add.
+    SceneInput scene = {};
+    /// The world to update.
+    WorldInput world = {};
+};
+
+/// Wire request for `World.addTimeline` with its payload fields.
+struct WorldAddTimelineOptions {
+    /// The timeline to add.
+    TimelineContextInput timeline = {};
+    /// The world to update.
+    WorldInput world = {};
+};
+
+/// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+struct WorldCreateOptions {
+    /// Optionally create an initial empty scene of this dimension in the world.
+    std::optional<std::string> kind;
+    /// An optional label for the world.
+    std::optional<std::string> name;
+    /// The world space configuration.
+    std::optional<WorldSpaceInput> space;
+};
+
+/// A world distance query (LOD/DOF).
+struct WorldDistanceOptions {
+    /// The distance in world units.
+    double distance = 0.0;
+    /// The world to inspect.
+    WorldInput world = {};
+};
+
+/// Wire request for `World.generate` with its payload fields.
+struct WorldGenerateOptions {
+    /// The bake options.
+    std::optional<BakeOptionsInput> options;
+    /// The world to bake.
+    WorldInput world = {};
+};
+
+/// A world inspection request.
+struct WorldOptions {
+    /// The world to inspect.
+    WorldInput world = {};
+};
+
+/// A world active-selection query at a time.
+struct WorldTimeOptions {
+    /// The query time in milliseconds (any time when omitted).
+    std::optional<double> time;
+    /// The world to inspect.
+    WorldInput world = {};
+};
+
 inline std::string json(const BeatmapBreak& value);
 inline std::string json(const SliderData& value);
 inline std::string json(const HitObject& value);
@@ -3526,15 +3902,31 @@ inline std::string json(const ControlPointModel& value);
 inline std::string json(const BeatmapModel& value);
 inline std::string json(const Keyframe2d& value);
 inline std::string json(const Channel2d& value);
+inline std::string json(const Line2dInput& value);
+inline std::string json(const MeshFaceInput& value);
+inline std::string json(const Mesh2dInput& value);
+inline std::string json(const CubicBezierEasing& value);
+inline std::string json(const StoryboardCommand& value);
+inline std::string json(const Sprite2dInput& value);
+inline std::string json(const TimelineKeyInput& value);
+inline std::string json(const TimelineClipInput& value);
+inline std::string json(const TimelineInput& value);
+inline std::string json(const TransformTimeline2dInput& value);
+inline std::string json(const Transform2dInput& value);
+inline std::string json(const Triangle2dInput& value);
+inline std::string json(const Node2dInput& value);
 inline std::string json(const Camera2dInput& value);
 inline std::string json(const Matrix4& value);
 inline std::string json(const Camera3dState& value);
-inline std::string json(const Keyframe1& value);
+inline std::string json(const Keyframe4& value);
 inline std::string json(const Keyframe3& value);
+inline std::string json(const Keyframe1& value);
+inline std::string json(const Scene2dInput& value);
+inline std::string json(const Keyframe2& value);
+inline std::string json(const TransformTimeline3dInput& value);
+inline std::string json(const Node3dInput& value);
 inline std::string json(const Camera3dInput& value);
 inline std::string json(const ColorStopInput& value);
-inline std::string json(const CubicBezierEasing& value);
-inline std::string json(const StoryboardCommand& value);
 inline std::string json(const StoryboardSample& value);
 inline std::string json(const AnimationMeta& value);
 inline std::string json(const StoryboardLoop& value);
@@ -3544,6 +3936,7 @@ inline std::string json(const StoryboardLayer& value);
 inline std::string json(const Storyboard& value);
 inline std::string json(const EasingSegmentInput& value);
 inline std::string json(const ExportSettingsInput& value);
+inline std::string json(const MapsetInput& value);
 inline std::string json(const LayerHandle& value);
 inline std::string json(const Box2& value);
 inline std::string json(const ImageColor& value);
@@ -3556,22 +3949,6 @@ inline std::string json(const ImageOutline& value);
 inline std::string json(const ImagePattern& value);
 inline std::string json(const ImageOptions& value);
 inline std::string json(const LoopSampleInput& value);
-inline std::string json(const Line2dInput& value);
-inline std::string json(const MeshFaceInput& value);
-inline std::string json(const Mesh2dInput& value);
-inline std::string json(const Sprite2dInput& value);
-inline std::string json(const TimelineKeyInput& value);
-inline std::string json(const TimelineClipInput& value);
-inline std::string json(const TimelineInput& value);
-inline std::string json(const TransformTimeline2dInput& value);
-inline std::string json(const Transform2dInput& value);
-inline std::string json(const Triangle2dInput& value);
-inline std::string json(const Node2dInput& value);
-inline std::string json(const Keyframe4& value);
-inline std::string json(const Scene2dInput& value);
-inline std::string json(const Keyframe2& value);
-inline std::string json(const TransformTimeline3dInput& value);
-inline std::string json(const Node3dInput& value);
 inline std::string json(const Object3dState& value);
 inline std::string json(const ProjectionContextInput& value);
 inline std::string json(const ObjParseOptionsInput& value);
@@ -3579,13 +3956,17 @@ inline std::string json(const RgbaColor& value);
 inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
+inline std::string json(const SceneCameraValue& value);
 inline std::string json(const BakeOptionsInput& value);
 inline std::string json(const Scene3dInput& value);
 inline std::string json(const SceneInput& value);
+inline std::string json(const TimelineContextInput& value);
 inline std::string json(const GlyphAtlasInput& value);
 inline std::string json(const TextOptionsInput& value);
 inline std::string json(const TimelineClipItem& value);
 inline std::string json(const TimelineTree& value);
+inline std::string json(const WorldSpaceInput& value);
+inline std::string json(const WorldInput& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
 inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<BeatmapBreak>& value);
@@ -3593,29 +3974,36 @@ inline std::string json(const std::vector<sdk::Color4>& value);
 inline std::string json(const std::vector<HitObject>& value);
 inline std::string json(const std::vector<ControlPointModel>& value);
 inline std::string json(const std::vector<Keyframe2d>& value);
-inline std::string json(const std::vector<Keyframe1>& value);
-inline std::string json(const std::vector<Keyframe3>& value);
-inline std::string json(const std::vector<StoryboardCommand>& value);
-inline std::string json(const std::vector<StoryboardLoop>& value);
-inline std::string json(const std::vector<StoryboardTrigger>& value);
-inline std::string json(const std::vector<StoryboardSample>& value);
-inline std::string json(const std::vector<StoryboardSprite>& value);
-inline std::string json(const std::vector<StoryboardLayer>& value);
 inline std::string json(const std::vector<int>& value);
 inline std::string json(const std::vector<MeshFaceInput>& value);
+inline std::string json(const std::vector<StoryboardCommand>& value);
 inline std::string json(const std::vector<TimelineKeyInput>& value);
 inline std::string json(const std::vector<TimelineInput>& value);
 inline std::string json(const std::vector<TimelineClipInput>& value);
 inline std::string json(const std::vector<Channel2d>& value);
 inline std::string json(const std::vector<Node2dInput>& value);
+inline std::string json(const std::vector<Camera2dInput>& value);
 inline std::string json(const std::vector<Node3dInput>& value);
 inline std::string json(const std::vector<Keyframe4>& value);
+inline std::string json(const std::vector<Keyframe3>& value);
+inline std::string json(const std::vector<Keyframe1>& value);
 inline std::string json(const std::vector<std::string>& value);
 inline std::string json(const std::vector<std::vector<Keyframe3>>& value);
 inline std::string json(const std::vector<Keyframe2>& value);
 inline std::string json(const std::vector<sdk::Vector3>& value);
+inline std::string json(const std::vector<StoryboardLoop>& value);
+inline std::string json(const std::vector<StoryboardTrigger>& value);
+inline std::string json(const std::vector<StoryboardSample>& value);
+inline std::string json(const std::vector<StoryboardSprite>& value);
+inline std::string json(const std::vector<StoryboardLayer>& value);
+inline std::string json(const std::vector<BeatmapModel>& value);
+inline std::string json(const std::vector<Camera3dInput>& value);
+inline std::string json(const std::vector<SceneCameraValue>& value);
+inline std::string json(const std::vector<MapsetInput>& value);
+inline std::string json(const std::vector<SceneInput>& value);
 inline std::string json(const std::vector<TimelineTree>& value);
 inline std::string json(const std::vector<TimelineClipItem>& value);
+inline std::string json(const std::vector<TimelineContextInput>& value);
 inline std::string json(const std::vector<ColorStopInput>& value);
 inline std::string json(const std::vector<EasingSegmentInput>& value);
 inline std::string json(const std::vector<LoopSampleInput>& value);
@@ -3785,6 +4173,227 @@ inline std::string json(const Channel2d& value) {
     return body;
 }
 
+inline std::string json(const Line2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.end) add("end", json(*value.end));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.start) add("start", json(*value.start));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    if (value.thickness) add("thickness", json(*value.thickness));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MeshFaceInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.indices) add("indices", json(*value.indices));
+    if (value.material) add("material", sdk::detail::quote(*value.material));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Mesh2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.faces) add("faces", json(*value.faces));
+    if (value.materials) add("materials", *value.materials);
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    if (value.vertices) add("vertices", json(*value.vertices));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const CubicBezierEasing& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.amplify) add("amplify", sdk::detail::number(*value.amplify));
+    add("x1", sdk::detail::number(value.x1));
+    add("x2", sdk::detail::number(value.x2));
+    add("y1", sdk::detail::number(value.y1));
+    add("y2", sdk::detail::number(value.y2));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardCommand& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    add("easing", sdk::detail::quote(value.easing));
+    add("end", sdk::detail::quote(value.end));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("kind", sdk::detail::quote(value.kind));
+    add("start", sdk::detail::quote(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Sprite2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.commands) add("commands", json(*value.commands));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineKeyInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", std::to_string(*value.easing));
+    add("time", sdk::detail::number(value.time));
+    if (value.value) add("value", json(*value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineClipInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.keys) add("keys", json(*value.keys));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.clips) add("clips", json(*value.clips));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TransformTimeline2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.scale) add("scale", json(*value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Transform2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.scale) add("scale", json(*value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Triangle2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.points) add("points", json(*value.points));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Node2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
+    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
+    if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.line) add("line", json(*value.line));
+    if (value.mesh) add("mesh", json(*value.mesh));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.sprite) add("sprite", json(*value.sprite));
+    if (value.timeline) add("timeline", json(*value.timeline));
+    if (value.transform) add("transform", json(*value.transform));
+    if (value.triangle) add("triangle", json(*value.triangle));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Camera2dInput& value) {
     std::string body = "{";
     bool first = true;
@@ -3794,8 +4403,14 @@ inline std::string json(const Camera2dInput& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.children) add("children", json(*value.children));
+    if (value.color) add("color", json(*value.color));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", json(*value.opacity));
     if (value.position) add("position", json(*value.position));
     if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.timeline) add("timeline", json(*value.timeline));
     if (value.zoom) add("zoom", json(*value.zoom));
     body += "}";
     return body;
@@ -3837,7 +4452,7 @@ inline std::string json(const Camera3dState& value) {
     return body;
 }
 
-inline std::string json(const Keyframe1& value) {
+inline std::string json(const Keyframe4& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -3846,7 +4461,7 @@ inline std::string json(const Keyframe1& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("time", sdk::detail::number(value.time));
-    add("value", sdk::detail::number(value.value));
+    add("value", json(value.value));
     body += "}";
     return body;
 }
@@ -3865,6 +4480,145 @@ inline std::string json(const Keyframe3& value) {
     return body;
 }
 
+inline std::string json(const Keyframe1& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Scene2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.camera) add("camera", json(*value.camera));
+    if (value.cameras) add("cameras", json(*value.cameras));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.root) add("root", json(*value.root));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    if (value.timelines) add("timelines", *value.timelines);
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe2& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TransformTimeline3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Node3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.cap_overlap) add("capOverlap", sdk::detail::number(*value.cap_overlap));
+    if (value.cap_sprite) add("capSprite", sdk::detail::quote(*value.cap_sprite));
+    if (value.children) add("children", json(*value.children));
+    if (value.children_inherit_layer) add("childrenInheritLayer", (*value.children_inherit_layer ? "true" : "false"));
+    if (value.color) add("color", json(*value.color));
+    if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
+    if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
+    if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
+    if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_thickness) add("endThickness", json(*value.end_thickness));
+    if (value.faces) add("faces", json(*value.faces));
+    if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
+    if (value.frames) add("frames", json(*value.frames));
+    if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
+    if (value.index) add("index", sdk::detail::number(*value.index));
+    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
+    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
+    if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
+    if (value.inherits_z_depth) add("inheritsZDepth", (*value.inherits_z_depth ? "true" : "false"));
+    if (value.is_camera) add("isCamera", (*value.is_camera ? "true" : "false"));
+    if (value.is_scene) add("isScene", (*value.is_scene ? "true" : "false"));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.materials) add("materials", *value.materials);
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.points) add("points", json(*value.points));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_mode) add("rotationMode", sdk::detail::quote(*value.rotation_mode));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.scene2d) add("scene2d", json(*value.scene2d));
+    if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
+    if (value.sprite) add("sprite", sdk::detail::quote(*value.sprite));
+    if (value.sprite_rotation) add("spriteRotation", json(*value.sprite_rotation));
+    if (value.sprite_scale) add("spriteScale", json(*value.sprite_scale));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_thickness) add("startThickness", json(*value.start_thickness));
+    if (value.thickness) add("thickness", json(*value.thickness));
+    if (value.timeline) add("timeline", json(*value.timeline));
+    if (value.use_distance_fade) add("useDistanceFade", (*value.use_distance_fade ? "true" : "false"));
+    if (value.vertices) add("vertices", json(*value.vertices));
+    if (value.was3d) add("was3d", (*value.was3d ? "true" : "false"));
+    if (value.within_composition) add("withinComposition", (*value.within_composition ? "true" : "false"));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const Camera3dInput& value) {
     std::string body = "{";
     bool first = true;
@@ -3873,22 +4627,30 @@ inline std::string json(const Camera3dInput& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.children) add("children", json(*value.children));
+    if (value.color) add("color", json(*value.color));
     if (value.dof_focus) add("dofFocus", json(*value.dof_focus));
     if (value.dof_max_blur) add("dofMaxBlur", json(*value.dof_max_blur));
     if (value.dof_range) add("dofRange", json(*value.dof_range));
     if (value.far_clip) add("farClip", json(*value.far_clip));
     if (value.far_fade) add("farFade", json(*value.far_fade));
     if (value.horizontal_fov) add("horizontalFov", json(*value.horizontal_fov));
+    if (value.index) add("index", std::to_string(*value.index));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.near_clip) add("nearClip", json(*value.near_clip));
     if (value.near_fade) add("nearFade", json(*value.near_fade));
+    if (value.opacity) add("opacity", json(*value.opacity));
     if (value.position) add("position", json(*value.position));
     if (value.resolution) add("resolution", json(*value.resolution));
     if (value.roll) add("roll", json(*value.roll));
+    if (value.scale) add("scale", json(*value.scale));
     if (value.target) add("target", json(*value.target));
+    if (value.timeline) add("timeline", json(*value.timeline));
     if (value.up) add("up", json(*value.up));
     if (value.vertical_fov) add("verticalFov", json(*value.vertical_fov));
     if (value.view_height) add("viewHeight", json(*value.view_height));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
     body += "}";
     return body;
 }
@@ -3903,42 +4665,6 @@ inline std::string json(const ColorStopInput& value) {
     };
     add("color", json(value.color));
     add("offset", sdk::detail::number(value.offset));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const CubicBezierEasing& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.amplify) add("amplify", sdk::detail::number(*value.amplify));
-    add("x1", sdk::detail::number(value.x1));
-    add("x2", sdk::detail::number(value.x2));
-    add("y1", sdk::detail::number(value.y1));
-    add("y2", sdk::detail::number(value.y2));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const StoryboardCommand& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
-    add("easing", sdk::detail::quote(value.easing));
-    add("end", sdk::detail::quote(value.end));
-    add("endTime", sdk::detail::number(value.end_time));
-    add("kind", sdk::detail::quote(value.kind));
-    add("start", sdk::detail::quote(value.start));
-    add("startTime", sdk::detail::number(value.start_time));
     body += "}";
     return body;
 }
@@ -4098,6 +4824,20 @@ inline std::string json(const ExportSettingsInput& value) {
     if (value.optimise_sprites) add("optimiseSprites", (*value.optimise_sprites ? "true" : "false"));
     if (value.use_float_for_move) add("useFloatForMove", (*value.use_float_for_move ? "true" : "false"));
     if (value.use_float_for_time) add("useFloatForTime", (*value.use_float_for_time ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MapsetInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmaps) add("beatmaps", json(*value.beatmaps));
+    add("name", sdk::detail::quote(value.name));
     body += "}";
     return body;
 }
@@ -4303,327 +5043,6 @@ inline std::string json(const LoopSampleInput& value) {
     return body;
 }
 
-inline std::string json(const Line2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
-    if (value.end) add("end", json(*value.end));
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    if (value.start) add("start", json(*value.start));
-    add("texturePath", sdk::detail::quote(value.texture_path));
-    if (value.thickness) add("thickness", json(*value.thickness));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const MeshFaceInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.indices) add("indices", json(*value.indices));
-    if (value.material) add("material", sdk::detail::quote(*value.material));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Mesh2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
-    if (value.faces) add("faces", json(*value.faces));
-    if (value.materials) add("materials", *value.materials);
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
-    if (value.vertices) add("vertices", json(*value.vertices));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Sprite2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
-    if (value.commands) add("commands", json(*value.commands));
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    add("texturePath", sdk::detail::quote(value.texture_path));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const TimelineKeyInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.easing) add("easing", std::to_string(*value.easing));
-    add("time", sdk::detail::number(value.time));
-    if (value.value) add("value", json(*value.value));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const TimelineClipInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.keys) add("keys", json(*value.keys));
-    if (value.start) add("start", sdk::detail::number(*value.start));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const TimelineInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.children) add("children", json(*value.children));
-    if (value.clips) add("clips", json(*value.clips));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const TransformTimeline2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.anchor) add("anchor", json(*value.anchor));
-    if (value.color) add("color", json(*value.color));
-    if (value.opacity) add("opacity", json(*value.opacity));
-    if (value.position) add("position", json(*value.position));
-    if (value.rotation) add("rotation", json(*value.rotation));
-    if (value.scale) add("scale", json(*value.scale));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Transform2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.anchor) add("anchor", json(*value.anchor));
-    if (value.color) add("color", json(*value.color));
-    if (value.opacity) add("opacity", json(*value.opacity));
-    if (value.position) add("position", json(*value.position));
-    if (value.rotation) add("rotation", json(*value.rotation));
-    if (value.scale) add("scale", json(*value.scale));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Triangle2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
-    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
-    if (value.points) add("points", json(*value.points));
-    add("texturePath", sdk::detail::quote(value.texture_path));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Node2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.children) add("children", json(*value.children));
-    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
-    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
-    if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
-    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
-    if (value.line) add("line", json(*value.line));
-    if (value.mesh) add("mesh", json(*value.mesh));
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.sprite) add("sprite", json(*value.sprite));
-    if (value.timeline) add("timeline", json(*value.timeline));
-    if (value.transform) add("transform", json(*value.transform));
-    if (value.triangle) add("triangle", json(*value.triangle));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Keyframe4& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("time", sdk::detail::number(value.time));
-    add("value", json(value.value));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Scene2dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.camera) add("camera", json(*value.camera));
-    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.root) add("root", json(*value.root));
-    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Keyframe2& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("time", sdk::detail::number(value.time));
-    add("value", json(value.value));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const TransformTimeline3dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.color) add("color", json(*value.color));
-    if (value.opacity) add("opacity", json(*value.opacity));
-    if (value.pivot) add("pivot", json(*value.pivot));
-    if (value.position) add("position", json(*value.position));
-    if (value.rotation) add("rotation", json(*value.rotation));
-    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
-    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
-    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
-    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
-    if (value.scale) add("scale", json(*value.scale));
-    if (value.z_depth) add("zDepth", json(*value.z_depth));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Node3dInput& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
-    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
-    if (value.cap_overlap) add("capOverlap", sdk::detail::number(*value.cap_overlap));
-    if (value.cap_sprite) add("capSprite", sdk::detail::quote(*value.cap_sprite));
-    if (value.children) add("children", json(*value.children));
-    if (value.children_inherit_layer) add("childrenInheritLayer", (*value.children_inherit_layer ? "true" : "false"));
-    if (value.color) add("color", json(*value.color));
-    if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
-    if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
-    if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
-    if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
-    if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
-    if (value.end) add("end", json(*value.end));
-    if (value.end_thickness) add("endThickness", json(*value.end_thickness));
-    if (value.faces) add("faces", json(*value.faces));
-    if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
-    if (value.frames) add("frames", json(*value.frames));
-    if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
-    if (value.index) add("index", sdk::detail::number(*value.index));
-    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
-    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
-    if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
-    if (value.inherits_z_depth) add("inheritsZDepth", (*value.inherits_z_depth ? "true" : "false"));
-    if (value.is_camera) add("isCamera", (*value.is_camera ? "true" : "false"));
-    if (value.is_scene) add("isScene", (*value.is_scene ? "true" : "false"));
-    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
-    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
-    if (value.materials) add("materials", *value.materials);
-    if (value.name) add("name", sdk::detail::quote(*value.name));
-    if (value.opacity) add("opacity", json(*value.opacity));
-    if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
-    if (value.origin) add("origin", std::to_string(*value.origin));
-    if (value.pivot) add("pivot", json(*value.pivot));
-    if (value.points) add("points", json(*value.points));
-    if (value.position) add("position", json(*value.position));
-    if (value.rotation) add("rotation", json(*value.rotation));
-    if (value.rotation_mode) add("rotationMode", sdk::detail::quote(*value.rotation_mode));
-    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
-    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
-    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
-    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
-    if (value.scale) add("scale", json(*value.scale));
-    if (value.scene2d) add("scene2d", json(*value.scene2d));
-    if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
-    if (value.sprite) add("sprite", sdk::detail::quote(*value.sprite));
-    if (value.sprite_rotation) add("spriteRotation", json(*value.sprite_rotation));
-    if (value.sprite_scale) add("spriteScale", json(*value.sprite_scale));
-    if (value.start) add("start", json(*value.start));
-    if (value.start_thickness) add("startThickness", json(*value.start_thickness));
-    if (value.thickness) add("thickness", json(*value.thickness));
-    if (value.timeline) add("timeline", json(*value.timeline));
-    if (value.use_distance_fade) add("useDistanceFade", (*value.use_distance_fade ? "true" : "false"));
-    if (value.vertices) add("vertices", json(*value.vertices));
-    if (value.was3d) add("was3d", (*value.was3d ? "true" : "false"));
-    if (value.within_composition) add("withinComposition", (*value.within_composition ? "true" : "false"));
-    if (value.z_depth) add("zDepth", json(*value.z_depth));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const Object3dState& value) {
     std::string body = "{";
     bool first = true;
@@ -4755,6 +5174,20 @@ inline std::string json(const Shape& value) {
     return body;
 }
 
+inline std::string json(const SceneCameraValue& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.camera2d) add("camera2d", json(*value.camera2d));
+    if (value.camera3d) add("camera3d", json(*value.camera3d));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const BakeOptionsInput& value) {
     std::string body = "{";
     bool first = true;
@@ -4787,8 +5220,12 @@ inline std::string json(const Scene3dInput& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.camera) add("camera", json(*value.camera));
+    if (value.cameras) add("cameras", json(*value.cameras));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
     add("nodes", json(value.nodes));
     if (value.options) add("options", json(*value.options));
+    if (value.timelines) add("timelines", *value.timelines);
     body += "}";
     return body;
 }
@@ -4803,6 +5240,27 @@ inline std::string json(const SceneInput& value) {
     };
     if (value.scene2d) add("scene2d", json(*value.scene2d));
     if (value.scene3d) add("scene3d", json(*value.scene3d));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineContextInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.active_difficulty) add("activeDifficulty", sdk::detail::quote(*value.active_difficulty));
+    if (value.active_mapset) add("activeMapset", sdk::detail::quote(*value.active_mapset));
+    if (value.cameras) add("cameras", json(*value.cameras));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.mapsets) add("mapsets", json(*value.mapsets));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.scenes) add("scenes", json(*value.scenes));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
     body += "}";
     return body;
 }
@@ -4867,6 +5325,45 @@ inline std::string json(const TimelineTree& value) {
     return body;
 }
 
+inline std::string json(const WorldSpaceInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.dof_focus) add("dofFocus", sdk::detail::number(*value.dof_focus));
+    if (value.dof_max_blur) add("dofMaxBlur", sdk::detail::number(*value.dof_max_blur));
+    if (value.dof_range) add("dofRange", sdk::detail::number(*value.dof_range));
+    if (value.far_clip) add("farClip", sdk::detail::number(*value.far_clip));
+    if (value.lod_distances) add("lodDistances", json(*value.lod_distances));
+    if (value.near_clip) add("nearClip", sdk::detail::number(*value.near_clip));
+    if (value.scale) add("scale", sdk::detail::number(*value.scale));
+    if (value.size) add("size", json(*value.size));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const WorldInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cameras) add("cameras", json(*value.cameras));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.scenes) add("scenes", json(*value.scenes));
+    if (value.space) add("space", json(*value.space));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    if (value.timelines) add("timelines", json(*value.timelines));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const std::vector<sdk::Vector2>& value) {
     return detail::array_json(value, [](const sdk::Vector2& item) {
         return detail::vec(item);
@@ -4909,54 +5406,6 @@ inline std::string json(const std::vector<Keyframe2d>& value) {
     });
 }
 
-inline std::string json(const std::vector<Keyframe1>& value) {
-    return detail::array_json(value, [](const Keyframe1& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<Keyframe3>& value) {
-    return detail::array_json(value, [](const Keyframe3& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardCommand>& value) {
-    return detail::array_json(value, [](const StoryboardCommand& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardLoop>& value) {
-    return detail::array_json(value, [](const StoryboardLoop& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardTrigger>& value) {
-    return detail::array_json(value, [](const StoryboardTrigger& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardSample>& value) {
-    return detail::array_json(value, [](const StoryboardSample& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardSprite>& value) {
-    return detail::array_json(value, [](const StoryboardSprite& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardLayer>& value) {
-    return detail::array_json(value, [](const StoryboardLayer& item) {
-        return json(item);
-    });
-}
-
 inline std::string json(const std::vector<int>& value) {
     return detail::array_json(value, [](const int& item) {
         return std::to_string(item);
@@ -4965,6 +5414,12 @@ inline std::string json(const std::vector<int>& value) {
 
 inline std::string json(const std::vector<MeshFaceInput>& value) {
     return detail::array_json(value, [](const MeshFaceInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardCommand>& value) {
+    return detail::array_json(value, [](const StoryboardCommand& item) {
         return json(item);
     });
 }
@@ -4999,6 +5454,12 @@ inline std::string json(const std::vector<Node2dInput>& value) {
     });
 }
 
+inline std::string json(const std::vector<Camera2dInput>& value) {
+    return detail::array_json(value, [](const Camera2dInput& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<Node3dInput>& value) {
     return detail::array_json(value, [](const Node3dInput& item) {
         return json(item);
@@ -5007,6 +5468,18 @@ inline std::string json(const std::vector<Node3dInput>& value) {
 
 inline std::string json(const std::vector<Keyframe4>& value) {
     return detail::array_json(value, [](const Keyframe4& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe3>& value) {
+    return detail::array_json(value, [](const Keyframe3& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe1>& value) {
+    return detail::array_json(value, [](const Keyframe1& item) {
         return json(item);
     });
 }
@@ -5035,6 +5508,66 @@ inline std::string json(const std::vector<sdk::Vector3>& value) {
     });
 }
 
+inline std::string json(const std::vector<StoryboardLoop>& value) {
+    return detail::array_json(value, [](const StoryboardLoop& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardTrigger>& value) {
+    return detail::array_json(value, [](const StoryboardTrigger& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSample>& value) {
+    return detail::array_json(value, [](const StoryboardSample& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSprite>& value) {
+    return detail::array_json(value, [](const StoryboardSprite& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardLayer>& value) {
+    return detail::array_json(value, [](const StoryboardLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<BeatmapModel>& value) {
+    return detail::array_json(value, [](const BeatmapModel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Camera3dInput>& value) {
+    return detail::array_json(value, [](const Camera3dInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<SceneCameraValue>& value) {
+    return detail::array_json(value, [](const SceneCameraValue& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<MapsetInput>& value) {
+    return detail::array_json(value, [](const MapsetInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<SceneInput>& value) {
+    return detail::array_json(value, [](const SceneInput& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<TimelineTree>& value) {
     return detail::array_json(value, [](const TimelineTree& item) {
         return json(item);
@@ -5043,6 +5576,12 @@ inline std::string json(const std::vector<TimelineTree>& value) {
 
 inline std::string json(const std::vector<TimelineClipItem>& value) {
     return detail::array_json(value, [](const TimelineClipItem& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TimelineContextInput>& value) {
+    return detail::array_json(value, [](const TimelineContextInput& item) {
         return json(item);
     });
 }
@@ -6305,6 +6844,37 @@ inline std::string request_json(const FftFrequencyOptions& value) {
     return body;
 }
 
+inline std::string request_json(const GeneratorAssignDifficultyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    if (value.mapset) add("mapset", sdk::detail::quote(*value.mapset));
+    if (value.select) add("select", (*value.select ? "true" : "false"));
+    if (value.timeline) add("timeline", std::to_string(*value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorAssignMapsetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("mapset", json(value.mapset));
+    if (value.select) add("select", (*value.select ? "true" : "false"));
+    if (value.timeline) add("timeline", std::to_string(*value.timeline));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const GeneratorCameraCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -6366,6 +6936,35 @@ inline std::string request_json(const GeneratorNodeCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const GeneratorSelectDifficultyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("difficulty", sdk::detail::quote(value.difficulty));
+    if (value.mapset) add("mapset", sdk::detail::quote(*value.mapset));
+    if (value.timeline) add("timeline", std::to_string(*value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorSelectMapsetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    if (value.timeline) add("timeline", std::to_string(*value.timeline));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const GeneratorSpriteCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -6379,6 +6978,48 @@ inline std::string request_json(const GeneratorSpriteCreateOptions& value) {
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
     if (value.origin3d) add("origin3d", std::to_string(*value.origin3d));
     add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorTimelineCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorTimelineInfoOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    if (value.timeline) add("timeline", std::to_string(*value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorTimelineSelectOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
     body += "}";
     return body;
 }
@@ -7200,6 +7841,90 @@ inline std::string request_json(const SampleWriteOsbOptions& value) {
     return body;
 }
 
+inline std::string request_json(const Scene2dActiveCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene2dAddCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("scene", json(value.scene));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene2dAddTimelineOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene3dActiveCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene3dAddCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("scene", json(value.scene));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene3dAddTimelineOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const SceneCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7465,6 +8190,137 @@ inline std::string request_json(const TimelineClipCountOptions& value) {
     return body;
 }
 
+inline std::string request_json(const TimelineContextAddCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextAddSceneOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextAssignDifficultyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    if (value.mapset) add("mapset", sdk::detail::quote(*value.mapset));
+    if (value.select) add("select", (*value.select ? "true" : "false"));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextAssignMapsetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("mapset", json(value.mapset));
+    if (value.select) add("select", (*value.select ? "true" : "false"));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextSelectDifficultyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("difficulty", sdk::detail::quote(value.difficulty));
+    if (value.mapset) add("mapset", sdk::detail::quote(*value.mapset));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextSelectMapsetOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineContextTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    add("timeline", json(value.timeline));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const TimelineDurationOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7681,6 +8537,118 @@ inline std::string request_json(const Triangle3dCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const WorldAddCameraOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldAddSceneOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldAddTimelineOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("timeline", json(value.timeline));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.space) add("space", json(*value.space));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldDistanceOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("distance", sdk::detail::number(value.distance));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldGenerateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.options) add("options", json(*value.options));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const WorldTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    add("world", json(value.world));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const CreateAnimationOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -7877,6 +8845,19 @@ inline std::string request_json(const TextOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
     body += "}";
     return body;
 }
@@ -9078,9 +10059,24 @@ public:
     /// Binds the client to a stateless library.
     explicit Scene2d(const Library& library) : library_(&library) {}
 
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    Json active_camera(const Scene2dActiveCameraOptions& options) const {
+        return detail::call(*library_, "Scene2d.activeCamera", request_json(options));
+    }
+
+    /// Add a 2D camera node to a scene and return the updated scene.
+    Json add_camera(const Scene2dAddCameraOptions& options) const {
+        return detail::call(*library_, "Scene2d.addCamera", request_json(options));
+    }
+
     /// Append a child node to a 2D scene and return the updated scene.
     Json add_child(const Scene2dAddChildOptions& options) const {
         return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+    }
+
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    Json add_timeline(const Scene2dAddTimelineOptions& options) const {
+        return detail::call(*library_, "Scene2d.addTimeline", request_json(options));
     }
 
     /// Create an empty 2D camera value for a 2D scene.
@@ -9113,9 +10109,24 @@ public:
     /// Binds the client to a stateless library.
     explicit Scene3d(const Library& library) : library_(&library) {}
 
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    Json active_camera(const Scene3dActiveCameraOptions& options) const {
+        return detail::call(*library_, "Scene3d.activeCamera", request_json(options));
+    }
+
+    /// Add a 3D camera node to a scene and return the updated scene.
+    Json add_camera(const Scene3dAddCameraOptions& options) const {
+        return detail::call(*library_, "Scene3d.addCamera", request_json(options));
+    }
+
     /// Append a child node to a 3D scene and return the updated scene.
     Json add_child(const Scene3dAddChildOptions& options) const {
         return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+    }
+
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    Json add_timeline(const Scene3dAddTimelineOptions& options) const {
+        return detail::call(*library_, "Scene3d.addTimeline", request_json(options));
     }
 
     /// Create an empty 3D camera value of the requested kind.
@@ -9362,6 +10373,131 @@ private:
     const Library* library_;
 };
 
+/// The osb_client `World` client.
+class World {
+public:
+    /// Binds the client to a stateless library.
+    explicit World(const Library& library) : library_(&library) {}
+
+    /// Select the active world camera: the active-command camera with the largest index.
+    Json active_camera(const WorldTimeOptions& options) const {
+        return detail::call(*library_, "World.activeCamera", request_json(options));
+    }
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    Json active_scene(const WorldTimeOptions& options) const {
+        return detail::call(*library_, "World.activeScene", request_json(options));
+    }
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    Json active_timeline(const WorldTimeOptions& options) const {
+        return detail::call(*library_, "World.activeTimeline", request_json(options));
+    }
+
+    /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+    Json add_camera(const WorldAddCameraOptions& options) const {
+        return detail::call(*library_, "World.addCamera", request_json(options));
+    }
+
+    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+    Json add_scene(const WorldAddSceneOptions& options) const {
+        return detail::call(*library_, "World.addScene", request_json(options));
+    }
+
+    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
+    Json add_timeline(const WorldAddTimelineOptions& options) const {
+        return detail::call(*library_, "World.addTimeline", request_json(options));
+    }
+
+    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    Json create(const WorldCreateOptions& options) const {
+        return detail::call(*library_, "World.create", request_json(options));
+    }
+
+    /// Sample world-space depth-of-field opacity and blur for a camera distance.
+    Json dof_at(const WorldDistanceOptions& options) const {
+        return detail::call(*library_, "World.dofAt", request_json(options));
+    }
+
+    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    Json generate(const WorldGenerateOptions& options) const {
+        return detail::call(*library_, "World.generate", request_json(options));
+    }
+
+    /// Select the world-space LOD level for a distance in world units.
+    Json lod_at(const WorldDistanceOptions& options) const {
+        return detail::call(*library_, "World.lodAt", request_json(options));
+    }
+
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+    Json space(const WorldOptions& options) const {
+        return detail::call(*library_, "World.space", request_json(options));
+    }
+
+    /// Return the keyframed time span across a world's scenes, cameras and timelines.
+    Json time_range(const WorldOptions& options) const {
+        return detail::call(*library_, "World.timeRange", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The osb_client `TimelineContext` client.
+class TimelineContext {
+public:
+    /// Binds the client to a stateless library.
+    explicit TimelineContext(const Library& library) : library_(&library) {}
+
+    /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
+    Json active_beatmap(const TimelineContextOptions& options) const {
+        return detail::call(*library_, "TimelineContext.activeBeatmap", request_json(options));
+    }
+
+    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
+    Json add_camera(const TimelineContextAddCameraOptions& options) const {
+        return detail::call(*library_, "TimelineContext.addCamera", request_json(options));
+    }
+
+    /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
+    Json add_scene(const TimelineContextAddSceneOptions& options) const {
+        return detail::call(*library_, "TimelineContext.addScene", request_json(options));
+    }
+
+    /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
+    Json assign_difficulty(const TimelineContextAssignDifficultyOptions& options) const {
+        return detail::call(*library_, "TimelineContext.assignDifficulty", request_json(options));
+    }
+
+    /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
+    Json assign_mapset(const TimelineContextAssignMapsetOptions& options) const {
+        return detail::call(*library_, "TimelineContext.assignMapset", request_json(options));
+    }
+
+    /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
+    Json context_info(const TimelineContextTimeOptions& options) const {
+        return detail::call(*library_, "TimelineContext.contextInfo", request_json(options));
+    }
+
+    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    Json create(const TimelineContextCreateOptions& options) const {
+        return detail::call(*library_, "TimelineContext.create", request_json(options));
+    }
+
+    /// Switch a timeline's active .osu difficulty by name.
+    Json select_difficulty(const TimelineContextSelectDifficultyOptions& options) const {
+        return detail::call(*library_, "TimelineContext.selectDifficulty", request_json(options));
+    }
+
+    /// Switch a timeline's active mapset by name.
+    Json select_mapset(const TimelineContextSelectMapsetOptions& options) const {
+        return detail::call(*library_, "TimelineContext.selectMapset", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
 /// The osb_client `Helpers` client.
 class Helpers {
 public:
@@ -9402,14 +10538,39 @@ public:
     /// Binds the generator client to a live runtime only.
     explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}
 
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    Json active_context(const GeneratorTimelineInfoOptions& options) {
+        return runtime_->exec("Generator.activeContext", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    Json active_timeline(const GeneratorTimelineInfoOptions& options) {
+        return runtime_->exec("Generator.activeTimeline", detail::merge_json("{}", request_json(options)));
+    }
+
     /// Register a project-relative path as a generator dependency for host watching.
     void add_dependency(const PathOptions& options) {
         runtime_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
     }
 
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    Json assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
+        return runtime_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    Json assign_mapset(const GeneratorAssignMapsetOptions& options) {
+        return runtime_->exec("Generator.assignMapset", detail::merge_json("{}", request_json(options)));
+    }
+
     /// Return the duration of the runtime's loaded audio in milliseconds.
     double audio_duration() {
         return runtime_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
+    }
+
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    double beat_duration_at(const TimeOptions& options) {
+        return runtime_->exec("Generator.beatDurationAt", detail::merge_json("{}", request_json(options))).at("value").number();
     }
 
     /// Return the currently selected beatmap, or null when none is loaded.
@@ -9430,6 +10591,11 @@ public:
     /// Snapshot the current storyboard so later changes can be rolled back.
     void begin_transaction() {
         runtime_->exec("Generator.beginTransaction", "{}");
+    }
+
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    double bpm_at(const TimeOptions& options) {
+        return runtime_->exec("Generator.bpmAt", detail::merge_json("{}", request_json(options))).at("value").number();
     }
 
     /// Accept the most recent transaction snapshot and keep its changes.
@@ -9497,13 +10663,18 @@ public:
         return detail::call_library(library_, "Generator.createSprite", request_json(options));
     }
 
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    Json create_timeline(const GeneratorTimelineCreateOptions& options) {
+        return runtime_->exec("Generator.createTimeline", detail::merge_json("{}", request_json(options)));
+    }
+
     /// Create a 3D triangle node referencing a triangle texture.
     Json create_triangle(const Triangle3dCreateOptions& options) {
         return detail::call_library(library_, "Generator.createTriangle", request_json(options));
     }
 
-    /// Create an empty world value for composing scene geometry.
-    Json create_world(const SceneCreateOptions& options) {
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(const WorldCreateOptions& options) {
         return detail::call_library(library_, "Generator.createWorld", request_json(options));
     }
 
@@ -9635,6 +10806,11 @@ public:
         return runtime_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
     }
 
+    /// Return the scenes created in the runtime and their count.
+    Json scenes() {
+        return runtime_->exec("Generator.scenes", "{}");
+    }
+
     /// Set the generator's deterministic RNG seed and return it.
     Json seed(const RandomSeedOptions& options) {
         return runtime_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
@@ -9643,6 +10819,21 @@ public:
     /// Select a loaded beatmap by difficulty name and report whether it exists.
     bool select_beatmap(const BeatmapNameOptions& options) {
         return runtime_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
+    }
+
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    bool select_difficulty(const GeneratorSelectDifficultyOptions& options) {
+        return runtime_->exec("Generator.selectDifficulty", detail::merge_json("{}", request_json(options))).at("value").boolean();
+    }
+
+    /// Switch the active mapset of a runtime timeline context by name.
+    bool select_mapset(const GeneratorSelectMapsetOptions& options) {
+        return runtime_->exec("Generator.selectMapset", detail::merge_json("{}", request_json(options))).at("value").boolean();
+    }
+
+    /// Select the active timeline context by index or name for generator context queries.
+    bool select_timeline(const GeneratorTimelineSelectOptions& options) {
+        return runtime_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// Replace the generator log text.
@@ -9673,6 +10864,11 @@ public:
     /// Generate timing ticks over a span using the loaded beatmap.
     Json timing_ticks(const TimingTickSpanOptions& options) {
         return runtime_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// Return the runtime's single world, or null when no world has been created yet.
+    Json world() {
+        return runtime_->exec("Generator.world", "{}");
     }
 
 private:
@@ -10235,6 +11431,8 @@ public:
           object3d(library),
           triangle2d(library),
           triangle3d(library),
+          world(library),
+          timeline_context(library),
           helpers(library) {}
 
     /// The osb_client `Core` client.
@@ -10309,6 +11507,10 @@ public:
     Triangle2d triangle2d;
     /// The osb_client `Triangle3d` client.
     Triangle3d triangle3d;
+    /// The osb_client `World` client.
+    World world;
+    /// The osb_client `TimelineContext` client.
+    TimelineContext timeline_context;
     /// The osb_client `Helpers` client.
     Helpers helpers;
 };

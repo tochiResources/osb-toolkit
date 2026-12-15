@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TimelineContextInput } from './TimelineContextInput';
+import {
+    TimelineContextInputFromJSON,
+    TimelineContextInputFromJSONTyped,
+    TimelineContextInputToJSON,
+    TimelineContextInputToJSONTyped,
+} from './TimelineContextInput';
 import type { Camera2dInput } from './Camera2dInput';
 import {
     Camera2dInputFromJSON,
@@ -29,19 +36,29 @@ import {
 } from './Node2dInput';
 
 /**
- * A plain 2D scene: a node tree, a camera and a time range.
+ * A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
  * @export
  * @interface Scene2dInput
  */
 export interface Scene2dInput {
     /**
-     * The camera.
+     * The legacy/single camera (used when `cameras` is empty).
      */
     camera?: Camera2dInput | null;
+    /**
+     * The scene's cameras, ordered by insertion. The active camera is the one
+     * with active commands and the largest index.
+     */
+    cameras?: Array<Camera2dInput>;
     /**
      * The bake end time in milliseconds.
      */
     endTime?: number | null;
+    /**
+     * The scene's selection index. The active scene is the active scene with
+     * the largest index (the list position is used when omitted).
+     */
+    index?: number | null;
     /**
      * A label for debugging.
      */
@@ -54,6 +71,11 @@ export interface Scene2dInput {
      * The bake start time in milliseconds.
      */
     startTime?: number | null;
+    /**
+     * Timelines hosted by this scene (the only valid hosts are worlds, scenes
+     * and timelines).
+     */
+    timelines?: Array<TimelineContextInput>;
 }
 
 /**
@@ -80,10 +102,13 @@ export function Scene2dInputFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {
         
         'camera': json['camera'] === undefined ? undefined : json['camera'] === null ? null : Camera2dInputFromJSON(json['camera']),
+        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(Camera2dInputFromJSON)),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'root': json['root'] == null ? undefined : Node2dInputFromJSON(json['root']),
         'startTime': json['startTime'] === undefined ? undefined : json['startTime'] === null ? null : json['startTime'],
+        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextInputFromJSON)),
     };
 }
 
@@ -105,10 +130,13 @@ export function Scene2dInputToJSONTyped(value?: Scene2dInput | null, ignoreDiscr
     return {
         
         'camera': Camera2dInputToJSON(value['camera']),
+        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(Camera2dInputToJSON)),
         'endTime': value['endTime'],
+        'index': value['index'],
         'name': value['name'],
         'root': Node2dInputToJSON(value['root']),
         'startTime': value['startTime'],
+        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextInputToJSON)),
     };
 }
 

@@ -4,6 +4,13 @@
 //! from the typed `osb-api` models; requests accept the string enums from the
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
+use osb_api::scene_ops::{SceneCreateRequest, SceneInput};
+use osb_api::world::{
+    ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
+    GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, MapsetInput, OptionalWorldResult,
+    SceneListResult, TimelineContextInfo, TimelineContextInput, WorldCreateRequest, WorldInput,
+};
 use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BitmapInfo, BoolResult,
     CommandKindStats, ControlPoint, ControlPointsResult, FftResult, FrameIndexResult,
@@ -37,6 +44,12 @@ pub struct OsbTKRuntime {
     context: Context,
     storyboard: Storyboard,
     transaction_stack: Vec<Storyboard>,
+    /// The runtime has at most one world (scenes are plural).
+    world: Option<WorldInput>,
+    /// Scenes created before a world exists are attached when the world is created.
+    pending_scenes: Vec<SceneInput>,
+    /// The active timeline index used by generator context queries.
+    active_timeline: Option<usize>,
 }
 
 impl OsbTKRuntime {
@@ -45,7 +58,60 @@ impl OsbTKRuntime {
             context: Context::new(width, height),
             storyboard: Storyboard::new(),
             transaction_stack: Vec::new(),
+            world: None,
+            pending_scenes: Vec::new(),
+            active_timeline: None,
         }
+    }
+
+    fn scenes(&self) -> &[SceneInput] {
+        match &self.world {
+            Some(world) => &world.scenes,
+            None => &self.pending_scenes,
+        }
+    }
+
+    fn resolve_timeline_index(&self, index: Option<usize>) -> Option<usize> {
+        let world = self.world.as_ref()?;
+        if let Some(index) = index {
+            return (index < world.timelines.len()).then_some(index);
+        }
+        if let Some(active) = self.active_timeline {
+            if active < world.timelines.len() {
+                return Some(active);
+            }
+        }
+        (!world.timelines.is_empty()).then_some(0)
+    }
+
+    fn sync_timeline_context(&mut self) {
+        let timeline = self
+            .world
+            .as_ref()
+            .and_then(|world| {
+                let index = self.resolve_timeline_index(None)?;
+                world.timelines.get(index)
+            })
+            .cloned();
+        match timeline {
+            Some(timeline) => {
+                self.context
+                    .set_timeline_context(crate::world_ops::runtime_timeline_context(&timeline));
+            }
+            None => self.context.clear_timeline_context(),
+        }
+    }
+
+    fn sync_context_beatmaps_from_timeline(&mut self) {
+        self.sync_timeline_context();
+    }
+
+    fn timeline_info(&self, index: usize, time: Option<f64>) -> TimelineContextInfo {
+        self.world
+            .as_ref()
+            .and_then(|world| world.timelines.get(index))
+            .map(|timeline| crate::world_ops::timeline_context_info_at(timeline, time))
+            .unwrap_or_default()
     }
 
     /// Pushes a snapshot of the storyboard so it can be restored on rollback.
@@ -78,6 +144,20 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
+        "Generator.createWorld" => generator_create_world(runtime, &value),
+        "Generator.world" => generator_world(runtime),
+        "Generator.scenes" => generator_scenes(runtime),
+        "Generator.createScene" => generator_create_scene(runtime, &value),
+        "Generator.createTimeline" => generator_create_timeline(runtime, &value),
+        "Generator.selectTimeline" => generator_select_timeline(runtime, &value),
+        "Generator.activeTimeline" => generator_active_timeline(runtime, &value),
+        "Generator.assignMapset" => generator_assign_mapset(runtime, &value),
+        "Generator.assignDifficulty" => generator_assign_difficulty(runtime, &value),
+        "Generator.selectMapset" => generator_select_mapset(runtime, &value),
+        "Generator.selectDifficulty" => generator_select_difficulty(runtime, &value),
+        "Generator.activeContext" => generator_active_context(runtime, &value),
+        "Generator.bpmAt" => generator_bpm_at(runtime, &value),
+        "Generator.beatDurationAt" => generator_beat_duration_at(runtime, &value),
         "Generator.createLayer" => create_layer(runtime, &value),
         "Generator.getLayer" => layer_handle(runtime, &value),
         "Generator.createGroup" => generator_create_group(runtime, &value),
@@ -208,6 +288,262 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         }),
         other => error_json(&format!("unknown runtime op: {other}")),
     }
+}
+
+fn parse_runtime<T: serde::de::DeserializeOwned>(value: &Value) -> Result<T, String> {
+    serde_json::from_value(value.clone()).map_err(|error| error.to_string())
+}
+
+fn error_response(message: impl Into<String>) -> String {
+    error_json(&message.into())
+}
+
+fn generator_create_world(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    if runtime.world.is_some() {
+        return error_response("only one world may be created per generator runtime");
+    }
+    let request: WorldCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let mut world = crate::world_ops::runtime_world_create(request);
+    world.scenes.splice(0..0, runtime.pending_scenes.drain(..));
+    runtime.world = Some(world.clone());
+    runtime.active_timeline = None;
+    runtime.sync_timeline_context();
+    to_json(&world)
+}
+
+fn generator_world(runtime: &OsbTKRuntime) -> String {
+    to_json(&OptionalWorldResult {
+        world: runtime.world.clone(),
+    })
+}
+
+fn generator_scenes(runtime: &OsbTKRuntime) -> String {
+    to_json(&SceneListResult {
+        scenes: runtime.scenes().to_vec(),
+        count: runtime.scenes().len(),
+    })
+}
+
+fn generator_create_scene(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: SceneCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let scene = crate::world_ops::empty_scene_value(request.kind);
+    if let Some(world) = &mut runtime.world {
+        world.scenes.push(scene.clone());
+    } else {
+        runtime.pending_scenes.push(scene.clone());
+    }
+    to_json(&scene)
+}
+
+fn generator_create_timeline(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorTimelineCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let timeline = TimelineContextInput {
+        name: request.name,
+        index: request.index,
+        ..TimelineContextInput::default()
+    };
+    let Some(world) = &mut runtime.world else {
+        return error_response("create a world before creating timelines");
+    };
+    world.timelines.push(timeline.clone());
+    let index = world.timelines.len() - 1;
+    runtime.active_timeline = Some(index);
+    runtime.sync_timeline_context();
+    to_json(&timeline)
+}
+
+fn generator_select_timeline(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorTimelineSelectRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(world) = &runtime.world else {
+        return to_json(&BoolResult { value: false });
+    };
+    let index = if let Some(name) = request.name.as_deref() {
+        world
+            .timelines
+            .iter()
+            .position(|timeline| timeline.name.as_deref() == Some(name))
+    } else if let Some(index) = request.index {
+        (index < world.timelines.len()).then_some(index)
+    } else {
+        None
+    };
+    let Some(index) = index else {
+        return to_json(&BoolResult { value: false });
+    };
+    runtime.active_timeline = Some(index);
+    runtime.sync_timeline_context();
+    to_json(&BoolResult { value: true })
+}
+
+fn generator_active_timeline(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorTimelineInfoRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(world) = &runtime.world else {
+        return to_json(&ActiveItemResult {
+            kind: "timeline".to_string(),
+            ..ActiveItemResult::default()
+        });
+    };
+    // Selection may be limited to a specific timeline index when supplied.
+    if let Some(target) = request.timeline {
+        let Some(timeline) = world.timelines.get(target) else {
+            return to_json(&ActiveItemResult {
+                kind: "timeline".to_string(),
+                time: request.time,
+                ..ActiveItemResult::default()
+            });
+        };
+        let active = crate::world_ops::timeline_commands_active_at(timeline, request.time);
+        return to_json(&ActiveItemResult {
+            found: active,
+            kind: "timeline".to_string(),
+            index: timeline.index.or(Some(target as i64)),
+            position: Some(target),
+            name: timeline.name.clone(),
+            dimension: None,
+            active_commands: active,
+            time: request.time,
+        });
+    }
+    to_json(&crate::world_ops::active_timeline_result(
+        world,
+        request.time,
+    ))
+}
+
+fn generator_assign_mapset(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorAssignMapsetRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(index) = runtime.resolve_timeline_index(request.timeline) else {
+        return error_response("create a timeline before assigning a mapset");
+    };
+    let world = runtime.world.as_mut().expect("resolved timeline");
+    crate::world_ops::assign_mapset_value(
+        &mut world.timelines[index],
+        request.mapset,
+        request.select.unwrap_or(true),
+    );
+    if request.select.unwrap_or(true) {
+        runtime.active_timeline = Some(index);
+    }
+    runtime.sync_context_beatmaps_from_timeline();
+    to_json(&runtime.timeline_info(index, None))
+}
+
+fn generator_assign_difficulty(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorAssignDifficultyRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(index) = runtime.resolve_timeline_index(request.timeline) else {
+        return error_response("create a timeline before assigning a difficulty");
+    };
+    let world = runtime.world.as_mut().expect("resolved timeline");
+    crate::world_ops::assign_difficulty_value(
+        &mut world.timelines[index],
+        request.mapset,
+        request.beatmap,
+        request.select.unwrap_or(true),
+    );
+    if request.select.unwrap_or(true) {
+        runtime.active_timeline = Some(index);
+    }
+    runtime.sync_context_beatmaps_from_timeline();
+    to_json(&runtime.timeline_info(index, None))
+}
+
+fn generator_select_mapset(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorSelectMapsetRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(index) = runtime.resolve_timeline_index(request.timeline) else {
+        return to_json(&BoolResult { value: false });
+    };
+    let world = runtime.world.as_mut().expect("resolved timeline");
+    let selected =
+        crate::world_ops::select_mapset_value(&mut world.timelines[index], &request.name);
+    if selected {
+        runtime.active_timeline = Some(index);
+        runtime.sync_context_beatmaps_from_timeline();
+    }
+    to_json(&BoolResult { value: selected })
+}
+
+fn generator_select_difficulty(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorSelectDifficultyRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let Some(index) = runtime.resolve_timeline_index(request.timeline) else {
+        return to_json(&BoolResult { value: false });
+    };
+    let world = runtime.world.as_mut().expect("resolved timeline");
+    let selected = crate::world_ops::select_difficulty_value(
+        &mut world.timelines[index],
+        request.mapset.as_deref(),
+        &request.difficulty,
+    );
+    if selected {
+        runtime.active_timeline = Some(index);
+        runtime.sync_context_beatmaps_from_timeline();
+    }
+    to_json(&BoolResult { value: selected })
+}
+
+fn generator_active_context(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: GeneratorTimelineInfoRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    match runtime.resolve_timeline_index(request.timeline) {
+        Some(index) => to_json(&runtime.timeline_info(index, request.time)),
+        None => to_json(&TimelineContextInfo::default()),
+    }
+}
+
+fn generator_bpm_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::TimeRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    to_json(&ScalarResult {
+        value: runtime
+            .context
+            .beatmap()
+            .map(|beatmap| beatmap.bpm_at(request.time))
+            .unwrap_or(0.0),
+    })
+}
+
+fn generator_beat_duration_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::TimeRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    to_json(&ScalarResult {
+        value: runtime
+            .context
+            .beatmap()
+            .map(|beatmap| beatmap.beat_duration_at(request.time))
+            .unwrap_or(0.0),
+    })
 }
 
 fn handle(value: &Value) -> Option<SpriteHandle> {
@@ -352,10 +688,41 @@ fn load_beatmap(runtime: &mut OsbTKRuntime, value: &Value) -> String {
                 timing_points: beatmap.timing_points.len(),
             };
             runtime.context.set_beatmap(beatmap);
+            sync_loaded_beatmaps_to_timeline(runtime, "mapset");
             to_json(&summary)
         }
         Err(error) => error_json(&error.to_string()),
     }
+}
+
+fn sync_loaded_beatmaps_to_timeline(runtime: &mut OsbTKRuntime, mapset_name: &str) {
+    let Some(index) = runtime.resolve_timeline_index(None) else {
+        return;
+    };
+    let beatmaps: Vec<Beatmap> = runtime
+        .context
+        .loaded_beatmaps()
+        .iter()
+        .map(Beatmap::from)
+        .collect();
+    if beatmaps.is_empty() {
+        return;
+    }
+    let Some(world) = &mut runtime.world else {
+        return;
+    };
+    crate::world_ops::assign_mapset_value(
+        &mut world.timelines[index],
+        MapsetInput {
+            name: mapset_name.to_string(),
+            beatmaps,
+        },
+        true,
+    );
+    if runtime.active_timeline.is_none() {
+        runtime.active_timeline = Some(index);
+    }
+    runtime.sync_timeline_context();
 }
 
 fn beatmap(runtime: &OsbTKRuntime) -> String {
@@ -376,6 +743,7 @@ fn load_beatmap_file(runtime: &mut OsbTKRuntime, value: &Value) -> String {
                 timing_points: beatmap.timing_points.len(),
             };
             runtime.context.set_beatmap(beatmap);
+            sync_loaded_beatmaps_to_timeline(runtime, "mapset");
             to_json(&summary)
         }
         Err(error) => error_json(&error.to_string()),
@@ -413,6 +781,12 @@ fn load_mapset(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         return error_json("no .osu files found in the mapset directory");
     }
     runtime.context.set_beatmaps(loaded);
+    let mapset_name = std::path::Path::new(path)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or("mapset")
+        .to_string();
+    sync_loaded_beatmaps_to_timeline(runtime, &mapset_name);
     beatmaps(runtime)
 }
 
@@ -2928,6 +3302,100 @@ mod transaction_tests {
         assert_eq!(
             sample["value"].as_str().unwrap(),
             "Sample,100,Foreground,\"audio/hit.wav\",80\n"
+        );
+    }
+}
+
+#[cfg(test)]
+mod world_timeline_tests {
+    use super::*;
+    use serde_json::json;
+
+    fn runtime_call(runtime: &mut OsbTKRuntime, value: Value) -> Value {
+        serde_json::from_str(&runtime_exec(runtime, &value.to_string())).unwrap()
+    }
+
+    fn osu(version: &str, beat_ms: i32) -> Value {
+        let text = format!(
+            "osu file format v14\n\n[General]\nAudioFilename: audio.mp3\n[Metadata]\nTitle:Song\nArtist:Artist\nCreator:Mapper\nVersion:{version}\n[Difficulty]\nHPDrainRate:5\nCircleSize:4\nOverallDifficulty:6\nApproachRate:8\nSliderMultiplier:1.4\nSliderTickRate:1\n[TimingPoints]\n0,{beat_ms},4,1,1,100,1,0\n[HitObjects]\n256,192,1000,1,0,0:0:0:0:\n"
+        );
+        serde_json::to_value(Beatmap::from(&parse_osu(&text).unwrap())).unwrap()
+    }
+
+    #[test]
+    fn runtime_allows_many_scenes_but_only_one_world() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let first = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.createScene", "kind": "scene2d" }),
+        );
+        assert!(first["scene2d"].is_object());
+        let world = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.createWorld", "name": "main" }),
+        );
+        assert_eq!(world["name"], "main");
+        let second = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.createScene", "kind": "scene3d" }),
+        );
+        assert!(second["scene3d"].is_object());
+        let scenes = runtime_call(&mut runtime, json!({ "op": "Generator.scenes" }));
+        assert_eq!(scenes["count"], 2);
+        let duplicate = runtime_call(&mut runtime, json!({ "op": "Generator.createWorld" }));
+        assert!(duplicate["error"].is_string(), "duplicate = {duplicate}");
+        let world_now = runtime_call(&mut runtime, json!({ "op": "Generator.world" }));
+        assert_eq!(world_now["world"]["scenes"].as_array().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn generator_queries_follow_active_timeline_mapset_and_difficulty() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        runtime_call(&mut runtime, json!({ "op": "Generator.createWorld" }));
+        let timeline = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.createTimeline", "name": "context" }),
+        );
+        assert_eq!(timeline["name"], "context");
+        let assigned = runtime_call(
+            &mut runtime,
+            json!({
+                "op": "Generator.assignMapset",
+                "mapset": { "name": "set", "beatmaps": [osu("Easy", 500), osu("Hard", 400)] }
+            }),
+        );
+        assert_eq!(assigned["activeMapset"], "set");
+        assert_eq!(assigned["activeDifficulty"], "Easy");
+        assert_eq!(
+            runtime_call(&mut runtime, json!({ "op": "Generator.bpmAt", "time": 0 }))["value"],
+            120.0
+        );
+        let selected = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.selectDifficulty", "difficulty": "Hard" }),
+        );
+        assert_eq!(selected["value"], true);
+        assert_eq!(
+            runtime_call(&mut runtime, json!({ "op": "Generator.bpmAt", "time": 0 }))["value"],
+            150.0
+        );
+        let beatmap = runtime_call(&mut runtime, json!({ "op": "Generator.beatmap" }));
+        assert_eq!(beatmap["version"], "Hard");
+        assert_eq!(beatmap["title"], "Song");
+        let info = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.activeContext", "time": 0 }),
+        );
+        assert_eq!(info["activeDifficulty"], "Hard");
+        assert!((info["bpm"].as_f64().unwrap() - 150.0).abs() < 1e-6);
+        let existing = runtime_call(
+            &mut runtime,
+            json!({ "op": "Generator.selectBeatmap", "name": "Easy" }),
+        );
+        assert_eq!(existing["value"], true);
+        assert_eq!(
+            runtime_call(&mut runtime, json!({ "op": "Generator.bpmAt", "time": 0 }))["value"],
+            120.0
         );
     }
 }

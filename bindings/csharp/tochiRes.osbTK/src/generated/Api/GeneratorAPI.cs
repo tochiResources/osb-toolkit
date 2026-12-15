@@ -30,6 +30,46 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <remarks>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        TimelineContextInfo ActiveContext(GeneratorTimelineInfoRequest generatorTimelineInfoRequest);
+
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <remarks>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ActiveItemResult</returns>
+        ActiveItemResult ActiveTimeline(GeneratorTimelineInfoRequest generatorTimelineInfoRequest);
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ApiResponse of ActiveItemResult</returns>
+        /// <summary>
         /// Register a project-relative path as a generator dependency for host watching.
         /// </summary>
         /// <remarks>
@@ -50,6 +90,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        TimelineContextInfo AssignDifficulty(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest);
+
+        /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        TimelineContextInfo AssignMapset(GeneratorAssignMapsetRequest generatorAssignMapsetRequest);
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        /// <summary>
         /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <remarks>
@@ -67,6 +147,26 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AudioDurationResult</returns>
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult BeatDurationAt(TimeRequest timeRequest);
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Return the currently selected beatmap, or null when none is loaded.
         /// </summary>
@@ -139,6 +239,26 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult BpmAt(TimeRequest timeRequest);
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Accept the most recent transaction snapshot and keep its changes.
         /// </summary>
@@ -394,6 +514,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorSpriteCreateRequest"></param>
         /// <returns>ApiResponse of SceneNodeValue</returns>
         /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <remarks>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <returns>TimelineContextInput</returns>
+        TimelineContextInput CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest);
+
+        /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <remarks>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
         /// </summary>
         /// <remarks>
@@ -414,25 +554,25 @@ namespace tochiRes.osbTK.Api
         /// <param name="triangle3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
-        /// <returns>SceneInput</returns>
-        SceneInput CreateWorld(SceneCreateRequest sceneCreateRequest);
+        /// <param name="worldCreateRequest"></param>
+        /// <returns>WorldInput</returns>
+        WorldInput CreateWorld(WorldCreateRequest worldCreateRequest);
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
+        /// <param name="worldCreateRequest"></param>
+        /// <returns>ApiResponse of WorldInput</returns>
         /// <summary>
         /// Build and return the storyboard model authored through the generator runtime.
         /// </summary>
@@ -924,6 +1064,24 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
+        /// Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <remarks>
+        /// Return the scenes created in the runtime and their count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SceneListResult</returns>
+        SceneListResult Scenes();
+
+        /// <summary>
+        /// Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <remarks>
+        /// Return the scenes created in the runtime and their count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SceneListResult</returns>
+        /// <summary>
         /// Set the generator&#39;s deterministic RNG seed and return it.
         /// </summary>
         /// <remarks>
@@ -962,6 +1120,66 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult SelectDifficulty(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest);
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult SelectMapset(GeneratorSelectMapsetRequest generatorSelectMapsetRequest);
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult SelectTimeline(GeneratorTimelineSelectRequest generatorTimelineSelectRequest);
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
         /// Replace the generator log text.
@@ -1077,6 +1295,24 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timingTickSpanRequest"></param>
         /// <returns>ApiResponse of TimingTicksResult</returns>
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <remarks>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OptionalWorldResult</returns>
+        OptionalWorldResult World();
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <remarks>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OptionalWorldResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -1086,6 +1322,50 @@ namespace tochiRes.osbTK.Api
     public interface IGeneratorAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <remarks>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        System.Threading.Tasks.Task<TimelineContextInfo> ActiveContextAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <remarks>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ActiveItemResult</returns>
+        System.Threading.Tasks.Task<ActiveItemResult> ActiveTimelineAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
         /// <summary>
         /// Register a project-relative path as a generator dependency for host watching.
         /// </summary>
@@ -1109,6 +1389,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        System.Threading.Tasks.Task<TimelineContextInfo> AssignDifficultyAsync(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        System.Threading.Tasks.Task<TimelineContextInfo> AssignMapsetAsync(GeneratorAssignMapsetRequest generatorAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <remarks>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        /// <summary>
         /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <remarks>
@@ -1128,6 +1452,28 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AudioDurationResult)</returns>
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> BeatDurationAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Return the currently selected beatmap, or null when none is loaded.
         /// </summary>
@@ -1208,6 +1554,28 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> BpmAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <remarks>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Accept the most recent transaction snapshot and keep its changes.
         /// </summary>
@@ -1489,6 +1857,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneNodeValue)</returns>
         /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <remarks>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInput</returns>
+        System.Threading.Tasks.Task<TimelineContextInput> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <remarks>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
         /// </summary>
         /// <remarks>
@@ -1511,27 +1901,27 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
+        /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        System.Threading.Tasks.Task<SceneInput> CreateWorldAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of WorldInput</returns>
+        System.Threading.Tasks.Task<WorldInput> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
+        /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
+        /// <returns>Task of ApiResponse (WorldInput)</returns>
         /// <summary>
         /// Build and return the storyboard model authored through the generator runtime.
         /// </summary>
@@ -2073,6 +2463,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
+        /// Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <remarks>
+        /// Return the scenes created in the runtime and their count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneListResult</returns>
+        System.Threading.Tasks.Task<SceneListResult> ScenesAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <remarks>
+        /// Return the scenes created in the runtime and their count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneListResult)</returns>
+        /// <summary>
         /// Set the generator&#39;s deterministic RNG seed and return it.
         /// </summary>
         /// <remarks>
@@ -2114,6 +2524,72 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="beatmapNameRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> SelectDifficultyAsync(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> SelectMapsetAsync(GeneratorSelectMapsetRequest generatorSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <remarks>
+        /// Switch the active mapset of a runtime timeline context by name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> SelectTimelineAsync(GeneratorTimelineSelectRequest generatorTimelineSelectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <remarks>
+        /// Select the active timeline context by index or name for generator context queries.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
@@ -2242,6 +2718,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="timingTickSpanRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimingTicksResult)</returns>
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <remarks>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptionalWorldResult</returns>
+        System.Threading.Tasks.Task<OptionalWorldResult> WorldAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <remarks>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptionalWorldResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -2456,6 +2952,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM. Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        public TimelineContextInfo ActiveContext(GeneratorTimelineInfoRequest generatorTimelineInfoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = _ActiveContextWithHttpInfo(generatorTimelineInfoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM. Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> _ActiveContextWithHttpInfo(GeneratorTimelineInfoRequest generatorTimelineInfoRequest)
+        {
+            // verify the required parameter 'generatorTimelineInfoRequest' is set
+            if (generatorTimelineInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineInfoRequest' when calling GeneratorAPI->ActiveContext");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineInfoRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TimelineContextInfo>("/runtime/Generator.activeContext", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActiveContext", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM. Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        public async System.Threading.Tasks.Task<TimelineContextInfo> ActiveContextAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = await _ActiveContextWithHttpInfoAsync(generatorTimelineInfoRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM. Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo>> _ActiveContextWithHttpInfoAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorTimelineInfoRequest' is set
+            if (generatorTimelineInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineInfoRequest' when calling GeneratorAPI->ActiveContext");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineInfoRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInfo>("/runtime/Generator.activeContext", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActiveContext", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index. Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ActiveItemResult</returns>
+        public ActiveItemResult ActiveTimeline(GeneratorTimelineInfoRequest generatorTimelineInfoRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> localVarResponse = _ActiveTimelineWithHttpInfo(generatorTimelineInfoRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index. Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <returns>ApiResponse of ActiveItemResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> _ActiveTimelineWithHttpInfo(GeneratorTimelineInfoRequest generatorTimelineInfoRequest)
+        {
+            // verify the required parameter 'generatorTimelineInfoRequest' is set
+            if (generatorTimelineInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineInfoRequest' when calling GeneratorAPI->ActiveTimeline");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineInfoRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ActiveItemResult>("/runtime/Generator.activeTimeline", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActiveTimeline", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index. Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ActiveItemResult</returns>
+        public async System.Threading.Tasks.Task<ActiveItemResult> ActiveTimelineAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> localVarResponse = await _ActiveTimelineWithHttpInfoAsync(generatorTimelineInfoRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the active timeline at a time: the active-command timeline with the largest index. Select the active timeline at a time: the active-command timeline with the largest index.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineInfoRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ActiveItemResult>> _ActiveTimelineWithHttpInfoAsync(GeneratorTimelineInfoRequest generatorTimelineInfoRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorTimelineInfoRequest' is set
+            if (generatorTimelineInfoRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineInfoRequest' when calling GeneratorAPI->ActiveTimeline");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineInfoRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ActiveItemResult>("/runtime/Generator.activeTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ActiveTimeline", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Register a project-relative path as a generator dependency for host watching. Register a project-relative path as a generator dependency for host watching.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2573,6 +3303,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it. Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        public TimelineContextInfo AssignDifficulty(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = _AssignDifficultyWithHttpInfo(generatorAssignDifficultyRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it. Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> _AssignDifficultyWithHttpInfo(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest)
+        {
+            // verify the required parameter 'generatorAssignDifficultyRequest' is set
+            if (generatorAssignDifficultyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorAssignDifficultyRequest' when calling GeneratorAPI->AssignDifficulty");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorAssignDifficultyRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TimelineContextInfo>("/runtime/Generator.assignDifficulty", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AssignDifficulty", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it. Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        public async System.Threading.Tasks.Task<TimelineContextInfo> AssignDifficultyAsync(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = await _AssignDifficultyWithHttpInfoAsync(generatorAssignDifficultyRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it. Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo>> _AssignDifficultyWithHttpInfoAsync(GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorAssignDifficultyRequest' is set
+            if (generatorAssignDifficultyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorAssignDifficultyRequest' when calling GeneratorAPI->AssignDifficulty");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorAssignDifficultyRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInfo>("/runtime/Generator.assignDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AssignDifficulty", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it. Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <returns>TimelineContextInfo</returns>
+        public TimelineContextInfo AssignMapset(GeneratorAssignMapsetRequest generatorAssignMapsetRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = _AssignMapsetWithHttpInfo(generatorAssignMapsetRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it. Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> _AssignMapsetWithHttpInfo(GeneratorAssignMapsetRequest generatorAssignMapsetRequest)
+        {
+            // verify the required parameter 'generatorAssignMapsetRequest' is set
+            if (generatorAssignMapsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorAssignMapsetRequest' when calling GeneratorAPI->AssignMapset");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorAssignMapsetRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TimelineContextInfo>("/runtime/Generator.assignMapset", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AssignMapset", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it. Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInfo</returns>
+        public async System.Threading.Tasks.Task<TimelineContextInfo> AssignMapsetAsync(GeneratorAssignMapsetRequest generatorAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo> localVarResponse = await _AssignMapsetWithHttpInfoAsync(generatorAssignMapsetRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it. Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorAssignMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInfo>> _AssignMapsetWithHttpInfoAsync(GeneratorAssignMapsetRequest generatorAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorAssignMapsetRequest' is set
+            if (generatorAssignMapsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorAssignMapsetRequest' when calling GeneratorAPI->AssignMapset");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorAssignMapsetRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInfo>("/runtime/Generator.assignMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("AssignMapset", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Return the duration of the runtime&#39;s loaded audio in milliseconds. Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -2667,6 +3631,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AudioDuration", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult BeatDurationAt(TimeRequest timeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _BeatDurationAtWithHttpInfo(timeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _BeatDurationAtWithHttpInfo(TimeRequest timeRequest)
+        {
+            // verify the required parameter 'timeRequest' is set
+            if (timeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timeRequest' when calling GeneratorAPI->BeatDurationAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = timeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Generator.beatDurationAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BeatDurationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> BeatDurationAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _BeatDurationAtWithHttpInfoAsync(timeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _BeatDurationAtWithHttpInfoAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'timeRequest' is set
+            if (timeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timeRequest' when calling GeneratorAPI->BeatDurationAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = timeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Generator.beatDurationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BeatDurationAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -3071,6 +4152,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("BeginTransaction", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult BpmAt(TimeRequest timeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _BpmAtWithHttpInfo(timeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _BpmAtWithHttpInfo(TimeRequest timeRequest)
+        {
+            // verify the required parameter 'timeRequest' is set
+            if (timeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timeRequest' when calling GeneratorAPI->BpmAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = timeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Generator.bpmAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BpmAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> BpmAtAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _BpmAtWithHttpInfoAsync(timeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty. Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="timeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _BpmAtWithHttpInfoAsync(TimeRequest timeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'timeRequest' is set
+            if (timeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timeRequest' when calling GeneratorAPI->BpmAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = timeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Generator.bpmAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("BpmAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -4551,6 +5749,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists. Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <returns>TimelineContextInput</returns>
+        public TimelineContextInput CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _CreateTimelineWithHttpInfo(generatorTimelineCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists. Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <returns>ApiResponse of TimelineContextInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _CreateTimelineWithHttpInfo(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
+        {
+            // verify the required parameter 'generatorTimelineCreateRequest' is set
+            if (generatorTimelineCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineCreateRequest' when calling GeneratorAPI->CreateTimeline");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<TimelineContextInput>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTimeline", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists. Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of TimelineContextInput</returns>
+        public async System.Threading.Tasks.Task<TimelineContextInput> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _CreateTimelineWithHttpInfoAsync(generatorTimelineCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a timeline context and append it to the runtime&#39;s world when one exists. Create a timeline context and append it to the runtime&#39;s world when one exists.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _CreateTimelineWithHttpInfoAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorTimelineCreateRequest' is set
+            if (generatorTimelineCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineCreateRequest' when calling GeneratorAPI->CreateTimeline");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateTimeline", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Create a 3D triangle node referencing a triangle texture. Create a 3D triangle node referencing a triangle texture.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4668,28 +5983,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry. Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene. Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
-        /// <returns>SceneInput</returns>
-        public SceneInput CreateWorld(SceneCreateRequest sceneCreateRequest)
+        /// <param name="worldCreateRequest"></param>
+        /// <returns>WorldInput</returns>
+        public WorldInput CreateWorld(WorldCreateRequest worldCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = _CreateWorldWithHttpInfo(sceneCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _CreateWorldWithHttpInfo(worldCreateRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry. Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene. Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SceneInput> _CreateWorldWithHttpInfo(SceneCreateRequest sceneCreateRequest)
+        /// <param name="worldCreateRequest"></param>
+        /// <returns>ApiResponse of WorldInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _CreateWorldWithHttpInfo(WorldCreateRequest worldCreateRequest)
         {
-            // verify the required parameter 'sceneCreateRequest' is set
-            if (sceneCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sceneCreateRequest' when calling GeneratorAPI->CreateWorld");
+            // verify the required parameter 'worldCreateRequest' is set
+            if (worldCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldCreateRequest' when calling GeneratorAPI->CreateWorld");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4708,11 +6023,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = sceneCreateRequest;
+            localVarRequestOptions.Data = worldCreateRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SceneInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<WorldInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4724,30 +6039,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry. Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene. Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
+        /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        public async System.Threading.Tasks.Task<SceneInput> CreateWorldAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of WorldInput</returns>
+        public async System.Threading.Tasks.Task<WorldInput> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = await _CreateWorldWithHttpInfoAsync(sceneCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _CreateWorldWithHttpInfoAsync(worldCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty world value for composing scene geometry. Create an empty world value for composing scene geometry.
+        /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene. Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="sceneCreateRequest"></param>
+        /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneInput>> _CreateWorldWithHttpInfoAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _CreateWorldWithHttpInfoAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'sceneCreateRequest' is set
-            if (sceneCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'sceneCreateRequest' when calling GeneratorAPI->CreateWorld");
+            // verify the required parameter 'worldCreateRequest' is set
+            if (worldCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'worldCreateRequest' when calling GeneratorAPI->CreateWorld");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4768,12 +6083,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = sceneCreateRequest;
+            localVarRequestOptions.Data = worldCreateRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -7630,6 +8945,107 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return the scenes created in the runtime and their count. Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>SceneListResult</returns>
+        public SceneListResult Scenes()
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneListResult> localVarResponse = _ScenesWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the scenes created in the runtime and their count. Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of SceneListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SceneListResult> _ScenesWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SceneListResult>("/runtime/Generator.scenes", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Scenes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the scenes created in the runtime and their count. Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneListResult</returns>
+        public async System.Threading.Tasks.Task<SceneListResult> ScenesAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneListResult> localVarResponse = await _ScenesWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the scenes created in the runtime and their count. Return the scenes created in the runtime and their count.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneListResult>> _ScenesWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneListResult>("/runtime/Generator.scenes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Scenes", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Set the generator&#39;s deterministic RNG seed and return it. Set the generator&#39;s deterministic RNG seed and return it.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -7857,6 +9273,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("SelectBeatmap", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name. Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult SelectDifficulty(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _SelectDifficultyWithHttpInfo(generatorSelectDifficultyRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name. Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _SelectDifficultyWithHttpInfo(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest)
+        {
+            // verify the required parameter 'generatorSelectDifficultyRequest' is set
+            if (generatorSelectDifficultyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorSelectDifficultyRequest' when calling GeneratorAPI->SelectDifficulty");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorSelectDifficultyRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/runtime/Generator.selectDifficulty", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectDifficulty", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name. Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> SelectDifficultyAsync(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _SelectDifficultyWithHttpInfoAsync(generatorSelectDifficultyRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Switch the active .osu difficulty of a runtime timeline context by name. Switch the active .osu difficulty of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectDifficultyRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _SelectDifficultyWithHttpInfoAsync(GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorSelectDifficultyRequest' is set
+            if (generatorSelectDifficultyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorSelectDifficultyRequest' when calling GeneratorAPI->SelectDifficulty");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorSelectDifficultyRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/runtime/Generator.selectDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectDifficulty", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name. Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult SelectMapset(GeneratorSelectMapsetRequest generatorSelectMapsetRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _SelectMapsetWithHttpInfo(generatorSelectMapsetRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name. Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _SelectMapsetWithHttpInfo(GeneratorSelectMapsetRequest generatorSelectMapsetRequest)
+        {
+            // verify the required parameter 'generatorSelectMapsetRequest' is set
+            if (generatorSelectMapsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorSelectMapsetRequest' when calling GeneratorAPI->SelectMapset");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorSelectMapsetRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/runtime/Generator.selectMapset", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectMapset", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name. Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> SelectMapsetAsync(GeneratorSelectMapsetRequest generatorSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _SelectMapsetWithHttpInfoAsync(generatorSelectMapsetRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Switch the active mapset of a runtime timeline context by name. Switch the active mapset of a runtime timeline context by name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorSelectMapsetRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _SelectMapsetWithHttpInfoAsync(GeneratorSelectMapsetRequest generatorSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorSelectMapsetRequest' is set
+            if (generatorSelectMapsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorSelectMapsetRequest' when calling GeneratorAPI->SelectMapset");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorSelectMapsetRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/runtime/Generator.selectMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectMapset", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries. Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult SelectTimeline(GeneratorTimelineSelectRequest generatorTimelineSelectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _SelectTimelineWithHttpInfo(generatorTimelineSelectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries. Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _SelectTimelineWithHttpInfo(GeneratorTimelineSelectRequest generatorTimelineSelectRequest)
+        {
+            // verify the required parameter 'generatorTimelineSelectRequest' is set
+            if (generatorTimelineSelectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineSelectRequest' when calling GeneratorAPI->SelectTimeline");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineSelectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<BoolResult>("/runtime/Generator.selectTimeline", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectTimeline", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries. Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> SelectTimelineAsync(GeneratorTimelineSelectRequest generatorTimelineSelectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _SelectTimelineWithHttpInfoAsync(generatorTimelineSelectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the active timeline context by index or name for generator context queries. Select the active timeline context by index or name for generator context queries.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorTimelineSelectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _SelectTimelineWithHttpInfoAsync(GeneratorTimelineSelectRequest generatorTimelineSelectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorTimelineSelectRequest' is set
+            if (generatorTimelineSelectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorTimelineSelectRequest' when calling GeneratorAPI->SelectTimeline");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorTimelineSelectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/runtime/Generator.selectTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SelectTimeline", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -8511,6 +10278,107 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("TimingTicks", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet. Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OptionalWorldResult</returns>
+        public OptionalWorldResult World()
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptionalWorldResult> localVarResponse = _WorldWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet. Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OptionalWorldResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OptionalWorldResult> _WorldWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OptionalWorldResult>("/runtime/Generator.world", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("World", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet. Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OptionalWorldResult</returns>
+        public async System.Threading.Tasks.Task<OptionalWorldResult> WorldAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OptionalWorldResult> localVarResponse = await _WorldWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the runtime&#39;s single world, or null when no world has been created yet. Return the runtime&#39;s single world, or null when no world has been created yet.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OptionalWorldResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OptionalWorldResult>> _WorldWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OptionalWorldResult>("/runtime/Generator.world", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("World", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

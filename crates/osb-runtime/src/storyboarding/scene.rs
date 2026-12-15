@@ -880,13 +880,20 @@ fn child_reverse(object: &mut dyn Object2d, start: f64, end: f64) {
     }
 }
 
-/// A 2D camera: a keyframed view transform mapping world coordinates to screen.
+/// A 2D camera node: a keyframed view transform mapping world coordinates to
+/// screen plus node animation, opacity, tint, timeline and children.
 ///
 /// The view at `time` is `screen = anchor + R(rotation) * (zoom * (world -
 /// position))`, so a sprite's resolved transform is the camera view composed with
-/// the scene's node transforms (the camera is the root of the scene).
-#[derive(Debug, Clone, PartialEq)]
+/// the scene's node transforms (the camera is the root of the scene). Cameras
+/// extend nodes: their transform timeline adds to the view channels and child
+/// nodes attach to the camera node.
+#[derive(Debug, Clone)]
 pub struct Camera2d {
+    /// A label for debugging.
+    pub name: String,
+    /// The camera's explicit selection index (largest active index wins).
+    pub index: Option<i64>,
     /// The world point that maps to `anchor`.
     pub position: Channel,
     /// Per-axis zoom (a scalar broadcasts).
@@ -895,6 +902,14 @@ pub struct Camera2d {
     pub rotation: Channel,
     /// The screen point the camera position maps to.
     pub anchor: Channel,
+    /// Node opacity channel.
+    pub opacity: Channel,
+    /// Node tint channel.
+    pub color: Channel,
+    /// The camera node's per-field transform timeline.
+    pub timeline: Option<TransformTimeline2d>,
+    /// Child nodes attached to the camera node.
+    pub children: Vec<Box<dyn Object2d>>,
 }
 
 impl Default for Camera2d {
@@ -907,30 +922,133 @@ impl Camera2d {
     /// A camera at the origin with unit zoom and no rotation.
     pub fn identity() -> Self {
         Camera2d {
+            name: String::new(),
+            index: None,
             position: constant_vec2(Vec2::ZERO),
             zoom: constant_vec2(Vec2::ONE),
             rotation: constant_scalar(0.0),
             anchor: constant_vec2(Vec2::ZERO),
+            opacity: constant_scalar(1.0),
+            color: constant_color(Color4::WHITE),
+            timeline: None,
+            children: Vec::new(),
         }
     }
 
-    /// The world -> screen view transform at `time`.
+    /// The world -> screen view transform at `time`, including the camera node's
+    /// timeline contribution.
     pub fn view_at(&self, time: f64) -> Affine2 {
-        let position = self.position.vec2_at(time).unwrap_or(Vec2::ZERO);
-        let zoom = self.zoom.vec2_at(time).unwrap_or(Vec2::ONE);
-        let rotation = self.rotation.scalar_at(time).unwrap_or(0.0);
-        let anchor = self.anchor.vec2_at(time).unwrap_or(Vec2::ZERO);
+        let base_position = self.position.vec2_at(time).unwrap_or(Vec2::ZERO);
+        let base_zoom = self.zoom.vec2_at(time).unwrap_or(Vec2::ONE);
+        let base_rotation = self.rotation.scalar_at(time).unwrap_or(0.0);
+        let base_anchor = self.anchor.vec2_at(time).unwrap_or(Vec2::ZERO);
+        let (position, zoom, rotation, anchor) = match &self.timeline {
+            Some(timeline) => (
+                base_position + timeline.position_at(time),
+                Vec2::new(
+                    base_zoom.x * timeline.scale_at(time).x,
+                    base_zoom.y * timeline.scale_at(time).y,
+                ),
+                base_rotation + timeline.rotation_at(time),
+                base_anchor + timeline.anchor_at(time),
+            ),
+            None => (base_position, base_zoom, base_rotation, base_anchor),
+        };
         Affine2::translation(anchor)
             .mul(&Affine2::rotation(rotation))
             .mul(&Affine2::scaling(zoom))
             .mul(&Affine2::translation(-position))
     }
 
-    /// The camera's occupied `[start, end]` range across its channels.
+    /// The camera's local node opacity at `time`.
+    pub fn opacity_at(&self, time: f64) -> f64 {
+        let base = self.opacity.scalar_at(time).unwrap_or(1.0);
+        match &self.timeline {
+            Some(timeline) => base * timeline.opacity_at(time),
+            None => base,
+        }
+    }
+
+    /// The camera's local node tint at `time`.
+    pub fn color_at(&self, time: f64) -> Color4 {
+        let base = self.color.color_at(time).unwrap_or(Color4::WHITE);
+        match &self.timeline {
+            Some(timeline) => multiply_color(base, timeline.color_at(time)),
+            None => base,
+        }
+    }
+
+    /// Whether a channel carries an animated command overlapping `time`.
+    fn channel_active(channel: &Channel, time: Option<f64>) -> bool {
+        let keyframes = match channel {
+            Channel::Scalar(kv) => kv.len(),
+            Channel::Vector2(kv) => kv.len(),
+            Channel::Vector3(kv) => kv.len(),
+            Channel::Color(kv) => kv.len(),
+        };
+        if keyframes < 2 {
+            return false;
+        }
+        match (channel.time_range(), time) {
+            (Some((start, end)), Some(time)) => time >= start && time <= end,
+            (Some(_), None) => true,
+            _ => false,
+        }
+    }
+
+    /// Whether this camera has active commands overlapping `time`.
+    pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
+        for channel in [
+            &self.position,
+            &self.zoom,
+            &self.rotation,
+            &self.anchor,
+            &self.opacity,
+            &self.color,
+        ] {
+            if Self::channel_active(channel, time) {
+                return true;
+            }
+        }
+        if let Some(timeline) = &self.timeline {
+            if timeline
+                .time_range()
+                .is_some_and(|(start, end)| match time {
+                    Some(time) => time >= start && time <= end,
+                    None => true,
+                })
+            {
+                return true;
+            }
+        }
+        self.children.iter().any(|child| {
+            child.time_range().is_some_and(|(start, end)| match time {
+                Some(time) => time >= start && time <= end,
+                None => true,
+            })
+        })
+    }
+
+    /// The camera's occupied `[start, end]` range across its channels/timeline.
     pub fn time_range(&self) -> Option<(f64, f64)> {
         let mut range: Option<(f64, f64)> = None;
-        for channel in [&self.position, &self.zoom, &self.rotation, &self.anchor] {
+        for channel in [
+            &self.position,
+            &self.zoom,
+            &self.rotation,
+            &self.anchor,
+            &self.opacity,
+            &self.color,
+        ] {
             if let Some((start, end)) = channel.time_range() {
+                range = Some(match range {
+                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
+                    None => (start, end),
+                });
+            }
+        }
+        if let Some(timeline) = &self.timeline {
+            if let Some((start, end)) = timeline.time_range() {
                 range = Some(match range {
                     Some((lo, hi)) => (lo.min(start), hi.max(end)),
                     None => (start, end),
@@ -1022,34 +1140,95 @@ pub struct ResolvedChannels2d {
     pub time_range: (f64, f64),
 }
 
-/// A 2D scene graph (a "world"): a root [`Node2d`], a [`Camera2d`] and a time range.
-#[derive(Debug, Clone, Default)]
+/// A 2D scene: a root [`Node2d`], ordered camera nodes and a time range. A
+/// world is a separate container (see `crate::world`) that hosts one or more
+/// scenes.
+#[derive(Debug, Clone)]
 pub struct Scene2d {
-    /// A label for the scene/world.
+    /// A label for the scene.
     pub name: String,
+    /// The scene's selection index (largest active index wins among scenes).
+    pub index: Option<i64>,
     /// The scene's root node.
     pub root: Node2d,
-    /// The scene's camera (the view transform applied to every sprite).
+    /// The legacy/single camera (used when `cameras` is empty).
     pub camera: Camera2d,
+    /// The scene's cameras, ordered by insertion.
+    pub cameras: Vec<Camera2d>,
     /// The scene's start time (used when the options leave the range open).
     pub start_time: f64,
     /// The scene's end time.
     pub end_time: f64,
 }
 
-/// A 2D world is a [`Scene2d`] (the 2D counterpart of [`crate::storyboarding3d::World3d`]).
-pub type World2d = Scene2d;
+impl Default for Scene2d {
+    fn default() -> Self {
+        Scene2d::new()
+    }
+}
+
+/// A named 2D scene value (scenes are hosted by a world or timeline).
+pub type SceneGraph2d = Scene2d;
 
 impl Scene2d {
     /// An empty scene with an identity root and camera.
     pub fn new() -> Self {
         Scene2d {
             name: String::new(),
+            index: None,
             root: Node2d::default(),
             camera: Camera2d::identity(),
+            cameras: Vec::new(),
             start_time: 0.0,
             end_time: 0.0,
         }
+    }
+
+    /// Selects the active camera: among `cameras` with active commands at
+    /// `time`, the largest index (position when no explicit index is set).
+    /// Falls back to the legacy camera when no camera is active.
+    pub fn active_camera_at(&self, time: Option<f64>) -> Option<&Camera2d> {
+        self.cameras
+            .iter()
+            .enumerate()
+            .filter(|(_, camera)| camera.has_active_commands_at(time))
+            .max_by_key(|(position, camera)| (camera.index.unwrap_or(*position as i64), *position))
+            .map(|(_, camera)| camera)
+    }
+
+    /// The camera used for baking at a start time: the active camera, otherwise
+    /// the largest-index camera when cameras were supplied, otherwise the
+    /// legacy camera.
+    pub fn selected_camera_at(&self, time: Option<f64>) -> &Camera2d {
+        if let Some(camera) = self.active_camera_at(time) {
+            return camera;
+        }
+        self.cameras
+            .iter()
+            .enumerate()
+            .max_by_key(|(position, camera)| (camera.index.unwrap_or(*position as i64), *position))
+            .map(|(_, camera)| camera)
+            .unwrap_or(&self.camera)
+    }
+
+    /// Whether the scene has active commands (nodes, cameras or children).
+    pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
+        let in_range = |range: Option<(f64, f64)>| match (range, time) {
+            (Some((start, end)), Some(time)) => time >= start && time <= end,
+            (Some(_), None) => true,
+            _ => false,
+        };
+        let node_range = self.root.time_range();
+        let active_node = match time {
+            Some(time) => in_range(node_range) && node_has_animated_commands(&self.root, time),
+            None => in_range(node_range) && node_has_any_commands(&self.root),
+        };
+        active_node
+            || self
+                .cameras
+                .iter()
+                .any(|camera| camera.has_active_commands_at(time))
+            || self.camera.has_active_commands_at(time)
     }
 
     /// A scene rooted at `root`.
@@ -1074,14 +1253,16 @@ impl Scene2d {
         self
     }
 
-    /// The scene's occupied `[start, end]` range (nodes + camera).
+    /// The scene's occupied `[start, end]` range (nodes + cameras).
     pub fn time_range(&self) -> Option<(f64, f64)> {
         let mut range = self.root.time_range();
-        if let Some((start, end)) = self.camera.time_range() {
-            range = Some(match range {
-                Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                None => (start, end),
-            });
+        for camera in std::iter::once(&self.camera).chain(self.cameras.iter()) {
+            if let Some((start, end)) = camera.time_range() {
+                range = Some(match range {
+                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
+                    None => (start, end),
+                });
+            }
         }
         range
     }
@@ -1095,9 +1276,13 @@ impl Scene2d {
             .collect()
     }
 
-    /// Resolves the scene into per-sprite keyframe channels (camera applied).
+    /// Resolves the scene into per-sprite keyframe channels (active camera applied).
     pub fn resolve_channels(&self, options: &Scene2dOptions) -> Vec<ResolvedChannels2d> {
-        self.resolve_channels_with(&self.camera, options)
+        let time = options
+            .start_time
+            .ne(&options.end_time)
+            .then_some(options.start_time);
+        self.resolve_channels_with(self.selected_camera_at(time), options)
     }
 
     /// Resolves the scene into per-sprite keyframe channels with an explicit
@@ -1110,6 +1295,9 @@ impl Scene2d {
         let times = self.sample_times(options);
         let mut leaves = Vec::new();
         collect_leaves(&self.root, None, &mut Vec::new(), &mut leaves);
+        for child in &camera.children {
+            collect_leaves(child.as_ref(), None, &mut Vec::new(), &mut leaves);
+        }
         leaves
             .into_iter()
             .flat_map(|(chain, leaf, layer)| {
@@ -1197,6 +1385,56 @@ enum Leaf2d<'a> {
 }
 
 type Leaf<'a> = (Vec<&'a dyn Object2d>, Leaf2d<'a>, OsbLayer);
+
+fn node_has_any_animation(node: &Node2d) -> bool {
+    [
+        &node.position,
+        &node.scale,
+        &node.rotation,
+        &node.opacity,
+        &node.color,
+        &node.anchor,
+    ]
+    .iter()
+    .any(|channel| channel.len() > 1)
+        || node
+            .timeline
+            .as_ref()
+            .is_some_and(|timeline| !timeline.is_empty())
+        || node
+            .children
+            .iter()
+            .any(|child| child.node().is_some_and(node_has_any_animation))
+}
+
+fn node_has_any_commands(node: &Node2d) -> bool {
+    node_has_any_animation(node)
+}
+
+fn node_has_animated_commands(node: &Node2d, time: f64) -> bool {
+    let active = |channel: &Channel| {
+        channel.len() > 1
+            && channel
+                .time_range()
+                .is_some_and(|(start, end)| time >= start && time <= end)
+    };
+    active(&node.position)
+        || active(&node.scale)
+        || active(&node.rotation)
+        || active(&node.opacity)
+        || active(&node.color)
+        || active(&node.anchor)
+        || node.timeline.as_ref().is_some_and(|timeline| {
+            timeline
+                .time_range()
+                .is_some_and(|(start, end)| time >= start && time <= end)
+        })
+        || node.children.iter().any(|child| {
+            child
+                .node()
+                .is_some_and(|child_node| node_has_animated_commands(child_node, time))
+        })
+}
 
 fn collect_leaves<'a>(
     object: &'a dyn Object2d,

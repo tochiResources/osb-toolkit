@@ -33,7 +33,7 @@ point. A small build target stamps the selected entry point so incremental
 | [`ValueClients2d.cs`](./runtime/ValueClients2d.cs)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`ValueClients3d.cs`](./runtime/ValueClients3d.cs)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`Cameras.cs`](./runtime/Cameras.cs)                               | 2D and 3D camera value clients: creation, sampling and projections.             |
-| [`SceneValues.cs`](./runtime/SceneValues.cs)                       | Generator scene-value factories and stateless scene baking.                     |
+| [`SceneValues.cs`](./runtime/SceneValues.cs)                       | Generator scene-value factories, world space and timeline context.              |
 | [`GeneratorSceneAndFiles.cs`](./runtime/GeneratorSceneAndFiles.cs) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

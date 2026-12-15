@@ -6,6 +6,46 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `activeContext`
+
+Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+```ts
+activeContext(): TimelineContextInfo
+activeContext(time: number | null): TimelineContextInfo
+activeContext(time: number | null, timeline: number | null): TimelineContextInfo
+activeContext(options: GeneratorTimelineInfoOptions): TimelineContextInfo
+```
+
+**Options — `GeneratorTimelineInfoOptions`**
+
+A generator runtime timeline context info query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number | null` | no | The time in milliseconds used for the BPM sample (default `0`). |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
+### `activeTimeline`
+
+Select the active timeline at a time: the active-command timeline with the largest index.
+
+```ts
+activeTimeline(): ActiveItemResult
+activeTimeline(time: number | null): ActiveItemResult
+activeTimeline(time: number | null, timeline: number | null): ActiveItemResult
+activeTimeline(options: GeneratorTimelineInfoOptions): ActiveItemResult
+```
+
+**Options — `GeneratorTimelineInfoOptions`**
+
+A generator runtime timeline context info query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number | null` | no | The time in milliseconds used for the BPM sample (default `0`). |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
 ### `addDependency`
 
 Register a project-relative path as a generator dependency for host watching.
@@ -23,6 +63,50 @@ A request carrying a single file path.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
 
+### `assignDifficulty`
+
+Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+```ts
+assignDifficulty(beatmap: Beatmap): TimelineContextInfo
+assignDifficulty(beatmap: Beatmap, mapset: string | null): TimelineContextInfo
+assignDifficulty(beatmap: Beatmap, mapset: string | null, select: boolean | null): TimelineContextInfo
+assignDifficulty(beatmap: Beatmap, mapset: string | null, select: boolean | null, timeline: number | null): TimelineContextInfo
+assignDifficulty(options: GeneratorAssignDifficultyOptions): TimelineContextInfo
+```
+
+**Options — `GeneratorAssignDifficultyOptions`**
+
+A generator runtime difficulty assignment request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `beatmap` | `Beatmap` | yes | The `.osu` beatmap difficulty to assign. |
+| `mapset` | `string | null` | no | The target mapset name (defaults to the active mapset). |
+| `select` | `boolean | null` | no | Whether to activate the difficulty (default `true`). |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
+### `assignMapset`
+
+Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+```ts
+assignMapset(mapset: MapsetInput): TimelineContextInfo
+assignMapset(mapset: MapsetInput, select: boolean | null): TimelineContextInfo
+assignMapset(mapset: MapsetInput, select: boolean | null, timeline: number | null): TimelineContextInfo
+assignMapset(options: GeneratorAssignMapsetOptions): TimelineContextInfo
+```
+
+**Options — `GeneratorAssignMapsetOptions`**
+
+A generator runtime mapset assignment request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `mapset` | `MapsetInput` | yes | The mapset to assign. |
+| `select` | `boolean | null` | no | Whether to activate the mapset (default `true`). |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
 ### `audioDuration`
 
 Return the duration of the runtime's loaded audio in milliseconds.
@@ -30,6 +114,23 @@ Return the duration of the runtime's loaded audio in milliseconds.
 ```ts
 audioDuration(): number
 ```
+
+### `beatDurationAt`
+
+Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+```ts
+beatDurationAt(time: number): number
+beatDurationAt(options: TimeOptions): number
+```
+
+**Options — `TimeOptions`**
+
+A time query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The time in milliseconds. |
 
 ### `beatmap`
 
@@ -62,6 +163,23 @@ Snapshot the current storyboard so later changes can be rolled back.
 ```ts
 beginTransaction(): void
 ```
+
+### `bpmAt`
+
+Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+```ts
+bpmAt(time: number): number
+bpmAt(options: TimeOptions): number
+```
+
+**Options — `TimeOptions`**
+
+A time query.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The time in milliseconds. |
 
 ### `commitTransaction`
 
@@ -292,6 +410,26 @@ Create a 2D or 3D sprite node value of the requested dimension.
 | `origin` | `OsbOrigin | null` | no | The 2D anchor origin (used for `scene2d`). |
 | `origin3d` | `number | null` | no | The 3D anchor origin id (used for `scene3d`). |
 
+### `createTimeline`
+
+Create a timeline context and append it to the runtime's world when one exists.
+
+```ts
+createTimeline(): TimelineContextInput
+createTimeline(index: number | null): TimelineContextInput
+createTimeline(index: number | null, name: string | null): TimelineContextInput
+createTimeline(options: GeneratorTimelineCreateOptions): TimelineContextInput
+```
+
+**Options — `GeneratorTimelineCreateOptions`**
+
+Wire request for `Generator.createTimeline` with its payload fields.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The timeline's selection index. |
+| `name` | `string | null` | no | An optional label for the timeline. |
+
 ### `createTriangle`
 
 Create a 3D triangle node referencing a triangle texture.
@@ -315,20 +453,25 @@ Create a 3D triangle node with optional texture, origin and bitmap size.
 
 ### `createWorld`
 
-Create an empty world value for composing scene geometry.
+Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
 ```ts
-createWorld(kind: SceneKind): SceneInput
-createWorld(options: SceneCreateOptions): SceneInput
+createWorld(): WorldInput
+createWorld(kind: SceneKind | null): WorldInput
+createWorld(kind: SceneKind | null, name: string | null): WorldInput
+createWorld(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): WorldInput
+createWorld(options: WorldCreateOptions): WorldInput
 ```
 
-**Options — `SceneCreateOptions`**
+**Options — `WorldCreateOptions`**
 
-A `Generator.createScene` request: the scene dimension.
+Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `SceneKind` | yes | The dimension of the empty scene. |
+| `kind` | `SceneKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
+| `name` | `string | null` | no | An optional label for the world. |
+| `space` | `WorldSpaceInput | null` | no | The world space configuration. |
 
 ### `generate`
 
@@ -741,6 +884,14 @@ Restore the storyboard to the most recent transaction snapshot.
 rollbackTransaction(): boolean
 ```
 
+### `scenes`
+
+Return the scenes created in the runtime and their count.
+
+```ts
+scenes(): SceneListResult
+```
+
 ### `seed`
 
 Set the generator's deterministic RNG seed and return it.
@@ -774,6 +925,66 @@ A request naming a beatmap difficulty.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `name` | `string` | yes | The beatmap difficulty name (`version`). |
+
+### `selectDifficulty`
+
+Switch the active .osu difficulty of a runtime timeline context by name.
+
+```ts
+selectDifficulty(difficulty: string): boolean
+selectDifficulty(difficulty: string, mapset: string | null): boolean
+selectDifficulty(difficulty: string, mapset: string | null, timeline: number | null): boolean
+selectDifficulty(options: GeneratorSelectDifficultyOptions): boolean
+```
+
+**Options — `GeneratorSelectDifficultyOptions`**
+
+A generator runtime difficulty selection request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `difficulty` | `string` | yes | The difficulty name (`.osu` `version`) to activate. |
+| `mapset` | `string | null` | no | The mapset name (defaults to the active mapset). |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
+### `selectMapset`
+
+Switch the active mapset of a runtime timeline context by name.
+
+```ts
+selectMapset(name: string): boolean
+selectMapset(name: string, timeline: number | null): boolean
+selectMapset(options: GeneratorSelectMapsetOptions): boolean
+```
+
+**Options — `GeneratorSelectMapsetOptions`**
+
+A generator runtime mapset selection request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string` | yes | The mapset name to activate. |
+| `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
+
+### `selectTimeline`
+
+Select the active timeline context by index or name for generator context queries.
+
+```ts
+selectTimeline(): boolean
+selectTimeline(index: number | null): boolean
+selectTimeline(index: number | null, name: string | null): boolean
+selectTimeline(options: GeneratorTimelineSelectOptions): boolean
+```
+
+**Options — `GeneratorTimelineSelectOptions`**
+
+A generator runtime timeline reference/selection request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The timeline index to select (by list position when `name` is absent). |
+| `name` | `string | null` | no | The timeline name to select. |
 
 ### `setLog`
 
@@ -851,3 +1062,11 @@ A runtime `Generator.timingTicks` request against the active beatmap.
 | `endTime` | `number` | yes | The range end time in milliseconds. |
 | `snapDivisor` | `number` | yes | The subdivision count per beat (for example `4` for quarter beats). |
 | `startTime` | `number` | yes | The range start time in milliseconds. |
+
+### `world`
+
+Return the runtime's single world, or null when no world has been created yet.
+
+```ts
+world(): OptionalWorldResult
+```

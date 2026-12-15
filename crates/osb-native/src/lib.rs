@@ -22,6 +22,7 @@ mod runtime;
 mod scene2d;
 mod scene3d;
 mod scene_ops;
+mod world_ops;
 
 pub use bake::{bake_scene_to_json, bake_to_json};
 pub use exec::exec;

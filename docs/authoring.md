@@ -176,3 +176,51 @@ const child = await group.createSprite('sb/child.png', OsbOrigin.Centre);
 Group handles are shared with layer handles, so `layer.createGroup()` and
 `group.createGroup()` nest groups, and sprites created inside a transformed
 group export with the group transform baked in.
+
+## Worlds, scenes, cameras and timelines
+
+A generator runtime has **one world** and can create **multiple scenes**.
+`Generator.createWorld` fails if the runtime already has a world; `Generator.createScene`
+adds another scene. A world's initial space is 20x a scene by default (configurable
+between 10x and 50x), and that world space drives camera clip defaults, depth-of-field
+and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`).
+
+Cameras extend nodes: they carry a name, selection index, transform timeline,
+opacity/tint and child nodes, and may be animated like any other node. Cameras may
+only be added to worlds, scenes and timelines; scenes may only be added to worlds
+and timelines; timelines may only be added to worlds and scenes. The active camera
+and active scene are the active-command entries with the largest index:
+
+```ts
+const world = await runtime.generator.createWorld({ name: 'main' });
+const scene = await runtime.generator.createScene(SceneKind.Scene2d);
+const timeline = await runtime.generator.createTimeline({ name: 'context' });
+
+const camA = await osb.scene2d.createCamera();
+const camB = { ...(await osb.scene2d.createCamera()), index: 10 };
+const withCamera = await osb.scene2d.addCamera({ scene: scene.scene2d!, camera: camB });
+const active = await osb.scene2d.activeCamera({ scene: withCamera, time: 0 });
+```
+
+`World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addCamera`/
+`addTimeline`, `Scene3d.addCamera`/`addTimeline`, and `TimelineContext.addCamera`/
+`addScene` enforce the ownership rules. `World.generate` bakes the active scene
+through its active camera using the world space.
+
+A timeline context can host cameras and scenes and owns switchable mapsets and
+`.osu` difficulties. Generator context queries (`Generator.beatmap`, `bpmAt`,
+`beatDurationAt`, `hitObjects`, `timingPoints`, ...) read the active timeline
+difficulty first:
+
+```ts
+await runtime.generator.assignMapset({
+  mapset: { name: 'mapset', beatmaps: [easy, hard] },
+});
+await runtime.generator.selectDifficulty({ difficulty: 'Hard' });
+const bpm = await runtime.generator.bpmAt({ time: 0 });
+const context = await runtime.generator.activeContext({ time: 0 });
+```
+
+The stateless `World.*` and `TimelineContext.*` clients provide the same value
+operations (`assignMapset`, `assignDifficulty`, `selectMapset`,
+`selectDifficulty`, `activeBeatmap`, `contextInfo`) for editor tooling.

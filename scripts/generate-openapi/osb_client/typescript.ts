@@ -329,16 +329,18 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
 
   const first = overload[0];
   const firstVar = `optionsOr${pascal(first.name)}`;
+  const implParam = (property: OptionProperty): string => {
+    const name = tsParamName(property.name);
+    return name === 'options' ? 'optionsValue' : name;
+  };
   const implementation = [
     `${firstVar}?: ${option.name} | ${tsPropertyTypeFor(option, first)}`,
     ...overload
       .slice(1)
-      .map(property => `${tsParamName(property.name)}?: ${tsPropertyTypeFor(option, property)}`),
+      .map(property => `${implParam(property)}?: ${tsPropertyTypeFor(option, property)}`),
   ].join(', ');
   const fields = overload
-    .map(
-      property => `${property.name}: ${property === first ? firstVar : tsParamName(property.name)}`
-    )
+    .map(property => `${property.name}: ${property === first ? firstVar : implParam(property)}`)
     .join(', ');
   const prelude = `        const options: ${option.name} = ${tsGuardName(option)}(${firstVar})\n            ? ${firstVar}\n            : ({ ${fields} } as ${option.name});`;
   const requiredCount = overload.filter(property => property.required).length;

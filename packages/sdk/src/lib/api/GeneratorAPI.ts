@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type ActiveItemResult,
+    ActiveItemResultFromJSON,
+    ActiveItemResultToJSON,
+} from '../models/ActiveItemResult';
+import {
     type AudioDurationResult,
     AudioDurationResultFromJSON,
     AudioDurationResultToJSON,
@@ -64,6 +69,16 @@ import {
     FftResultToJSON,
 } from '../models/FftResult';
 import {
+    type GeneratorAssignDifficultyRequest,
+    GeneratorAssignDifficultyRequestFromJSON,
+    GeneratorAssignDifficultyRequestToJSON,
+} from '../models/GeneratorAssignDifficultyRequest';
+import {
+    type GeneratorAssignMapsetRequest,
+    GeneratorAssignMapsetRequestFromJSON,
+    GeneratorAssignMapsetRequestToJSON,
+} from '../models/GeneratorAssignMapsetRequest';
+import {
     type GeneratorCameraCreateRequest,
     GeneratorCameraCreateRequestFromJSON,
     GeneratorCameraCreateRequestToJSON,
@@ -89,10 +104,35 @@ import {
     GeneratorNodeCreateRequestToJSON,
 } from '../models/GeneratorNodeCreateRequest';
 import {
+    type GeneratorSelectDifficultyRequest,
+    GeneratorSelectDifficultyRequestFromJSON,
+    GeneratorSelectDifficultyRequestToJSON,
+} from '../models/GeneratorSelectDifficultyRequest';
+import {
+    type GeneratorSelectMapsetRequest,
+    GeneratorSelectMapsetRequestFromJSON,
+    GeneratorSelectMapsetRequestToJSON,
+} from '../models/GeneratorSelectMapsetRequest';
+import {
     type GeneratorSpriteCreateRequest,
     GeneratorSpriteCreateRequestFromJSON,
     GeneratorSpriteCreateRequestToJSON,
 } from '../models/GeneratorSpriteCreateRequest';
+import {
+    type GeneratorTimelineCreateRequest,
+    GeneratorTimelineCreateRequestFromJSON,
+    GeneratorTimelineCreateRequestToJSON,
+} from '../models/GeneratorTimelineCreateRequest';
+import {
+    type GeneratorTimelineInfoRequest,
+    GeneratorTimelineInfoRequestFromJSON,
+    GeneratorTimelineInfoRequestToJSON,
+} from '../models/GeneratorTimelineInfoRequest';
+import {
+    type GeneratorTimelineSelectRequest,
+    GeneratorTimelineSelectRequestFromJSON,
+    GeneratorTimelineSelectRequestToJSON,
+} from '../models/GeneratorTimelineSelectRequest';
 import {
     type GetFftRequest,
     GetFftRequestFromJSON,
@@ -149,6 +189,11 @@ import {
     OkResultToJSON,
 } from '../models/OkResult';
 import {
+    type OptionalWorldResult,
+    OptionalWorldResultFromJSON,
+    OptionalWorldResultToJSON,
+} from '../models/OptionalWorldResult';
+import {
     type PathRequest,
     PathRequestFromJSON,
     PathRequestToJSON,
@@ -199,6 +244,11 @@ import {
     SceneInputToJSON,
 } from '../models/SceneInput';
 import {
+    type SceneListResult,
+    SceneListResultFromJSON,
+    SceneListResultToJSON,
+} from '../models/SceneListResult';
+import {
     type SceneNodeValue,
     SceneNodeValueFromJSON,
     SceneNodeValueToJSON,
@@ -234,6 +284,16 @@ import {
     TimeRequestToJSON,
 } from '../models/TimeRequest';
 import {
+    type TimelineContextInfo,
+    TimelineContextInfoFromJSON,
+    TimelineContextInfoToJSON,
+} from '../models/TimelineContextInfo';
+import {
+    type TimelineContextInput,
+    TimelineContextInputFromJSON,
+    TimelineContextInputToJSON,
+} from '../models/TimelineContextInput';
+import {
     type TimingPointsResult,
     TimingPointsResultFromJSON,
     TimingPointsResultToJSON,
@@ -253,12 +313,64 @@ import {
     Triangle3dCreateRequestFromJSON,
     Triangle3dCreateRequestToJSON,
 } from '../models/Triangle3dCreateRequest';
+import {
+    type WorldCreateRequest,
+    WorldCreateRequestFromJSON,
+    WorldCreateRequestToJSON,
+} from '../models/WorldCreateRequest';
+import {
+    type WorldInput,
+    WorldInputFromJSON,
+    WorldInputToJSON,
+} from '../models/WorldInput';
+
+export interface ApiGeneratorAPIActiveContextRequest {
+    /**
+     * 
+     */
+    generatorTimelineInfoRequest: GeneratorTimelineInfoRequest;
+}
+
+export interface ApiGeneratorAPIActiveTimelineRequest {
+    /**
+     * 
+     */
+    generatorTimelineInfoRequest: GeneratorTimelineInfoRequest;
+}
 
 export interface ApiGeneratorAPIAddDependencyRequest {
     /**
      * 
      */
     pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIAssignDifficultyRequest {
+    /**
+     * 
+     */
+    generatorAssignDifficultyRequest: GeneratorAssignDifficultyRequest;
+}
+
+export interface ApiGeneratorAPIAssignMapsetRequest {
+    /**
+     * 
+     */
+    generatorAssignMapsetRequest: GeneratorAssignMapsetRequest;
+}
+
+export interface ApiGeneratorAPIBeatDurationAtRequest {
+    /**
+     * 
+     */
+    timeRequest: TimeRequest;
+}
+
+export interface ApiGeneratorAPIBpmAtRequest {
+    /**
+     * 
+     */
+    timeRequest: TimeRequest;
 }
 
 export interface ApiGeneratorAPIConfigureContextRequest {
@@ -331,6 +443,13 @@ export interface ApiGeneratorAPICreateSpriteRequest {
     generatorSpriteCreateRequest: GeneratorSpriteCreateRequest;
 }
 
+export interface ApiGeneratorAPICreateTimelineRequest {
+    /**
+     * 
+     */
+    generatorTimelineCreateRequest: GeneratorTimelineCreateRequest;
+}
+
 export interface ApiGeneratorAPICreateTriangleRequest {
     /**
      * 
@@ -342,7 +461,7 @@ export interface ApiGeneratorAPICreateWorldRequest {
     /**
      * 
      */
-    sceneCreateRequest: SceneCreateRequest;
+    worldCreateRequest: WorldCreateRequest;
 }
 
 export interface ApiGeneratorAPIGenerateSceneRequest {
@@ -499,6 +618,27 @@ export interface ApiGeneratorAPISelectBeatmapRequest {
     beatmapNameRequest: BeatmapNameRequest;
 }
 
+export interface ApiGeneratorAPISelectDifficultyRequest {
+    /**
+     * 
+     */
+    generatorSelectDifficultyRequest: GeneratorSelectDifficultyRequest;
+}
+
+export interface ApiGeneratorAPISelectMapsetRequest {
+    /**
+     * 
+     */
+    generatorSelectMapsetRequest: GeneratorSelectMapsetRequest;
+}
+
+export interface ApiGeneratorAPISelectTimelineRequest {
+    /**
+     * 
+     */
+    generatorTimelineSelectRequest: GeneratorTimelineSelectRequest;
+}
+
 export interface ApiGeneratorAPISetLogRequest {
     /**
      * 
@@ -524,6 +664,104 @@ export interface ApiGeneratorAPITimingTicksRequest {
  * 
  */
 export class GeneratorAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for activeContext without sending the request
+     */
+    protected async _activeContextRequestOpts(requestParameters: ApiGeneratorAPIActiveContextRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorTimelineInfoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorTimelineInfoRequest',
+                'Required parameter "generatorTimelineInfoRequest" was null or undefined when calling activeContext().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.activeContext`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
+        };
+    }
+
+    /**
+     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     */
+    protected async _activeContextRaw(requestParameters: ApiGeneratorAPIActiveContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
+        const requestOptions = await this._activeContextRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * Return the active timeline context\'s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     */
+    async activeContext(generatorTimelineInfoRequest: GeneratorTimelineInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
+        const response = await this._activeContextRaw({ generatorTimelineInfoRequest: generatorTimelineInfoRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for activeTimeline without sending the request
+     */
+    protected async _activeTimelineRequestOpts(requestParameters: ApiGeneratorAPIActiveTimelineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorTimelineInfoRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorTimelineInfoRequest',
+                'Required parameter "generatorTimelineInfoRequest" was null or undefined when calling activeTimeline().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.activeTimeline`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorTimelineInfoRequestToJSON(requestParameters['generatorTimelineInfoRequest']),
+        };
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     */
+    protected async _activeTimelineRaw(requestParameters: ApiGeneratorAPIActiveTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
+        const requestOptions = await this._activeTimelineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     */
+    async activeTimeline(generatorTimelineInfoRequest: GeneratorTimelineInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
+        const response = await this._activeTimelineRaw({ generatorTimelineInfoRequest: generatorTimelineInfoRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for addDependency without sending the request
@@ -575,6 +813,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for assignDifficulty without sending the request
+     */
+    protected async _assignDifficultyRequestOpts(requestParameters: ApiGeneratorAPIAssignDifficultyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorAssignDifficultyRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorAssignDifficultyRequest',
+                'Required parameter "generatorAssignDifficultyRequest" was null or undefined when calling assignDifficulty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.assignDifficulty`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorAssignDifficultyRequestToJSON(requestParameters['generatorAssignDifficultyRequest']),
+        };
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     */
+    protected async _assignDifficultyRaw(requestParameters: ApiGeneratorAPIAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
+        const requestOptions = await this._assignDifficultyRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     */
+    async assignDifficulty(generatorAssignDifficultyRequest: GeneratorAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
+        const response = await this._assignDifficultyRaw({ generatorAssignDifficultyRequest: generatorAssignDifficultyRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for assignMapset without sending the request
+     */
+    protected async _assignMapsetRequestOpts(requestParameters: ApiGeneratorAPIAssignMapsetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorAssignMapsetRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorAssignMapsetRequest',
+                'Required parameter "generatorAssignMapsetRequest" was null or undefined when calling assignMapset().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.assignMapset`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorAssignMapsetRequestToJSON(requestParameters['generatorAssignMapsetRequest']),
+        };
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     */
+    protected async _assignMapsetRaw(requestParameters: ApiGeneratorAPIAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInfo>> {
+        const requestOptions = await this._assignMapsetRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     */
+    async assignMapset(generatorAssignMapsetRequest: GeneratorAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInfo> {
+        const response = await this._assignMapsetRaw({ generatorAssignMapsetRequest: generatorAssignMapsetRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for audioDuration without sending the request
      */
     protected async _audioDurationRequestOpts(): Promise<runtime.RequestOpts> {
@@ -610,6 +946,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
         const response = await this._audioDurationRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for beatDurationAt without sending the request
+     */
+    protected async _beatDurationAtRequestOpts(requestParameters: ApiGeneratorAPIBeatDurationAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['timeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'timeRequest',
+                'Required parameter "timeRequest" was null or undefined when calling beatDurationAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.beatDurationAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TimeRequestToJSON(requestParameters['timeRequest']),
+        };
+    }
+
+    /**
+     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     */
+    protected async _beatDurationAtRaw(requestParameters: ApiGeneratorAPIBeatDurationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._beatDurationAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     * Return the active beatmap\'s beat duration at a time, preferring the active timeline difficulty.
+     */
+    async beatDurationAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._beatDurationAtRaw({ timeRequest: timeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -766,6 +1151,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async beginTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._beginTransactionRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for bpmAt without sending the request
+     */
+    protected async _bpmAtRequestOpts(requestParameters: ApiGeneratorAPIBpmAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['timeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'timeRequest',
+                'Required parameter "timeRequest" was null or undefined when calling bpmAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.bpmAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TimeRequestToJSON(requestParameters['timeRequest']),
+        };
+    }
+
+    /**
+     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     */
+    protected async _bpmAtRaw(requestParameters: ApiGeneratorAPIBpmAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._bpmAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     * Return the active beatmap\'s BPM at a time, preferring the active timeline difficulty.
+     */
+    async bpmAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._bpmAtRaw({ timeRequest: timeRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1377,6 +1811,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createTimeline without sending the request
+     */
+    protected async _createTimelineRequestOpts(requestParameters: ApiGeneratorAPICreateTimelineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorTimelineCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorTimelineCreateRequest',
+                'Required parameter "generatorTimelineCreateRequest" was null or undefined when calling createTimeline().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createTimeline`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorTimelineCreateRequestToJSON(requestParameters['generatorTimelineCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime\'s world when one exists.
+     * Create a timeline context and append it to the runtime\'s world when one exists.
+     */
+    protected async _createTimelineRaw(requestParameters: ApiGeneratorAPICreateTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+        const requestOptions = await this._createTimelineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime\'s world when one exists.
+     * Create a timeline context and append it to the runtime\'s world when one exists.
+     */
+    async createTimeline(generatorTimelineCreateRequest: GeneratorTimelineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+        const response = await this._createTimelineRaw({ generatorTimelineCreateRequest: generatorTimelineCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createTriangle without sending the request
      */
     protected async _createTriangleRequestOpts(requestParameters: ApiGeneratorAPICreateTriangleRequest): Promise<runtime.RequestOpts> {
@@ -1429,10 +1912,10 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Creates request options for createWorld without sending the request
      */
     protected async _createWorldRequestOpts(requestParameters: ApiGeneratorAPICreateWorldRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['sceneCreateRequest'] == null) {
+        if (requestParameters['worldCreateRequest'] == null) {
             throw new runtime.RequiredError(
-                'sceneCreateRequest',
-                'Required parameter "sceneCreateRequest" was null or undefined when calling createWorld().'
+                'worldCreateRequest',
+                'Required parameter "worldCreateRequest" was null or undefined when calling createWorld().'
             );
         }
 
@@ -1450,27 +1933,27 @@ export class GeneratorAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SceneCreateRequestToJSON(requestParameters['sceneCreateRequest']),
+            body: WorldCreateRequestToJSON(requestParameters['worldCreateRequest']),
         };
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      */
-    protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
+    protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
         const requestOptions = await this._createWorldRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      */
-    async createWorld(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
-        const response = await this._createWorldRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
+    async createWorld(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+        const response = await this._createWorldRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2650,6 +3133,45 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for scenes without sending the request
+     */
+    protected async _scenesRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.scenes`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return the scenes created in the runtime and their count.
+     * Return the scenes created in the runtime and their count.
+     */
+    protected async _scenesRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneListResult>> {
+        const requestOptions = await this._scenesRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneListResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the scenes created in the runtime and their count.
+     * Return the scenes created in the runtime and their count.
+     */
+    async scenes(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneListResult> {
+        const response = await this._scenesRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for seed without sending the request
      */
     protected async _seedRequestOpts(requestParameters: ApiGeneratorAPISeedRequest): Promise<runtime.RequestOpts> {
@@ -2744,6 +3266,153 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async selectBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._selectBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for selectDifficulty without sending the request
+     */
+    protected async _selectDifficultyRequestOpts(requestParameters: ApiGeneratorAPISelectDifficultyRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorSelectDifficultyRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorSelectDifficultyRequest',
+                'Required parameter "generatorSelectDifficultyRequest" was null or undefined when calling selectDifficulty().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.selectDifficulty`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorSelectDifficultyRequestToJSON(requestParameters['generatorSelectDifficultyRequest']),
+        };
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     */
+    protected async _selectDifficultyRaw(requestParameters: ApiGeneratorAPISelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
+        const requestOptions = await this._selectDifficultyRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     */
+    async selectDifficulty(generatorSelectDifficultyRequest: GeneratorSelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
+        const response = await this._selectDifficultyRaw({ generatorSelectDifficultyRequest: generatorSelectDifficultyRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for selectMapset without sending the request
+     */
+    protected async _selectMapsetRequestOpts(requestParameters: ApiGeneratorAPISelectMapsetRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorSelectMapsetRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorSelectMapsetRequest',
+                'Required parameter "generatorSelectMapsetRequest" was null or undefined when calling selectMapset().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.selectMapset`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorSelectMapsetRequestToJSON(requestParameters['generatorSelectMapsetRequest']),
+        };
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     * Switch the active mapset of a runtime timeline context by name.
+     */
+    protected async _selectMapsetRaw(requestParameters: ApiGeneratorAPISelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
+        const requestOptions = await this._selectMapsetRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     * Switch the active mapset of a runtime timeline context by name.
+     */
+    async selectMapset(generatorSelectMapsetRequest: GeneratorSelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
+        const response = await this._selectMapsetRaw({ generatorSelectMapsetRequest: generatorSelectMapsetRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for selectTimeline without sending the request
+     */
+    protected async _selectTimelineRequestOpts(requestParameters: ApiGeneratorAPISelectTimelineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorTimelineSelectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorTimelineSelectRequest',
+                'Required parameter "generatorTimelineSelectRequest" was null or undefined when calling selectTimeline().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.selectTimeline`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorTimelineSelectRequestToJSON(requestParameters['generatorTimelineSelectRequest']),
+        };
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     * Select the active timeline context by index or name for generator context queries.
+     */
+    protected async _selectTimelineRaw(requestParameters: ApiGeneratorAPISelectTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
+        const requestOptions = await this._selectTimelineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BoolResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     * Select the active timeline context by index or name for generator context queries.
+     */
+    async selectTimeline(generatorTimelineSelectRequest: GeneratorTimelineSelectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
+        const response = await this._selectTimelineRaw({ generatorTimelineSelectRequest: generatorTimelineSelectRequest }, initOverrides);
         return await response.value();
     }
 
@@ -3008,6 +3677,45 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async timingTicks(timingTickSpanRequest: TimingTickSpanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingTicksResult> {
         const response = await this._timingTicksRaw({ timingTickSpanRequest: timingTickSpanRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for world without sending the request
+     */
+    protected async _worldRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.world`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Return the runtime\'s single world, or null when no world has been created yet.
+     * Return the runtime\'s single world, or null when no world has been created yet.
+     */
+    protected async _worldRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalWorldResult>> {
+        const requestOptions = await this._worldRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OptionalWorldResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the runtime\'s single world, or null when no world has been created yet.
+     * Return the runtime\'s single world, or null when no world has been created yet.
+     */
+    async world(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalWorldResult> {
+        const response = await this._worldRaw(initOverrides);
         return await response.value();
     }
 

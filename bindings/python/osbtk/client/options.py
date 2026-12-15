@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Union
 
+from ..models.bake_options_input import BakeOptionsInput
 from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
 from ..models.box2 import Box2
@@ -24,6 +25,7 @@ from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
 from ..models.loop_sample_input import LoopSampleInput
+from ..models.mapset_input import MapsetInput
 from ..models.matrix4 import Matrix4
 from ..models.node2d_input import Node2dInput
 from ..models.node3d_input import Node3dInput
@@ -38,6 +40,7 @@ from ..models.projection_context_input import ProjectionContextInput
 from ..models.rgba_color import RgbaColor
 from ..models.scene2d_input import Scene2dInput
 from ..models.scene3d_input import Scene3dInput
+from ..models.scene_camera_value import SceneCameraValue
 from ..models.scene_input import SceneInput
 from ..models.scene_kind import SceneKind
 from ..models.shape import Shape
@@ -47,9 +50,12 @@ from ..models.storyboard import Storyboard
 from ..models.storyboard_command import StoryboardCommand
 from ..models.storyboard_command_kind import StoryboardCommandKind
 from ..models.text_options_input import TextOptionsInput
+from ..models.timeline_context_input import TimelineContextInput
 from ..models.timeline_tree import TimelineTree
 from ..models.vector2 import Vector2
 from ..models.vector3 import Vector3
+from ..models.world_input import WorldInput
+from ..models.world_space_input import WorldSpaceInput
 
 @dataclass
 class ApplyEasingOptions:
@@ -1085,6 +1091,28 @@ class FitOptions:
     tolerance: float
 
 @dataclass
+class GeneratorAssignDifficultyOptions:
+    """A generator runtime difficulty assignment request."""
+    # The `.osu` beatmap difficulty to assign.
+    beatmap: Beatmap
+    # The target mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # Whether to activate the difficulty (default `true`).
+    select: Optional[bool] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorAssignMapsetOptions:
+    """A generator runtime mapset assignment request."""
+    # The mapset to assign.
+    mapset: MapsetInput
+    # Whether to activate the mapset (default `true`).
+    select: Optional[bool] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
 class GeneratorCameraCreateOptions:
     """Create a 2D or 3D camera reference value for use in a scene."""
     # The scene dimension.
@@ -1127,6 +1155,24 @@ class GeneratorNodeCreateOptions:
     name: Optional[str] = None
 
 @dataclass
+class GeneratorSelectDifficultyOptions:
+    """A generator runtime difficulty selection request."""
+    # The difficulty name (`.osu` `version`) to activate.
+    difficulty: str
+    # The mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorSelectMapsetOptions:
+    """A generator runtime mapset selection request."""
+    # The mapset name to activate.
+    name: str
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
 class GeneratorSpriteCreateOptions:
     """Create a 2D or 3D sprite node value of the requested dimension."""
     # The scene dimension.
@@ -1139,6 +1185,30 @@ class GeneratorSpriteCreateOptions:
     origin: Optional[OsbOrigin] = None
     # The 3D anchor origin id (used for `scene3d`).
     origin3d: Optional[int] = None
+
+@dataclass
+class GeneratorTimelineCreateOptions:
+    """Wire request for `Generator.createTimeline` with its payload fields."""
+    # The timeline's selection index.
+    index: Optional[int] = None
+    # An optional label for the timeline.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorTimelineInfoOptions:
+    """A generator runtime timeline context info query."""
+    # The time in milliseconds used for the BPM sample (default `0`).
+    time: Optional[float] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorTimelineSelectOptions:
+    """A generator runtime timeline reference/selection request."""
+    # The timeline index to select (by list position when `name` is absent).
+    index: Optional[int] = None
+    # The timeline name to select.
+    name: Optional[str] = None
 
 @dataclass
 class GetFftOptions:
@@ -1905,12 +1975,36 @@ class SampleWriteOsbOptions:
     exportSettings: Optional[ExportSettingsInput] = None
 
 @dataclass
+class Scene2dActiveCameraOptions:
+    """Wire request for `Scene2d.activeCamera` with its payload fields."""
+    # The scene to inspect.
+    scene: Scene2dInput
+    # The query time in milliseconds (any time when omitted).
+    time: Optional[float] = None
+
+@dataclass
+class Scene2dAddCameraOptions:
+    """Wire request for `Scene2d.addCamera` with its payload fields."""
+    # The camera to add.
+    camera: Camera2dInput
+    # The scene to update.
+    scene: Scene2dInput
+
+@dataclass
 class Scene2dAddChildOptions:
     """A `Scene2d.addChild` request: append a node to a scene's root."""
     # The node to append.
     child: Node2dInput
     # The scene to update.
     scene: Scene2dInput
+
+@dataclass
+class Scene2dAddTimelineOptions:
+    """Wire request for `Scene2d.addTimeline` with its payload fields."""
+    # The scene to update.
+    scene: Scene2dInput
+    # The timeline to add.
+    timeline: TimelineContextInput
 
 @dataclass
 class Scene2dCreateNodeOptions:
@@ -1933,12 +2027,36 @@ class Scene2dTimeRangeOptions:
     scene: Scene2dInput
 
 @dataclass
+class Scene3dActiveCameraOptions:
+    """Wire request for `Scene3d.activeCamera` with its payload fields."""
+    # The scene to inspect.
+    scene: Scene3dInput
+    # The query time in milliseconds (any time when omitted).
+    time: Optional[float] = None
+
+@dataclass
+class Scene3dAddCameraOptions:
+    """Wire request for `Scene3d.addCamera` with its payload fields."""
+    # The camera to add.
+    camera: Camera3dInput
+    # The scene to update.
+    scene: Scene3dInput
+
+@dataclass
 class Scene3dAddChildOptions:
     """A `Scene3d.addChild` request: append a node to a scene's root list."""
     # The node to append.
     child: Node3dInput
     # The scene to update.
     scene: Scene3dInput
+
+@dataclass
+class Scene3dAddTimelineOptions:
+    """Wire request for `Scene3d.addTimeline` with its payload fields."""
+    # The scene to update.
+    scene: Scene3dInput
+    # The timeline to add.
+    timeline: TimelineContextInput
 
 @dataclass
 class Scene3dGenerateOptions:
@@ -2199,6 +2317,88 @@ class TimelineClipCountOptions:
     timeline: TimelineTree
 
 @dataclass
+class TimelineContextAddCameraOptions:
+    """Wire request for `TimelineContext.addCamera` with its payload fields."""
+    # The camera to add.
+    camera: SceneCameraValue
+    # The timeline to update.
+    timeline: TimelineContextInput
+
+@dataclass
+class TimelineContextAddSceneOptions:
+    """Wire request for `TimelineContext.addScene` with its payload fields."""
+    # The scene to add.
+    scene: SceneInput
+    # The timeline to update.
+    timeline: TimelineContextInput
+
+@dataclass
+class TimelineContextAssignDifficultyOptions:
+    """Wire request for `TimelineContext.assignDifficulty` with its payload fields."""
+    # The `.osu` beatmap to assign as a difficulty.
+    beatmap: Beatmap
+    # The timeline to update.
+    timeline: TimelineContextInput
+    # The target mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # Whether to select the newly assigned difficulty (default `true`).
+    select: Optional[bool] = None
+
+@dataclass
+class TimelineContextAssignMapsetOptions:
+    """Wire request for `TimelineContext.assignMapset` with its payload fields."""
+    # The mapset to assign (replaces a same-named mapset).
+    mapset: MapsetInput
+    # The timeline to update.
+    timeline: TimelineContextInput
+    # Whether to select the newly assigned mapset (default `true`).
+    select: Optional[bool] = None
+
+@dataclass
+class TimelineContextCreateOptions:
+    """Wire request for `TimelineContext.create` with its payload fields."""
+    # The timeline's end time in milliseconds.
+    endTime: Optional[float] = None
+    # The timeline's selection index.
+    index: Optional[int] = None
+    # An optional label for the timeline.
+    name: Optional[str] = None
+    # The timeline's start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class TimelineContextOptions:
+    """A timeline inspection request."""
+    # The timeline to inspect.
+    timeline: TimelineContextInput
+
+@dataclass
+class TimelineContextSelectDifficultyOptions:
+    """Wire request for `TimelineContext.selectDifficulty` with its payload fields."""
+    # The difficulty name (`.osu` `version`) to activate.
+    difficulty: str
+    # The timeline to update.
+    timeline: TimelineContextInput
+    # The mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+
+@dataclass
+class TimelineContextSelectMapsetOptions:
+    """Wire request for `TimelineContext.selectMapset` with its payload fields."""
+    # The mapset name to activate.
+    name: str
+    # The timeline to update.
+    timeline: TimelineContextInput
+
+@dataclass
+class TimelineContextTimeOptions:
+    """A timeline context info query at a time."""
+    # The timeline to inspect.
+    timeline: TimelineContextInput
+    # The time in milliseconds used for the BPM sample (default `0`).
+    time: Optional[float] = None
+
+@dataclass
 class TimelineDurationOptions:
     """Return a timeline tree's latest clip end time."""
     # The timeline tree.
@@ -2329,6 +2529,70 @@ class Triangle3dCreateOptions:
     bitmapSize: Optional[List[float]] = None
     # The triangle anchor origin id (`0..8`).
     origin: Optional[int] = None
+
+@dataclass
+class WorldAddCameraOptions:
+    """Wire request for `World.addCamera` with its payload fields."""
+    # The camera to add.
+    camera: SceneCameraValue
+    # The world to update.
+    world: WorldInput
+
+@dataclass
+class WorldAddSceneOptions:
+    """Wire request for `World.addScene` with its payload fields."""
+    # The scene to add.
+    scene: SceneInput
+    # The world to update.
+    world: WorldInput
+
+@dataclass
+class WorldAddTimelineOptions:
+    """Wire request for `World.addTimeline` with its payload fields."""
+    # The timeline to add.
+    timeline: TimelineContextInput
+    # The world to update.
+    world: WorldInput
+
+@dataclass
+class WorldCreateOptions:
+    """Wire request for `World.create` / `Generator.createWorld` with its payload fields."""
+    # Optionally create an initial empty scene of this dimension in the world.
+    kind: Optional[SceneKind] = None
+    # An optional label for the world.
+    name: Optional[str] = None
+    # The world space configuration.
+    space: Optional[WorldSpaceInput] = None
+
+@dataclass
+class WorldDistanceOptions:
+    """A world distance query (LOD/DOF)."""
+    # The distance in world units.
+    distance: float
+    # The world to inspect.
+    world: WorldInput
+
+@dataclass
+class WorldGenerateOptions:
+    """Wire request for `World.generate` with its payload fields."""
+    # The world to bake.
+    world: WorldInput
+    # The bake options.
+    options: Optional[BakeOptionsInput] = None
+
+@dataclass
+class WorldOptions:
+    """A world inspection request."""
+    # The world to inspect.
+    world: WorldInput
+
+@dataclass
+class WorldTimeOptions:
+    """A world active-selection query at a time."""
+    # The world to inspect.
+    world: WorldInput
+    # The query time in milliseconds (any time when omitted).
+    time: Optional[float] = None
 
 
 _FIELD_NAMES: Dict[str, str] = {

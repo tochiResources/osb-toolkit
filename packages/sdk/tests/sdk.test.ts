@@ -1794,4 +1794,79 @@ describe('@tochii/osb-sdk-js', () => {
       runtime.dispose();
     }
   });
+
+  it('supports worlds, camera selection and timeline mapset/difficulty context', async () => {
+    const created = await osb.world.create({ name: 'main' });
+    const space = await osb.world.space({ world: created });
+    expect(space.scale).toBeGreaterThanOrEqual(10);
+    expect(space.scale).toBeLessThanOrEqual(50);
+    expect(space.lodLevels).toBeGreaterThan(1);
+    const sharp = await osb.world.dofAt({ world: created, distance: space.dofFocus });
+    expect(sharp.opacity).toBe(1);
+    const blurred = await osb.world.dofAt({
+      world: created,
+      distance: space.dofFocus + space.dofRange * 2,
+    });
+    expect(blurred.opacity).toBeLessThan(1);
+
+    const animated = (index: number, name: string, start: number, end: number) => ({
+      camera2d: {
+        name,
+        index,
+        position: {
+          keys: [
+            { time: start, value: [0, 0] },
+            { time: end, value: [10, 0] },
+          ],
+        },
+      },
+    });
+    let world = await osb.world.addCamera({
+      world: created,
+      camera: animated(1, 'low', 0, 100),
+    });
+    world = await osb.world.addCamera({
+      world,
+      camera: animated(5, 'high', 0, 100),
+    });
+    const active = await osb.world.activeCamera({ world, time: 50 });
+    expect(active.found).toBe(true);
+    expect(active.name).toBe('high');
+    expect(active.index).toBe(5);
+
+    const beatmapText = (version: string, beatMs: number) =>
+      `osu file format v14\n\n[General]\nAudioFilename: a.mp3\n[Metadata]\nTitle:Song\nArtist:Artist\nCreator:Mapper\nVersion:${version}\n[TimingPoints]\n0,${beatMs},4,1,1,100,1,0\n`;
+    const easy = await Parsing.parseOsu({ text: beatmapText('Easy', 500) });
+    const hard = await Parsing.parseOsu({ text: beatmapText('Hard', 400) });
+    let timeline = await osb.timelineContext.create({ name: 'context' });
+    timeline = await osb.timelineContext.assignMapset({
+      timeline,
+      mapset: { name: 'set', beatmaps: [easy, hard] },
+    });
+    expect(timeline.activeDifficulty).toBe('Easy');
+    timeline = await osb.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
+    const info = await osb.timelineContext.contextInfo({ timeline, time: 0 });
+    expect(info.activeDifficulty).toBe('Hard');
+    expect(info.bpm).toBeCloseTo(150, 6);
+    const activeMap = await osb.timelineContext.activeBeatmap({ timeline });
+    expect(activeMap.beatmap?.version).toBe('Hard');
+
+    const runtime = new Runtime();
+    try {
+      await runtime.generator.createWorld({ name: 'live' });
+      await runtime.generator.createScene(SceneKind.Scene2d);
+      await runtime.generator.createScene(SceneKind.Scene2d);
+      expect((await runtime.generator.scenes()).count).toBe(2);
+      await runtime.generator.createTimeline({ name: 'live-context' });
+      await runtime.generator.assignMapset({
+        mapset: { name: 'set', beatmaps: [easy, hard] },
+      });
+      expect(await runtime.generator.selectDifficulty({ difficulty: 'Hard' })).toBe(true);
+      expect(await runtime.generator.bpmAt({ time: 0 })).toBeCloseTo(150, 6);
+      expect((await runtime.generator.activeContext({ time: 0 })).activeDifficulty).toBe('Hard');
+      expect((await runtime.generator.beatmap()).version).toBe('Hard');
+    } finally {
+      runtime.dispose();
+    }
+  });
 });

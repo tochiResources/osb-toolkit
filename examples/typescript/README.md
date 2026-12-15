@@ -24,7 +24,8 @@ its own runnable file. Shared fixtures and host helpers live in
 | [`value-clients-2d.ts`](./runtime/value-clients-2d.ts)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value-clients-3d.ts`](./runtime/value-clients-3d.ts)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`cameras.ts`](./runtime/cameras.ts)                                     | 2D and 3D camera value clients: creation, sampling and projections.             |
-| [`scene-values.ts`](./runtime/scene-values.ts)                           | Generator scene-value factories and stateless scene baking.                     |
+| [`scene-values.ts`](./runtime/scene-values.ts)                           | Generator scene-value factories, world space and timeline context.              |
+| [`worlds-and-timelines.ts`](./runtime/worlds-and-timelines.ts)           | World space, camera selection and timeline mapsets/difficulties.                |
 | [`generator-scene-and-files.ts`](./runtime/generator-scene-and-files.ts) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

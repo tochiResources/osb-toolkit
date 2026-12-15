@@ -24,7 +24,7 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | [`ValueClients2d.java`](./runtime/ValueClients2d.java)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`ValueClients3d.java`](./runtime/ValueClients3d.java)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`Cameras.java`](./runtime/Cameras.java)                               | 2D and 3D camera value clients: creation, sampling and projections.             |
-| [`SceneValues.java`](./runtime/SceneValues.java)                       | Generator scene-value factories and stateless scene baking.                     |
+| [`SceneValues.java`](./runtime/SceneValues.java)                       | Generator scene-value factories, world space and timeline context.              |
 | [`GeneratorSceneAndFiles.java`](./runtime/GeneratorSceneAndFiles.java) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

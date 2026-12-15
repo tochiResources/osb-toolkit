@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type ActiveItemResult,
+    ActiveItemResultFromJSON,
+    ActiveItemResultToJSON,
+} from '../models/ActiveItemResult';
+import {
     type Camera2dInput,
     Camera2dInputFromJSON,
     Camera2dInputToJSON,
@@ -24,10 +29,25 @@ import {
     Node2dInputToJSON,
 } from '../models/Node2dInput';
 import {
+    type Scene2dActiveCameraRequest,
+    Scene2dActiveCameraRequestFromJSON,
+    Scene2dActiveCameraRequestToJSON,
+} from '../models/Scene2dActiveCameraRequest';
+import {
+    type Scene2dAddCameraRequest,
+    Scene2dAddCameraRequestFromJSON,
+    Scene2dAddCameraRequestToJSON,
+} from '../models/Scene2dAddCameraRequest';
+import {
     type Scene2dAddChildRequest,
     Scene2dAddChildRequestFromJSON,
     Scene2dAddChildRequestToJSON,
 } from '../models/Scene2dAddChildRequest';
+import {
+    type Scene2dAddTimelineRequest,
+    Scene2dAddTimelineRequestFromJSON,
+    Scene2dAddTimelineRequestToJSON,
+} from '../models/Scene2dAddTimelineRequest';
 import {
     type Scene2dCreateNodeRequest,
     Scene2dCreateNodeRequestFromJSON,
@@ -59,11 +79,32 @@ import {
     StoryboardToJSON,
 } from '../models/Storyboard';
 
+export interface ApiScene2dAPIActiveCameraRequest {
+    /**
+     * 
+     */
+    scene2dActiveCameraRequest: Scene2dActiveCameraRequest;
+}
+
+export interface ApiScene2dAPIAddCameraRequest {
+    /**
+     * 
+     */
+    scene2dAddCameraRequest: Scene2dAddCameraRequest;
+}
+
 export interface ApiScene2dAPIAddChildRequest {
     /**
      * 
      */
     scene2dAddChildRequest: Scene2dAddChildRequest;
+}
+
+export interface ApiScene2dAPIAddTimelineRequest {
+    /**
+     * 
+     */
+    scene2dAddTimelineRequest: Scene2dAddTimelineRequest;
 }
 
 export interface ApiScene2dAPICreateNodeRequest {
@@ -91,6 +132,104 @@ export interface ApiScene2dAPITimeRangeRequest {
  * 
  */
 export class Scene2dAPI extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for activeCamera without sending the request
+     */
+    protected async _activeCameraRequestOpts(requestParameters: ApiScene2dAPIActiveCameraRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dActiveCameraRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dActiveCameraRequest',
+                'Required parameter "scene2dActiveCameraRequest" was null or undefined when calling activeCamera().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.activeCamera`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dActiveCameraRequestToJSON(requestParameters['scene2dActiveCameraRequest']),
+        };
+    }
+
+    /**
+     * Select a 2D scene\'s active camera: the active-command camera with the largest index.
+     * Select a 2D scene\'s active camera: the active-command camera with the largest index.
+     */
+    protected async _activeCameraRaw(requestParameters: ApiScene2dAPIActiveCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
+        const requestOptions = await this._activeCameraRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Select a 2D scene\'s active camera: the active-command camera with the largest index.
+     * Select a 2D scene\'s active camera: the active-command camera with the largest index.
+     */
+    async activeCamera(scene2dActiveCameraRequest: Scene2dActiveCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
+        const response = await this._activeCameraRaw({ scene2dActiveCameraRequest: scene2dActiveCameraRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addCamera without sending the request
+     */
+    protected async _addCameraRequestOpts(requestParameters: ApiScene2dAPIAddCameraRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dAddCameraRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dAddCameraRequest',
+                'Required parameter "scene2dAddCameraRequest" was null or undefined when calling addCamera().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.addCamera`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dAddCameraRequestToJSON(requestParameters['scene2dAddCameraRequest']),
+        };
+    }
+
+    /**
+     * Add a 2D camera node to a scene and return the updated scene.
+     * Add a 2D camera node to a scene and return the updated scene.
+     */
+    protected async _addCameraRaw(requestParameters: ApiScene2dAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+        const requestOptions = await this._addCameraRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Add a 2D camera node to a scene and return the updated scene.
+     * Add a 2D camera node to a scene and return the updated scene.
+     */
+    async addCamera(scene2dAddCameraRequest: Scene2dAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+        const response = await this._addCameraRaw({ scene2dAddCameraRequest: scene2dAddCameraRequest }, initOverrides);
+        return await response.value();
+    }
 
     /**
      * Creates request options for addChild without sending the request
@@ -138,6 +277,55 @@ export class Scene2dAPI extends runtime.BaseAPI {
      */
     async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
         const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for addTimeline without sending the request
+     */
+    protected async _addTimelineRequestOpts(requestParameters: ApiScene2dAPIAddTimelineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene2dAddTimelineRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene2dAddTimelineRequest',
+                'Required parameter "scene2dAddTimelineRequest" was null or undefined when calling addTimeline().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Scene2d.addTimeline`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene2dAddTimelineRequestToJSON(requestParameters['scene2dAddTimelineRequest']),
+        };
+    }
+
+    /**
+     * Add a timeline context to a 2D scene and return the updated scene.
+     * Add a timeline context to a 2D scene and return the updated scene.
+     */
+    protected async _addTimelineRaw(requestParameters: ApiScene2dAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+        const requestOptions = await this._addTimelineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Add a timeline context to a 2D scene and return the updated scene.
+     * Add a timeline context to a 2D scene and return the updated scene.
+     */
+    async addTimeline(scene2dAddTimelineRequest: Scene2dAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+        const response = await this._addTimelineRaw({ scene2dAddTimelineRequest: scene2dAddTimelineRequest }, initOverrides);
         return await response.value();
     }
 

@@ -5839,6 +5839,70 @@
         "summary": "Generate procedural sprite resources and return the manifest of written files."
       }
     },
+    "/bridge/Scene2d.activeCamera": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "description": "Select a 2D scene's active camera: the active-command camera with the largest index.",
+        "operationId": "Scene2d.activeCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dActiveCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active 2D scene camera selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select a 2D scene's active camera: the active-command camera with the largest index."
+      }
+    },
+    "/bridge/Scene2d.addCamera": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "description": "Add a 2D camera node to a scene and return the updated scene.",
+        "operationId": "Scene2d.addCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dAddCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene with the camera added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene2dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a 2D camera node to a scene and return the updated scene."
+      }
+    },
     "/bridge/Scene2d.addChild": {
       "post": {
         "tags": [
@@ -5869,6 +5933,38 @@
           }
         },
         "summary": "Append a child node to a 2D scene and return the updated scene."
+      }
+    },
+    "/bridge/Scene2d.addTimeline": {
+      "post": {
+        "tags": [
+          "Scene2d"
+        ],
+        "description": "Add a timeline context to a 2D scene and return the updated scene.",
+        "operationId": "Scene2d.addTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene2dAddTimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene with the timeline added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene2dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a timeline context to a 2D scene and return the updated scene."
       }
     },
     "/bridge/Scene2d.createCamera": {
@@ -5989,6 +6085,70 @@
         "summary": "Return the 2D scene's keyframed time span."
       }
     },
+    "/bridge/Scene3d.activeCamera": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "description": "Select a 3D scene's active camera: the active-command camera with the largest index.",
+        "operationId": "Scene3d.activeCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dActiveCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active 3D scene camera selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select a 3D scene's active camera: the active-command camera with the largest index."
+      }
+    },
+    "/bridge/Scene3d.addCamera": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "description": "Add a 3D camera node to a scene and return the updated scene.",
+        "operationId": "Scene3d.addCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dAddCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene with the camera added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene3dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a 3D camera node to a scene and return the updated scene."
+      }
+    },
     "/bridge/Scene3d.addChild": {
       "post": {
         "tags": [
@@ -6019,6 +6179,38 @@
           }
         },
         "summary": "Append a child node to a 3D scene and return the updated scene."
+      }
+    },
+    "/bridge/Scene3d.addTimeline": {
+      "post": {
+        "tags": [
+          "Scene3d"
+        ],
+        "description": "Add a timeline context to a 3D scene and return the updated scene.",
+        "operationId": "Scene3d.addTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Scene3dAddTimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The scene with the timeline added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Scene3dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a timeline context to a 3D scene and return the updated scene."
       }
     },
     "/bridge/Scene3d.createCamera": {
@@ -6885,6 +7077,294 @@
         "summary": "Return a timeline's occupied start and end time, or null when empty."
       }
     },
+    "/bridge/TimelineContext.activeBeatmap": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Return the active .osu beatmap selected by a timeline's mapset and difficulty context.",
+        "operationId": "TimelineContext.activeBeatmap",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active beatmap selected by the timeline context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionalBeatmapResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the active .osu beatmap selected by a timeline's mapset and difficulty context."
+      }
+    },
+    "/bridge/TimelineContext.addCamera": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.",
+        "operationId": "TimelineContext.addCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextAddCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the camera added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines."
+      }
+    },
+    "/bridge/TimelineContext.addScene": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Add a scene to a timeline context; scenes may belong to worlds and timelines.",
+        "operationId": "TimelineContext.addScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextAddSceneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the scene added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a scene to a timeline context; scenes may belong to worlds and timelines."
+      }
+    },
+    "/bridge/TimelineContext.assignDifficulty": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.",
+        "operationId": "TimelineContext.assignDifficulty",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextAssignDifficultyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the difficulty assigned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it."
+      }
+    },
+    "/bridge/TimelineContext.assignMapset": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.",
+        "operationId": "TimelineContext.assignMapset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextAssignMapsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the mapset assigned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Assign a named mapset with its .osu difficulties to a timeline and optionally activate it."
+      }
+    },
+    "/bridge/TimelineContext.contextInfo": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.",
+        "operationId": "TimelineContext.contextInfo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline context information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInfo"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context."
+      }
+    },
+    "/bridge/TimelineContext.create": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.",
+        "operationId": "TimelineContext.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new timeline context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties."
+      }
+    },
+    "/bridge/TimelineContext.selectDifficulty": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Switch a timeline's active .osu difficulty by name.",
+        "operationId": "TimelineContext.selectDifficulty",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextSelectDifficultyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the difficulty selected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Switch a timeline's active .osu difficulty by name."
+      }
+    },
+    "/bridge/TimelineContext.selectMapset": {
+      "post": {
+        "tags": [
+          "TimelineContext"
+        ],
+        "description": "Switch a timeline's active mapset by name.",
+        "operationId": "TimelineContext.selectMapset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimelineContextSelectMapsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The timeline with the mapset selected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Switch a timeline's active mapset by name."
+      }
+    },
     "/bridge/Triangle2d.create": {
       "post": {
         "tags": [
@@ -6947,6 +7427,390 @@
           }
         },
         "summary": "Create a 3D triangle node with optional texture, origin and bitmap size."
+      }
+    },
+    "/bridge/World.activeCamera": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Select the active world camera: the active-command camera with the largest index.",
+        "operationId": "World.activeCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active world camera selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the active world camera: the active-command camera with the largest index."
+      }
+    },
+    "/bridge/World.activeScene": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Select the active world scene: the active-command scene with the largest index.",
+        "operationId": "World.activeScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active world scene selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the active world scene: the active-command scene with the largest index."
+      }
+    },
+    "/bridge/World.activeTimeline": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Select the active world timeline: the active-command timeline with the largest index.",
+        "operationId": "World.activeTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldTimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active world timeline selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the active world timeline: the active-command timeline with the largest index."
+      }
+    },
+    "/bridge/World.addCamera": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.",
+        "operationId": "World.addCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldAddCameraRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The world with the camera added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines."
+      }
+    },
+    "/bridge/World.addScene": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.",
+        "operationId": "World.addScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldAddSceneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The world with the scene added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines."
+      }
+    },
+    "/bridge/World.addTimeline": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Add a timeline context to a world; timelines may only belong to worlds and scenes.",
+        "operationId": "World.addTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldAddTimelineRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The world with the timeline added",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Add a timeline context to a world; timelines may only belong to worlds and scenes."
+      }
+    },
+    "/bridge/World.create": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Create an empty world value with its default 10x-50x scene-space configuration.",
+        "operationId": "World.create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new world value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create an empty world value with its default 10x-50x scene-space configuration."
+      }
+    },
+    "/bridge/World.dofAt": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Sample world-space depth-of-field opacity and blur for a camera distance.",
+        "operationId": "World.dofAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldDistanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The world-space DOF sample",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldDofResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Sample world-space depth-of-field opacity and blur for a camera distance."
+      }
+    },
+    "/bridge/World.generate": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Bake a world's active scenes and cameras through its world space into a storyboard model.",
+        "operationId": "World.generate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The baked storyboard model",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Storyboard"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Bake a world's active scenes and cameras through its world space into a storyboard model."
+      }
+    },
+    "/bridge/World.lodAt": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Select the world-space LOD level for a distance in world units.",
+        "operationId": "World.lodAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldDistanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The selected LOD level and detail scale",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LodSampleResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the world-space LOD level for a distance in world units."
+      }
+    },
+    "/bridge/World.space": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.",
+        "operationId": "World.space",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The resolved world space",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorldSpaceResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds."
+      }
+    },
+    "/bridge/World.timeRange": {
+      "post": {
+        "tags": [
+          "World"
+        ],
+        "description": "Return the keyframed time span across a world's scenes, cameras and timelines.",
+        "operationId": "World.timeRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WorldRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The world's keyframed span",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeRangeResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the keyframed time span across a world's scenes, cameras and timelines."
       }
     },
     "/runtime/Animation.endTime": {
@@ -7141,6 +8005,70 @@
         "summary": "Return the dominant or custom FFT frequency in hertz."
       }
     },
+    "/runtime/Generator.activeContext": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.",
+        "operationId": "Generator.activeContext",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorTimelineInfoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active timeline context information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInfo"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM."
+      }
+    },
+    "/runtime/Generator.activeTimeline": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Select the active timeline at a time: the active-command timeline with the largest index.",
+        "operationId": "Generator.activeTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorTimelineInfoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active timeline selection",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveItemResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the active timeline at a time: the active-command timeline with the largest index."
+      }
+    },
     "/runtime/Generator.addDependency": {
       "post": {
         "tags": [
@@ -7173,6 +8101,70 @@
         "summary": "Register a project-relative path as a generator dependency for host watching."
       }
     },
+    "/runtime/Generator.assignDifficulty": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.",
+        "operationId": "Generator.assignDifficulty",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorAssignDifficultyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated timeline context information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInfo"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Assign an .osu difficulty to a runtime timeline mapset and optionally activate it."
+      }
+    },
+    "/runtime/Generator.assignMapset": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.",
+        "operationId": "Generator.assignMapset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorAssignMapsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated timeline context information",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInfo"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it."
+      }
+    },
     "/runtime/Generator.audioDuration": {
       "post": {
         "tags": [
@@ -7193,6 +8185,38 @@
           }
         },
         "summary": "Return the duration of the runtime's loaded audio in milliseconds."
+      }
+    },
+    "/runtime/Generator.beatDurationAt": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.",
+        "operationId": "Generator.beatDurationAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active beatmap beat duration at the queried time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the active beatmap's beat duration at a time, preferring the active timeline difficulty."
       }
     },
     "/runtime/Generator.beatmap": {
@@ -7281,6 +8305,38 @@
           }
         },
         "summary": "Snapshot the current storyboard so later changes can be rolled back."
+      }
+    },
+    "/runtime/Generator.bpmAt": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Return the active beatmap's BPM at a time, preferring the active timeline difficulty.",
+        "operationId": "Generator.bpmAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TimeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The active beatmap BPM at the queried time",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the active beatmap's BPM at a time, preferring the active timeline difficulty."
       }
     },
     "/runtime/Generator.commitTransaction": {
@@ -7669,6 +8725,38 @@
         "summary": "Create a 2D or 3D sprite node value of the requested dimension."
       }
     },
+    "/runtime/Generator.createTimeline": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Create a timeline context and append it to the runtime's world when one exists.",
+        "operationId": "Generator.createTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorTimelineCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new timeline context",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimelineContextInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a timeline context and append it to the runtime's world when one exists."
+      }
+    },
     "/runtime/Generator.createTriangle": {
       "post": {
         "tags": [
@@ -7706,13 +8794,13 @@
         "tags": [
           "Generator"
         ],
-        "description": "Create an empty world value for composing scene geometry.",
+        "description": "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.",
         "operationId": "Generator.createWorld",
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/SceneCreateRequest"
+                "$ref": "#/components/schemas/WorldCreateRequest"
               }
             }
           },
@@ -7720,17 +8808,17 @@
         },
         "responses": {
           "200": {
-            "description": "An empty world value",
+            "description": "The created world value",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SceneInput"
+                  "$ref": "#/components/schemas/WorldInput"
                 }
               }
             }
           }
         },
-        "summary": "Create an empty world value for composing scene geometry."
+        "summary": "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene."
       }
     },
     "/runtime/Generator.generate": {
@@ -8483,6 +9571,28 @@
         "summary": "Restore the storyboard to the most recent transaction snapshot."
       }
     },
+    "/runtime/Generator.scenes": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Return the scenes created in the runtime and their count.",
+        "operationId": "Generator.scenes",
+        "responses": {
+          "200": {
+            "description": "The runtime's scenes and count",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneListResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the scenes created in the runtime and their count."
+      }
+    },
     "/runtime/Generator.seed": {
       "post": {
         "tags": [
@@ -8545,6 +9655,102 @@
           }
         },
         "summary": "Select a loaded beatmap by difficulty name and report whether it exists."
+      }
+    },
+    "/runtime/Generator.selectDifficulty": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Switch the active .osu difficulty of a runtime timeline context by name.",
+        "operationId": "Generator.selectDifficulty",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorSelectDifficultyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the difficulty was selected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Switch the active .osu difficulty of a runtime timeline context by name."
+      }
+    },
+    "/runtime/Generator.selectMapset": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Switch the active mapset of a runtime timeline context by name.",
+        "operationId": "Generator.selectMapset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorSelectMapsetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the mapset was selected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Switch the active mapset of a runtime timeline context by name."
+      }
+    },
+    "/runtime/Generator.selectTimeline": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Select the active timeline context by index or name for generator context queries.",
+        "operationId": "Generator.selectTimeline",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorTimelineSelectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Whether a matching timeline was selected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Select the active timeline context by index or name for generator context queries."
       }
     },
     "/runtime/Generator.setLog": {
@@ -8707,6 +9913,28 @@
           }
         },
         "summary": "Generate timing ticks over a span using the loaded beatmap."
+      }
+    },
+    "/runtime/Generator.world": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Return the runtime's single world, or null when no world has been created yet.",
+        "operationId": "Generator.world",
+        "responses": {
+          "200": {
+            "description": "The runtime's world, or null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OptionalWorldResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the runtime's single world, or null when no world has been created yet."
       }
     },
     "/runtime/Group.addIndex": {
@@ -10664,6 +11892,72 @@
   },
   "components": {
     "schemas": {
+      "ActiveItemResult": {
+        "type": "object",
+        "description": "The active item and selection metadata for cameras, scenes or timelines.",
+        "required": [
+          "found",
+          "kind",
+          "activeCommands"
+        ],
+        "properties": {
+          "activeCommands": {
+            "type": "boolean",
+            "description": "Whether the selected item has active commands at `time`."
+          },
+          "dimension": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SceneKind",
+                "description": "The selected item's dimension (`scene2d`/`scene3d`), when applicable."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The selected item's dimension (`scene2d`/`scene3d`), when applicable."
+          },
+          "found": {
+            "type": "boolean",
+            "description": "Whether an active item was found."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The selected item's explicit or list-position index."
+          },
+          "kind": {
+            "type": "string",
+            "description": "The item kind (`camera`, `scene` or `timeline`)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The selected item's name, when labelled."
+          },
+          "position": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The selected item's list position.",
+            "minimum": 0
+          },
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The queried time in milliseconds, when supplied."
+          }
+        }
+      },
       "AnimationMeta": {
         "type": "object",
         "description": "Frame-cycling metadata for an animation sprite.",
@@ -11493,7 +12787,7 @@
       },
       "Camera2dInput": {
         "type": "object",
-        "description": "A 2D camera: pan, zoom, roll and anchor channels.",
+        "description": "A 2D camera node: pan, zoom, roll and anchor channels plus node-level\nanimation, opacity, tint, timeline and children. Cameras extend nodes so\nthey can be animated and composed like any other scene node.",
         "properties": {
           "anchor": {
             "oneOf": [
@@ -11506,6 +12800,52 @@
               }
             ],
             "description": "Camera anchor."
+          },
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node2dInput"
+            },
+            "description": "Child nodes attached to the camera node."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera tint channel."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Camera tint channel."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The camera's selection index. The active camera is the active camera\nwith the largest index (the list position is used when omitted)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "opacity": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "Camera opacity channel (node opacities compose with camera children)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Camera opacity channel (node opacities compose with camera children)."
           },
           "position": {
             "oneOf": [
@@ -11530,6 +12870,18 @@
               }
             ],
             "description": "Camera roll in radians."
+          },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline2dInput",
+                "description": "The camera node's per-field transform timeline."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The camera node's per-field transform timeline."
           },
           "zoom": {
             "oneOf": [
@@ -11613,8 +12965,22 @@
       },
       "Camera3dInput": {
         "type": "object",
-        "description": "A keyframed 3D camera (perspective or orthographic).",
+        "description": "A keyframed 3D camera node (perspective or orthographic). Cameras extend\nnodes so they can carry a transform timeline, opacities and child nodes.",
         "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Node3dInput"
+            },
+            "description": "Child nodes attached to the camera node."
+          },
+          "color": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "description": "Node-local colour keyframes."
+          },
           "dofFocus": {
             "type": "array",
             "items": {
@@ -11657,6 +13023,14 @@
             },
             "description": "Horizontal FOV keyframes (degrees)."
           },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The camera's selection index. The active camera is the active camera\nwith the largest index (the list position is used when omitted)."
+          },
           "kind": {
             "oneOf": [
               {
@@ -11668,6 +13042,13 @@
               }
             ],
             "description": "The projection kind (default perspective)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
           },
           "nearClip": {
             "type": "array",
@@ -11682,6 +13063,13 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Near-fade keyframes."
+          },
+          "opacity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Node-local opacity keyframes."
           },
           "position": {
             "type": "array",
@@ -11708,12 +13096,31 @@
             },
             "description": "Camera roll keyframes (radians)."
           },
+          "scale": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "description": "Node-local scale keyframes (applied to the camera node transform)."
+          },
           "target": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Keyframe3"
             },
             "description": "Camera target keyframes."
+          },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline3dInput",
+                "description": "The camera node's per-field transform timeline."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The camera node's per-field transform timeline."
           },
           "up": {
             "type": "array",
@@ -11735,6 +13142,13 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Orthographic view-height keyframes in world units."
+          },
+          "zDepth": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Node-local depth offset keyframes."
           }
         }
       },
@@ -15475,6 +16889,69 @@
           }
         }
       },
+      "GeneratorAssignDifficultyRequest": {
+        "type": "object",
+        "description": "A generator runtime difficulty assignment request.",
+        "required": [
+          "beatmap"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The `.osu` beatmap difficulty to assign."
+          },
+          "mapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The target mapset name (defaults to the active mapset)."
+          },
+          "select": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to activate the difficulty (default `true`)."
+          },
+          "timeline": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The target timeline index (defaults to the active timeline).",
+            "minimum": 0
+          }
+        }
+      },
+      "GeneratorAssignMapsetRequest": {
+        "type": "object",
+        "description": "A generator runtime mapset assignment request.",
+        "required": [
+          "mapset"
+        ],
+        "properties": {
+          "mapset": {
+            "$ref": "#/components/schemas/MapsetInput",
+            "description": "The mapset to assign."
+          },
+          "select": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to activate the mapset (default `true`)."
+          },
+          "timeline": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The target timeline index (defaults to the active timeline).",
+            "minimum": 0
+          }
+        }
+      },
       "GeneratorCameraCreateRequest": {
         "type": "object",
         "description": "Create a 2D or 3D camera reference value for use in a scene.",
@@ -15675,6 +17152,55 @@
           }
         }
       },
+      "GeneratorSelectDifficultyRequest": {
+        "type": "object",
+        "description": "A generator runtime difficulty selection request.",
+        "required": [
+          "difficulty"
+        ],
+        "properties": {
+          "difficulty": {
+            "type": "string",
+            "description": "The difficulty name (`.osu` `version`) to activate."
+          },
+          "mapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The mapset name (defaults to the active mapset)."
+          },
+          "timeline": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The target timeline index (defaults to the active timeline).",
+            "minimum": 0
+          }
+        }
+      },
+      "GeneratorSelectMapsetRequest": {
+        "type": "object",
+        "description": "A generator runtime mapset selection request.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The mapset name to activate."
+          },
+          "timeline": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The target timeline index (defaults to the active timeline).",
+            "minimum": 0
+          }
+        }
+      },
       "GeneratorSpriteCreateRequest": {
         "type": "object",
         "description": "Create a 2D or 3D sprite node value of the requested dimension.",
@@ -15718,6 +17244,70 @@
           "texturePath": {
             "type": "string",
             "description": "The sprite texture path."
+          }
+        }
+      },
+      "GeneratorTimelineCreateRequest": {
+        "type": "object",
+        "description": "Wire request for `Generator.createTimeline` with its payload fields.",
+        "properties": {
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The timeline's selection index."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional label for the timeline."
+          }
+        }
+      },
+      "GeneratorTimelineInfoRequest": {
+        "type": "object",
+        "description": "A generator runtime timeline context info query.",
+        "properties": {
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The time in milliseconds used for the BPM sample (default `0`)."
+          },
+          "timeline": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The target timeline index (defaults to the active timeline).",
+            "minimum": 0
+          }
+        }
+      },
+      "GeneratorTimelineSelectRequest": {
+        "type": "object",
+        "description": "A generator runtime timeline reference/selection request.",
+        "properties": {
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The timeline index to select (by list position when `name` is absent).",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The timeline name to select."
           }
         }
       },
@@ -18682,6 +20272,46 @@
           }
         }
       },
+      "LodSampleResult": {
+        "type": "object",
+        "description": "The LOD selected for a world-space distance.",
+        "required": [
+          "level",
+          "distance",
+          "ratio",
+          "detailScale"
+        ],
+        "properties": {
+          "detailScale": {
+            "type": "number",
+            "format": "double",
+            "description": "The detail scale for the selected level."
+          },
+          "distance": {
+            "type": "number",
+            "format": "double",
+            "description": "The queried distance in world units."
+          },
+          "distanceToNext": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Distance to the next LOD threshold, or `null` at the coarsest level."
+          },
+          "level": {
+            "type": "integer",
+            "description": "The zero-based LOD level (0 is full detail).",
+            "minimum": 0
+          },
+          "ratio": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized distance relative to the world size."
+          }
+        }
+      },
       "LoopDetectRequest": {
         "type": "object",
         "description": "Detect a repeating loop period in a channel or sample sequence.",
@@ -18777,6 +20407,26 @@
             "type": "number",
             "format": "double",
             "description": "Sampled value."
+          }
+        }
+      },
+      "MapsetInput": {
+        "type": "object",
+        "description": "A mapset assigned to a timeline: a named group of `.osu` difficulties.",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "beatmaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Beatmap"
+            },
+            "description": "The `.osu` difficulties in this mapset."
+          },
+          "name": {
+            "type": "string",
+            "description": "The mapset name used for assignment and selection."
           }
         }
       },
@@ -20189,6 +21839,24 @@
           }
         }
       },
+      "OptionalBeatmapResult": {
+        "type": "object",
+        "description": "An optional beatmap result.",
+        "properties": {
+          "beatmap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Beatmap",
+                "description": "The beatmap, if one is active."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The beatmap, if one is active."
+          }
+        }
+      },
       "OptionalControlPointResult": {
         "type": "object",
         "description": "An optional control point result.",
@@ -20240,6 +21908,24 @@
               }
             ],
             "description": "The occupied time range, or null when empty."
+          }
+        }
+      },
+      "OptionalWorldResult": {
+        "type": "object",
+        "description": "An optional world result (the generator runtime has zero or one world).",
+        "properties": {
+          "world": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WorldInput",
+                "description": "The generator's world, if one was created."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The generator's world, if one was created."
           }
         }
       },
@@ -21085,6 +22771,45 @@
           }
         }
       },
+      "Scene2dActiveCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene2d.activeCamera` with its payload fields.",
+        "required": [
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The scene to inspect."
+          },
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The query time in milliseconds (any time when omitted)."
+          }
+        }
+      },
+      "Scene2dAddCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene2d.addCamera` with its payload fields.",
+        "required": [
+          "scene",
+          "camera"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera2dInput",
+            "description": "The camera to add."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The scene to update."
+          }
+        }
+      },
       "Scene2dAddChildRequest": {
         "type": "object",
         "description": "A `Scene2d.addChild` request: append a node to a scene's root.",
@@ -21100,6 +22825,24 @@
           "scene": {
             "$ref": "#/components/schemas/Scene2dInput",
             "description": "The scene to update."
+          }
+        }
+      },
+      "Scene2dAddTimelineRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene2d.addTimeline` with its payload fields.",
+        "required": [
+          "scene",
+          "timeline"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene2dInput",
+            "description": "The scene to update."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to add."
           }
         }
       },
@@ -21143,19 +22886,26 @@
       },
       "Scene2dInput": {
         "type": "object",
-        "description": "A plain 2D scene: a node tree, a camera and a time range.",
+        "description": "A plain 2D scene: a node tree, ordered cameras, timelines and a time range.",
         "properties": {
           "camera": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Camera2dInput",
-                "description": "The camera."
+                "description": "The legacy/single camera (used when `cameras` is empty)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The camera."
+            "description": "The legacy/single camera (used when `cameras` is empty)."
+          },
+          "cameras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Camera2dInput"
+            },
+            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index."
           },
           "endTime": {
             "type": [
@@ -21164,6 +22914,14 @@
             ],
             "format": "double",
             "description": "The bake end time in milliseconds."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The scene's selection index. The active scene is the active scene with\nthe largest index (the list position is used when omitted)."
           },
           "name": {
             "type": [
@@ -21183,6 +22941,13 @@
             ],
             "format": "double",
             "description": "The bake start time in milliseconds."
+          },
+          "timelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineContextInput"
+            },
+            "description": "Timelines hosted by this scene (the only valid hosts are worlds, scenes\nand timelines)."
           }
         }
       },
@@ -21221,6 +22986,45 @@
           }
         }
       },
+      "Scene3dActiveCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene3d.activeCamera` with its payload fields.",
+        "required": [
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene3dInput",
+            "description": "The scene to inspect."
+          },
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The query time in milliseconds (any time when omitted)."
+          }
+        }
+      },
+      "Scene3dAddCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene3d.addCamera` with its payload fields.",
+        "required": [
+          "scene",
+          "camera"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dInput",
+            "description": "The camera to add."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene3dInput",
+            "description": "The scene to update."
+          }
+        }
+      },
       "Scene3dAddChildRequest": {
         "type": "object",
         "description": "A `Scene3d.addChild` request: append a node to a scene's root list.",
@@ -21239,6 +23043,24 @@
           }
         }
       },
+      "Scene3dAddTimelineRequest": {
+        "type": "object",
+        "description": "Wire request for `Scene3d.addTimeline` with its payload fields.",
+        "required": [
+          "scene",
+          "timeline"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene3dInput",
+            "description": "The scene to update."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to add."
+          }
+        }
+      },
       "Scene3dGenerateRequest": {
         "type": "object",
         "description": "A `Scene3d.generate` request: a plain 3D scene.",
@@ -21254,14 +23076,36 @@
       },
       "Scene3dInput": {
         "type": "object",
-        "description": "A plain 3D scene: nodes, a camera and bake options.",
+        "description": "A plain 3D scene: nodes, ordered cameras, timelines and bake options.",
         "required": [
           "nodes"
         ],
         "properties": {
           "camera": {
             "$ref": "#/components/schemas/Camera3dInput",
-            "description": "The camera."
+            "description": "The legacy/single camera (used when `cameras` is empty)."
+          },
+          "cameras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Camera3dInput"
+            },
+            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The scene's selection index. The active scene is the active scene with\nthe largest index (the list position is used when omitted)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
           },
           "nodes": {
             "type": "array",
@@ -21273,6 +23117,13 @@
           "options": {
             "$ref": "#/components/schemas/BakeOptionsInput",
             "description": "The bake options."
+          },
+          "timelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineContextInput"
+            },
+            "description": "Timelines hosted by this scene."
           }
         }
       },
@@ -21404,6 +23255,28 @@
           "scene2d",
           "scene3d"
         ]
+      },
+      "SceneListResult": {
+        "type": "object",
+        "description": "A list of scenes stored in the generator runtime or a world.",
+        "required": [
+          "scenes",
+          "count"
+        ],
+        "properties": {
+          "count": {
+            "type": "integer",
+            "description": "The scene count.",
+            "minimum": 0
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneInput"
+            },
+            "description": "The scenes."
+          }
+        }
       },
       "SceneNodeValue": {
         "type": "object",
@@ -23757,6 +25630,354 @@
           }
         }
       },
+      "TimelineContextAddCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.addCamera` with its payload fields.",
+        "required": [
+          "timeline",
+          "camera"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/SceneCameraValue",
+            "description": "The camera to add."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextAddSceneRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.addScene` with its payload fields.",
+        "required": [
+          "timeline",
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/SceneInput",
+            "description": "The scene to add."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextAssignDifficultyRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.assignDifficulty` with its payload fields.",
+        "required": [
+          "timeline",
+          "beatmap"
+        ],
+        "properties": {
+          "beatmap": {
+            "$ref": "#/components/schemas/Beatmap",
+            "description": "The `.osu` beatmap to assign as a difficulty."
+          },
+          "mapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The target mapset name (defaults to the active mapset)."
+          },
+          "select": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to select the newly assigned difficulty (default `true`)."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextAssignMapsetRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.assignMapset` with its payload fields.",
+        "required": [
+          "timeline",
+          "mapset"
+        ],
+        "properties": {
+          "mapset": {
+            "$ref": "#/components/schemas/MapsetInput",
+            "description": "The mapset to assign (replaces a same-named mapset)."
+          },
+          "select": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to select the newly assigned mapset (default `true`)."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextCreateRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.create` with its payload fields.",
+        "properties": {
+          "endTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The timeline's end time in milliseconds."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The timeline's selection index."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional label for the timeline."
+          },
+          "startTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The timeline's start time in milliseconds."
+          }
+        }
+      },
+      "TimelineContextInfo": {
+        "type": "object",
+        "description": "Information about the active timeline context and its switchable beatmap.",
+        "required": [
+          "mapsetCount",
+          "difficultyCount"
+        ],
+        "properties": {
+          "activeDifficulty": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The active difficulty name."
+          },
+          "activeMapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The active mapset name."
+          },
+          "beatmap": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Beatmap",
+                "description": "The active `.osu` beatmap, when one is selected."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The active `.osu` beatmap, when one is selected."
+          },
+          "bpm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The active beatmap's BPM at the queried time, when available."
+          },
+          "difficultyCount": {
+            "type": "integer",
+            "description": "Number of difficulties in the active mapset.",
+            "minimum": 0
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The timeline's selection index."
+          },
+          "mapsetCount": {
+            "type": "integer",
+            "description": "Number of assigned mapsets.",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The timeline's name."
+          }
+        }
+      },
+      "TimelineContextInput": {
+        "type": "object",
+        "description": "A timeline context: a timeline hosted by a world or scene that can contain\ncameras and scenes and owns switchable mapsets/difficulties for generator\ncontext queries.",
+        "properties": {
+          "activeDifficulty": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The selected difficulty name (`.osu` `version`) in the active mapset."
+          },
+          "activeMapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The selected mapset name."
+          },
+          "cameras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneCameraValue"
+            },
+            "description": "Cameras hosted by the timeline."
+          },
+          "endTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The timeline's end time in milliseconds."
+          },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The timeline's selection index (largest active index wins)."
+          },
+          "mapsets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MapsetInput"
+            },
+            "description": "Mapsets assigned to the timeline."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneInput"
+            },
+            "description": "Scenes hosted by the timeline."
+          },
+          "startTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The timeline's start time in milliseconds."
+          }
+        }
+      },
+      "TimelineContextRequest": {
+        "type": "object",
+        "description": "A timeline inspection request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to inspect."
+          }
+        }
+      },
+      "TimelineContextSelectDifficultyRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.selectDifficulty` with its payload fields.",
+        "required": [
+          "timeline",
+          "difficulty"
+        ],
+        "properties": {
+          "difficulty": {
+            "type": "string",
+            "description": "The difficulty name (`.osu` `version`) to activate."
+          },
+          "mapset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The mapset name (defaults to the active mapset)."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextSelectMapsetRequest": {
+        "type": "object",
+        "description": "Wire request for `TimelineContext.selectMapset` with its payload fields.",
+        "required": [
+          "timeline",
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The mapset name to activate."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to update."
+          }
+        }
+      },
+      "TimelineContextTimeRequest": {
+        "type": "object",
+        "description": "A timeline context info query at a time.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The time in milliseconds used for the BPM sample (default `0`)."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to inspect."
+          }
+        }
+      },
       "TimelineDurationRequest": {
         "type": "object",
         "description": "Return a timeline tree's latest clip end time.",
@@ -24597,6 +26818,395 @@
           "version": {
             "type": "string",
             "description": "The runtime version string."
+          }
+        }
+      },
+      "WorldAddCameraRequest": {
+        "type": "object",
+        "description": "Wire request for `World.addCamera` with its payload fields.",
+        "required": [
+          "world",
+          "camera"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/SceneCameraValue",
+            "description": "The camera to add."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to update."
+          }
+        }
+      },
+      "WorldAddSceneRequest": {
+        "type": "object",
+        "description": "Wire request for `World.addScene` with its payload fields.",
+        "required": [
+          "world",
+          "scene"
+        ],
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/SceneInput",
+            "description": "The scene to add."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to update."
+          }
+        }
+      },
+      "WorldAddTimelineRequest": {
+        "type": "object",
+        "description": "Wire request for `World.addTimeline` with its payload fields.",
+        "required": [
+          "world",
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContextInput",
+            "description": "The timeline to add."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to update."
+          }
+        }
+      },
+      "WorldCreateRequest": {
+        "type": "object",
+        "description": "Wire request for `World.create` / `Generator.createWorld` with its payload fields.",
+        "properties": {
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SceneKind",
+                "description": "Optionally create an initial empty scene of this dimension in the world."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optionally create an initial empty scene of this dimension in the world."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional label for the world."
+          },
+          "space": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WorldSpaceInput",
+                "description": "The world space configuration."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world space configuration."
+          }
+        }
+      },
+      "WorldDistanceRequest": {
+        "type": "object",
+        "description": "A world distance query (LOD/DOF).",
+        "required": [
+          "world",
+          "distance"
+        ],
+        "properties": {
+          "distance": {
+            "type": "number",
+            "format": "double",
+            "description": "The distance in world units."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to inspect."
+          }
+        }
+      },
+      "WorldDofResult": {
+        "type": "object",
+        "description": "A depth-of-field sample at a camera distance.",
+        "required": [
+          "opacity",
+          "blurPx"
+        ],
+        "properties": {
+          "blurPx": {
+            "type": "number",
+            "format": "double",
+            "description": "Approximate blur radius in pixels."
+          },
+          "opacity": {
+            "type": "number",
+            "format": "double",
+            "description": "Opacity multiplier in `0..=1`."
+          }
+        }
+      },
+      "WorldGenerateRequest": {
+        "type": "object",
+        "description": "Wire request for `World.generate` with its payload fields.",
+        "required": [
+          "world"
+        ],
+        "properties": {
+          "options": {
+            "$ref": "#/components/schemas/BakeOptionsInput",
+            "description": "The bake options."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to bake."
+          }
+        }
+      },
+      "WorldInput": {
+        "type": "object",
+        "description": "A world container: the single root space hosting scenes, cameras and\ntimelines.",
+        "properties": {
+          "cameras": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneCameraValue"
+            },
+            "description": "Cameras hosted by the world."
+          },
+          "endTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The world's end time in milliseconds."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A label for debugging."
+          },
+          "scenes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SceneInput"
+            },
+            "description": "Scenes hosted by the world."
+          },
+          "space": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WorldSpaceInput",
+                "description": "The world space configuration."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world space configuration."
+          },
+          "startTime": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The world's start time in milliseconds."
+          },
+          "timelines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineContextInput"
+            },
+            "description": "Timelines hosted by the world."
+          }
+        }
+      },
+      "WorldRequest": {
+        "type": "object",
+        "description": "A world inspection request.",
+        "required": [
+          "world"
+        ],
+        "properties": {
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to inspect."
+          }
+        }
+      },
+      "WorldSpaceInput": {
+        "type": "object",
+        "description": "Configuration for the world's initial space.",
+        "properties": {
+          "dofFocus": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Default depth-of-field focus distance in world units."
+          },
+          "dofMaxBlur": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Default depth-of-field maximum blur radius in pixels."
+          },
+          "dofRange": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Default depth-of-field sharp-band half-width in world units."
+          },
+          "farClip": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Default camera far clip plane in world units."
+          },
+          "lodDistances": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "Explicit LOD distance thresholds in world units (ascending)."
+          },
+          "nearClip": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Default camera near clip plane in world units."
+          },
+          "scale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The uniform world/scene scale factor (default `20`, expected `10..=50`)."
+          },
+          "size": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector3",
+                "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present."
+          }
+        }
+      },
+      "WorldSpaceResult": {
+        "type": "object",
+        "description": "The resolved world space shared by DOF, LOD and cameras.",
+        "required": [
+          "size",
+          "sceneSize",
+          "scale",
+          "nearClip",
+          "farClip",
+          "dofFocus",
+          "dofRange",
+          "dofMaxBlur",
+          "lodDistances",
+          "lodLevels"
+        ],
+        "properties": {
+          "dofFocus": {
+            "type": "number",
+            "format": "double",
+            "description": "Default depth-of-field focus distance."
+          },
+          "dofMaxBlur": {
+            "type": "number",
+            "format": "double",
+            "description": "Default depth-of-field maximum blur."
+          },
+          "dofRange": {
+            "type": "number",
+            "format": "double",
+            "description": "Default depth-of-field range."
+          },
+          "farClip": {
+            "type": "number",
+            "format": "double",
+            "description": "Default camera far clip plane."
+          },
+          "lodDistances": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "LOD distance thresholds in world units."
+          },
+          "lodLevels": {
+            "type": "integer",
+            "description": "Number of LOD levels (`lodDistances` length plus the closest level).",
+            "minimum": 0
+          },
+          "nearClip": {
+            "type": "number",
+            "format": "double",
+            "description": "Default camera near clip plane."
+          },
+          "scale": {
+            "type": "number",
+            "format": "double",
+            "description": "The uniform world/scene scale factor."
+          },
+          "sceneSize": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The reference scene extent `[x, y, z]` in scene units."
+          },
+          "size": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The world extent `[x, y, z]` in world units."
+          }
+        }
+      },
+      "WorldTimeRequest": {
+        "type": "object",
+        "description": "A world active-selection query at a time.",
+        "required": [
+          "world"
+        ],
+        "properties": {
+          "time": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The query time in milliseconds (any time when omitted)."
+          },
+          "world": {
+            "$ref": "#/components/schemas/WorldInput",
+            "description": "The world to inspect."
           }
         }
       }

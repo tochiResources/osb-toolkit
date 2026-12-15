@@ -6,6 +6,7 @@ import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
+import moe.tochi.osbtk.client.WorldCreateOptions;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -16,6 +17,7 @@ import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.Sprite2dInput;
 import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.model.WorldInput;
 import shared.Examples;
 
 /** Generator scene-value factories and stateless scene baking. */
@@ -49,7 +51,9 @@ public final class SceneValues {
                                 .dimension(SceneKind.SCENE3D)
                                 .build());
         SceneInput scene2d = generator.createScene(SceneKind.SCENE2D);
-        SceneInput world = generator.createWorld(SceneKind.SCENE3D);
+        WorldInput world =
+                generator.createWorld(
+                        WorldCreateOptions.builder().kind(SceneKind.SCENE3D).build());
         Storyboard generatedScene =
                 generator.generateScene(
                         new SceneInput()
@@ -78,7 +82,7 @@ public final class SceneValues {
                         "node", node.getNode3d() != null,
                         "camera", camera.getCamera3d() != null,
                         "scene2d", scene2d.getScene2d() != null,
-                        "world", world.getScene3d() != null,
+                        "world", world.getSpace() != null,
                         "generatedScene", generatedScene.getLayers().size()));
     }
 }

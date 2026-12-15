@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.AudioDurationResult;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BeatmapNameRequest;
@@ -37,12 +38,19 @@ import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftResult;
+import moe.tochi.osbtk.model.GeneratorAssignDifficultyRequest;
+import moe.tochi.osbtk.model.GeneratorAssignMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
 import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.GeneratorContextRequest;
 import moe.tochi.osbtk.model.GeneratorGroupRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
+import moe.tochi.osbtk.model.GeneratorSelectDifficultyRequest;
+import moe.tochi.osbtk.model.GeneratorSelectMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineCreateRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineInfoRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.ImportOsbResult;
@@ -54,6 +62,7 @@ import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
@@ -64,6 +73,7 @@ import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.SeedResult;
 import moe.tochi.osbtk.model.SpriteCountResult;
@@ -71,10 +81,14 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StringResult;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimelineContextInfo;
+import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.model.WorldCreateRequest;
+import moe.tochi.osbtk.model.WorldInput;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -119,6 +133,260 @@ public class GeneratorAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
+    /**
+     * Build call for activeContext
+     * @param generatorTimelineInfoRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activeContextCall(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorTimelineInfoRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.activeContext";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call activeContextValidateBeforeCall(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorTimelineInfoRequest' is set
+        if (generatorTimelineInfoRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorTimelineInfoRequest' when calling activeContext(Async)");
+        }
+
+        return activeContextCall(generatorTimelineInfoRequest, _callback);
+
+    }
+
+    /**
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * @param generatorTimelineInfoRequest  (required)
+     * @return TimelineContextInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimelineContextInfo activeContext(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest) throws ApiException {
+        ApiResponse<TimelineContextInfo> localVarResp = _activeContextWithHttpInfo(generatorTimelineInfoRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * @param generatorTimelineInfoRequest  (required)
+     * @return ApiResponse&lt;TimelineContextInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimelineContextInfo> _activeContextWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest) throws ApiException {
+        okhttp3.Call localVarCall = activeContextValidateBeforeCall(generatorTimelineInfoRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM. (asynchronously)
+     * Return the active timeline context&#39;s mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     * @param generatorTimelineInfoRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activeContextAsync(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback<TimelineContextInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = activeContextValidateBeforeCall(generatorTimelineInfoRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for activeTimeline
+     * @param generatorTimelineInfoRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline selection </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activeTimelineCall(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorTimelineInfoRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.activeTimeline";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call activeTimelineValidateBeforeCall(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorTimelineInfoRequest' is set
+        if (generatorTimelineInfoRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorTimelineInfoRequest' when calling activeTimeline(Async)");
+        }
+
+        return activeTimelineCall(generatorTimelineInfoRequest, _callback);
+
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * @param generatorTimelineInfoRequest  (required)
+     * @return ActiveItemResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline selection </td><td>  -  </td></tr>
+     </table>
+     */
+    public ActiveItemResult activeTimeline(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest) throws ApiException {
+        ApiResponse<ActiveItemResult> localVarResp = _activeTimelineWithHttpInfo(generatorTimelineInfoRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * @param generatorTimelineInfoRequest  (required)
+     * @return ApiResponse&lt;ActiveItemResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline selection </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ActiveItemResult> _activeTimelineWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest) throws ApiException {
+        okhttp3.Call localVarCall = activeTimelineValidateBeforeCall(generatorTimelineInfoRequest, null);
+        Type localVarReturnType = new TypeToken<ActiveItemResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index. (asynchronously)
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     * @param generatorTimelineInfoRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active timeline selection </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call activeTimelineAsync(@javax.annotation.Nonnull GeneratorTimelineInfoRequest generatorTimelineInfoRequest, final ApiCallback<ActiveItemResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = activeTimelineValidateBeforeCall(generatorTimelineInfoRequest, _callback);
+        Type localVarReturnType = new TypeToken<ActiveItemResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
     /**
      * Build call for addDependency
      * @param pathRequest  (required)
@@ -247,6 +515,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for assignDifficulty
+     * @param generatorAssignDifficultyRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call assignDifficultyCall(@javax.annotation.Nonnull GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorAssignDifficultyRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.assignDifficulty";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call assignDifficultyValidateBeforeCall(@javax.annotation.Nonnull GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorAssignDifficultyRequest' is set
+        if (generatorAssignDifficultyRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorAssignDifficultyRequest' when calling assignDifficulty(Async)");
+        }
+
+        return assignDifficultyCall(generatorAssignDifficultyRequest, _callback);
+
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * @param generatorAssignDifficultyRequest  (required)
+     * @return TimelineContextInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimelineContextInfo assignDifficulty(@javax.annotation.Nonnull GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest) throws ApiException {
+        ApiResponse<TimelineContextInfo> localVarResp = _assignDifficultyWithHttpInfo(generatorAssignDifficultyRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * @param generatorAssignDifficultyRequest  (required)
+     * @return ApiResponse&lt;TimelineContextInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimelineContextInfo> _assignDifficultyWithHttpInfo(@javax.annotation.Nonnull GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest) throws ApiException {
+        okhttp3.Call localVarCall = assignDifficultyValidateBeforeCall(generatorAssignDifficultyRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it. (asynchronously)
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     * @param generatorAssignDifficultyRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call assignDifficultyAsync(@javax.annotation.Nonnull GeneratorAssignDifficultyRequest generatorAssignDifficultyRequest, final ApiCallback<TimelineContextInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = assignDifficultyValidateBeforeCall(generatorAssignDifficultyRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for assignMapset
+     * @param generatorAssignMapsetRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call assignMapsetCall(@javax.annotation.Nonnull GeneratorAssignMapsetRequest generatorAssignMapsetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorAssignMapsetRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.assignMapset";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call assignMapsetValidateBeforeCall(@javax.annotation.Nonnull GeneratorAssignMapsetRequest generatorAssignMapsetRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorAssignMapsetRequest' is set
+        if (generatorAssignMapsetRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorAssignMapsetRequest' when calling assignMapset(Async)");
+        }
+
+        return assignMapsetCall(generatorAssignMapsetRequest, _callback);
+
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * @param generatorAssignMapsetRequest  (required)
+     * @return TimelineContextInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimelineContextInfo assignMapset(@javax.annotation.Nonnull GeneratorAssignMapsetRequest generatorAssignMapsetRequest) throws ApiException {
+        ApiResponse<TimelineContextInfo> localVarResp = _assignMapsetWithHttpInfo(generatorAssignMapsetRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * @param generatorAssignMapsetRequest  (required)
+     * @return ApiResponse&lt;TimelineContextInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimelineContextInfo> _assignMapsetWithHttpInfo(@javax.annotation.Nonnull GeneratorAssignMapsetRequest generatorAssignMapsetRequest) throws ApiException {
+        okhttp3.Call localVarCall = assignMapsetValidateBeforeCall(generatorAssignMapsetRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it. (asynchronously)
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     * @param generatorAssignMapsetRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The updated timeline context information </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call assignMapsetAsync(@javax.annotation.Nonnull GeneratorAssignMapsetRequest generatorAssignMapsetRequest, final ApiCallback<TimelineContextInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = assignMapsetValidateBeforeCall(generatorAssignMapsetRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineContextInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for audioDuration
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -360,6 +882,133 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = audioDurationValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<AudioDurationResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for beatDurationAt
+     * @param timeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap beat duration at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatDurationAtCall(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = timeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.beatDurationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call beatDurationAtValidateBeforeCall(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timeRequest' is set
+        if (timeRequest == null) {
+            throw new ApiException("Missing the required parameter 'timeRequest' when calling beatDurationAt(Async)");
+        }
+
+        return beatDurationAtCall(timeRequest, _callback);
+
+    }
+
+    /**
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap beat duration at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult beatDurationAt(@javax.annotation.Nonnull TimeRequest timeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _beatDurationAtWithHttpInfo(timeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap beat duration at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _beatDurationAtWithHttpInfo(@javax.annotation.Nonnull TimeRequest timeRequest) throws ApiException {
+        okhttp3.Call localVarCall = beatDurationAtValidateBeforeCall(timeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty. (asynchronously)
+     * Return the active beatmap&#39;s beat duration at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap beat duration at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call beatDurationAtAsync(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = beatDurationAtValidateBeforeCall(timeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -828,6 +1477,133 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = beginTransactionValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for bpmAt
+     * @param timeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap BPM at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bpmAtCall(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = timeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.bpmAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call bpmAtValidateBeforeCall(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timeRequest' is set
+        if (timeRequest == null) {
+            throw new ApiException("Missing the required parameter 'timeRequest' when calling bpmAt(Async)");
+        }
+
+        return bpmAtCall(timeRequest, _callback);
+
+    }
+
+    /**
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap BPM at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult bpmAt(@javax.annotation.Nonnull TimeRequest timeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _bpmAtWithHttpInfo(timeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap BPM at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _bpmAtWithHttpInfo(@javax.annotation.Nonnull TimeRequest timeRequest) throws ApiException {
+        okhttp3.Call localVarCall = bpmAtValidateBeforeCall(timeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty. (asynchronously)
+     * Return the active beatmap&#39;s BPM at a time, preferring the active timeline difficulty.
+     * @param timeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The active beatmap BPM at the queried time </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call bpmAtAsync(@javax.annotation.Nonnull TimeRequest timeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = bpmAtValidateBeforeCall(timeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2453,6 +3229,133 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for createTimeline
+     * @param generatorTimelineCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTimelineCall(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorTimelineCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createTimeline";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTimelineValidateBeforeCall(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorTimelineCreateRequest' is set
+        if (generatorTimelineCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorTimelineCreateRequest' when calling createTimeline(Async)");
+        }
+
+        return createTimelineCall(generatorTimelineCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime&#39;s world when one exists.
+     * Create a timeline context and append it to the runtime&#39;s world when one exists.
+     * @param generatorTimelineCreateRequest  (required)
+     * @return TimelineContextInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimelineContextInput createTimeline(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
+        ApiResponse<TimelineContextInput> localVarResp = _createTimelineWithHttpInfo(generatorTimelineCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime&#39;s world when one exists.
+     * Create a timeline context and append it to the runtime&#39;s world when one exists.
+     * @param generatorTimelineCreateRequest  (required)
+     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimelineContextInput> _createTimelineWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTimelineValidateBeforeCall(generatorTimelineCreateRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime&#39;s world when one exists. (asynchronously)
+     * Create a timeline context and append it to the runtime&#39;s world when one exists.
+     * @param generatorTimelineCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTimelineAsync(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTimelineValidateBeforeCall(generatorTimelineCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createTriangle
      * @param triangle3dCreateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2581,7 +3484,7 @@ public class GeneratorAPI {
     }
     /**
      * Build call for createWorld
-     * @param sceneCreateRequest  (required)
+     * @param worldCreateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2589,10 +3492,10 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createWorldCall(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2606,7 +3509,7 @@ public class GeneratorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = sceneCreateRequest;
+        Object localVarPostBody = worldCreateRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Generator.createWorld";
@@ -2638,57 +3541,57 @@ public class GeneratorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createWorldValidateBeforeCall(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'sceneCreateRequest' is set
-        if (sceneCreateRequest == null) {
-            throw new ApiException("Missing the required parameter 'sceneCreateRequest' when calling createWorld(Async)");
+    private okhttp3.Call createWorldValidateBeforeCall(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'worldCreateRequest' is set
+        if (worldCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'worldCreateRequest' when calling createWorld(Async)");
         }
 
-        return createWorldCall(sceneCreateRequest, _callback);
+        return createWorldCall(worldCreateRequest, _callback);
 
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
-     * Create an empty world value for composing scene geometry.
-     * @param sceneCreateRequest  (required)
-     * @return SceneInput
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * @param worldCreateRequest  (required)
+     * @return WorldInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    public SceneInput createWorld(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
-        ApiResponse<SceneInput> localVarResp = _createWorldWithHttpInfo(sceneCreateRequest);
+    public WorldInput createWorld(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+        ApiResponse<WorldInput> localVarResp = _createWorldWithHttpInfo(worldCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
-     * Create an empty world value for composing scene geometry.
-     * @param sceneCreateRequest  (required)
-     * @return ApiResponse&lt;SceneInput&gt;
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * @param worldCreateRequest  (required)
+     * @return ApiResponse&lt;WorldInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SceneInput> _createWorldWithHttpInfo(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = createWorldValidateBeforeCall(sceneCreateRequest, null);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+    protected ApiResponse<WorldInput> _createWorldWithHttpInfo(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createWorldValidateBeforeCall(worldCreateRequest, null);
+        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create an empty world value for composing scene geometry. (asynchronously)
-     * Create an empty world value for composing scene geometry.
-     * @param sceneCreateRequest  (required)
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene. (asynchronously)
+     * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     * @param worldCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2696,13 +3599,13 @@ public class GeneratorAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> An empty world value </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldAsync(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback<SceneInput> _callback) throws ApiException {
+    public okhttp3.Call createWorldAsync(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createWorldValidateBeforeCall(sceneCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        okhttp3.Call localVarCall = createWorldValidateBeforeCall(worldCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -5832,6 +6735,123 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for scenes
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s scenes and count </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scenesCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.scenes";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scenesValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return scenesCall(_callback);
+
+    }
+
+    /**
+     * Return the scenes created in the runtime and their count.
+     * Return the scenes created in the runtime and their count.
+     * @return SceneListResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s scenes and count </td><td>  -  </td></tr>
+     </table>
+     */
+    public SceneListResult scenes() throws ApiException {
+        ApiResponse<SceneListResult> localVarResp = _scenesWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the scenes created in the runtime and their count.
+     * Return the scenes created in the runtime and their count.
+     * @return ApiResponse&lt;SceneListResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s scenes and count </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<SceneListResult> _scenesWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = scenesValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<SceneListResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the scenes created in the runtime and their count. (asynchronously)
+     * Return the scenes created in the runtime and their count.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s scenes and count </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scenesAsync(final ApiCallback<SceneListResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scenesValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<SceneListResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for seed
      * @param randomSeedRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -6081,6 +7101,387 @@ public class GeneratorAPI {
     public okhttp3.Call selectBeatmapAsync(@javax.annotation.Nonnull BeatmapNameRequest beatmapNameRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = selectBeatmapValidateBeforeCall(beatmapNameRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for selectDifficulty
+     * @param generatorSelectDifficultyRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the difficulty was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectDifficultyCall(@javax.annotation.Nonnull GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorSelectDifficultyRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.selectDifficulty";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call selectDifficultyValidateBeforeCall(@javax.annotation.Nonnull GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorSelectDifficultyRequest' is set
+        if (generatorSelectDifficultyRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorSelectDifficultyRequest' when calling selectDifficulty(Async)");
+        }
+
+        return selectDifficultyCall(generatorSelectDifficultyRequest, _callback);
+
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * @param generatorSelectDifficultyRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the difficulty was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult selectDifficulty(@javax.annotation.Nonnull GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _selectDifficultyWithHttpInfo(generatorSelectDifficultyRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * @param generatorSelectDifficultyRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the difficulty was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _selectDifficultyWithHttpInfo(@javax.annotation.Nonnull GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest) throws ApiException {
+        okhttp3.Call localVarCall = selectDifficultyValidateBeforeCall(generatorSelectDifficultyRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name. (asynchronously)
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     * @param generatorSelectDifficultyRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the difficulty was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectDifficultyAsync(@javax.annotation.Nonnull GeneratorSelectDifficultyRequest generatorSelectDifficultyRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = selectDifficultyValidateBeforeCall(generatorSelectDifficultyRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for selectMapset
+     * @param generatorSelectMapsetRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the mapset was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectMapsetCall(@javax.annotation.Nonnull GeneratorSelectMapsetRequest generatorSelectMapsetRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorSelectMapsetRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.selectMapset";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call selectMapsetValidateBeforeCall(@javax.annotation.Nonnull GeneratorSelectMapsetRequest generatorSelectMapsetRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorSelectMapsetRequest' is set
+        if (generatorSelectMapsetRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorSelectMapsetRequest' when calling selectMapset(Async)");
+        }
+
+        return selectMapsetCall(generatorSelectMapsetRequest, _callback);
+
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     * Switch the active mapset of a runtime timeline context by name.
+     * @param generatorSelectMapsetRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the mapset was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult selectMapset(@javax.annotation.Nonnull GeneratorSelectMapsetRequest generatorSelectMapsetRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _selectMapsetWithHttpInfo(generatorSelectMapsetRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     * Switch the active mapset of a runtime timeline context by name.
+     * @param generatorSelectMapsetRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the mapset was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _selectMapsetWithHttpInfo(@javax.annotation.Nonnull GeneratorSelectMapsetRequest generatorSelectMapsetRequest) throws ApiException {
+        okhttp3.Call localVarCall = selectMapsetValidateBeforeCall(generatorSelectMapsetRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name. (asynchronously)
+     * Switch the active mapset of a runtime timeline context by name.
+     * @param generatorSelectMapsetRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether the mapset was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectMapsetAsync(@javax.annotation.Nonnull GeneratorSelectMapsetRequest generatorSelectMapsetRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = selectMapsetValidateBeforeCall(generatorSelectMapsetRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for selectTimeline
+     * @param generatorTimelineSelectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a matching timeline was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectTimelineCall(@javax.annotation.Nonnull GeneratorTimelineSelectRequest generatorTimelineSelectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorTimelineSelectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.selectTimeline";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call selectTimelineValidateBeforeCall(@javax.annotation.Nonnull GeneratorTimelineSelectRequest generatorTimelineSelectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorTimelineSelectRequest' is set
+        if (generatorTimelineSelectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorTimelineSelectRequest' when calling selectTimeline(Async)");
+        }
+
+        return selectTimelineCall(generatorTimelineSelectRequest, _callback);
+
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     * Select the active timeline context by index or name for generator context queries.
+     * @param generatorTimelineSelectRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a matching timeline was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult selectTimeline(@javax.annotation.Nonnull GeneratorTimelineSelectRequest generatorTimelineSelectRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _selectTimelineWithHttpInfo(generatorTimelineSelectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     * Select the active timeline context by index or name for generator context queries.
+     * @param generatorTimelineSelectRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a matching timeline was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _selectTimelineWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineSelectRequest generatorTimelineSelectRequest) throws ApiException {
+        okhttp3.Call localVarCall = selectTimelineValidateBeforeCall(generatorTimelineSelectRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries. (asynchronously)
+     * Select the active timeline context by index or name for generator context queries.
+     * @param generatorTimelineSelectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Whether a matching timeline was selected </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call selectTimelineAsync(@javax.annotation.Nonnull GeneratorTimelineSelectRequest generatorTimelineSelectRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = selectTimelineValidateBeforeCall(generatorTimelineSelectRequest, _callback);
         Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -6814,6 +8215,123 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = timingTicksValidateBeforeCall(timingTickSpanRequest, _callback);
         Type localVarReturnType = new TypeToken<TimingTicksResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for world
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s world, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldCall(final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = null;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.world";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldValidateBeforeCall(final ApiCallback _callback) throws ApiException {
+        return worldCall(_callback);
+
+    }
+
+    /**
+     * Return the runtime&#39;s single world, or null when no world has been created yet.
+     * Return the runtime&#39;s single world, or null when no world has been created yet.
+     * @return OptionalWorldResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s world, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public OptionalWorldResult world() throws ApiException {
+        ApiResponse<OptionalWorldResult> localVarResp = _worldWithHttpInfo();
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the runtime&#39;s single world, or null when no world has been created yet.
+     * Return the runtime&#39;s single world, or null when no world has been created yet.
+     * @return ApiResponse&lt;OptionalWorldResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s world, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OptionalWorldResult> _worldWithHttpInfo() throws ApiException {
+        okhttp3.Call localVarCall = worldValidateBeforeCall(null);
+        Type localVarReturnType = new TypeToken<OptionalWorldResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the runtime&#39;s single world, or null when no world has been created yet. (asynchronously)
+     * Return the runtime&#39;s single world, or null when no world has been created yet.
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The runtime&#39;s world, or null </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldAsync(final ApiCallback<OptionalWorldResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldValidateBeforeCall(_callback);
+        Type localVarReturnType = new TypeToken<OptionalWorldResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

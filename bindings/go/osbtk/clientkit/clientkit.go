@@ -82,10 +82,14 @@ type Client struct {
 	Scene2d *osbClientRuntime.Scene2d
 	// Scene3d is the Scene3d OsbClient.
 	Scene3d *osbClientRuntime.Scene3d
+	// TimelineContext is the TimelineContext OsbClient.
+	TimelineContext *osbClientRuntime.TimelineContext
 	// Triangle2d is the Triangle2d OsbClient.
 	Triangle2d *osbClientRuntime.Triangle2d
 	// Triangle3d is the Triangle3d OsbClient.
 	Triangle3d *osbClientRuntime.Triangle3d
+	// World is the World OsbClient.
+	World *osbClientRuntime.World
 
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
@@ -116,48 +120,50 @@ func New() (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		API:          api,
-		Core:         core.NewCore(api.CoreAPI),
-		Color:        core.NewColor(api.ColorAPI),
-		Command:      core.NewCommand(api.CommandAPI),
-		Curve:        core.NewCurve(api.CurveAPI),
-		Easing:       core.NewEasing(api.EasingAPI),
-		Keyframe:     core.NewKeyframe(api.KeyframeAPI),
-		Origin:       core.NewOrigin(api.OriginAPI),
-		Parsing:      core.NewParsing(api.ParsingAPI),
-		Timeline:     core.NewTimeline(api.TimelineAPI),
-		Animation:    osbClientRuntime.NewAnimation(api.AnimationAPI, 0, 0),
-		Audio:        osbClientRuntime.NewAudio(api.AudioAPI),
-		Beatmap:      osbClientRuntime.NewBeatmap(api.BeatmapAPI),
-		Camera2d:     osbClientRuntime.NewCamera2d(api.Camera2dAPI),
-		Camera3d:     osbClientRuntime.NewCamera3d(api.Camera3dAPI),
-		ControlPoint: osbClientRuntime.NewControlPoint(api.ControlPointAPI),
-		Generator:    osbClientRuntime.NewGenerator(api.GeneratorAPI),
-		Group:        osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),
-		Helpers:      osbClientRuntime.NewHelpers(api.HelpersAPI),
-		Line2d:       osbClientRuntime.NewLine2d(api.Line2dAPI),
-		Line3d:       osbClientRuntime.NewLine3d(api.Line3dAPI),
-		Mesh2d:       osbClientRuntime.NewMesh2d(api.Mesh2dAPI),
-		Mesh3d:       osbClientRuntime.NewMesh3d(api.Mesh3dAPI),
-		Node2d:       osbClientRuntime.NewNode2d(api.Node2dAPI),
-		Node3d:       osbClientRuntime.NewNode3d(api.Node3dAPI),
-		Object2d:     osbClientRuntime.NewObject2d(api.Object2dAPI),
-		Object3d:     osbClientRuntime.NewObject3d(api.Object3dAPI),
-		Sample:       osbClientRuntime.NewSample(api.SampleAPI),
-		Scene2d:      osbClientRuntime.NewScene2d(api.Scene2dAPI),
-		Scene3d:      osbClientRuntime.NewScene3d(api.Scene3dAPI),
-		Triangle2d:   osbClientRuntime.NewTriangle2d(api.Triangle2dAPI),
-		Triangle3d:   osbClientRuntime.NewTriangle3d(api.Triangle3dAPI),
-		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image:        libraries.NewImage(api.ImageAPI),
-		ImageGen:     libraries.NewImageGen(api.ImageGenAPI),
-		Loop:         libraries.NewLoop(api.LoopAPI),
-		Media:        libraries.NewMedia(api.MediaAPI),
-		Optimize:     libraries.NewOptimize(api.OptimizeAPI),
-		Orientation:  libraries.NewOrientation(api.OrientationAPI),
-		Procedural:   libraries.NewProcedural(api.ProceduralAPI),
-		Subdivision:  libraries.NewSubdivision(api.SubdivisionAPI),
-		Text:         libraries.NewText(api.TextAPI),
+		API:             api,
+		Core:            core.NewCore(api.CoreAPI),
+		Color:           core.NewColor(api.ColorAPI),
+		Command:         core.NewCommand(api.CommandAPI),
+		Curve:           core.NewCurve(api.CurveAPI),
+		Easing:          core.NewEasing(api.EasingAPI),
+		Keyframe:        core.NewKeyframe(api.KeyframeAPI),
+		Origin:          core.NewOrigin(api.OriginAPI),
+		Parsing:         core.NewParsing(api.ParsingAPI),
+		Timeline:        core.NewTimeline(api.TimelineAPI),
+		Animation:       osbClientRuntime.NewAnimation(api.AnimationAPI, 0, 0),
+		Audio:           osbClientRuntime.NewAudio(api.AudioAPI),
+		Beatmap:         osbClientRuntime.NewBeatmap(api.BeatmapAPI),
+		Camera2d:        osbClientRuntime.NewCamera2d(api.Camera2dAPI),
+		Camera3d:        osbClientRuntime.NewCamera3d(api.Camera3dAPI),
+		ControlPoint:    osbClientRuntime.NewControlPoint(api.ControlPointAPI),
+		Generator:       osbClientRuntime.NewGenerator(api.GeneratorAPI),
+		Group:           osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),
+		Helpers:         osbClientRuntime.NewHelpers(api.HelpersAPI),
+		Line2d:          osbClientRuntime.NewLine2d(api.Line2dAPI),
+		Line3d:          osbClientRuntime.NewLine3d(api.Line3dAPI),
+		Mesh2d:          osbClientRuntime.NewMesh2d(api.Mesh2dAPI),
+		Mesh3d:          osbClientRuntime.NewMesh3d(api.Mesh3dAPI),
+		Node2d:          osbClientRuntime.NewNode2d(api.Node2dAPI),
+		Node3d:          osbClientRuntime.NewNode3d(api.Node3dAPI),
+		Object2d:        osbClientRuntime.NewObject2d(api.Object2dAPI),
+		Object3d:        osbClientRuntime.NewObject3d(api.Object3dAPI),
+		Sample:          osbClientRuntime.NewSample(api.SampleAPI),
+		Scene2d:         osbClientRuntime.NewScene2d(api.Scene2dAPI),
+		Scene3d:         osbClientRuntime.NewScene3d(api.Scene3dAPI),
+		TimelineContext: osbClientRuntime.NewTimelineContext(api.TimelineContextAPI),
+		Triangle2d:      osbClientRuntime.NewTriangle2d(api.Triangle2dAPI),
+		Triangle3d:      osbClientRuntime.NewTriangle3d(api.Triangle3dAPI),
+		World:           osbClientRuntime.NewWorld(api.WorldAPI),
+		Diagnostics:     libraries.NewDiagnostics(api.DiagnosticsAPI),
+		Image:           libraries.NewImage(api.ImageAPI),
+		ImageGen:        libraries.NewImageGen(api.ImageGenAPI),
+		Loop:            libraries.NewLoop(api.LoopAPI),
+		Media:           libraries.NewMedia(api.MediaAPI),
+		Optimize:        libraries.NewOptimize(api.OptimizeAPI),
+		Orientation:     libraries.NewOrientation(api.OrientationAPI),
+		Procedural:      libraries.NewProcedural(api.ProceduralAPI),
+		Subdivision:     libraries.NewSubdivision(api.SubdivisionAPI),
+		Text:            libraries.NewText(api.TextAPI),
 	}, nil
 }
 

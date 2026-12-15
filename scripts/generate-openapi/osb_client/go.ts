@@ -515,6 +515,8 @@ const clientkitRuntime = new Set([
   'Sample',
   'Triangle2d',
   'Triangle3d',
+  'World',
+  'TimelineContext',
 ]);
 const clientkitCore = new Set([
   'Core',

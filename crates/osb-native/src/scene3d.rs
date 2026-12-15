@@ -1,12 +1,27 @@
 //! The 3D scene value operations: factories, child insertion and time range.
 //! `Scene3d.generate` itself lives in `bake.rs` (the existing bake).
 
-/// Bakes a `Scene3dInput` JSON value, embedding any nested `scene2d` subtrees.
+/// Bakes a `Scene3dInput` JSON value, embedding any nested `scene2d` subtrees
+/// and selecting the active camera (the active-command camera with the largest
+/// index, falling back to the largest-index camera or the legacy camera).
 pub fn generate_scene3d(value: &Value) -> String {
-    let Some(input) = value.get("input") else {
+    let Some(input_value) = value.get("input") else {
         return error_json("Scene3d.generate requires `input`");
     };
-    let input: Bake3dInput = match serde_json::from_value(input.clone()) {
+    let scene: Scene3dInput = match serde_json::from_value(input_value.clone()) {
+        Ok(scene) => scene,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let selected_camera =
+        crate::world_ops::select_active_camera3d(&scene, scene.options.start_time);
+    let mut selected = scene;
+    selected.camera = selected_camera;
+    selected.cameras = Vec::new();
+    let scene_value = match serde_json::to_value(&selected) {
+        Ok(value) => value,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let input: Bake3dInput = match serde_json::from_value(scene_value) {
         Ok(input) => input,
         Err(error) => return error_json(&error.to_string()),
     };
@@ -44,6 +59,7 @@ pub(crate) fn attach_scene2d(
 
 use serde_json::{json, Value};
 
+use osb_api::storyboarding3d::Scene3dInput;
 use osb_runtime::storyboarding::Scene2dOptions;
 use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, NodeInput, World3d};
 
@@ -58,6 +74,15 @@ pub fn add_child(value: &Value) -> String {
     let Some(child) = value.get("child") else {
         return error_json("Scene3d.addChild requires `child`");
     };
+    let child_node: NodeInput = match serde_json::from_value(child.clone()) {
+        Ok(node) => node,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    if child_node.is_scene.unwrap_or(false) || child_node.is_camera.unwrap_or(false) {
+        return error_json(
+            "a camera or scene may only be added to a world, scene or timeline; use addCamera/addScene/addTimeline on the host",
+        );
+    }
     let mut scene = scene.clone();
     let Some(scene_object) = scene.as_object_mut() else {
         return error_json("Scene3d.addChild requires an object `scene`");

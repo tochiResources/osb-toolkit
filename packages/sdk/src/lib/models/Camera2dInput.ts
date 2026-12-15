@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TransformTimeline2dInput } from './TransformTimeline2dInput';
+import {
+    TransformTimeline2dInputFromJSON,
+    TransformTimeline2dInputFromJSONTyped,
+    TransformTimeline2dInputToJSON,
+    TransformTimeline2dInputToJSONTyped,
+} from './TransformTimeline2dInput';
 import type { Channel2d } from './Channel2d';
 import {
     Channel2dFromJSON,
@@ -20,9 +27,18 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from './Channel2d';
+import type { Node2dInput } from './Node2dInput';
+import {
+    Node2dInputFromJSON,
+    Node2dInputFromJSONTyped,
+    Node2dInputToJSON,
+    Node2dInputToJSONTyped,
+} from './Node2dInput';
 
 /**
- * A 2D camera: pan, zoom, roll and anchor channels.
+ * A 2D camera node: pan, zoom, roll and anchor channels plus node-level
+ * animation, opacity, tint, timeline and children. Cameras extend nodes so
+ * they can be animated and composed like any other scene node.
  * @export
  * @interface Camera2dInput
  */
@@ -32,6 +48,27 @@ export interface Camera2dInput {
      */
     anchor?: Channel2d | null;
     /**
+     * Child nodes attached to the camera node.
+     */
+    children?: Array<Node2dInput>;
+    /**
+     * Camera tint channel.
+     */
+    color?: Channel2d | null;
+    /**
+     * The camera's selection index. The active camera is the active camera
+     * with the largest index (the list position is used when omitted).
+     */
+    index?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * Camera opacity channel (node opacities compose with camera children).
+     */
+    opacity?: Channel2d | null;
+    /**
      * Camera translation.
      */
     position?: Channel2d | null;
@@ -39,6 +76,10 @@ export interface Camera2dInput {
      * Camera roll in radians.
      */
     rotation?: Channel2d | null;
+    /**
+     * The camera node's per-field transform timeline.
+     */
+    timeline?: TransformTimeline2dInput | null;
     /**
      * Camera zoom.
      */
@@ -69,8 +110,14 @@ export function Camera2dInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     return {
         
         'anchor': json['anchor'] === undefined ? undefined : json['anchor'] === null ? null : Channel2dFromJSON(json['anchor']),
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dInputFromJSON)),
+        'color': json['color'] === undefined ? undefined : json['color'] === null ? null : Channel2dFromJSON(json['color']),
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'opacity': json['opacity'] === undefined ? undefined : json['opacity'] === null ? null : Channel2dFromJSON(json['opacity']),
         'position': json['position'] === undefined ? undefined : json['position'] === null ? null : Channel2dFromJSON(json['position']),
         'rotation': json['rotation'] === undefined ? undefined : json['rotation'] === null ? null : Channel2dFromJSON(json['rotation']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline2dInputFromJSON(json['timeline']),
         'zoom': json['zoom'] === undefined ? undefined : json['zoom'] === null ? null : Channel2dFromJSON(json['zoom']),
     };
 }
@@ -93,8 +140,14 @@ export function Camera2dInputToJSONTyped(value?: Camera2dInput | null, ignoreDis
     return {
         
         'anchor': Channel2dToJSON(value['anchor']),
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node2dInputToJSON)),
+        'color': Channel2dToJSON(value['color']),
+        'index': value['index'],
+        'name': value['name'],
+        'opacity': Channel2dToJSON(value['opacity']),
         'position': Channel2dToJSON(value['position']),
         'rotation': Channel2dToJSON(value['rotation']),
+        'timeline': TransformTimeline2dInputToJSON(value['timeline']),
         'zoom': Channel2dToJSON(value['zoom']),
     };
 }

@@ -24,6 +24,7 @@ from osbtk.client.options import (
     SceneCreateOptions,
     SceneGenerateOptions,
     Triangle3dCreateOptions,
+    WorldCreateOptions,
 )
 from osbtk.models import (
     Node2dInput,
@@ -59,7 +60,7 @@ def main() -> None:
         GeneratorCameraCreateOptions(dimension=SceneKind.SCENE3D)
     )
     scene2d = generator.create_scene(SceneCreateOptions(kind=SceneKind.SCENE2D))
-    world = generator.create_world(SceneCreateOptions(kind=SceneKind.SCENE3D))
+    world = generator.create_world(WorldCreateOptions(kind=SceneKind.SCENE3D))
     generated_scene = generator.generate_scene(
         SceneGenerateOptions(
             scene=SceneInput(
@@ -89,7 +90,7 @@ def main() -> None:
             "node": node.node3d is not None,
             "camera": camera.camera3d is not None,
             "scene2d": scene2d.scene2d is not None,
-            "world": world.scene3d is not None,
+            "world": world.space is not None,
             "generatedScene": len(generated_scene.layers),
         }
     )

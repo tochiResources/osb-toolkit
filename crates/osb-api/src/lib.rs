@@ -25,6 +25,7 @@ pub mod scene_ops;
 pub mod storyboard;
 pub mod storyboarding2d;
 pub mod storyboarding3d;
+pub mod world;
 
 mod doc;
 mod paths;
@@ -131,4 +132,20 @@ pub use storyboarding3d::{
     Camera3dKind, CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFaceInput,
     Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dInput, Scene3dTimeRangeRequest,
     Scene3dTimeRangeResult, SorterType, TransformTimeline3dInput,
+};
+pub use world::{
+    ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
+    GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult, MapsetInput,
+    OptionalBeatmapResult, OptionalWorldResult, Scene2dActiveCameraRequest,
+    Scene2dAddCameraRequest, Scene2dAddTimelineRequest, Scene3dActiveCameraRequest,
+    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult,
+    TimelineContextAddCameraRequest, TimelineContextAddSceneRequest,
+    TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
+    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextInput,
+    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
+    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, WorldAddCameraRequest,
+    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
+    WorldDofResult, WorldGenerateRequest, WorldInput, WorldRequest, WorldSpaceInput,
+    WorldSpaceResult, WorldTimeRequest,
 };

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ...api.scene3d_api import Scene3dAPI
+from ...models.active_item_result import ActiveItemResult
 from ...models.baked_storyboard import BakedStoryboard
 from ...models.camera3d_create_request import Camera3dCreateRequest
 from ...models.camera3d_input import Camera3dInput
@@ -10,13 +11,17 @@ from ...models.mesh3d_create_request import Mesh3dCreateRequest
 from ...models.node3d_create_request import Node3dCreateRequest
 from ...models.node3d_input import Node3dInput
 from ...models.osb_layer import OsbLayer
+from ...models.scene3d_active_camera_request import Scene3dActiveCameraRequest
+from ...models.scene3d_add_camera_request import Scene3dAddCameraRequest
 from ...models.scene3d_add_child_request import Scene3dAddChildRequest
+from ...models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from ...models.scene3d_generate_request import Scene3dGenerateRequest
 from ...models.scene3d_input import Scene3dInput
 from ...models.scene3d_time_range_request import Scene3dTimeRangeRequest
 from ...models.scene3d_time_range_result import Scene3dTimeRangeResult
+from ...models.timeline_context_input import TimelineContextInput
 from ...models.triangle3d_create_request import Triangle3dCreateRequest
-from ..options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions, to_kwargs
+from ..options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -32,6 +37,86 @@ class Scene3d:
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Scene3d` client."""
         return isinstance(value, Scene3d)
+
+    @overload
+    def active_camera(self, scene: Scene3dInput) -> ActiveItemResult:
+        """Select a 3D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            scene: The scene to inspect.
+
+        Returns:
+            The active 3D scene camera selection
+        """
+        ...
+
+    @overload
+    def active_camera(self, scene: Scene3dInput, time: Optional[float]) -> ActiveItemResult:
+        """Select a 3D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            scene: The scene to inspect.
+            time: The query time in milliseconds (any time when omitted).
+
+        Returns:
+            The active 3D scene camera selection
+        """
+        ...
+
+    @overload
+    def active_camera(self, options: Scene3dActiveCameraOptions) -> ActiveItemResult:
+        """Select a 3D scene's active camera: the active-command camera with the largest index.
+
+        Args:
+            options: Wire request for `Scene3d.activeCamera` with its payload fields.
+
+        Returns:
+            The active 3D scene camera selection
+        """
+        ...
+
+    def active_camera(self, *args: object, **kwargs: object) -> ActiveItemResult:
+        """Select a 3D scene's active camera: the active-command camera with the largest index.
+
+        Returns:
+            The active 3D scene camera selection
+        """
+        options = args[0] if args and isinstance(args[0], Scene3dActiveCameraOptions) else Scene3dActiveCameraOptions(*args, **kwargs)
+        return self._api.active_camera(Scene3dActiveCameraRequest(**to_kwargs(options)))
+
+    @overload
+    def add_camera(self, camera: Camera3dInput, scene: Scene3dInput) -> Scene3dInput:
+        """Add a 3D camera node to a scene and return the updated scene.
+
+        Args:
+            camera: The camera to add.
+            scene: The scene to update.
+
+        Returns:
+            The scene with the camera added
+        """
+        ...
+
+    @overload
+    def add_camera(self, options: Scene3dAddCameraOptions) -> Scene3dInput:
+        """Add a 3D camera node to a scene and return the updated scene.
+
+        Args:
+            options: Wire request for `Scene3d.addCamera` with its payload fields.
+
+        Returns:
+            The scene with the camera added
+        """
+        ...
+
+    def add_camera(self, *args: object, **kwargs: object) -> Scene3dInput:
+        """Add a 3D camera node to a scene and return the updated scene.
+
+        Returns:
+            The scene with the camera added
+        """
+        options = args[0] if args and isinstance(args[0], Scene3dAddCameraOptions) else Scene3dAddCameraOptions(*args, **kwargs)
+        return self._api.add_camera(Scene3dAddCameraRequest(**to_kwargs(options)))
 
     @overload
     def add_child(self, child: Node3dInput, scene: Scene3dInput) -> Scene3dInput:
@@ -66,6 +151,40 @@ class Scene3d:
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddChildOptions) else Scene3dAddChildOptions(*args, **kwargs)
         return self._api.add_child(Scene3dAddChildRequest(**to_kwargs(options)))
+
+    @overload
+    def add_timeline(self, scene: Scene3dInput, timeline: TimelineContextInput) -> Scene3dInput:
+        """Add a timeline context to a 3D scene and return the updated scene.
+
+        Args:
+            scene: The scene to update.
+            timeline: The timeline to add.
+
+        Returns:
+            The scene with the timeline added
+        """
+        ...
+
+    @overload
+    def add_timeline(self, options: Scene3dAddTimelineOptions) -> Scene3dInput:
+        """Add a timeline context to a 3D scene and return the updated scene.
+
+        Args:
+            options: Wire request for `Scene3d.addTimeline` with its payload fields.
+
+        Returns:
+            The scene with the timeline added
+        """
+        ...
+
+    def add_timeline(self, *args: object, **kwargs: object) -> Scene3dInput:
+        """Add a timeline context to a 3D scene and return the updated scene.
+
+        Returns:
+            The scene with the timeline added
+        """
+        options = args[0] if args and isinstance(args[0], Scene3dAddTimelineOptions) else Scene3dAddTimelineOptions(*args, **kwargs)
+        return self._api.add_timeline(Scene3dAddTimelineRequest(**to_kwargs(options)))
 
     @overload
     def create_camera(self) -> Camera3dInput:

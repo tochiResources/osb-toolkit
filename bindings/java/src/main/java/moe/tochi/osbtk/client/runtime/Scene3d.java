@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client.runtime;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.Scene3dAPI;
+import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
 import moe.tochi.osbtk.model.Camera3dInput;
@@ -11,17 +12,24 @@ import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.Scene3dActiveCameraRequest;
+import moe.tochi.osbtk.model.Scene3dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
+import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
 import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.client.Camera3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
+import moe.tochi.osbtk.client.Scene3dActiveCameraOptions;
+import moe.tochi.osbtk.client.Scene3dAddCameraOptions;
 import moe.tochi.osbtk.client.Scene3dAddChildOptions;
+import moe.tochi.osbtk.client.Scene3dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
 import moe.tochi.osbtk.client.Scene3dTimeRangeOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
@@ -53,6 +61,67 @@ public final class Scene3d {
     }
 
     /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param scene The scene to inspect.
+     *
+     * @return The active 3D scene camera selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene3dInput scene) throws ApiException {
+        return activeCamera(Scene3dActiveCameraOptions.builder().scene(scene).build());
+    }
+
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param scene The scene to inspect.
+     * @param time The query time in milliseconds (any time when omitted).
+     *
+     * @return The active 3D scene camera selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene3dInput scene, Double time) throws ApiException {
+        return activeCamera(Scene3dActiveCameraOptions.builder().scene(scene).time(time).build());
+    }
+
+    /**
+     * Select a 3D scene's active camera: the active-command camera with the largest index.
+     *
+     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
+     *
+     * @return The active 3D scene camera selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene3dActiveCameraOptions options) throws ApiException {
+        return api.activeCamera(new Scene3dActiveCameraRequest()
+            .scene(options.scene)
+            .time(options.time));
+    }
+
+    /**
+     * Add a 3D camera node to a scene and return the updated scene.
+     *
+     * @param camera The camera to add.
+     * @param scene The scene to update.
+     *
+     * @return The scene with the camera added
+     */
+    public moe.tochi.osbtk.model.Scene3dInput addCamera(Camera3dInput camera, Scene3dInput scene) throws ApiException {
+        return addCamera(Scene3dAddCameraOptions.builder().camera(camera).scene(scene).build());
+    }
+
+    /**
+     * Add a 3D camera node to a scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
+     *
+     * @return The scene with the camera added
+     */
+    public moe.tochi.osbtk.model.Scene3dInput addCamera(Scene3dAddCameraOptions options) throws ApiException {
+        return api.addCamera(new Scene3dAddCameraRequest()
+            .camera(options.camera)
+            .scene(options.scene));
+    }
+
+    /**
      * Append a child node to a 3D scene and return the updated scene.
      *
      * @param child The node to append.
@@ -75,6 +144,31 @@ public final class Scene3d {
         return api.addChild(new Scene3dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
+    }
+
+    /**
+     * Add a timeline context to a 3D scene and return the updated scene.
+     *
+     * @param scene The scene to update.
+     * @param timeline The timeline to add.
+     *
+     * @return The scene with the timeline added
+     */
+    public moe.tochi.osbtk.model.Scene3dInput addTimeline(Scene3dInput scene, TimelineContextInput timeline) throws ApiException {
+        return addTimeline(Scene3dAddTimelineOptions.builder().scene(scene).timeline(timeline).build());
+    }
+
+    /**
+     * Add a timeline context to a 3D scene and return the updated scene.
+     *
+     * @param options Wire request for `Scene3d.addTimeline` with its payload fields.
+     *
+     * @return The scene with the timeline added
+     */
+    public moe.tochi.osbtk.model.Scene3dInput addTimeline(Scene3dAddTimelineOptions options) throws ApiException {
+        return api.addTimeline(new Scene3dAddTimelineRequest()
+            .scene(options.scene)
+            .timeline(options.timeline));
     }
 
     /**

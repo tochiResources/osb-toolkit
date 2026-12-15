@@ -239,10 +239,19 @@ pub struct Node2dInput {
     pub inherits_color: Option<bool>,
 }
 
-/// A 2D camera: pan, zoom, roll and anchor channels.
+/// A 2D camera node: pan, zoom, roll and anchor channels plus node-level
+/// animation, opacity, tint, timeline and children. Cameras extend nodes so
+/// they can be animated and composed like any other scene node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera2dInput {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The camera's selection index. The active camera is the active camera
+    /// with the largest index (the list position is used when omitted).
+    #[serde(default)]
+    pub index: Option<i64>,
     /// Camera translation.
     #[serde(default)]
     pub position: Option<Channel2d>,
@@ -255,21 +264,47 @@ pub struct Camera2dInput {
     /// Camera anchor.
     #[serde(default)]
     pub anchor: Option<Channel2d>,
+    /// Camera opacity channel (node opacities compose with camera children).
+    #[serde(default)]
+    pub opacity: Option<Channel2d>,
+    /// Camera tint channel.
+    #[serde(default)]
+    pub color: Option<Channel2d>,
+    /// The camera node's per-field transform timeline.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline2dInput>,
+    /// Child nodes attached to the camera node.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub children: Vec<Node2dInput>,
 }
 
-/// A plain 2D scene: a node tree, a camera and a time range.
+/// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dInput {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
+    /// The scene's selection index. The active scene is the active scene with
+    /// the largest index (the list position is used when omitted).
+    #[serde(default)]
+    pub index: Option<i64>,
     /// The root node.
     #[serde(default)]
     pub root: Node2dInput,
-    /// The camera.
+    /// The legacy/single camera (used when `cameras` is empty).
     #[serde(default)]
     pub camera: Option<Camera2dInput>,
+    /// The scene's cameras, ordered by insertion. The active camera is the one
+    /// with active commands and the largest index.
+    #[serde(default)]
+    pub cameras: Vec<Camera2dInput>,
+    /// Timelines hosted by this scene (the only valid hosts are worlds, scenes
+    /// and timelines).
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub timelines: Vec<crate::world::TimelineContextInput>,
     /// The bake start time in milliseconds.
     #[serde(default)]
     pub start_time: Option<f64>,

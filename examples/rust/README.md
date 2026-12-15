@@ -25,7 +25,7 @@ file. Shared fixtures and host helpers live in
 | [`transactions.rs`](./runtime/transactions.rs)                           | Runtime transaction rollback/commit behavior and the `Transaction` guard.       |
 | [`value_clients_2d.rs`](./runtime/value_clients_2d.rs)                   | 2D scene value clients: sprite, triangle, line, mesh, node and baking.          |
 | [`value_clients_3d.rs`](./runtime/value_clients_3d.rs)                   | 3D scene value clients: group/sprite nodes, camera context and baking.          |
-| [`scene_values.rs`](./runtime/scene_values.rs)                           | Scene node/sprite factories and stateless 2D/3D scene baking.                   |
+| [`scene_values.rs`](./runtime/scene_values.rs)                           | Scene node/sprite factories, world space and 2D/3D scene baking.                |
 | [`generator_scene_and_files.rs`](./runtime/generator_scene_and_files.rs) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

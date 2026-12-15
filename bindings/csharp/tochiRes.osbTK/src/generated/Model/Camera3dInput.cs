@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A keyframed 3D camera (perspective or orthographic).
+    /// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
     /// </summary>
     [DataContract(Name = "Camera3dInput")]
     public partial class Camera3dInput : IValidatableObject
@@ -44,41 +44,71 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Camera3dInput" /> class.
         /// </summary>
+        /// <param name="children">Child nodes attached to the camera node..</param>
+        /// <param name="color">Node-local colour keyframes..</param>
         /// <param name="dofFocus">Depth-of-field focus keyframes..</param>
         /// <param name="dofMaxBlur">Depth-of-field max-blur keyframes..</param>
         /// <param name="dofRange">Depth-of-field range keyframes..</param>
         /// <param name="farClip">Far-clip keyframes..</param>
         /// <param name="farFade">Far-fade keyframes..</param>
         /// <param name="horizontalFov">Horizontal FOV keyframes (degrees)..</param>
+        /// <param name="index">The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted)..</param>
         /// <param name="kind">The projection kind (default perspective)..</param>
+        /// <param name="name">A label for debugging..</param>
         /// <param name="nearClip">Near-clip keyframes..</param>
         /// <param name="nearFade">Near-fade keyframes..</param>
+        /// <param name="opacity">Node-local opacity keyframes..</param>
         /// <param name="position">Camera position keyframes..</param>
         /// <param name="resolution">The output resolution &#x60;[width, height]&#x60;..</param>
         /// <param name="roll">Camera roll keyframes (radians)..</param>
+        /// <param name="scale">Node-local scale keyframes (applied to the camera node transform)..</param>
         /// <param name="target">Camera target keyframes..</param>
+        /// <param name="timeline">The camera node&#39;s per-field transform timeline..</param>
         /// <param name="up">Camera up-vector keyframes..</param>
         /// <param name="verticalFov">Vertical FOV keyframes (degrees)..</param>
         /// <param name="viewHeight">Orthographic view-height keyframes in world units..</param>
-        public Camera3dInput(List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> farFade = default, List<Keyframe1> horizontalFov = default, Camera3dKind? kind = default, List<Keyframe1> nearClip = default, List<Keyframe1> nearFade = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> target = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default, List<Keyframe1> viewHeight = default)
+        /// <param name="zDepth">Node-local depth offset keyframes..</param>
+        public Camera3dInput(List<Node3dInput> children = default, List<Keyframe4> color = default, List<Keyframe1> dofFocus = default, List<Keyframe1> dofMaxBlur = default, List<Keyframe1> dofRange = default, List<Keyframe1> farClip = default, List<Keyframe1> farFade = default, List<Keyframe1> horizontalFov = default, long? index = default, Camera3dKind? kind = default, string name = default, List<Keyframe1> nearClip = default, List<Keyframe1> nearFade = default, List<Keyframe1> opacity = default, List<Keyframe3> position = default, List<double> resolution = default, List<Keyframe1> roll = default, List<Keyframe3> scale = default, List<Keyframe3> target = default, TransformTimeline3dInput timeline = default, List<Keyframe3> up = default, List<Keyframe1> verticalFov = default, List<Keyframe1> viewHeight = default, List<Keyframe1> zDepth = default)
         {
+            this.Children = children;
+            this.Color = color;
             this.DofFocus = dofFocus;
             this.DofMaxBlur = dofMaxBlur;
             this.DofRange = dofRange;
             this.FarClip = farClip;
             this.FarFade = farFade;
             this.HorizontalFov = horizontalFov;
+            this.Index = index;
             this.Kind = kind;
+            this.Name = name;
             this.NearClip = nearClip;
             this.NearFade = nearFade;
+            this.Opacity = opacity;
             this.Position = position;
             this.Resolution = resolution;
             this.Roll = roll;
+            this.Scale = scale;
             this.Target = target;
+            this.Timeline = timeline;
             this.Up = up;
             this.VerticalFov = verticalFov;
             this.ViewHeight = viewHeight;
+            this.ZDepth = zDepth;
         }
+
+        /// <summary>
+        /// Child nodes attached to the camera node.
+        /// </summary>
+        /// <value>Child nodes attached to the camera node.</value>
+        [DataMember(Name = "children", EmitDefaultValue = false)]
+        public List<Node3dInput> Children { get; set; }
+
+        /// <summary>
+        /// Node-local colour keyframes.
+        /// </summary>
+        /// <value>Node-local colour keyframes.</value>
+        [DataMember(Name = "color", EmitDefaultValue = false)]
+        public List<Keyframe4> Color { get; set; }
 
         /// <summary>
         /// Depth-of-field focus keyframes.
@@ -123,6 +153,20 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> HorizontalFov { get; set; }
 
         /// <summary>
+        /// The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+        /// </summary>
+        /// <value>The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public long? Index { get; set; }
+
+        /// <summary>
+        /// A label for debugging.
+        /// </summary>
+        /// <value>A label for debugging.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
         /// Near-clip keyframes.
         /// </summary>
         /// <value>Near-clip keyframes.</value>
@@ -135,6 +179,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Near-fade keyframes.</value>
         [DataMember(Name = "nearFade", EmitDefaultValue = false)]
         public List<Keyframe1> NearFade { get; set; }
+
+        /// <summary>
+        /// Node-local opacity keyframes.
+        /// </summary>
+        /// <value>Node-local opacity keyframes.</value>
+        [DataMember(Name = "opacity", EmitDefaultValue = false)]
+        public List<Keyframe1> Opacity { get; set; }
 
         /// <summary>
         /// Camera position keyframes.
@@ -158,11 +209,25 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> Roll { get; set; }
 
         /// <summary>
+        /// Node-local scale keyframes (applied to the camera node transform).
+        /// </summary>
+        /// <value>Node-local scale keyframes (applied to the camera node transform).</value>
+        [DataMember(Name = "scale", EmitDefaultValue = false)]
+        public List<Keyframe3> Scale { get; set; }
+
+        /// <summary>
         /// Camera target keyframes.
         /// </summary>
         /// <value>Camera target keyframes.</value>
         [DataMember(Name = "target", EmitDefaultValue = false)]
         public List<Keyframe3> Target { get; set; }
+
+        /// <summary>
+        /// The camera node&#39;s per-field transform timeline.
+        /// </summary>
+        /// <value>The camera node&#39;s per-field transform timeline.</value>
+        [DataMember(Name = "timeline", EmitDefaultValue = true)]
+        public TransformTimeline3dInput Timeline { get; set; }
 
         /// <summary>
         /// Camera up-vector keyframes.
@@ -186,6 +251,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> ViewHeight { get; set; }
 
         /// <summary>
+        /// Node-local depth offset keyframes.
+        /// </summary>
+        /// <value>Node-local depth offset keyframes.</value>
+        [DataMember(Name = "zDepth", EmitDefaultValue = false)]
+        public List<Keyframe1> ZDepth { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -193,22 +265,30 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Camera3dInput {\n");
+            sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  DofFocus: ").Append(DofFocus).Append("\n");
             sb.Append("  DofMaxBlur: ").Append(DofMaxBlur).Append("\n");
             sb.Append("  DofRange: ").Append(DofRange).Append("\n");
             sb.Append("  FarClip: ").Append(FarClip).Append("\n");
             sb.Append("  FarFade: ").Append(FarFade).Append("\n");
             sb.Append("  HorizontalFov: ").Append(HorizontalFov).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  NearClip: ").Append(NearClip).Append("\n");
             sb.Append("  NearFade: ").Append(NearFade).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Resolution: ").Append(Resolution).Append("\n");
             sb.Append("  Roll: ").Append(Roll).Append("\n");
+            sb.Append("  Scale: ").Append(Scale).Append("\n");
             sb.Append("  Target: ").Append(Target).Append("\n");
+            sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  Up: ").Append(Up).Append("\n");
             sb.Append("  VerticalFov: ").Append(VerticalFov).Append("\n");
             sb.Append("  ViewHeight: ").Append(ViewHeight).Append("\n");
+            sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -1,4 +1,5 @@
 import { GeneratorAPI } from '../../api/GeneratorAPI';
+import type { ActiveItemResult } from '../../models/ActiveItemResult';
 import type { Beatmap } from '../../models/Beatmap';
 import type { BeatmapsResult } from '../../models/BeatmapsResult';
 import type { BitmapInfo } from '../../models/BitmapInfo';
@@ -12,19 +13,26 @@ import type { HitObjectsResult } from '../../models/HitObjectsResult';
 import type { IntResult } from '../../models/IntResult';
 import type { LayerHandle } from '../../models/LayerHandle';
 import type { LoadBeatmapResult } from '../../models/LoadBeatmapResult';
+import type { MapsetInput } from '../../models/MapsetInput';
 import type { Node3dInput } from '../../models/Node3dInput';
+import type { OptionalWorldResult } from '../../models/OptionalWorldResult';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { OsbOrigin } from '../../models/OsbOrigin';
 import type { SceneCameraValue } from '../../models/SceneCameraValue';
 import type { SceneInput } from '../../models/SceneInput';
 import type { SceneKind } from '../../models/SceneKind';
+import type { SceneListResult } from '../../models/SceneListResult';
 import type { SceneNodeValue } from '../../models/SceneNodeValue';
 import type { SeedResult } from '../../models/SeedResult';
 import type { Storyboard } from '../../models/Storyboard';
+import type { TimelineContextInfo } from '../../models/TimelineContextInfo';
+import type { TimelineContextInput } from '../../models/TimelineContextInput';
 import type { TimingPointsResult } from '../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../models/TimingTicksResult';
-import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
-import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSpriteCreateOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
+import type { WorldInput } from '../../models/WorldInput';
+import type { WorldSpaceInput } from '../../models/WorldSpaceInput';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../options';
+import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../options';
 
 /**
  * The osbClient `Generator` client.
@@ -40,6 +48,96 @@ export class Generator {
      */
     static instanceOf(value: unknown): value is Generator {
         return value instanceof Generator;
+    }
+
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @returns The active timeline context information
+     */
+    async activeContext(): Promise<TimelineContextInfo>;
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     *
+     * @returns The active timeline context information
+     */
+    async activeContext(time: number | null): Promise<TimelineContextInfo>;
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns The active timeline context information
+     */
+    async activeContext(time: number | null, timeline: number | null): Promise<TimelineContextInfo>;
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @returns The active timeline context information
+     */
+    async activeContext(options: GeneratorTimelineInfoOptions): Promise<TimelineContextInfo>;
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @returns The active timeline context information
+     */
+    async activeContext(optionsOrTime?: GeneratorTimelineInfoOptions | number | null, timeline?: number | null): Promise<TimelineContextInfo> {
+        const options: GeneratorTimelineInfoOptions = isGeneratorTimelineInfoOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime, timeline: timeline } as GeneratorTimelineInfoOptions);
+        return this.api.activeContext(options);
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @returns The active timeline selection
+     */
+    async activeTimeline(): Promise<ActiveItemResult>;
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     *
+     * @returns The active timeline selection
+     */
+    async activeTimeline(time: number | null): Promise<ActiveItemResult>;
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns The active timeline selection
+     */
+    async activeTimeline(time: number | null, timeline: number | null): Promise<ActiveItemResult>;
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @returns The active timeline selection
+     */
+    async activeTimeline(options: GeneratorTimelineInfoOptions): Promise<ActiveItemResult>;
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @returns The active timeline selection
+     */
+    async activeTimeline(optionsOrTime?: GeneratorTimelineInfoOptions | number | null, timeline?: number | null): Promise<ActiveItemResult> {
+        const options: GeneratorTimelineInfoOptions = isGeneratorTimelineInfoOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime, timeline: timeline } as GeneratorTimelineInfoOptions);
+        return this.api.activeTimeline(options);
     }
 
     /**
@@ -73,12 +171,151 @@ export class Generator {
     }
 
     /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(beatmap: Beatmap): Promise<TimelineContextInfo>;
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(beatmap: Beatmap, mapset: string | null): Promise<TimelineContextInfo>;
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param select Whether to activate the difficulty (default `true`).
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(beatmap: Beatmap, mapset: string | null, select: boolean | null): Promise<TimelineContextInfo>;
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param select Whether to activate the difficulty (default `true`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(beatmap: Beatmap, mapset: string | null, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param options A generator runtime difficulty assignment request.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(options: GeneratorAssignDifficultyOptions): Promise<TimelineContextInfo>;
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param options A generator runtime difficulty assignment request.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignDifficulty(optionsOrBeatmap?: GeneratorAssignDifficultyOptions | Beatmap, mapset?: string | null, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
+        const options: GeneratorAssignDifficultyOptions = isGeneratorAssignDifficultyOptions(optionsOrBeatmap)
+            ? optionsOrBeatmap
+            : ({ beatmap: optionsOrBeatmap, mapset: mapset, select: select, timeline: timeline } as GeneratorAssignDifficultyOptions);
+        return this.api.assignDifficulty(options);
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignMapset(mapset: MapsetInput): Promise<TimelineContextInfo>;
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     * @param select Whether to activate the mapset (default `true`).
+     *
+     * @returns The updated timeline context information
+     */
+    async assignMapset(mapset: MapsetInput, select: boolean | null): Promise<TimelineContextInfo>;
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     * @param select Whether to activate the mapset (default `true`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns The updated timeline context information
+     */
+    async assignMapset(mapset: MapsetInput, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param options A generator runtime mapset assignment request.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignMapset(options: GeneratorAssignMapsetOptions): Promise<TimelineContextInfo>;
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param options A generator runtime mapset assignment request.
+     *
+     * @returns The updated timeline context information
+     */
+    async assignMapset(optionsOrMapset?: GeneratorAssignMapsetOptions | MapsetInput, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
+        const options: GeneratorAssignMapsetOptions = isGeneratorAssignMapsetOptions(optionsOrMapset)
+            ? optionsOrMapset
+            : ({ mapset: optionsOrMapset, select: select, timeline: timeline } as GeneratorAssignMapsetOptions);
+        return this.api.assignMapset(options);
+    }
+
+    /**
      * Return the duration of the runtime's loaded audio in milliseconds.
      *
      * @returns The loaded audio duration in milliseconds
      */
     async audioDuration(): Promise<number> {
         return (await this.api.audioDuration()).audioDuration;
+    }
+
+    /**
+     * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+     *
+     * @param time The time in milliseconds.
+     *
+     * @returns The active beatmap beat duration at the queried time
+     */
+    async beatDurationAt(time: number): Promise<number>;
+    /**
+     * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @returns The active beatmap beat duration at the queried time
+     */
+    async beatDurationAt(options: TimeOptions): Promise<number>;
+    /**
+     * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @returns The active beatmap beat duration at the queried time
+     */
+    async beatDurationAt(optionsOrTime?: TimeOptions | number): Promise<number> {
+        const options: TimeOptions = isTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as TimeOptions);
+        return (await this.api.beatDurationAt(options)).value;
     }
 
     /**
@@ -115,6 +352,36 @@ export class Generator {
      */
     async beginTransaction(): Promise<void> {
         await this.api.beginTransaction();
+    }
+
+    /**
+     * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+     *
+     * @param time The time in milliseconds.
+     *
+     * @returns The active beatmap BPM at the queried time
+     */
+    async bpmAt(time: number): Promise<number>;
+    /**
+     * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @returns The active beatmap BPM at the queried time
+     */
+    async bpmAt(options: TimeOptions): Promise<number>;
+    /**
+     * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @returns The active beatmap BPM at the queried time
+     */
+    async bpmAt(optionsOrTime?: TimeOptions | number): Promise<number> {
+        const options: TimeOptions = isTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as TimeOptions);
+        return (await this.api.bpmAt(options)).value;
     }
 
     /**
@@ -616,6 +883,51 @@ export class Generator {
     }
 
     /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @returns The new timeline context
+     */
+    async createTimeline(): Promise<TimelineContextInput>;
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param index The timeline's selection index.
+     *
+     * @returns The new timeline context
+     */
+    async createTimeline(index: number | null): Promise<TimelineContextInput>;
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param index The timeline's selection index.
+     * @param name An optional label for the timeline.
+     *
+     * @returns The new timeline context
+     */
+    async createTimeline(index: number | null, name: string | null): Promise<TimelineContextInput>;
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param options Wire request for `Generator.createTimeline` with its payload fields.
+     *
+     * @returns The new timeline context
+     */
+    async createTimeline(options: GeneratorTimelineCreateOptions): Promise<TimelineContextInput>;
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param options Wire request for `Generator.createTimeline` with its payload fields.
+     *
+     * @returns The new timeline context
+     */
+    async createTimeline(optionsOrIndex?: GeneratorTimelineCreateOptions | number | null, name?: string | null): Promise<TimelineContextInput> {
+        const options: GeneratorTimelineCreateOptions = isGeneratorTimelineCreateOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, name: name } as GeneratorTimelineCreateOptions);
+        return this.api.createTimeline(options);
+    }
+
+    /**
      * Create a 3D triangle node referencing a triangle texture.
      *
      * @param texturePath The triangle texture path.
@@ -665,32 +977,57 @@ export class Generator {
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param kind The dimension of the empty scene.
-     *
-     * @returns An empty world value
+     * @returns The created world value
      */
-    async createWorld(kind: SceneKind): Promise<SceneInput>;
+    async createWorld(): Promise<WorldInput>;
     /**
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param options A `Generator.createScene` request: the scene dimension.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
      *
-     * @returns An empty world value
+     * @returns The created world value
      */
-    async createWorld(options: SceneCreateOptions): Promise<SceneInput>;
+    async createWorld(kind: SceneKind | null): Promise<WorldInput>;
     /**
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param options A `Generator.createScene` request: the scene dimension.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
      *
-     * @returns An empty world value
+     * @returns The created world value
      */
-    async createWorld(optionsOrKind?: SceneCreateOptions | SceneKind): Promise<SceneInput> {
-        const options: SceneCreateOptions = isSceneCreateOptions(optionsOrKind)
+    async createWorld(kind: SceneKind | null, name: string | null): Promise<WorldInput>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param space The world space configuration.
+     *
+     * @returns The created world value
+     */
+    async createWorld(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): Promise<WorldInput>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns The created world value
+     */
+    async createWorld(options: WorldCreateOptions): Promise<WorldInput>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @returns The created world value
+     */
+    async createWorld(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpaceInput | null): Promise<WorldInput> {
+        const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
-            : ({ kind: optionsOrKind } as SceneCreateOptions);
+            : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
         return this.api.createWorld(options);
     }
 
@@ -1484,6 +1821,15 @@ export class Generator {
     }
 
     /**
+     * Return the scenes created in the runtime and their count.
+     *
+     * @returns The runtime's scenes and count
+     */
+    async scenes(): Promise<SceneListResult> {
+        return this.api.scenes();
+    }
+
+    /**
      * Set the generator's deterministic RNG seed and return it.
      *
      * @param seed The new RNG seed.
@@ -1541,6 +1887,139 @@ export class Generator {
             ? optionsOrName
             : ({ name: optionsOrName } as BeatmapNameOptions);
         return (await this.api.selectBeatmap(options)).value;
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     *
+     * @returns Whether the difficulty was selected
+     */
+    async selectDifficulty(difficulty: string): Promise<boolean>;
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     * @param mapset The mapset name (defaults to the active mapset).
+     *
+     * @returns Whether the difficulty was selected
+     */
+    async selectDifficulty(difficulty: string, mapset: string | null): Promise<boolean>;
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     * @param mapset The mapset name (defaults to the active mapset).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns Whether the difficulty was selected
+     */
+    async selectDifficulty(difficulty: string, mapset: string | null, timeline: number | null): Promise<boolean>;
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param options A generator runtime difficulty selection request.
+     *
+     * @returns Whether the difficulty was selected
+     */
+    async selectDifficulty(options: GeneratorSelectDifficultyOptions): Promise<boolean>;
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param options A generator runtime difficulty selection request.
+     *
+     * @returns Whether the difficulty was selected
+     */
+    async selectDifficulty(optionsOrDifficulty?: GeneratorSelectDifficultyOptions | string, mapset?: string | null, timeline?: number | null): Promise<boolean> {
+        const options: GeneratorSelectDifficultyOptions = isGeneratorSelectDifficultyOptions(optionsOrDifficulty)
+            ? optionsOrDifficulty
+            : ({ difficulty: optionsOrDifficulty, mapset: mapset, timeline: timeline } as GeneratorSelectDifficultyOptions);
+        return (await this.api.selectDifficulty(options)).value;
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param name The mapset name to activate.
+     *
+     * @returns Whether the mapset was selected
+     */
+    async selectMapset(name: string): Promise<boolean>;
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param name The mapset name to activate.
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @returns Whether the mapset was selected
+     */
+    async selectMapset(name: string, timeline: number | null): Promise<boolean>;
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param options A generator runtime mapset selection request.
+     *
+     * @returns Whether the mapset was selected
+     */
+    async selectMapset(options: GeneratorSelectMapsetOptions): Promise<boolean>;
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param options A generator runtime mapset selection request.
+     *
+     * @returns Whether the mapset was selected
+     */
+    async selectMapset(optionsOrName?: GeneratorSelectMapsetOptions | string, timeline?: number | null): Promise<boolean> {
+        const options: GeneratorSelectMapsetOptions = isGeneratorSelectMapsetOptions(optionsOrName)
+            ? optionsOrName
+            : ({ name: optionsOrName, timeline: timeline } as GeneratorSelectMapsetOptions);
+        return (await this.api.selectMapset(options)).value;
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @returns Whether a matching timeline was selected
+     */
+    async selectTimeline(): Promise<boolean>;
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param index The timeline index to select (by list position when `name` is absent).
+     *
+     * @returns Whether a matching timeline was selected
+     */
+    async selectTimeline(index: number | null): Promise<boolean>;
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param index The timeline index to select (by list position when `name` is absent).
+     * @param name The timeline name to select.
+     *
+     * @returns Whether a matching timeline was selected
+     */
+    async selectTimeline(index: number | null, name: string | null): Promise<boolean>;
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param options A generator runtime timeline reference/selection request.
+     *
+     * @returns Whether a matching timeline was selected
+     */
+    async selectTimeline(options: GeneratorTimelineSelectOptions): Promise<boolean>;
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param options A generator runtime timeline reference/selection request.
+     *
+     * @returns Whether a matching timeline was selected
+     */
+    async selectTimeline(optionsOrIndex?: GeneratorTimelineSelectOptions | number | null, name?: string | null): Promise<boolean> {
+        const options: GeneratorTimelineSelectOptions = isGeneratorTimelineSelectOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex, name: name } as GeneratorTimelineSelectOptions);
+        return (await this.api.selectTimeline(options)).value;
     }
 
     /**
@@ -1660,5 +2139,14 @@ export class Generator {
             ? optionsOrEndTime
             : ({ endTime: optionsOrEndTime, snapDivisor: snapDivisor, startTime: startTime } as TimingTickSpanOptions);
         return this.api.timingTicks(options);
+    }
+
+    /**
+     * Return the runtime's single world, or null when no world has been created yet.
+     *
+     * @returns The runtime's world, or null
+     */
+    async world(): Promise<OptionalWorldResult> {
+        return this.api.world();
     }
 }

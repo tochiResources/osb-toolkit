@@ -24,6 +24,7 @@ pub mod preview;
 pub mod render;
 pub mod storyboarding;
 pub mod storyboarding3d;
+pub mod world;
 
 /// The shared math types (`osb-core::math`), re-exported so `crate::math::*` and
 /// `osb_runtime::math::*` paths stay stable.

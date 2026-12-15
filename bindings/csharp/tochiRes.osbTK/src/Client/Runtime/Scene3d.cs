@@ -27,6 +27,46 @@ public sealed class Scene3d
     public static bool InstanceOf(object value) => value is Scene3d;
 
     /// <summary>
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="Scene">The scene to inspect.</param>
+    /// <returns>The active 3D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Model.Scene3dInput Scene) =>
+        this.ActiveCamera(new Scene3dActiveCameraOptions { Scene = Scene });
+
+    /// <summary>
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="Scene">The scene to inspect.</param>
+    /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
+    /// <returns>The active 3D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Model.Scene3dInput Scene, double? Time) =>
+        this.ActiveCamera(new Scene3dActiveCameraOptions { Scene = Scene, Time = Time });
+
+    /// <summary>
+    /// Select a 3D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene3d.activeCamera` with its payload fields.</param>
+    /// <returns>The active 3D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Scene3dActiveCameraOptions options) => api.ActiveCamera(new Model.Scene3dActiveCameraRequest(options.Scene, options.Time));
+
+    /// <summary>
+    /// Add a 3D camera node to a scene and return the updated scene.
+    /// </summary>
+    /// <param name="Camera">The camera to add.</param>
+    /// <param name="Scene">The scene to update.</param>
+    /// <returns>The scene with the camera added</returns>
+    public Model.Scene3dInput AddCamera(Model.Camera3dInput Camera, Model.Scene3dInput Scene) =>
+        this.AddCamera(new Scene3dAddCameraOptions { Camera = Camera, Scene = Scene });
+
+    /// <summary>
+    /// Add a 3D camera node to a scene and return the updated scene.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene3d.addCamera` with its payload fields.</param>
+    /// <returns>The scene with the camera added</returns>
+    public Model.Scene3dInput AddCamera(Scene3dAddCameraOptions options) => api.AddCamera(new Model.Scene3dAddCameraRequest(options.Camera, options.Scene));
+
+    /// <summary>
     /// Append a child node to a 3D scene and return the updated scene.
     /// </summary>
     /// <param name="Child">The node to append.</param>
@@ -41,6 +81,22 @@ public sealed class Scene3d
     /// <param name="options">A `Scene3d.addChild` request: append a node to a scene's root list.</param>
     /// <returns>The updated scene</returns>
     public Model.Scene3dInput AddChild(Scene3dAddChildOptions options) => api.AddChild(new Model.Scene3dAddChildRequest(options.Child, options.Scene));
+
+    /// <summary>
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    /// </summary>
+    /// <param name="Scene">The scene to update.</param>
+    /// <param name="Timeline">The timeline to add.</param>
+    /// <returns>The scene with the timeline added</returns>
+    public Model.Scene3dInput AddTimeline(Model.Scene3dInput Scene, Model.TimelineContextInput Timeline) =>
+        this.AddTimeline(new Scene3dAddTimelineOptions { Scene = Scene, Timeline = Timeline });
+
+    /// <summary>
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene3d.addTimeline` with its payload fields.</param>
+    /// <returns>The scene with the timeline added</returns>
+    public Model.Scene3dInput AddTimeline(Scene3dAddTimelineOptions options) => api.AddTimeline(new Model.Scene3dAddTimelineRequest(options.Scene, options.Timeline));
 
     /// <summary>
     /// Create an empty 3D camera value of the requested kind.

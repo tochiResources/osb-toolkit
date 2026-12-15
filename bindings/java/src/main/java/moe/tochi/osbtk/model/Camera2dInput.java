@@ -20,8 +20,12 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.TransformTimeline2dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -49,7 +53,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A 2D camera: pan, zoom, roll and anchor channels.
+ * A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera2dInput {
@@ -57,6 +61,31 @@ public class Camera2dInput {
   @SerializedName(SERIALIZED_NAME_ANCHOR)
   @javax.annotation.Nullable
   private Channel2d anchor;
+
+  public static final String SERIALIZED_NAME_CHILDREN = "children";
+  @SerializedName(SERIALIZED_NAME_CHILDREN)
+  @javax.annotation.Nullable
+  private List<Node2dInput> children = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_COLOR = "color";
+  @SerializedName(SERIALIZED_NAME_COLOR)
+  @javax.annotation.Nullable
+  private Channel2d color;
+
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Long index;
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
+
+  public static final String SERIALIZED_NAME_OPACITY = "opacity";
+  @SerializedName(SERIALIZED_NAME_OPACITY)
+  @javax.annotation.Nullable
+  private Channel2d opacity;
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
@@ -67,6 +96,11 @@ public class Camera2dInput {
   @SerializedName(SERIALIZED_NAME_ROTATION)
   @javax.annotation.Nullable
   private Channel2d rotation;
+
+  public static final String SERIALIZED_NAME_TIMELINE = "timeline";
+  @SerializedName(SERIALIZED_NAME_TIMELINE)
+  @javax.annotation.Nullable
+  private TransformTimeline2dInput timeline;
 
   public static final String SERIALIZED_NAME_ZOOM = "zoom";
   @SerializedName(SERIALIZED_NAME_ZOOM)
@@ -92,6 +126,109 @@ public class Camera2dInput {
 
   public void setAnchor(@javax.annotation.Nullable Channel2d anchor) {
     this.anchor = anchor;
+  }
+
+
+  public Camera2dInput children(@javax.annotation.Nullable List<Node2dInput> children) {
+    this.children = children;
+    return this;
+  }
+
+  public Camera2dInput addChildrenItem(Node2dInput childrenItem) {
+    if (this.children == null) {
+      this.children = new ArrayList<>();
+    }
+    this.children.add(childrenItem);
+    return this;
+  }
+
+  /**
+   * Child nodes attached to the camera node.
+   * @return children
+   */
+  @javax.annotation.Nullable
+  public List<Node2dInput> getChildren() {
+    return children;
+  }
+
+  public void setChildren(@javax.annotation.Nullable List<Node2dInput> children) {
+    this.children = children;
+  }
+
+
+  public Camera2dInput color(@javax.annotation.Nullable Channel2d color) {
+    this.color = color;
+    return this;
+  }
+
+  /**
+   * Camera tint channel.
+   * @return color
+   */
+  @javax.annotation.Nullable
+  public Channel2d getColor() {
+    return color;
+  }
+
+  public void setColor(@javax.annotation.Nullable Channel2d color) {
+    this.color = color;
+  }
+
+
+  public Camera2dInput index(@javax.annotation.Nullable Long index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Long getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Long index) {
+    this.index = index;
+  }
+
+
+  public Camera2dInput name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * A label for debugging.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
+  }
+
+
+  public Camera2dInput opacity(@javax.annotation.Nullable Channel2d opacity) {
+    this.opacity = opacity;
+    return this;
+  }
+
+  /**
+   * Camera opacity channel (node opacities compose with camera children).
+   * @return opacity
+   */
+  @javax.annotation.Nullable
+  public Channel2d getOpacity() {
+    return opacity;
+  }
+
+  public void setOpacity(@javax.annotation.Nullable Channel2d opacity) {
+    this.opacity = opacity;
   }
 
 
@@ -133,6 +270,25 @@ public class Camera2dInput {
   }
 
 
+  public Camera2dInput timeline(@javax.annotation.Nullable TransformTimeline2dInput timeline) {
+    this.timeline = timeline;
+    return this;
+  }
+
+  /**
+   * The camera node&#39;s per-field transform timeline.
+   * @return timeline
+   */
+  @javax.annotation.Nullable
+  public TransformTimeline2dInput getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(@javax.annotation.Nullable TransformTimeline2dInput timeline) {
+    this.timeline = timeline;
+  }
+
+
   public Camera2dInput zoom(@javax.annotation.Nullable Channel2d zoom) {
     this.zoom = zoom;
     return this;
@@ -163,8 +319,14 @@ public class Camera2dInput {
     }
     Camera2dInput camera2dInput = (Camera2dInput) o;
     return Objects.equals(this.anchor, camera2dInput.anchor) &&
+        Objects.equals(this.children, camera2dInput.children) &&
+        Objects.equals(this.color, camera2dInput.color) &&
+        Objects.equals(this.index, camera2dInput.index) &&
+        Objects.equals(this.name, camera2dInput.name) &&
+        Objects.equals(this.opacity, camera2dInput.opacity) &&
         Objects.equals(this.position, camera2dInput.position) &&
         Objects.equals(this.rotation, camera2dInput.rotation) &&
+        Objects.equals(this.timeline, camera2dInput.timeline) &&
         Objects.equals(this.zoom, camera2dInput.zoom);
   }
 
@@ -174,7 +336,7 @@ public class Camera2dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anchor, position, rotation, zoom);
+    return Objects.hash(anchor, children, color, index, name, opacity, position, rotation, timeline, zoom);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -189,8 +351,14 @@ public class Camera2dInput {
     StringBuilder sb = new StringBuilder();
     sb.append("class Camera2dInput {\n");
     sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
+    sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
+    sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    zoom: ").append(toIndentedString(zoom)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -210,7 +378,7 @@ public class Camera2dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("anchor", "position", "rotation", "zoom"));
+    openapiFields = new HashSet<String>(Arrays.asList("anchor", "children", "color", "index", "name", "opacity", "position", "rotation", "timeline", "zoom"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -241,6 +409,31 @@ public class Camera2dInput {
       if (jsonObj.get("anchor") != null && !jsonObj.get("anchor").isJsonNull()) {
         Channel2d.validateJsonElement(jsonObj.get("anchor"));
       }
+      if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
+        JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
+        if (jsonArraychildren != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("children").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `children` to be an array in the JSON string but got `%s`", jsonObj.get("children").toString()));
+          }
+
+          // validate the optional field `children` (array)
+          for (int i = 0; i < jsonArraychildren.size(); i++) {
+            Node2dInput.validateJsonElement(jsonArraychildren.get(i));
+          };
+        }
+      }
+      // validate the optional field `color`
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        Channel2d.validateJsonElement(jsonObj.get("color"));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      // validate the optional field `opacity`
+      if (jsonObj.get("opacity") != null && !jsonObj.get("opacity").isJsonNull()) {
+        Channel2d.validateJsonElement(jsonObj.get("opacity"));
+      }
       // validate the optional field `position`
       if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
         Channel2d.validateJsonElement(jsonObj.get("position"));
@@ -248,6 +441,10 @@ public class Camera2dInput {
       // validate the optional field `rotation`
       if (jsonObj.get("rotation") != null && !jsonObj.get("rotation").isJsonNull()) {
         Channel2d.validateJsonElement(jsonObj.get("rotation"));
+      }
+      // validate the optional field `timeline`
+      if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
+        TransformTimeline2dInput.validateJsonElement(jsonObj.get("timeline"));
       }
       // validate the optional field `zoom`
       if (jsonObj.get("zoom") != null && !jsonObj.get("zoom").isJsonNull()) {

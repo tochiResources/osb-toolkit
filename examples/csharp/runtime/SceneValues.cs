@@ -40,8 +40,8 @@ public static class SceneValues
         SceneInput scene2d = GeneratorClient.CreateScene(
             new SceneCreateOptions { Kind = SceneKind.Scene2d }
         );
-        SceneInput world = GeneratorClient.CreateWorld(
-            new SceneCreateOptions { Kind = SceneKind.Scene3d }
+        WorldInput world = GeneratorClient.CreateWorld(
+            new WorldCreateOptions { Kind = SceneKind.Scene3d }
         );
         StoryboardModel generatedScene = GeneratorClient.GenerateScene(
             new SceneGenerateOptions
@@ -75,7 +75,7 @@ public static class SceneValues
                 node = node.Node3d is not null,
                 camera = camera.Camera3d is not null,
                 scene2d = scene2d.Scene2d is not null,
-                world = world.Scene3d is not null,
+                world = world.Space is not null,
                 generatedScene = generatedScene.Layers.Count,
             }
         );

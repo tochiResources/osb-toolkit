@@ -51,6 +51,8 @@ const cppOsbClientTags = [
   'Object3d',
   'Triangle2d',
   'Triangle3d',
+  'World',
+  'TimelineContext',
   'Helpers',
 ] as const;
 
@@ -666,7 +668,14 @@ function schemaFields(name: string, contract: Contract): TypedField[] {
   const schema = contract.schemas[name] ?? {};
   const required = new Set<string>(schema.required ?? []);
   return Object.entries<any>(schema.properties ?? {}).map(([key, property]) => {
-    const value = typedType(property, contract);
+    // Scene/timeline containment is mutually recursive (scenes host timelines
+    // and timelines host scenes); C++ value types cannot close that cycle
+    // through std::optional, so these fields carry raw JSON arrays/objects.
+    const recursiveTimelines =
+      (name === 'Scene2dInput' || name === 'Scene3dInput') && key === 'timelines';
+    const value = recursiveTimelines
+      ? ({ base: 'std::string', kind: 'raw' } as TypedType)
+      : typedType(property, contract);
     const optional = isNullable(property) || !required.has(key);
     return {
       key,
@@ -848,7 +857,13 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
       const target = contract.schemas[name];
       if (!target || target.type !== 'object') return;
       visiting.add(name);
-      for (const property of Object.values<any>(contract.schemas[name].properties ?? {})) {
+      for (const [key, property] of Object.entries<any>(contract.schemas[name].properties ?? {})) {
+        // The scene/timeline recursive containment fields are emitted as raw
+        // JSON strings in the C++ models (see schemaFields), so they do not
+        // create a model dependency edge.
+        if ((name === 'Scene2dInput' || name === 'Scene3dInput') && key === 'timelines') {
+          continue;
+        }
         visit(property);
       }
       visiting.delete(name);

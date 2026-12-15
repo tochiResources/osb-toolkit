@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from ...api.generator_api import GeneratorAPI
+from ...models.active_item_result import ActiveItemResult
 from ...models.beatmap import Beatmap
 from ...models.beatmap_name_request import BeatmapNameRequest
 from ...models.beatmaps_result import BeatmapsResult
@@ -11,12 +12,19 @@ from ...models.control_points_result import ControlPointsResult
 from ...models.easing import Easing
 from ...models.fft_frequency_request import FftFrequencyRequest
 from ...models.fft_result import FftResult
+from ...models.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
+from ...models.generator_assign_mapset_request import GeneratorAssignMapsetRequest
 from ...models.generator_camera_create_request import GeneratorCameraCreateRequest
 from ...models.generator_context_info import GeneratorContextInfo
 from ...models.generator_context_request import GeneratorContextRequest
 from ...models.generator_group_request import GeneratorGroupRequest
 from ...models.generator_node_create_request import GeneratorNodeCreateRequest
+from ...models.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
+from ...models.generator_select_mapset_request import GeneratorSelectMapsetRequest
 from ...models.generator_sprite_create_request import GeneratorSpriteCreateRequest
+from ...models.generator_timeline_create_request import GeneratorTimelineCreateRequest
+from ...models.generator_timeline_info_request import GeneratorTimelineInfoRequest
+from ...models.generator_timeline_select_request import GeneratorTimelineSelectRequest
 from ...models.get_fft_request import GetFftRequest
 from ...models.hit_objects_result import HitObjectsResult
 from ...models.int_result import IntResult
@@ -24,8 +32,10 @@ from ...models.layer_handle import LayerHandle
 from ...models.layer_handle_request import LayerHandleRequest
 from ...models.line3d_create_request import Line3dCreateRequest
 from ...models.load_beatmap_result import LoadBeatmapResult
+from ...models.mapset_input import MapsetInput
 from ...models.mesh3d_create_request import Mesh3dCreateRequest
 from ...models.node3d_input import Node3dInput
+from ...models.optional_world_result import OptionalWorldResult
 from ...models.osb_layer import OsbLayer
 from ...models.osb_origin import OsbOrigin
 from ...models.path_request import PathRequest
@@ -37,16 +47,22 @@ from ...models.scene_create_request import SceneCreateRequest
 from ...models.scene_generate_request import SceneGenerateRequest
 from ...models.scene_input import SceneInput
 from ...models.scene_kind import SceneKind
+from ...models.scene_list_result import SceneListResult
 from ...models.scene_node_value import SceneNodeValue
 from ...models.seed_result import SeedResult
 from ...models.storyboard import Storyboard
 from ...models.text_request import TextRequest
 from ...models.time_request import TimeRequest
+from ...models.timeline_context_info import TimelineContextInfo
+from ...models.timeline_context_input import TimelineContextInput
 from ...models.timing_points_result import TimingPointsResult
 from ...models.timing_tick_span_request import TimingTickSpanRequest
 from ...models.timing_ticks_result import TimingTicksResult
 from ...models.triangle3d_create_request import Triangle3dCreateRequest
-from ..options import BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, to_kwargs
+from ...models.world_create_request import WorldCreateRequest
+from ...models.world_input import WorldInput
+from ...models.world_space_input import WorldSpaceInput
+from ..options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -62,6 +78,116 @@ class Generator:
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Generator` client."""
         return isinstance(value, Generator)
+
+    @overload
+    def active_context(self) -> TimelineContextInfo:
+        """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+        Returns:
+            The active timeline context information
+        """
+        ...
+
+    @overload
+    def active_context(self, time: Optional[float]) -> TimelineContextInfo:
+        """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+        Args:
+            time: The time in milliseconds used for the BPM sample (default `0`).
+
+        Returns:
+            The active timeline context information
+        """
+        ...
+
+    @overload
+    def active_context(self, time: Optional[float], timeline: Optional[int]) -> TimelineContextInfo:
+        """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+        Args:
+            time: The time in milliseconds used for the BPM sample (default `0`).
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            The active timeline context information
+        """
+        ...
+
+    @overload
+    def active_context(self, options: GeneratorTimelineInfoOptions) -> TimelineContextInfo:
+        """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+        Args:
+            options: A generator runtime timeline context info query.
+
+        Returns:
+            The active timeline context information
+        """
+        ...
+
+    def active_context(self, *args: object, **kwargs: object) -> TimelineContextInfo:
+        """Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+        Returns:
+            The active timeline context information
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorTimelineInfoOptions) else GeneratorTimelineInfoOptions(*args, **kwargs)
+        return self._api.active_context(GeneratorTimelineInfoRequest(**to_kwargs(options)))
+
+    @overload
+    def active_timeline(self) -> ActiveItemResult:
+        """Select the active timeline at a time: the active-command timeline with the largest index.
+
+        Returns:
+            The active timeline selection
+        """
+        ...
+
+    @overload
+    def active_timeline(self, time: Optional[float]) -> ActiveItemResult:
+        """Select the active timeline at a time: the active-command timeline with the largest index.
+
+        Args:
+            time: The time in milliseconds used for the BPM sample (default `0`).
+
+        Returns:
+            The active timeline selection
+        """
+        ...
+
+    @overload
+    def active_timeline(self, time: Optional[float], timeline: Optional[int]) -> ActiveItemResult:
+        """Select the active timeline at a time: the active-command timeline with the largest index.
+
+        Args:
+            time: The time in milliseconds used for the BPM sample (default `0`).
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            The active timeline selection
+        """
+        ...
+
+    @overload
+    def active_timeline(self, options: GeneratorTimelineInfoOptions) -> ActiveItemResult:
+        """Select the active timeline at a time: the active-command timeline with the largest index.
+
+        Args:
+            options: A generator runtime timeline context info query.
+
+        Returns:
+            The active timeline selection
+        """
+        ...
+
+    def active_timeline(self, *args: object, **kwargs: object) -> ActiveItemResult:
+        """Select the active timeline at a time: the active-command timeline with the largest index.
+
+        Returns:
+            The active timeline selection
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorTimelineInfoOptions) else GeneratorTimelineInfoOptions(*args, **kwargs)
+        return self._api.active_timeline(GeneratorTimelineInfoRequest(**to_kwargs(options)))
 
     @overload
     def add_dependency(self, path: str) -> None:
@@ -96,6 +222,141 @@ class Generator:
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
         self._api.add_dependency(PathRequest(**to_kwargs(options)))
 
+    @overload
+    def assign_difficulty(self, beatmap: Beatmap) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Args:
+            beatmap: The `.osu` beatmap difficulty to assign.
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str]) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Args:
+            beatmap: The `.osu` beatmap difficulty to assign.
+            mapset: The target mapset name (defaults to the active mapset).
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str], select: Optional[bool]) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Args:
+            beatmap: The `.osu` beatmap difficulty to assign.
+            mapset: The target mapset name (defaults to the active mapset).
+            select: Whether to activate the difficulty (default `true`).
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_difficulty(self, beatmap: Beatmap, mapset: Optional[str], select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Args:
+            beatmap: The `.osu` beatmap difficulty to assign.
+            mapset: The target mapset name (defaults to the active mapset).
+            select: Whether to activate the difficulty (default `true`).
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_difficulty(self, options: GeneratorAssignDifficultyOptions) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Args:
+            options: A generator runtime difficulty assignment request.
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    def assign_difficulty(self, *args: object, **kwargs: object) -> TimelineContextInfo:
+        """Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+        Returns:
+            The updated timeline context information
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorAssignDifficultyOptions) else GeneratorAssignDifficultyOptions(*args, **kwargs)
+        return self._api.assign_difficulty(GeneratorAssignDifficultyRequest(**to_kwargs(options)))
+
+    @overload
+    def assign_mapset(self, mapset: MapsetInput) -> TimelineContextInfo:
+        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+        Args:
+            mapset: The mapset to assign.
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_mapset(self, mapset: MapsetInput, select: Optional[bool]) -> TimelineContextInfo:
+        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+        Args:
+            mapset: The mapset to assign.
+            select: Whether to activate the mapset (default `true`).
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_mapset(self, mapset: MapsetInput, select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
+        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+        Args:
+            mapset: The mapset to assign.
+            select: Whether to activate the mapset (default `true`).
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    @overload
+    def assign_mapset(self, options: GeneratorAssignMapsetOptions) -> TimelineContextInfo:
+        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+        Args:
+            options: A generator runtime mapset assignment request.
+
+        Returns:
+            The updated timeline context information
+        """
+        ...
+
+    def assign_mapset(self, *args: object, **kwargs: object) -> TimelineContextInfo:
+        """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+        Returns:
+            The updated timeline context information
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorAssignMapsetOptions) else GeneratorAssignMapsetOptions(*args, **kwargs)
+        return self._api.assign_mapset(GeneratorAssignMapsetRequest(**to_kwargs(options)))
+
     def audio_duration(self) -> float:
         """Return the duration of the runtime's loaded audio in milliseconds.
 
@@ -103,6 +364,39 @@ class Generator:
             The loaded audio duration in milliseconds
         """
         return self._api.audio_duration().audio_duration
+
+    @overload
+    def beat_duration_at(self, time: float) -> float:
+        """Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+        Args:
+            time: The time in milliseconds.
+
+        Returns:
+            The active beatmap beat duration at the queried time
+        """
+        ...
+
+    @overload
+    def beat_duration_at(self, options: TimeOptions) -> float:
+        """Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+        Args:
+            options: A time query.
+
+        Returns:
+            The active beatmap beat duration at the queried time
+        """
+        ...
+
+    def beat_duration_at(self, *args: object, **kwargs: object) -> float:
+        """Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+        Returns:
+            The active beatmap beat duration at the queried time
+        """
+        options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
+        return self._api.beat_duration_at(TimeRequest(**to_kwargs(options))).value
 
     def beatmap(self) -> Beatmap:
         """Return the currently selected beatmap, or null when none is loaded.
@@ -135,6 +429,39 @@ class Generator:
             The storyboard snapshot was recorded for rollback
         """
         self._api.begin_transaction()
+
+    @overload
+    def bpm_at(self, time: float) -> float:
+        """Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+        Args:
+            time: The time in milliseconds.
+
+        Returns:
+            The active beatmap BPM at the queried time
+        """
+        ...
+
+    @overload
+    def bpm_at(self, options: TimeOptions) -> float:
+        """Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+        Args:
+            options: A time query.
+
+        Returns:
+            The active beatmap BPM at the queried time
+        """
+        ...
+
+    def bpm_at(self, *args: object, **kwargs: object) -> float:
+        """Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+        Returns:
+            The active beatmap BPM at the queried time
+        """
+        options = args[0] if args and isinstance(args[0], TimeOptions) else TimeOptions(*args, **kwargs)
+        return self._api.bpm_at(TimeRequest(**to_kwargs(options))).value
 
     def commit_transaction(self) -> bool:
         """Accept the most recent transaction snapshot and keep its changes.
@@ -728,6 +1055,61 @@ class Generator:
         return self._api.create_sprite(GeneratorSpriteCreateRequest(**to_kwargs(options)))
 
     @overload
+    def create_timeline(self) -> TimelineContextInput:
+        """Create a timeline context and append it to the runtime's world when one exists.
+
+        Returns:
+            The new timeline context
+        """
+        ...
+
+    @overload
+    def create_timeline(self, index: Optional[int]) -> TimelineContextInput:
+        """Create a timeline context and append it to the runtime's world when one exists.
+
+        Args:
+            index: The timeline's selection index.
+
+        Returns:
+            The new timeline context
+        """
+        ...
+
+    @overload
+    def create_timeline(self, index: Optional[int], name: Optional[str]) -> TimelineContextInput:
+        """Create a timeline context and append it to the runtime's world when one exists.
+
+        Args:
+            index: The timeline's selection index.
+            name: An optional label for the timeline.
+
+        Returns:
+            The new timeline context
+        """
+        ...
+
+    @overload
+    def create_timeline(self, options: GeneratorTimelineCreateOptions) -> TimelineContextInput:
+        """Create a timeline context and append it to the runtime's world when one exists.
+
+        Args:
+            options: Wire request for `Generator.createTimeline` with its payload fields.
+
+        Returns:
+            The new timeline context
+        """
+        ...
+
+    def create_timeline(self, *args: object, **kwargs: object) -> TimelineContextInput:
+        """Create a timeline context and append it to the runtime's world when one exists.
+
+        Returns:
+            The new timeline context
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorTimelineCreateOptions) else GeneratorTimelineCreateOptions(*args, **kwargs)
+        return self._api.create_timeline(GeneratorTimelineCreateRequest(**to_kwargs(options)))
+
+    @overload
     def create_triangle(self, texturePath: str) -> Node3dInput:
         """Create a 3D triangle node referencing a triangle texture.
 
@@ -788,37 +1170,73 @@ class Generator:
         return self._api.create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_world(self, kind: SceneKind) -> SceneInput:
-        """Create an empty world value for composing scene geometry.
-
-        Args:
-            kind: The dimension of the empty scene.
+    def create_world(self) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Returns:
-            An empty world value
+            The created world value
         """
         ...
 
     @overload
-    def create_world(self, options: SceneCreateOptions) -> SceneInput:
-        """Create an empty world value for composing scene geometry.
+    def create_world(self, kind: Optional[SceneKind]) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
-            options: A `Generator.createScene` request: the scene dimension.
+            kind: Optionally create an initial empty scene of this dimension in the world.
 
         Returns:
-            An empty world value
+            The created world value
         """
         ...
 
-    def create_world(self, *args: object, **kwargs: object) -> SceneInput:
-        """Create an empty world value for composing scene geometry.
+    @overload
+    def create_world(self, kind: Optional[SceneKind], name: Optional[str]) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
 
         Returns:
-            An empty world value
+            The created world value
         """
-        options = args[0] if args and isinstance(args[0], SceneCreateOptions) else SceneCreateOptions(*args, **kwargs)
-        return self._api.create_world(SceneCreateRequest(**to_kwargs(options)))
+        ...
+
+    @overload
+    def create_world(self, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpaceInput]) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            space: The world space configuration.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, options: WorldCreateOptions) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    def create_world(self, *args: object, **kwargs: object) -> WorldInput:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Returns:
+            The created world value
+        """
+        options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
+        return self._api.create_world(WorldCreateRequest(**to_kwargs(options)))
 
     def generate(self) -> Storyboard:
         """Build and return the storyboard model authored through the generator runtime.
@@ -1711,6 +2129,14 @@ class Generator:
         """
         return self._api.rollback_transaction().value
 
+    def scenes(self) -> SceneListResult:
+        """Return the scenes created in the runtime and their count.
+
+        Returns:
+            The runtime's scenes and count
+        """
+        return self._api.scenes()
+
     @overload
     def seed(self, seed: int) -> SeedResult:
         """Set the generator's deterministic RNG seed and return it.
@@ -1776,6 +2202,167 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], BeatmapNameOptions) else BeatmapNameOptions(*args, **kwargs)
         return self._api.select_beatmap(BeatmapNameRequest(**to_kwargs(options))).value
+
+    @overload
+    def select_difficulty(self, difficulty: str) -> bool:
+        """Switch the active .osu difficulty of a runtime timeline context by name.
+
+        Args:
+            difficulty: The difficulty name (`.osu` `version`) to activate.
+
+        Returns:
+            Whether the difficulty was selected
+        """
+        ...
+
+    @overload
+    def select_difficulty(self, difficulty: str, mapset: Optional[str]) -> bool:
+        """Switch the active .osu difficulty of a runtime timeline context by name.
+
+        Args:
+            difficulty: The difficulty name (`.osu` `version`) to activate.
+            mapset: The mapset name (defaults to the active mapset).
+
+        Returns:
+            Whether the difficulty was selected
+        """
+        ...
+
+    @overload
+    def select_difficulty(self, difficulty: str, mapset: Optional[str], timeline: Optional[int]) -> bool:
+        """Switch the active .osu difficulty of a runtime timeline context by name.
+
+        Args:
+            difficulty: The difficulty name (`.osu` `version`) to activate.
+            mapset: The mapset name (defaults to the active mapset).
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            Whether the difficulty was selected
+        """
+        ...
+
+    @overload
+    def select_difficulty(self, options: GeneratorSelectDifficultyOptions) -> bool:
+        """Switch the active .osu difficulty of a runtime timeline context by name.
+
+        Args:
+            options: A generator runtime difficulty selection request.
+
+        Returns:
+            Whether the difficulty was selected
+        """
+        ...
+
+    def select_difficulty(self, *args: object, **kwargs: object) -> bool:
+        """Switch the active .osu difficulty of a runtime timeline context by name.
+
+        Returns:
+            Whether the difficulty was selected
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorSelectDifficultyOptions) else GeneratorSelectDifficultyOptions(*args, **kwargs)
+        return self._api.select_difficulty(GeneratorSelectDifficultyRequest(**to_kwargs(options))).value
+
+    @overload
+    def select_mapset(self, name: str) -> bool:
+        """Switch the active mapset of a runtime timeline context by name.
+
+        Args:
+            name: The mapset name to activate.
+
+        Returns:
+            Whether the mapset was selected
+        """
+        ...
+
+    @overload
+    def select_mapset(self, name: str, timeline: Optional[int]) -> bool:
+        """Switch the active mapset of a runtime timeline context by name.
+
+        Args:
+            name: The mapset name to activate.
+            timeline: The target timeline index (defaults to the active timeline).
+
+        Returns:
+            Whether the mapset was selected
+        """
+        ...
+
+    @overload
+    def select_mapset(self, options: GeneratorSelectMapsetOptions) -> bool:
+        """Switch the active mapset of a runtime timeline context by name.
+
+        Args:
+            options: A generator runtime mapset selection request.
+
+        Returns:
+            Whether the mapset was selected
+        """
+        ...
+
+    def select_mapset(self, *args: object, **kwargs: object) -> bool:
+        """Switch the active mapset of a runtime timeline context by name.
+
+        Returns:
+            Whether the mapset was selected
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorSelectMapsetOptions) else GeneratorSelectMapsetOptions(*args, **kwargs)
+        return self._api.select_mapset(GeneratorSelectMapsetRequest(**to_kwargs(options))).value
+
+    @overload
+    def select_timeline(self) -> bool:
+        """Select the active timeline context by index or name for generator context queries.
+
+        Returns:
+            Whether a matching timeline was selected
+        """
+        ...
+
+    @overload
+    def select_timeline(self, index: Optional[int]) -> bool:
+        """Select the active timeline context by index or name for generator context queries.
+
+        Args:
+            index: The timeline index to select (by list position when `name` is absent).
+
+        Returns:
+            Whether a matching timeline was selected
+        """
+        ...
+
+    @overload
+    def select_timeline(self, index: Optional[int], name: Optional[str]) -> bool:
+        """Select the active timeline context by index or name for generator context queries.
+
+        Args:
+            index: The timeline index to select (by list position when `name` is absent).
+            name: The timeline name to select.
+
+        Returns:
+            Whether a matching timeline was selected
+        """
+        ...
+
+    @overload
+    def select_timeline(self, options: GeneratorTimelineSelectOptions) -> bool:
+        """Select the active timeline context by index or name for generator context queries.
+
+        Args:
+            options: A generator runtime timeline reference/selection request.
+
+        Returns:
+            Whether a matching timeline was selected
+        """
+        ...
+
+    def select_timeline(self, *args: object, **kwargs: object) -> bool:
+        """Select the active timeline context by index or name for generator context queries.
+
+        Returns:
+            Whether a matching timeline was selected
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorTimelineSelectOptions) else GeneratorTimelineSelectOptions(*args, **kwargs)
+        return self._api.select_timeline(GeneratorTimelineSelectRequest(**to_kwargs(options))).value
 
     @overload
     def set_log(self, text: str) -> None:
@@ -1901,3 +2488,11 @@ class Generator:
         """
         options = args[0] if args and isinstance(args[0], TimingTickSpanOptions) else TimingTickSpanOptions(*args, **kwargs)
         return self._api.timing_ticks(TimingTickSpanRequest(**to_kwargs(options)))
+
+    def world(self) -> OptionalWorldResult:
+        """Return the runtime's single world, or null when no world has been created yet.
+
+        Returns:
+            The runtime's world, or null
+        """
+        return self._api.world()

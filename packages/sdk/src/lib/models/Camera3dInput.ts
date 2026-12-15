@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Keyframe4 } from './Keyframe4';
+import {
+    Keyframe4FromJSON,
+    Keyframe4FromJSONTyped,
+    Keyframe4ToJSON,
+    Keyframe4ToJSONTyped,
+} from './Keyframe4';
 import type { Keyframe3 } from './Keyframe3';
 import {
     Keyframe3FromJSON,
@@ -34,13 +41,36 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from './Keyframe1';
+import type { Node3dInput } from './Node3dInput';
+import {
+    Node3dInputFromJSON,
+    Node3dInputFromJSONTyped,
+    Node3dInputToJSON,
+    Node3dInputToJSONTyped,
+} from './Node3dInput';
+import type { TransformTimeline3dInput } from './TransformTimeline3dInput';
+import {
+    TransformTimeline3dInputFromJSON,
+    TransformTimeline3dInputFromJSONTyped,
+    TransformTimeline3dInputToJSON,
+    TransformTimeline3dInputToJSONTyped,
+} from './TransformTimeline3dInput';
 
 /**
- * A keyframed 3D camera (perspective or orthographic).
+ * A keyframed 3D camera node (perspective or orthographic). Cameras extend
+ * nodes so they can carry a transform timeline, opacities and child nodes.
  * @export
  * @interface Camera3dInput
  */
 export interface Camera3dInput {
+    /**
+     * Child nodes attached to the camera node.
+     */
+    children?: Array<Node3dInput>;
+    /**
+     * Node-local colour keyframes.
+     */
+    color?: Array<Keyframe4>;
     /**
      * Depth-of-field focus keyframes.
      */
@@ -66,9 +96,18 @@ export interface Camera3dInput {
      */
     horizontalFov?: Array<Keyframe1>;
     /**
+     * The camera's selection index. The active camera is the active camera
+     * with the largest index (the list position is used when omitted).
+     */
+    index?: number | null;
+    /**
      * The projection kind (default perspective).
      */
     kind?: Camera3dKind | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
     /**
      * Near-clip keyframes.
      */
@@ -77,6 +116,10 @@ export interface Camera3dInput {
      * Near-fade keyframes.
      */
     nearFade?: Array<Keyframe1>;
+    /**
+     * Node-local opacity keyframes.
+     */
+    opacity?: Array<Keyframe1>;
     /**
      * Camera position keyframes.
      */
@@ -90,9 +133,17 @@ export interface Camera3dInput {
      */
     roll?: Array<Keyframe1>;
     /**
+     * Node-local scale keyframes (applied to the camera node transform).
+     */
+    scale?: Array<Keyframe3>;
+    /**
      * Camera target keyframes.
      */
     target?: Array<Keyframe3>;
+    /**
+     * The camera node's per-field transform timeline.
+     */
+    timeline?: TransformTimeline3dInput | null;
     /**
      * Camera up-vector keyframes.
      */
@@ -105,6 +156,10 @@ export interface Camera3dInput {
      * Orthographic view-height keyframes in world units.
      */
     viewHeight?: Array<Keyframe1>;
+    /**
+     * Node-local depth offset keyframes.
+     */
+    zDepth?: Array<Keyframe1>;
 }
 
 
@@ -132,22 +187,30 @@ export function Camera3dInputFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dInputFromJSON)),
+        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
         'dofFocus': json['dofFocus'] == null ? undefined : ((json['dofFocus'] as Array<any>).map(Keyframe1FromJSON)),
         'dofMaxBlur': json['dofMaxBlur'] == null ? undefined : ((json['dofMaxBlur'] as Array<any>).map(Keyframe1FromJSON)),
         'dofRange': json['dofRange'] == null ? undefined : ((json['dofRange'] as Array<any>).map(Keyframe1FromJSON)),
         'farClip': json['farClip'] == null ? undefined : ((json['farClip'] as Array<any>).map(Keyframe1FromJSON)),
         'farFade': json['farFade'] == null ? undefined : ((json['farFade'] as Array<any>).map(Keyframe1FromJSON)),
         'horizontalFov': json['horizontalFov'] == null ? undefined : ((json['horizontalFov'] as Array<any>).map(Keyframe1FromJSON)),
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'nearClip': json['nearClip'] == null ? undefined : ((json['nearClip'] as Array<any>).map(Keyframe1FromJSON)),
         'nearFade': json['nearFade'] == null ? undefined : ((json['nearFade'] as Array<any>).map(Keyframe1FromJSON)),
+        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
         'resolution': json['resolution'] === undefined ? undefined : json['resolution'] === null ? null : json['resolution'],
         'roll': json['roll'] == null ? undefined : ((json['roll'] as Array<any>).map(Keyframe1FromJSON)),
+        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
         'target': json['target'] == null ? undefined : ((json['target'] as Array<any>).map(Keyframe3FromJSON)),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dInputFromJSON(json['timeline']),
         'up': json['up'] == null ? undefined : ((json['up'] as Array<any>).map(Keyframe3FromJSON)),
         'verticalFov': json['verticalFov'] == null ? undefined : ((json['verticalFov'] as Array<any>).map(Keyframe1FromJSON)),
         'viewHeight': json['viewHeight'] == null ? undefined : ((json['viewHeight'] as Array<any>).map(Keyframe1FromJSON)),
+        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
     };
 }
 
@@ -168,22 +231,30 @@ export function Camera3dInputToJSONTyped(value?: Camera3dInput | null, ignoreDis
 
     return {
         
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dInputToJSON)),
+        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
         'dofFocus': value['dofFocus'] == null ? undefined : ((value['dofFocus'] as Array<any>).map(Keyframe1ToJSON)),
         'dofMaxBlur': value['dofMaxBlur'] == null ? undefined : ((value['dofMaxBlur'] as Array<any>).map(Keyframe1ToJSON)),
         'dofRange': value['dofRange'] == null ? undefined : ((value['dofRange'] as Array<any>).map(Keyframe1ToJSON)),
         'farClip': value['farClip'] == null ? undefined : ((value['farClip'] as Array<any>).map(Keyframe1ToJSON)),
         'farFade': value['farFade'] == null ? undefined : ((value['farFade'] as Array<any>).map(Keyframe1ToJSON)),
         'horizontalFov': value['horizontalFov'] == null ? undefined : ((value['horizontalFov'] as Array<any>).map(Keyframe1ToJSON)),
+        'index': value['index'],
         'kind': Camera3dKindToJSON(value['kind']),
+        'name': value['name'],
         'nearClip': value['nearClip'] == null ? undefined : ((value['nearClip'] as Array<any>).map(Keyframe1ToJSON)),
         'nearFade': value['nearFade'] == null ? undefined : ((value['nearFade'] as Array<any>).map(Keyframe1ToJSON)),
+        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
         'resolution': value['resolution'],
         'roll': value['roll'] == null ? undefined : ((value['roll'] as Array<any>).map(Keyframe1ToJSON)),
+        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
         'target': value['target'] == null ? undefined : ((value['target'] as Array<any>).map(Keyframe3ToJSON)),
+        'timeline': TransformTimeline3dInputToJSON(value['timeline']),
         'up': value['up'] == null ? undefined : ((value['up'] as Array<any>).map(Keyframe3ToJSON)),
         'verticalFov': value['verticalFov'] == null ? undefined : ((value['verticalFov'] as Array<any>).map(Keyframe1ToJSON)),
         'viewHeight': value['viewHeight'] == null ? undefined : ((value['viewHeight'] as Array<any>).map(Keyframe1ToJSON)),
+        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
     };
 }
 

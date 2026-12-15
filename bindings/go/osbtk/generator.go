@@ -21,6 +21,228 @@ import (
 // GeneratorService GeneratorAPI service
 type GeneratorService service
 
+type GeneratorAPIActiveContextRequest struct {
+	ctx                          context.Context
+	ApiService                   *GeneratorService
+	generatorTimelineInfoRequest *GeneratorTimelineInfoRequest
+}
+
+func (r GeneratorAPIActiveContextRequest) GeneratorTimelineInfoRequest(generatorTimelineInfoRequest GeneratorTimelineInfoRequest) GeneratorAPIActiveContextRequest {
+	r.generatorTimelineInfoRequest = &generatorTimelineInfoRequest
+	return r
+}
+
+func (r GeneratorAPIActiveContextRequest) Execute() (*TimelineContextInfo, *http.Response, error) {
+	return r.ApiService.activeContextExecute(r)
+}
+
+/*
+ActiveContext Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIActiveContextRequest
+*/
+func (a *GeneratorService) ActiveContext(ctx context.Context) GeneratorAPIActiveContextRequest {
+	return GeneratorAPIActiveContextRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return TimelineContextInfo
+func (a *GeneratorService) activeContextExecute(r GeneratorAPIActiveContextRequest) (*TimelineContextInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TimelineContextInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.ActiveContext")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.activeContext"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorTimelineInfoRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorTimelineInfoRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorTimelineInfoRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIActiveTimelineRequest struct {
+	ctx                          context.Context
+	ApiService                   *GeneratorService
+	generatorTimelineInfoRequest *GeneratorTimelineInfoRequest
+}
+
+func (r GeneratorAPIActiveTimelineRequest) GeneratorTimelineInfoRequest(generatorTimelineInfoRequest GeneratorTimelineInfoRequest) GeneratorAPIActiveTimelineRequest {
+	r.generatorTimelineInfoRequest = &generatorTimelineInfoRequest
+	return r
+}
+
+func (r GeneratorAPIActiveTimelineRequest) Execute() (*ActiveItemResult, *http.Response, error) {
+	return r.ApiService.activeTimelineExecute(r)
+}
+
+/*
+ActiveTimeline Select the active timeline at a time: the active-command timeline with the largest index.
+
+Select the active timeline at a time: the active-command timeline with the largest index.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIActiveTimelineRequest
+*/
+func (a *GeneratorService) ActiveTimeline(ctx context.Context) GeneratorAPIActiveTimelineRequest {
+	return GeneratorAPIActiveTimelineRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ActiveItemResult
+func (a *GeneratorService) activeTimelineExecute(r GeneratorAPIActiveTimelineRequest) (*ActiveItemResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ActiveItemResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.ActiveTimeline")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.activeTimeline"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorTimelineInfoRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorTimelineInfoRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorTimelineInfoRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPIAddDependencyRequest struct {
 	ctx         context.Context
 	ApiService  *GeneratorService
@@ -132,6 +354,228 @@ func (a *GeneratorService) addDependencyExecute(r GeneratorAPIAddDependencyReque
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPIAssignDifficultyRequest struct {
+	ctx                              context.Context
+	ApiService                       *GeneratorService
+	generatorAssignDifficultyRequest *GeneratorAssignDifficultyRequest
+}
+
+func (r GeneratorAPIAssignDifficultyRequest) GeneratorAssignDifficultyRequest(generatorAssignDifficultyRequest GeneratorAssignDifficultyRequest) GeneratorAPIAssignDifficultyRequest {
+	r.generatorAssignDifficultyRequest = &generatorAssignDifficultyRequest
+	return r
+}
+
+func (r GeneratorAPIAssignDifficultyRequest) Execute() (*TimelineContextInfo, *http.Response, error) {
+	return r.ApiService.assignDifficultyExecute(r)
+}
+
+/*
+AssignDifficulty Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIAssignDifficultyRequest
+*/
+func (a *GeneratorService) AssignDifficulty(ctx context.Context) GeneratorAPIAssignDifficultyRequest {
+	return GeneratorAPIAssignDifficultyRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return TimelineContextInfo
+func (a *GeneratorService) assignDifficultyExecute(r GeneratorAPIAssignDifficultyRequest) (*TimelineContextInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TimelineContextInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.AssignDifficulty")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.assignDifficulty"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorAssignDifficultyRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorAssignDifficultyRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorAssignDifficultyRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIAssignMapsetRequest struct {
+	ctx                          context.Context
+	ApiService                   *GeneratorService
+	generatorAssignMapsetRequest *GeneratorAssignMapsetRequest
+}
+
+func (r GeneratorAPIAssignMapsetRequest) GeneratorAssignMapsetRequest(generatorAssignMapsetRequest GeneratorAssignMapsetRequest) GeneratorAPIAssignMapsetRequest {
+	r.generatorAssignMapsetRequest = &generatorAssignMapsetRequest
+	return r
+}
+
+func (r GeneratorAPIAssignMapsetRequest) Execute() (*TimelineContextInfo, *http.Response, error) {
+	return r.ApiService.assignMapsetExecute(r)
+}
+
+/*
+AssignMapset Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIAssignMapsetRequest
+*/
+func (a *GeneratorService) AssignMapset(ctx context.Context) GeneratorAPIAssignMapsetRequest {
+	return GeneratorAPIAssignMapsetRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return TimelineContextInfo
+func (a *GeneratorService) assignMapsetExecute(r GeneratorAPIAssignMapsetRequest) (*TimelineContextInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TimelineContextInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.AssignMapset")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.assignMapset"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorAssignMapsetRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorAssignMapsetRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorAssignMapsetRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPIAudioDurationRequest struct {
 	ctx        context.Context
 	ApiService *GeneratorService
@@ -195,6 +639,117 @@ func (a *GeneratorService) audioDurationExecute(r GeneratorAPIAudioDurationReque
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIBeatDurationAtRequest struct {
+	ctx         context.Context
+	ApiService  *GeneratorService
+	timeRequest *TimeRequest
+}
+
+func (r GeneratorAPIBeatDurationAtRequest) TimeRequest(timeRequest TimeRequest) GeneratorAPIBeatDurationAtRequest {
+	r.timeRequest = &timeRequest
+	return r
+}
+
+func (r GeneratorAPIBeatDurationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.beatDurationAtExecute(r)
+}
+
+/*
+BeatDurationAt Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIBeatDurationAtRequest
+*/
+func (a *GeneratorService) BeatDurationAt(ctx context.Context) GeneratorAPIBeatDurationAtRequest {
+	return GeneratorAPIBeatDurationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *GeneratorService) beatDurationAtExecute(r GeneratorAPIBeatDurationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.BeatDurationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.beatDurationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.timeRequest == nil {
+		return localVarReturnValue, nil, reportError("timeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.timeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -595,6 +1150,117 @@ func (a *GeneratorService) beginTransactionExecute(r GeneratorAPIBeginTransactio
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIBpmAtRequest struct {
+	ctx         context.Context
+	ApiService  *GeneratorService
+	timeRequest *TimeRequest
+}
+
+func (r GeneratorAPIBpmAtRequest) TimeRequest(timeRequest TimeRequest) GeneratorAPIBpmAtRequest {
+	r.timeRequest = &timeRequest
+	return r
+}
+
+func (r GeneratorAPIBpmAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.bpmAtExecute(r)
+}
+
+/*
+BpmAt Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIBpmAtRequest
+*/
+func (a *GeneratorService) BpmAt(ctx context.Context) GeneratorAPIBpmAtRequest {
+	return GeneratorAPIBpmAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *GeneratorService) bpmAtExecute(r GeneratorAPIBpmAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.BpmAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.bpmAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.timeRequest == nil {
+		return localVarReturnValue, nil, reportError("timeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.timeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2042,6 +2708,117 @@ func (a *GeneratorService) createSpriteExecute(r GeneratorAPICreateSpriteRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPICreateTimelineRequest struct {
+	ctx                            context.Context
+	ApiService                     *GeneratorService
+	generatorTimelineCreateRequest *GeneratorTimelineCreateRequest
+}
+
+func (r GeneratorAPICreateTimelineRequest) GeneratorTimelineCreateRequest(generatorTimelineCreateRequest GeneratorTimelineCreateRequest) GeneratorAPICreateTimelineRequest {
+	r.generatorTimelineCreateRequest = &generatorTimelineCreateRequest
+	return r
+}
+
+func (r GeneratorAPICreateTimelineRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+	return r.ApiService.createTimelineExecute(r)
+}
+
+/*
+CreateTimeline Create a timeline context and append it to the runtime's world when one exists.
+
+Create a timeline context and append it to the runtime's world when one exists.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPICreateTimelineRequest
+*/
+func (a *GeneratorService) CreateTimeline(ctx context.Context) GeneratorAPICreateTimelineRequest {
+	return GeneratorAPICreateTimelineRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return TimelineContextInput
+func (a *GeneratorService) createTimelineExecute(r GeneratorAPICreateTimelineRequest) (*TimelineContextInput, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TimelineContextInput
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateTimeline")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.createTimeline"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorTimelineCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorTimelineCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorTimelineCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPICreateTriangleRequest struct {
 	ctx                     context.Context
 	ApiService              *GeneratorService
@@ -2156,22 +2933,22 @@ func (a *GeneratorService) createTriangleExecute(r GeneratorAPICreateTriangleReq
 type GeneratorAPICreateWorldRequest struct {
 	ctx                context.Context
 	ApiService         *GeneratorService
-	sceneCreateRequest *SceneCreateRequest
+	worldCreateRequest *WorldCreateRequest
 }
 
-func (r GeneratorAPICreateWorldRequest) SceneCreateRequest(sceneCreateRequest SceneCreateRequest) GeneratorAPICreateWorldRequest {
-	r.sceneCreateRequest = &sceneCreateRequest
+func (r GeneratorAPICreateWorldRequest) WorldCreateRequest(worldCreateRequest WorldCreateRequest) GeneratorAPICreateWorldRequest {
+	r.worldCreateRequest = &worldCreateRequest
 	return r
 }
 
-func (r GeneratorAPICreateWorldRequest) Execute() (*SceneInput, *http.Response, error) {
+func (r GeneratorAPICreateWorldRequest) Execute() (*WorldInput, *http.Response, error) {
 	return r.ApiService.createWorldExecute(r)
 }
 
 /*
-CreateWorld Create an empty world value for composing scene geometry.
+CreateWorld Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
-Create an empty world value for composing scene geometry.
+Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateWorldRequest
@@ -2185,13 +2962,13 @@ func (a *GeneratorService) CreateWorld(ctx context.Context) GeneratorAPICreateWo
 
 // Execute executes the request
 //
-//	@return SceneInput
-func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) (*SceneInput, *http.Response, error) {
+//	@return WorldInput
+func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) (*WorldInput, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SceneInput
+		localVarReturnValue *WorldInput
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateWorld")
@@ -2204,8 +2981,8 @@ func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.sceneCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("sceneCreateRequest is required and must be specified")
+	if r.worldCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("worldCreateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2226,7 +3003,7 @@ func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.sceneCreateRequest
+	localVarPostBody = r.worldCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -4984,6 +5761,106 @@ func (a *GeneratorService) rollbackTransactionExecute(r GeneratorAPIRollbackTran
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPIScenesRequest struct {
+	ctx        context.Context
+	ApiService *GeneratorService
+}
+
+func (r GeneratorAPIScenesRequest) Execute() (*SceneListResult, *http.Response, error) {
+	return r.ApiService.scenesExecute(r)
+}
+
+/*
+Scenes Return the scenes created in the runtime and their count.
+
+Return the scenes created in the runtime and their count.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIScenesRequest
+*/
+func (a *GeneratorService) Scenes(ctx context.Context) GeneratorAPIScenesRequest {
+	return GeneratorAPIScenesRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return SceneListResult
+func (a *GeneratorService) scenesExecute(r GeneratorAPIScenesRequest) (*SceneListResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *SceneListResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.Scenes")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.scenes"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPISeedRequest struct {
 	ctx               context.Context
 	ApiService        *GeneratorService
@@ -5169,6 +6046,339 @@ func (a *GeneratorService) selectBeatmapExecute(r GeneratorAPISelectBeatmapReque
 	}
 	// body params
 	localVarPostBody = r.beatmapNameRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPISelectDifficultyRequest struct {
+	ctx                              context.Context
+	ApiService                       *GeneratorService
+	generatorSelectDifficultyRequest *GeneratorSelectDifficultyRequest
+}
+
+func (r GeneratorAPISelectDifficultyRequest) GeneratorSelectDifficultyRequest(generatorSelectDifficultyRequest GeneratorSelectDifficultyRequest) GeneratorAPISelectDifficultyRequest {
+	r.generatorSelectDifficultyRequest = &generatorSelectDifficultyRequest
+	return r
+}
+
+func (r GeneratorAPISelectDifficultyRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.selectDifficultyExecute(r)
+}
+
+/*
+SelectDifficulty Switch the active .osu difficulty of a runtime timeline context by name.
+
+Switch the active .osu difficulty of a runtime timeline context by name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPISelectDifficultyRequest
+*/
+func (a *GeneratorService) SelectDifficulty(ctx context.Context) GeneratorAPISelectDifficultyRequest {
+	return GeneratorAPISelectDifficultyRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return BoolResult
+func (a *GeneratorService) selectDifficultyExecute(r GeneratorAPISelectDifficultyRequest) (*BoolResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BoolResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.SelectDifficulty")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.selectDifficulty"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorSelectDifficultyRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorSelectDifficultyRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorSelectDifficultyRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPISelectMapsetRequest struct {
+	ctx                          context.Context
+	ApiService                   *GeneratorService
+	generatorSelectMapsetRequest *GeneratorSelectMapsetRequest
+}
+
+func (r GeneratorAPISelectMapsetRequest) GeneratorSelectMapsetRequest(generatorSelectMapsetRequest GeneratorSelectMapsetRequest) GeneratorAPISelectMapsetRequest {
+	r.generatorSelectMapsetRequest = &generatorSelectMapsetRequest
+	return r
+}
+
+func (r GeneratorAPISelectMapsetRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.selectMapsetExecute(r)
+}
+
+/*
+SelectMapset Switch the active mapset of a runtime timeline context by name.
+
+Switch the active mapset of a runtime timeline context by name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPISelectMapsetRequest
+*/
+func (a *GeneratorService) SelectMapset(ctx context.Context) GeneratorAPISelectMapsetRequest {
+	return GeneratorAPISelectMapsetRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return BoolResult
+func (a *GeneratorService) selectMapsetExecute(r GeneratorAPISelectMapsetRequest) (*BoolResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BoolResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.SelectMapset")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.selectMapset"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorSelectMapsetRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorSelectMapsetRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorSelectMapsetRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPISelectTimelineRequest struct {
+	ctx                            context.Context
+	ApiService                     *GeneratorService
+	generatorTimelineSelectRequest *GeneratorTimelineSelectRequest
+}
+
+func (r GeneratorAPISelectTimelineRequest) GeneratorTimelineSelectRequest(generatorTimelineSelectRequest GeneratorTimelineSelectRequest) GeneratorAPISelectTimelineRequest {
+	r.generatorTimelineSelectRequest = &generatorTimelineSelectRequest
+	return r
+}
+
+func (r GeneratorAPISelectTimelineRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.selectTimelineExecute(r)
+}
+
+/*
+SelectTimeline Select the active timeline context by index or name for generator context queries.
+
+Select the active timeline context by index or name for generator context queries.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPISelectTimelineRequest
+*/
+func (a *GeneratorService) SelectTimeline(ctx context.Context) GeneratorAPISelectTimelineRequest {
+	return GeneratorAPISelectTimelineRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return BoolResult
+func (a *GeneratorService) selectTimelineExecute(r GeneratorAPISelectTimelineRequest) (*BoolResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *BoolResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.SelectTimeline")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.selectTimeline"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorTimelineSelectRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorTimelineSelectRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorTimelineSelectRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -5802,6 +7012,106 @@ func (a *GeneratorService) timingTicksExecute(r GeneratorAPITimingTicksRequest) 
 	}
 	// body params
 	localVarPostBody = r.timingTickSpanRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type GeneratorAPIWorldRequest struct {
+	ctx        context.Context
+	ApiService *GeneratorService
+}
+
+func (r GeneratorAPIWorldRequest) Execute() (*OptionalWorldResult, *http.Response, error) {
+	return r.ApiService.worldExecute(r)
+}
+
+/*
+World Return the runtime's single world, or null when no world has been created yet.
+
+Return the runtime's single world, or null when no world has been created yet.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPIWorldRequest
+*/
+func (a *GeneratorService) World(ctx context.Context) GeneratorAPIWorldRequest {
+	return GeneratorAPIWorldRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OptionalWorldResult
+func (a *GeneratorService) worldExecute(r GeneratorAPIWorldRequest) (*OptionalWorldResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OptionalWorldResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.World")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.world"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -27,6 +27,46 @@ public sealed class Scene2d
     public static bool InstanceOf(object value) => value is Scene2d;
 
     /// <summary>
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="Scene">The scene to inspect.</param>
+    /// <returns>The active 2D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Model.Scene2dInput Scene) =>
+        this.ActiveCamera(new Scene2dActiveCameraOptions { Scene = Scene });
+
+    /// <summary>
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="Scene">The scene to inspect.</param>
+    /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
+    /// <returns>The active 2D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Model.Scene2dInput Scene, double? Time) =>
+        this.ActiveCamera(new Scene2dActiveCameraOptions { Scene = Scene, Time = Time });
+
+    /// <summary>
+    /// Select a 2D scene's active camera: the active-command camera with the largest index.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene2d.activeCamera` with its payload fields.</param>
+    /// <returns>The active 2D scene camera selection</returns>
+    public Model.ActiveItemResult ActiveCamera(Scene2dActiveCameraOptions options) => api.ActiveCamera(new Model.Scene2dActiveCameraRequest(options.Scene, options.Time));
+
+    /// <summary>
+    /// Add a 2D camera node to a scene and return the updated scene.
+    /// </summary>
+    /// <param name="Camera">The camera to add.</param>
+    /// <param name="Scene">The scene to update.</param>
+    /// <returns>The scene with the camera added</returns>
+    public Model.Scene2dInput AddCamera(Model.Camera2dInput Camera, Model.Scene2dInput Scene) =>
+        this.AddCamera(new Scene2dAddCameraOptions { Camera = Camera, Scene = Scene });
+
+    /// <summary>
+    /// Add a 2D camera node to a scene and return the updated scene.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene2d.addCamera` with its payload fields.</param>
+    /// <returns>The scene with the camera added</returns>
+    public Model.Scene2dInput AddCamera(Scene2dAddCameraOptions options) => api.AddCamera(new Model.Scene2dAddCameraRequest(options.Camera, options.Scene));
+
+    /// <summary>
     /// Append a child node to a 2D scene and return the updated scene.
     /// </summary>
     /// <param name="Child">The node to append.</param>
@@ -41,6 +81,22 @@ public sealed class Scene2d
     /// <param name="options">A `Scene2d.addChild` request: append a node to a scene's root.</param>
     /// <returns>The updated scene</returns>
     public Model.Scene2dInput AddChild(Scene2dAddChildOptions options) => api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
+
+    /// <summary>
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    /// </summary>
+    /// <param name="Scene">The scene to update.</param>
+    /// <param name="Timeline">The timeline to add.</param>
+    /// <returns>The scene with the timeline added</returns>
+    public Model.Scene2dInput AddTimeline(Model.Scene2dInput Scene, Model.TimelineContextInput Timeline) =>
+        this.AddTimeline(new Scene2dAddTimelineOptions { Scene = Scene, Timeline = Timeline });
+
+    /// <summary>
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    /// </summary>
+    /// <param name="options">Wire request for `Scene2d.addTimeline` with its payload fields.</param>
+    /// <returns>The scene with the timeline added</returns>
+    public Model.Scene2dInput AddTimeline(Scene2dAddTimelineOptions options) => api.AddTimeline(new Model.Scene2dAddTimelineRequest(options.Scene, options.Timeline));
 
     /// <summary>
     /// Create an empty 2D camera value for a 2D scene.

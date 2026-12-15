@@ -17,18 +17,24 @@ import (
 // checks if the Scene2dInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Scene2dInput{}
 
-// Scene2dInput A plain 2D scene: a node tree, a camera and a time range.
+// Scene2dInput A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
 type Scene2dInput struct {
-	// The camera.
+	// The legacy/single camera (used when `cameras` is empty).
 	Camera NullableCamera2dInput `json:"camera,omitempty"`
+	// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+	Cameras []Camera2dInput `json:"cameras,omitempty"`
 	// The bake end time in milliseconds.
 	EndTime NullableFloat64 `json:"endTime,omitempty"`
+	// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+	Index NullableInt64 `json:"index,omitempty"`
 	// A label for debugging.
 	Name NullableString `json:"name,omitempty"`
 	// The root node.
 	Root *Node2dInput `json:"root,omitempty"`
 	// The bake start time in milliseconds.
 	StartTime NullableFloat64 `json:"startTime,omitempty"`
+	// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
+	Timelines []TimelineContextInput `json:"timelines,omitempty"`
 }
 
 // NewScene2dInput instantiates a new Scene2dInput object
@@ -91,6 +97,38 @@ func (o *Scene2dInput) UnsetCamera() {
 	o.Camera.Unset()
 }
 
+// GetCameras returns the Cameras field value if set, zero value otherwise.
+func (o *Scene2dInput) GetCameras() []Camera2dInput {
+	if o == nil || IsNil(o.Cameras) {
+		var ret []Camera2dInput
+		return ret
+	}
+	return o.Cameras
+}
+
+// GetCamerasOk returns a tuple with the Cameras field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Scene2dInput) GetCamerasOk() ([]Camera2dInput, bool) {
+	if o == nil || IsNil(o.Cameras) {
+		return nil, false
+	}
+	return o.Cameras, true
+}
+
+// HasCameras returns a boolean if a field has been set.
+func (o *Scene2dInput) HasCameras() bool {
+	if o != nil && !IsNil(o.Cameras) {
+		return true
+	}
+
+	return false
+}
+
+// SetCameras gets a reference to the given []Camera2dInput and assigns it to the Cameras field.
+func (o *Scene2dInput) SetCameras(v []Camera2dInput) {
+	o.Cameras = v
+}
+
 // GetEndTime returns the EndTime field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Scene2dInput) GetEndTime() float64 {
 	if o == nil || IsNil(o.EndTime.Get()) {
@@ -132,6 +170,49 @@ func (o *Scene2dInput) SetEndTimeNil() {
 // UnsetEndTime ensures that no value is present for EndTime, not even an explicit nil
 func (o *Scene2dInput) UnsetEndTime() {
 	o.EndTime.Unset()
+}
+
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Scene2dInput) GetIndex() int64 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Scene2dInput) GetIndexOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *Scene2dInput) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableInt64 and assigns it to the Index field.
+func (o *Scene2dInput) SetIndex(v int64) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *Scene2dInput) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *Scene2dInput) UnsetIndex() {
+	o.Index.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -252,6 +333,38 @@ func (o *Scene2dInput) UnsetStartTime() {
 	o.StartTime.Unset()
 }
 
+// GetTimelines returns the Timelines field value if set, zero value otherwise.
+func (o *Scene2dInput) GetTimelines() []TimelineContextInput {
+	if o == nil || IsNil(o.Timelines) {
+		var ret []TimelineContextInput
+		return ret
+	}
+	return o.Timelines
+}
+
+// GetTimelinesOk returns a tuple with the Timelines field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Scene2dInput) GetTimelinesOk() ([]TimelineContextInput, bool) {
+	if o == nil || IsNil(o.Timelines) {
+		return nil, false
+	}
+	return o.Timelines, true
+}
+
+// HasTimelines returns a boolean if a field has been set.
+func (o *Scene2dInput) HasTimelines() bool {
+	if o != nil && !IsNil(o.Timelines) {
+		return true
+	}
+
+	return false
+}
+
+// SetTimelines gets a reference to the given []TimelineContextInput and assigns it to the Timelines field.
+func (o *Scene2dInput) SetTimelines(v []TimelineContextInput) {
+	o.Timelines = v
+}
+
 func (o Scene2dInput) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -265,8 +378,14 @@ func (o Scene2dInput) ToMap() (map[string]interface{}, error) {
 	if o.Camera.IsSet() {
 		toSerialize["camera"] = o.Camera.Get()
 	}
+	if !IsNil(o.Cameras) {
+		toSerialize["cameras"] = o.Cameras
+	}
 	if o.EndTime.IsSet() {
 		toSerialize["endTime"] = o.EndTime.Get()
+	}
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
@@ -276,6 +395,9 @@ func (o Scene2dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.StartTime.IsSet() {
 		toSerialize["startTime"] = o.StartTime.Get()
+	}
+	if !IsNil(o.Timelines) {
+		toSerialize["timelines"] = o.Timelines
 	}
 	return toSerialize, nil
 }

@@ -320,10 +320,18 @@ pub struct Node3dInput {
     pub scene2d: Option<Box<Scene2dInput>>,
 }
 
-/// A keyframed 3D camera (perspective or orthographic).
+/// A keyframed 3D camera node (perspective or orthographic). Cameras extend
+/// nodes so they can carry a transform timeline, opacities and child nodes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dInput {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The camera's selection index. The active camera is the active camera
+    /// with the largest index (the list position is used when omitted).
+    #[serde(default)]
+    pub index: Option<i64>,
     /// The projection kind (default perspective).
     #[serde(default)]
     pub kind: Option<Camera3dKind>,
@@ -372,6 +380,25 @@ pub struct Camera3dInput {
     /// The output resolution `[width, height]`.
     #[serde(default)]
     pub resolution: Option<[f64; 2]>,
+    /// Node-local scale keyframes (applied to the camera node transform).
+    #[serde(default)]
+    pub scale: Vec<Keyframe3>,
+    /// Node-local depth offset keyframes.
+    #[serde(default)]
+    pub z_depth: Vec<Keyframe1>,
+    /// Node-local colour keyframes.
+    #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    /// Node-local opacity keyframes.
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    /// The camera node's per-field transform timeline.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline3dInput>,
+    /// Child nodes attached to the camera node.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub children: Vec<Node3dInput>,
 }
 
 /// Bake options.
@@ -413,14 +440,30 @@ pub struct BakeOptionsInput {
     pub depth_buckets: Option<u8>,
 }
 
-/// A plain 3D scene: nodes, a camera and bake options.
+/// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
 pub struct Scene3dInput {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The scene's selection index. The active scene is the active scene with
+    /// the largest index (the list position is used when omitted).
+    #[serde(default)]
+    pub index: Option<i64>,
     /// The root nodes.
     pub nodes: Vec<Node3dInput>,
-    /// The camera.
+    /// The legacy/single camera (used when `cameras` is empty).
     #[serde(default)]
     pub camera: Camera3dInput,
+    /// The scene's cameras, ordered by insertion. The active camera is the one
+    /// with active commands and the largest index.
+    #[serde(default)]
+    pub cameras: Vec<Camera3dInput>,
+    /// Timelines hosted by this scene.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub timelines: Vec<crate::world::TimelineContextInput>,
     /// The bake options.
     #[serde(default)]
     pub options: BakeOptionsInput,

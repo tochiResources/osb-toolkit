@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A plain 3D scene: nodes, a camera and bake options.
+    /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
     /// </summary>
     [DataContract(Name = "Scene3dInput")]
     public partial class Scene3dInput : IValidatableObject
@@ -42,10 +42,14 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Scene3dInput" /> class.
         /// </summary>
-        /// <param name="camera">The camera..</param>
+        /// <param name="camera">The legacy/single camera (used when &#x60;cameras&#x60; is empty)..</param>
+        /// <param name="cameras">The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index..</param>
+        /// <param name="index">The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted)..</param>
+        /// <param name="name">A label for debugging..</param>
         /// <param name="nodes">The root nodes. (required).</param>
         /// <param name="options">The bake options..</param>
-        public Scene3dInput(Camera3dInput camera = default, List<Node3dInput> nodes = default, BakeOptionsInput options = default)
+        /// <param name="timelines">Timelines hosted by this scene..</param>
+        public Scene3dInput(Camera3dInput camera = default, List<Camera3dInput> cameras = default, long? index = default, string name = default, List<Node3dInput> nodes = default, BakeOptionsInput options = default, List<TimelineContextInput> timelines = default)
         {
             // to ensure "nodes" is required (not null)
             if (nodes == null)
@@ -54,15 +58,40 @@ namespace tochiRes.osbTK.Model
             }
             this.Nodes = nodes;
             this.Camera = camera;
+            this.Cameras = cameras;
+            this.Index = index;
+            this.Name = name;
             this.Options = options;
+            this.Timelines = timelines;
         }
 
         /// <summary>
-        /// The camera.
+        /// The legacy/single camera (used when &#x60;cameras&#x60; is empty).
         /// </summary>
-        /// <value>The camera.</value>
+        /// <value>The legacy/single camera (used when &#x60;cameras&#x60; is empty).</value>
         [DataMember(Name = "camera", EmitDefaultValue = false)]
         public Camera3dInput Camera { get; set; }
+
+        /// <summary>
+        /// The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+        /// </summary>
+        /// <value>The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index.</value>
+        [DataMember(Name = "cameras", EmitDefaultValue = false)]
+        public List<Camera3dInput> Cameras { get; set; }
+
+        /// <summary>
+        /// The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+        /// </summary>
+        /// <value>The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted).</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public long? Index { get; set; }
+
+        /// <summary>
+        /// A label for debugging.
+        /// </summary>
+        /// <value>A label for debugging.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The root nodes.
@@ -79,6 +108,13 @@ namespace tochiRes.osbTK.Model
         public BakeOptionsInput Options { get; set; }
 
         /// <summary>
+        /// Timelines hosted by this scene.
+        /// </summary>
+        /// <value>Timelines hosted by this scene.</value>
+        [DataMember(Name = "timelines", EmitDefaultValue = false)]
+        public List<TimelineContextInput> Timelines { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -87,8 +123,12 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Scene3dInput {\n");
             sb.Append("  Camera: ").Append(Camera).Append("\n");
+            sb.Append("  Cameras: ").Append(Cameras).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Nodes: ").Append(Nodes).Append("\n");
             sb.Append("  Options: ").Append(Options).Append("\n");
+            sb.Append("  Timelines: ").Append(Timelines).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

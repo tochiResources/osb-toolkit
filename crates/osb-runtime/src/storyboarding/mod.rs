@@ -29,7 +29,8 @@ pub use runtime::{
 };
 pub use scene::{
     Affine2, Camera2d, Line2d, Mesh2d, MeshFace2d, Node2d, Object2d, ResolvedChannels2d,
-    ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d, Triangle2d, World2d,
+    ResolvedSprite2d, Scene2d, Scene2dOptions, SceneGraph2d, Sprite2d, TransformTimeline2d,
+    Triangle2d,
 };
 pub use sprite::{AnimationMeta, Loop, OsbSprite, Trigger};
 pub use types::{

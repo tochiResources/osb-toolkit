@@ -31,7 +31,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`value_clients_2d.go`](./runtime/value_clients_2d.go)                   | `go run ./runtime/value_clients_2d.go`          | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value_clients_3d.go`](./runtime/value_clients_3d.go)                   | `go run ./runtime/value_clients_3d.go`          | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`cameras.go`](./runtime/cameras.go)                                     | `go run ./runtime/cameras.go`                   | 2D and 3D camera value clients: creation, sampling and projections.             |
-| [`scene_values.go`](./runtime/scene_values.go)                           | `go run ./runtime/scene_values.go`              | Generator scene-value factories and stateless scene baking.                     |
+| [`scene_values.go`](./runtime/scene_values.go)                           | `go run ./runtime/scene_values.go`              | Generator scene-value factories, world space and timeline context.              |
 | [`generator_scene_and_files.go`](./runtime/generator_scene_and_files.go) | `go run ./runtime/generator_scene_and_files.go` | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

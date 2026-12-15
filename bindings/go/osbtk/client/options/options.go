@@ -1037,6 +1037,28 @@ type FitOptions struct {
 	Tolerance float64
 }
 
+// A generator runtime difficulty assignment request.
+type GeneratorAssignDifficultyOptions struct {
+	// The `.osu` beatmap difficulty to assign.
+	Beatmap osbtk.Beatmap
+	// The target mapset name (defaults to the active mapset).
+	Mapset *string
+	// Whether to activate the difficulty (default `true`).
+	Select *bool
+	// The target timeline index (defaults to the active timeline).
+	Timeline *int32
+}
+
+// A generator runtime mapset assignment request.
+type GeneratorAssignMapsetOptions struct {
+	// The mapset to assign.
+	Mapset osbtk.MapsetInput
+	// Whether to activate the mapset (default `true`).
+	Select *bool
+	// The target timeline index (defaults to the active timeline).
+	Timeline *int32
+}
+
 // Create a 2D or 3D camera reference value for use in a scene.
 type GeneratorCameraCreateOptions struct {
 	// The scene dimension.
@@ -1079,6 +1101,24 @@ type GeneratorNodeCreateOptions struct {
 	Name *string
 }
 
+// A generator runtime difficulty selection request.
+type GeneratorSelectDifficultyOptions struct {
+	// The difficulty name (`.osu` `version`) to activate.
+	Difficulty string
+	// The mapset name (defaults to the active mapset).
+	Mapset *string
+	// The target timeline index (defaults to the active timeline).
+	Timeline *int32
+}
+
+// A generator runtime mapset selection request.
+type GeneratorSelectMapsetOptions struct {
+	// The mapset name to activate.
+	Name string
+	// The target timeline index (defaults to the active timeline).
+	Timeline *int32
+}
+
 // Create a 2D or 3D sprite node value of the requested dimension.
 type GeneratorSpriteCreateOptions struct {
 	// Whether the sprite composites additively.
@@ -1091,6 +1131,30 @@ type GeneratorSpriteCreateOptions struct {
 	Origin3d *int32
 	// The sprite texture path.
 	TexturePath string
+}
+
+// Wire request for `Generator.createTimeline` with its payload fields.
+type GeneratorTimelineCreateOptions struct {
+	// The timeline's selection index.
+	Index *int64
+	// An optional label for the timeline.
+	Name *string
+}
+
+// A generator runtime timeline context info query.
+type GeneratorTimelineInfoOptions struct {
+	// The time in milliseconds used for the BPM sample (default `0`).
+	Time *float64
+	// The target timeline index (defaults to the active timeline).
+	Timeline *int32
+}
+
+// A generator runtime timeline reference/selection request.
+type GeneratorTimelineSelectOptions struct {
+	// The timeline index to select (by list position when `name` is absent).
+	Index *int32
+	// The timeline name to select.
+	Name *string
 }
 
 // An FFT request against the runtime's loaded audio.
@@ -1857,12 +1921,36 @@ type SampleWriteOsbOptions struct {
 	ExportSettings *osbtk.ExportSettingsInput
 }
 
+// Wire request for `Scene2d.activeCamera` with its payload fields.
+type Scene2dActiveCameraOptions struct {
+	// The scene to inspect.
+	Scene osbtk.Scene2dInput
+	// The query time in milliseconds (any time when omitted).
+	Time *float64
+}
+
+// Wire request for `Scene2d.addCamera` with its payload fields.
+type Scene2dAddCameraOptions struct {
+	// The camera to add.
+	Camera osbtk.Camera2dInput
+	// The scene to update.
+	Scene osbtk.Scene2dInput
+}
+
 // A `Scene2d.addChild` request: append a node to a scene's root.
 type Scene2dAddChildOptions struct {
 	// The node to append.
 	Child osbtk.Node2dInput
 	// The scene to update.
 	Scene osbtk.Scene2dInput
+}
+
+// Wire request for `Scene2d.addTimeline` with its payload fields.
+type Scene2dAddTimelineOptions struct {
+	// The scene to update.
+	Scene osbtk.Scene2dInput
+	// The timeline to add.
+	Timeline osbtk.TimelineContextInput
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -1885,12 +1973,36 @@ type Scene2dTimeRangeOptions struct {
 	Scene osbtk.Scene2dInput
 }
 
+// Wire request for `Scene3d.activeCamera` with its payload fields.
+type Scene3dActiveCameraOptions struct {
+	// The scene to inspect.
+	Scene osbtk.Scene3dInput
+	// The query time in milliseconds (any time when omitted).
+	Time *float64
+}
+
+// Wire request for `Scene3d.addCamera` with its payload fields.
+type Scene3dAddCameraOptions struct {
+	// The camera to add.
+	Camera osbtk.Camera3dInput
+	// The scene to update.
+	Scene osbtk.Scene3dInput
+}
+
 // A `Scene3d.addChild` request: append a node to a scene's root list.
 type Scene3dAddChildOptions struct {
 	// The node to append.
 	Child osbtk.Node3dInput
 	// The scene to update.
 	Scene osbtk.Scene3dInput
+}
+
+// Wire request for `Scene3d.addTimeline` with its payload fields.
+type Scene3dAddTimelineOptions struct {
+	// The scene to update.
+	Scene osbtk.Scene3dInput
+	// The timeline to add.
+	Timeline osbtk.TimelineContextInput
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -2151,6 +2263,88 @@ type TimelineClipCountOptions struct {
 	Timeline osbtk.TimelineTree
 }
 
+// Wire request for `TimelineContext.addCamera` with its payload fields.
+type TimelineContextAddCameraOptions struct {
+	// The camera to add.
+	Camera osbtk.SceneCameraValue
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.addScene` with its payload fields.
+type TimelineContextAddSceneOptions struct {
+	// The scene to add.
+	Scene osbtk.SceneInput
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
+type TimelineContextAssignDifficultyOptions struct {
+	// The `.osu` beatmap to assign as a difficulty.
+	Beatmap osbtk.Beatmap
+	// The target mapset name (defaults to the active mapset).
+	Mapset *string
+	// Whether to select the newly assigned difficulty (default `true`).
+	Select *bool
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.assignMapset` with its payload fields.
+type TimelineContextAssignMapsetOptions struct {
+	// The mapset to assign (replaces a same-named mapset).
+	Mapset osbtk.MapsetInput
+	// Whether to select the newly assigned mapset (default `true`).
+	Select *bool
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.create` with its payload fields.
+type TimelineContextCreateOptions struct {
+	// The timeline's end time in milliseconds.
+	EndTime *float64
+	// The timeline's selection index.
+	Index *int64
+	// An optional label for the timeline.
+	Name *string
+	// The timeline's start time in milliseconds.
+	StartTime *float64
+}
+
+// A timeline inspection request.
+type TimelineContextOptions struct {
+	// The timeline to inspect.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
+type TimelineContextSelectDifficultyOptions struct {
+	// The difficulty name (`.osu` `version`) to activate.
+	Difficulty string
+	// The mapset name (defaults to the active mapset).
+	Mapset *string
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// Wire request for `TimelineContext.selectMapset` with its payload fields.
+type TimelineContextSelectMapsetOptions struct {
+	// The mapset name to activate.
+	Name string
+	// The timeline to update.
+	Timeline osbtk.TimelineContextInput
+}
+
+// A timeline context info query at a time.
+type TimelineContextTimeOptions struct {
+	// The time in milliseconds used for the BPM sample (default `0`).
+	Time *float64
+	// The timeline to inspect.
+	Timeline osbtk.TimelineContextInput
+}
+
 // Return a timeline tree's latest clip end time.
 type TimelineDurationOptions struct {
 	// The timeline tree.
@@ -2281,4 +2475,68 @@ type Triangle3dCreateOptions struct {
 	Origin *int32
 	// The triangle texture path.
 	TexturePath string
+}
+
+// Wire request for `World.addCamera` with its payload fields.
+type WorldAddCameraOptions struct {
+	// The camera to add.
+	Camera osbtk.SceneCameraValue
+	// The world to update.
+	World osbtk.WorldInput
+}
+
+// Wire request for `World.addScene` with its payload fields.
+type WorldAddSceneOptions struct {
+	// The scene to add.
+	Scene osbtk.SceneInput
+	// The world to update.
+	World osbtk.WorldInput
+}
+
+// Wire request for `World.addTimeline` with its payload fields.
+type WorldAddTimelineOptions struct {
+	// The timeline to add.
+	Timeline osbtk.TimelineContextInput
+	// The world to update.
+	World osbtk.WorldInput
+}
+
+// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+type WorldCreateOptions struct {
+	// Optionally create an initial empty scene of this dimension in the world.
+	Kind *osbtk.SceneKind
+	// An optional label for the world.
+	Name *string
+	// The world space configuration.
+	Space *osbtk.WorldSpaceInput
+}
+
+// A world distance query (LOD/DOF).
+type WorldDistanceOptions struct {
+	// The distance in world units.
+	Distance float64
+	// The world to inspect.
+	World osbtk.WorldInput
+}
+
+// Wire request for `World.generate` with its payload fields.
+type WorldGenerateOptions struct {
+	// The bake options.
+	Options *osbtk.BakeOptionsInput
+	// The world to bake.
+	World osbtk.WorldInput
+}
+
+// A world inspection request.
+type WorldOptions struct {
+	// The world to inspect.
+	World osbtk.WorldInput
+}
+
+// A world active-selection query at a time.
+type WorldTimeOptions struct {
+	// The query time in milliseconds (any time when omitted).
+	Time *float64
+	// The world to inspect.
+	World osbtk.WorldInput
 }

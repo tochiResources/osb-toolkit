@@ -17,23 +17,25 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.bake_options_input import BakeOptionsInput
-from osbtk.models.camera3d_input import Camera3dInput
-from osbtk.models.node3d_input import Node3dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class Scene3dInput(BaseModel):
     """
-    A plain 3D scene: nodes, a camera and bake options.
+    A plain 3D scene: nodes, ordered cameras, timelines and bake options.
     """ # noqa: E501
-    camera: Optional[Camera3dInput] = Field(default=None, description="The camera.")
+    camera: Optional[Camera3dInput] = Field(default=None, description="The legacy/single camera (used when `cameras` is empty).")
+    cameras: Optional[List[Camera3dInput]] = Field(default=None, description="The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.")
+    index: Optional[StrictInt] = Field(default=None, description="The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).")
+    name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     nodes: List[Node3dInput] = Field(description="The root nodes.")
     options: Optional[BakeOptionsInput] = Field(default=None, description="The bake options.")
-    __properties: ClassVar[List[str]] = ["camera", "nodes", "options"]
+    timelines: Optional[List[TimelineContextInput]] = Field(default=None, description="Timelines hosted by this scene.")
+    __properties: ClassVar[List[str]] = ["camera", "cameras", "index", "name", "nodes", "options", "timelines"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +79,12 @@ class Scene3dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of camera
         if self.camera:
             _dict['camera'] = self.camera.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
+        _items = []
+        if self.cameras:
+            for _item_cameras in self.cameras:
+                _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
+            _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in nodes (list)
         _items = []
         if self.nodes:
@@ -86,6 +94,22 @@ class Scene3dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of options
         if self.options:
             _dict['options'] = self.options.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in timelines (list)
+        _items = []
+        if self.timelines:
+            for _item_timelines in self.timelines:
+                _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
+            _dict['timelines'] = _items
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -99,9 +123,18 @@ class Scene3dInput(BaseModel):
 
         _obj = cls.model_validate({
             "camera": Camera3dInput.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
+            "cameras": [Camera3dInput.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
+            "index": obj.get("index"),
+            "name": obj.get("name"),
             "nodes": [Node3dInput.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None,
-            "options": BakeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None
+            "options": BakeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None,
+            "timelines": [TimelineContextInput.from_dict(_item) for _item in obj["timelines"]] if obj.get("timelines") is not None else None
         })
         return _obj
 
+from osbtk.models.camera3d_input import Camera3dInput
+from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.timeline_context_input import TimelineContextInput
+# TODO: Rewrite to not use raise_errors
+Scene3dInput.model_rebuild(raise_errors=False)
 

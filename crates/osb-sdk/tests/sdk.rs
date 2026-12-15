@@ -398,6 +398,7 @@ fn bakes_a_typed_scene_and_evaluates_custom_easing() {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
+        ..Default::default()
     };
 
     let baked = Client::generate_scene3d(scene).unwrap();

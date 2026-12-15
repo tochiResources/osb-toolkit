@@ -20,7 +20,6 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.camera2d_input import Camera2dInput
-from osbtk.models.camera3d_input import Camera3dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -105,4 +104,7 @@ class SceneCameraValue(BaseModel):
         })
         return _obj
 
+from osbtk.models.camera3d_input import Camera3dInput
+# TODO: Rewrite to not use raise_errors
+SceneCameraValue.model_rebuild(raise_errors=False)
 

@@ -121,6 +121,22 @@ use crate::storyboarding3d::{
     BakedStoryboard, Camera3dInput, Node3dInput, Scene3dAddChildRequest, Scene3dInput,
     Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
 };
+use crate::world::{
+    ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
+    GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult,
+    OptionalBeatmapResult, OptionalWorldResult, Scene2dActiveCameraRequest,
+    Scene2dAddCameraRequest, Scene2dAddTimelineRequest, Scene3dActiveCameraRequest,
+    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult,
+    TimelineContextAddCameraRequest, TimelineContextAddSceneRequest,
+    TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
+    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextInput,
+    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
+    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, WorldAddCameraRequest,
+    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
+    WorldDofResult, WorldGenerateRequest, WorldInput, WorldRequest, WorldSpaceResult,
+    WorldTimeRequest,
+};
 use crate::OszManifest;
 
 #[utoipa::path(
@@ -1885,9 +1901,9 @@ pub(crate) fn generator_create_scene() {}
     path = "/runtime/Generator.createWorld",
     tag = "Generator",
     operation_id = "Generator.createWorld",
-    description = "Create an empty world value for composing scene geometry.",
-    request_body = SceneCreateRequest,
-    responses((status = 200, description = "An empty world value", body = SceneInput))
+    description = "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.",
+    request_body = WorldCreateRequest,
+    responses((status = 200, description = "The created world value", body = WorldInput))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_world() {}
@@ -4174,3 +4190,471 @@ pub(crate) fn camera3d_linearize_z() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn camera3d_opacity_at() {}
+
+// -- world / scene ownership / camera selection / timeline context ----------
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.create",
+    tag = "World",
+    operation_id = "World.create",
+    description = "Create an empty world value with its default 10x-50x scene-space configuration.",
+    request_body = WorldCreateRequest,
+    responses((status = 200, description = "The new world value", body = WorldInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.addScene",
+    tag = "World",
+    operation_id = "World.addScene",
+    description = "Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.",
+    request_body = WorldAddSceneRequest,
+    responses((status = 200, description = "The world with the scene added", body = WorldInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_add_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.addCamera",
+    tag = "World",
+    operation_id = "World.addCamera",
+    description = "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.",
+    request_body = WorldAddCameraRequest,
+    responses((status = 200, description = "The world with the camera added", body = WorldInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_add_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.addTimeline",
+    tag = "World",
+    operation_id = "World.addTimeline",
+    description = "Add a timeline context to a world; timelines may only belong to worlds and scenes.",
+    request_body = WorldAddTimelineRequest,
+    responses((status = 200, description = "The world with the timeline added", body = WorldInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_add_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.activeCamera",
+    tag = "World",
+    operation_id = "World.activeCamera",
+    description = "Select the active world camera: the active-command camera with the largest index.",
+    request_body = WorldTimeRequest,
+    responses((status = 200, description = "The active world camera selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_active_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.activeScene",
+    tag = "World",
+    operation_id = "World.activeScene",
+    description = "Select the active world scene: the active-command scene with the largest index.",
+    request_body = WorldTimeRequest,
+    responses((status = 200, description = "The active world scene selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_active_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.activeTimeline",
+    tag = "World",
+    operation_id = "World.activeTimeline",
+    description = "Select the active world timeline: the active-command timeline with the largest index.",
+    request_body = WorldTimeRequest,
+    responses((status = 200, description = "The active world timeline selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_active_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.space",
+    tag = "World",
+    operation_id = "World.space",
+    description = "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.",
+    request_body = WorldRequest,
+    responses((status = 200, description = "The resolved world space", body = WorldSpaceResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_space() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.lodAt",
+    tag = "World",
+    operation_id = "World.lodAt",
+    description = "Select the world-space LOD level for a distance in world units.",
+    request_body = WorldDistanceRequest,
+    responses((status = 200, description = "The selected LOD level and detail scale", body = LodSampleResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_lod_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.dofAt",
+    tag = "World",
+    operation_id = "World.dofAt",
+    description = "Sample world-space depth-of-field opacity and blur for a camera distance.",
+    request_body = WorldDistanceRequest,
+    responses((status = 200, description = "The world-space DOF sample", body = WorldDofResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_dof_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.timeRange",
+    tag = "World",
+    operation_id = "World.timeRange",
+    description = "Return the keyframed time span across a world's scenes, cameras and timelines.",
+    request_body = WorldRequest,
+    responses((status = 200, description = "The world's keyframed span", body = TimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/World.generate",
+    tag = "World",
+    operation_id = "World.generate",
+    description = "Bake a world's active scenes and cameras through its world space into a storyboard model.",
+    request_body = WorldGenerateRequest,
+    responses((status = 200, description = "The baked storyboard model", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn world_generate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.addCamera",
+    tag = "Scene2d",
+    operation_id = "Scene2d.addCamera",
+    description = "Add a 2D camera node to a scene and return the updated scene.",
+    request_body = Scene2dAddCameraRequest,
+    responses((status = 200, description = "The scene with the camera added", body = Scene2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene2d_add_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.addTimeline",
+    tag = "Scene2d",
+    operation_id = "Scene2d.addTimeline",
+    description = "Add a timeline context to a 2D scene and return the updated scene.",
+    request_body = Scene2dAddTimelineRequest,
+    responses((status = 200, description = "The scene with the timeline added", body = Scene2dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene2d_add_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene2d.activeCamera",
+    tag = "Scene2d",
+    operation_id = "Scene2d.activeCamera",
+    description = "Select a 2D scene's active camera: the active-command camera with the largest index.",
+    request_body = Scene2dActiveCameraRequest,
+    responses((status = 200, description = "The active 2D scene camera selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene2d_active_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.addCamera",
+    tag = "Scene3d",
+    operation_id = "Scene3d.addCamera",
+    description = "Add a 3D camera node to a scene and return the updated scene.",
+    request_body = Scene3dAddCameraRequest,
+    responses((status = 200, description = "The scene with the camera added", body = Scene3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_add_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.addTimeline",
+    tag = "Scene3d",
+    operation_id = "Scene3d.addTimeline",
+    description = "Add a timeline context to a 3D scene and return the updated scene.",
+    request_body = Scene3dAddTimelineRequest,
+    responses((status = 200, description = "The scene with the timeline added", body = Scene3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_add_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scene3d.activeCamera",
+    tag = "Scene3d",
+    operation_id = "Scene3d.activeCamera",
+    description = "Select a 3D scene's active camera: the active-command camera with the largest index.",
+    request_body = Scene3dActiveCameraRequest,
+    responses((status = 200, description = "The active 3D scene camera selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn scene3d_active_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.create",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.create",
+    description = "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.",
+    request_body = TimelineContextCreateRequest,
+    responses((status = 200, description = "The new timeline context", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_create() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.addCamera",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.addCamera",
+    description = "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.",
+    request_body = TimelineContextAddCameraRequest,
+    responses((status = 200, description = "The timeline with the camera added", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_add_camera() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.addScene",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.addScene",
+    description = "Add a scene to a timeline context; scenes may belong to worlds and timelines.",
+    request_body = TimelineContextAddSceneRequest,
+    responses((status = 200, description = "The timeline with the scene added", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_add_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.assignMapset",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.assignMapset",
+    description = "Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.",
+    request_body = TimelineContextAssignMapsetRequest,
+    responses((status = 200, description = "The timeline with the mapset assigned", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_assign_mapset() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.assignDifficulty",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.assignDifficulty",
+    description = "Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.",
+    request_body = TimelineContextAssignDifficultyRequest,
+    responses((status = 200, description = "The timeline with the difficulty assigned", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_assign_difficulty() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.selectMapset",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.selectMapset",
+    description = "Switch a timeline's active mapset by name.",
+    request_body = TimelineContextSelectMapsetRequest,
+    responses((status = 200, description = "The timeline with the mapset selected", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_select_mapset() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.selectDifficulty",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.selectDifficulty",
+    description = "Switch a timeline's active .osu difficulty by name.",
+    request_body = TimelineContextSelectDifficultyRequest,
+    responses((status = 200, description = "The timeline with the difficulty selected", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_select_difficulty() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.activeBeatmap",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.activeBeatmap",
+    description = "Return the active .osu beatmap selected by a timeline's mapset and difficulty context.",
+    request_body = TimelineContextRequest,
+    responses((status = 200, description = "The active beatmap selected by the timeline context", body = OptionalBeatmapResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_active_beatmap() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/TimelineContext.contextInfo",
+    tag = "TimelineContext",
+    operation_id = "TimelineContext.contextInfo",
+    description = "Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.",
+    request_body = TimelineContextTimeRequest,
+    responses((status = 200, description = "The timeline context information", body = TimelineContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn timeline_context_context_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.world",
+    tag = "Generator",
+    operation_id = "Generator.world",
+    description = "Return the runtime's single world, or null when no world has been created yet.",
+    responses((status = 200, description = "The runtime's world, or null", body = OptionalWorldResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_world() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.scenes",
+    tag = "Generator",
+    operation_id = "Generator.scenes",
+    description = "Return the scenes created in the runtime and their count.",
+    responses((status = 200, description = "The runtime's scenes and count", body = SceneListResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_scenes() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createTimeline",
+    tag = "Generator",
+    operation_id = "Generator.createTimeline",
+    description = "Create a timeline context and append it to the runtime's world when one exists.",
+    request_body = GeneratorTimelineCreateRequest,
+    responses((status = 200, description = "The new timeline context", body = TimelineContextInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.selectTimeline",
+    tag = "Generator",
+    operation_id = "Generator.selectTimeline",
+    description = "Select the active timeline context by index or name for generator context queries.",
+    request_body = GeneratorTimelineSelectRequest,
+    responses((status = 200, description = "Whether a matching timeline was selected", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_select_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.activeTimeline",
+    tag = "Generator",
+    operation_id = "Generator.activeTimeline",
+    description = "Select the active timeline at a time: the active-command timeline with the largest index.",
+    request_body = GeneratorTimelineInfoRequest,
+    responses((status = 200, description = "The active timeline selection", body = ActiveItemResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_active_timeline() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.assignMapset",
+    tag = "Generator",
+    operation_id = "Generator.assignMapset",
+    description = "Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.",
+    request_body = GeneratorAssignMapsetRequest,
+    responses((status = 200, description = "The updated timeline context information", body = TimelineContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_assign_mapset() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.assignDifficulty",
+    tag = "Generator",
+    operation_id = "Generator.assignDifficulty",
+    description = "Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.",
+    request_body = GeneratorAssignDifficultyRequest,
+    responses((status = 200, description = "The updated timeline context information", body = TimelineContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_assign_difficulty() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.selectMapset",
+    tag = "Generator",
+    operation_id = "Generator.selectMapset",
+    description = "Switch the active mapset of a runtime timeline context by name.",
+    request_body = GeneratorSelectMapsetRequest,
+    responses((status = 200, description = "Whether the mapset was selected", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_select_mapset() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.selectDifficulty",
+    tag = "Generator",
+    operation_id = "Generator.selectDifficulty",
+    description = "Switch the active .osu difficulty of a runtime timeline context by name.",
+    request_body = GeneratorSelectDifficultyRequest,
+    responses((status = 200, description = "Whether the difficulty was selected", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_select_difficulty() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.activeContext",
+    tag = "Generator",
+    operation_id = "Generator.activeContext",
+    description = "Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.",
+    request_body = GeneratorTimelineInfoRequest,
+    responses((status = 200, description = "The active timeline context information", body = TimelineContextInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_active_context() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.bpmAt",
+    tag = "Generator",
+    operation_id = "Generator.bpmAt",
+    description = "Return the active beatmap's BPM at a time, preferring the active timeline difficulty.",
+    request_body = TimeRequest,
+    responses((status = 200, description = "The active beatmap BPM at the queried time", body = BeatmapBpmResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_bpm_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.beatDurationAt",
+    tag = "Generator",
+    operation_id = "Generator.beatDurationAt",
+    description = "Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.",
+    request_body = TimeRequest,
+    responses((status = 200, description = "The active beatmap beat duration at the queried time", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_beat_duration_at() {}

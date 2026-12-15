@@ -11,10 +11,10 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene2dInput : A plain 2D scene: a node tree, a camera and a time range.
+/// Scene2dInput : A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene2dInput {
-    /// The camera.
+    /// The legacy/single camera (used when `cameras` is empty).
     #[serde(
         rename = "camera",
         default,
@@ -22,6 +22,9 @@ pub struct Scene2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub camera: Option<Option<Box<models::Camera2dInput>>>,
+    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
+    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
+    pub cameras: Option<Vec<models::Camera2dInput>>,
     /// The bake end time in milliseconds.
     #[serde(
         rename = "endTime",
@@ -30,6 +33,14 @@ pub struct Scene2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub end_time: Option<Option<f64>>,
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<i64>>,
     /// A label for debugging.
     #[serde(
         rename = "name",
@@ -49,17 +60,23 @@ pub struct Scene2dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub start_time: Option<Option<f64>>,
+    /// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
+    #[serde(rename = "timelines", skip_serializing_if = "Option::is_none")]
+    pub timelines: Option<Vec<models::TimelineContextInput>>,
 }
 
 impl Scene2dInput {
-    /// A plain 2D scene: a node tree, a camera and a time range.
+    /// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
     pub fn new() -> Scene2dInput {
         Scene2dInput {
             camera: None,
+            cameras: None,
             end_time: None,
+            index: None,
             name: None,
             root: None,
             start_time: None,
+            timelines: None,
         }
     }
 }

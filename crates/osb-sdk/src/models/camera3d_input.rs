@@ -11,9 +11,15 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dInput : A keyframed 3D camera (perspective or orthographic).
+/// Camera3dInput : A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dInput {
+    /// Child nodes attached to the camera node.
+    #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
+    pub children: Option<Vec<models::Node3dInput>>,
+    /// Node-local colour keyframes.
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<Vec<models::Keyframe4>>,
     /// Depth-of-field focus keyframes.
     #[serde(rename = "dofFocus", skip_serializing_if = "Option::is_none")]
     pub dof_focus: Option<Vec<models::Keyframe1>>,
@@ -32,6 +38,14 @@ pub struct Camera3dInput {
     /// Horizontal FOV keyframes (degrees).
     #[serde(rename = "horizontalFov", skip_serializing_if = "Option::is_none")]
     pub horizontal_fov: Option<Vec<models::Keyframe1>>,
+    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<i64>>,
     /// The projection kind (default perspective).
     #[serde(
         rename = "kind",
@@ -40,12 +54,23 @@ pub struct Camera3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub kind: Option<Option<models::Camera3dKind>>,
+    /// A label for debugging.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
     /// Near-clip keyframes.
     #[serde(rename = "nearClip", skip_serializing_if = "Option::is_none")]
     pub near_clip: Option<Vec<models::Keyframe1>>,
     /// Near-fade keyframes.
     #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
     pub near_fade: Option<Vec<models::Keyframe1>>,
+    /// Node-local opacity keyframes.
+    #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<Vec<models::Keyframe1>>,
     /// Camera position keyframes.
     #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
     pub position: Option<Vec<models::Keyframe3>>,
@@ -60,9 +85,20 @@ pub struct Camera3dInput {
     /// Camera roll keyframes (radians).
     #[serde(rename = "roll", skip_serializing_if = "Option::is_none")]
     pub roll: Option<Vec<models::Keyframe1>>,
+    /// Node-local scale keyframes (applied to the camera node transform).
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Vec<models::Keyframe3>>,
     /// Camera target keyframes.
     #[serde(rename = "target", skip_serializing_if = "Option::is_none")]
     pub target: Option<Vec<models::Keyframe3>>,
+    /// The camera node's per-field transform timeline.
+    #[serde(
+        rename = "timeline",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timeline: Option<Option<Box<models::TransformTimeline3dInput>>>,
     /// Camera up-vector keyframes.
     #[serde(rename = "up", skip_serializing_if = "Option::is_none")]
     pub up: Option<Vec<models::Keyframe3>>,
@@ -72,28 +108,39 @@ pub struct Camera3dInput {
     /// Orthographic view-height keyframes in world units.
     #[serde(rename = "viewHeight", skip_serializing_if = "Option::is_none")]
     pub view_height: Option<Vec<models::Keyframe1>>,
+    /// Node-local depth offset keyframes.
+    #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<Vec<models::Keyframe1>>,
 }
 
 impl Camera3dInput {
-    /// A keyframed 3D camera (perspective or orthographic).
+    /// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
     pub fn new() -> Camera3dInput {
         Camera3dInput {
+            children: None,
+            color: None,
             dof_focus: None,
             dof_max_blur: None,
             dof_range: None,
             far_clip: None,
             far_fade: None,
             horizontal_fov: None,
+            index: None,
             kind: None,
+            name: None,
             near_clip: None,
             near_fade: None,
+            opacity: None,
             position: None,
             resolution: None,
             roll: None,
+            scale: None,
             target: None,
+            timeline: None,
             up: None,
             vertical_fov: None,
             view_height: None,
+            z_depth: None,
         }
     }
 }

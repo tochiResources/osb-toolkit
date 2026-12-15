@@ -35,7 +35,7 @@ async function main(): Promise<void> {
     node: node.node3d !== undefined,
     camera: camera.camera3d !== undefined,
     scene2d: scene2d.scene2d !== undefined,
-    world: world.scene3d !== undefined,
+    world: world.space !== undefined,
     generatedScene: generatedScene.layers.length,
   });
 }

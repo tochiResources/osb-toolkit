@@ -2187,6 +2187,53 @@ public sealed class FitOptions
 }
 
 /// <summary>
+/// A generator runtime difficulty assignment request.
+/// </summary>
+public sealed class GeneratorAssignDifficultyOptions
+{
+    /// <summary>
+    /// The `.osu` beatmap difficulty to assign.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The target mapset name (defaults to the active mapset).
+    /// </summary>
+    public string Mapset { get; set; }
+
+    /// <summary>
+    /// Whether to activate the difficulty (default `true`).
+    /// </summary>
+    public bool? Select { get; set; }
+
+    /// <summary>
+    /// The target timeline index (defaults to the active timeline).
+    /// </summary>
+    public int? Timeline { get; set; }
+}
+
+/// <summary>
+/// A generator runtime mapset assignment request.
+/// </summary>
+public sealed class GeneratorAssignMapsetOptions
+{
+    /// <summary>
+    /// The mapset to assign.
+    /// </summary>
+    public MapsetInput Mapset { get; set; }
+
+    /// <summary>
+    /// Whether to activate the mapset (default `true`).
+    /// </summary>
+    public bool? Select { get; set; }
+
+    /// <summary>
+    /// The target timeline index (defaults to the active timeline).
+    /// </summary>
+    public int? Timeline { get; set; }
+}
+
+/// <summary>
 /// Create a 2D or 3D camera reference value for use in a scene.
 /// </summary>
 public sealed class GeneratorCameraCreateOptions
@@ -2276,6 +2323,43 @@ public sealed class GeneratorNodeCreateOptions
 }
 
 /// <summary>
+/// A generator runtime difficulty selection request.
+/// </summary>
+public sealed class GeneratorSelectDifficultyOptions
+{
+    /// <summary>
+    /// The difficulty name (`.osu` `version`) to activate.
+    /// </summary>
+    public string Difficulty { get; set; }
+
+    /// <summary>
+    /// The mapset name (defaults to the active mapset).
+    /// </summary>
+    public string Mapset { get; set; }
+
+    /// <summary>
+    /// The target timeline index (defaults to the active timeline).
+    /// </summary>
+    public int? Timeline { get; set; }
+}
+
+/// <summary>
+/// A generator runtime mapset selection request.
+/// </summary>
+public sealed class GeneratorSelectMapsetOptions
+{
+    /// <summary>
+    /// The mapset name to activate.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The target timeline index (defaults to the active timeline).
+    /// </summary>
+    public int? Timeline { get; set; }
+}
+
+/// <summary>
 /// Create a 2D or 3D sprite node value of the requested dimension.
 /// </summary>
 public sealed class GeneratorSpriteCreateOptions
@@ -2304,6 +2388,54 @@ public sealed class GeneratorSpriteCreateOptions
     /// The sprite texture path.
     /// </summary>
     public string TexturePath { get; set; }
+}
+
+/// <summary>
+/// Wire request for `Generator.createTimeline` with its payload fields.
+/// </summary>
+public sealed class GeneratorTimelineCreateOptions
+{
+    /// <summary>
+    /// The timeline's selection index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// An optional label for the timeline.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
+/// A generator runtime timeline context info query.
+/// </summary>
+public sealed class GeneratorTimelineInfoOptions
+{
+    /// <summary>
+    /// The time in milliseconds used for the BPM sample (default `0`).
+    /// </summary>
+    public double? Time { get; set; }
+
+    /// <summary>
+    /// The target timeline index (defaults to the active timeline).
+    /// </summary>
+    public int? Timeline { get; set; }
+}
+
+/// <summary>
+/// A generator runtime timeline reference/selection request.
+/// </summary>
+public sealed class GeneratorTimelineSelectOptions
+{
+    /// <summary>
+    /// The timeline index to select (by list position when `name` is absent).
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The timeline name to select.
+    /// </summary>
+    public string Name { get; set; }
 }
 
 /// <summary>
@@ -3936,6 +4068,38 @@ public sealed class SampleWriteOsbOptions
 }
 
 /// <summary>
+/// Wire request for `Scene2d.activeCamera` with its payload fields.
+/// </summary>
+public sealed class Scene2dActiveCameraOptions
+{
+    /// <summary>
+    /// The scene to inspect.
+    /// </summary>
+    public Scene2dInput Scene { get; set; }
+
+    /// <summary>
+    /// The query time in milliseconds (any time when omitted).
+    /// </summary>
+    public double? Time { get; set; }
+}
+
+/// <summary>
+/// Wire request for `Scene2d.addCamera` with its payload fields.
+/// </summary>
+public sealed class Scene2dAddCameraOptions
+{
+    /// <summary>
+    /// The camera to add.
+    /// </summary>
+    public Camera2dInput Camera { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene2dInput Scene { get; set; }
+}
+
+/// <summary>
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 /// </summary>
 public sealed class Scene2dAddChildOptions
@@ -3949,6 +4113,22 @@ public sealed class Scene2dAddChildOptions
     /// The scene to update.
     /// </summary>
     public Scene2dInput Scene { get; set; }
+}
+
+/// <summary>
+/// Wire request for `Scene2d.addTimeline` with its payload fields.
+/// </summary>
+public sealed class Scene2dAddTimelineOptions
+{
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene2dInput Scene { get; set; }
+
+    /// <summary>
+    /// The timeline to add.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
 }
 
 /// <summary>
@@ -3990,6 +4170,38 @@ public sealed class Scene2dTimeRangeOptions
 }
 
 /// <summary>
+/// Wire request for `Scene3d.activeCamera` with its payload fields.
+/// </summary>
+public sealed class Scene3dActiveCameraOptions
+{
+    /// <summary>
+    /// The scene to inspect.
+    /// </summary>
+    public Scene3dInput Scene { get; set; }
+
+    /// <summary>
+    /// The query time in milliseconds (any time when omitted).
+    /// </summary>
+    public double? Time { get; set; }
+}
+
+/// <summary>
+/// Wire request for `Scene3d.addCamera` with its payload fields.
+/// </summary>
+public sealed class Scene3dAddCameraOptions
+{
+    /// <summary>
+    /// The camera to add.
+    /// </summary>
+    public Camera3dInput Camera { get; set; }
+
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene3dInput Scene { get; set; }
+}
+
+/// <summary>
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
 /// </summary>
 public sealed class Scene3dAddChildOptions
@@ -4003,6 +4215,22 @@ public sealed class Scene3dAddChildOptions
     /// The scene to update.
     /// </summary>
     public Scene3dInput Scene { get; set; }
+}
+
+/// <summary>
+/// Wire request for `Scene3d.addTimeline` with its payload fields.
+/// </summary>
+public sealed class Scene3dAddTimelineOptions
+{
+    /// <summary>
+    /// The scene to update.
+    /// </summary>
+    public Scene3dInput Scene { get; set; }
+
+    /// <summary>
+    /// The timeline to add.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
 }
 
 /// <summary>
@@ -4547,6 +4775,175 @@ public sealed class TimelineClipCountOptions
 }
 
 /// <summary>
+/// Wire request for `TimelineContext.addCamera` with its payload fields.
+/// </summary>
+public sealed class TimelineContextAddCameraOptions
+{
+    /// <summary>
+    /// The camera to add.
+    /// </summary>
+    public SceneCameraValue Camera { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.addScene` with its payload fields.
+/// </summary>
+public sealed class TimelineContextAddSceneOptions
+{
+    /// <summary>
+    /// The scene to add.
+    /// </summary>
+    public SceneInput Scene { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
+/// </summary>
+public sealed class TimelineContextAssignDifficultyOptions
+{
+    /// <summary>
+    /// The `.osu` beatmap to assign as a difficulty.
+    /// </summary>
+    public Beatmap Beatmap { get; set; }
+
+    /// <summary>
+    /// The target mapset name (defaults to the active mapset).
+    /// </summary>
+    public string Mapset { get; set; }
+
+    /// <summary>
+    /// Whether to select the newly assigned difficulty (default `true`).
+    /// </summary>
+    public bool? Select { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.assignMapset` with its payload fields.
+/// </summary>
+public sealed class TimelineContextAssignMapsetOptions
+{
+    /// <summary>
+    /// The mapset to assign (replaces a same-named mapset).
+    /// </summary>
+    public MapsetInput Mapset { get; set; }
+
+    /// <summary>
+    /// Whether to select the newly assigned mapset (default `true`).
+    /// </summary>
+    public bool? Select { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.create` with its payload fields.
+/// </summary>
+public sealed class TimelineContextCreateOptions
+{
+    /// <summary>
+    /// The timeline's end time in milliseconds.
+    /// </summary>
+    public double? EndTime { get; set; }
+
+    /// <summary>
+    /// The timeline's selection index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// An optional label for the timeline.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The timeline's start time in milliseconds.
+    /// </summary>
+    public double? StartTime { get; set; }
+}
+
+/// <summary>
+/// A timeline inspection request.
+/// </summary>
+public sealed class TimelineContextOptions
+{
+    /// <summary>
+    /// The timeline to inspect.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
+/// </summary>
+public sealed class TimelineContextSelectDifficultyOptions
+{
+    /// <summary>
+    /// The difficulty name (`.osu` `version`) to activate.
+    /// </summary>
+    public string Difficulty { get; set; }
+
+    /// <summary>
+    /// The mapset name (defaults to the active mapset).
+    /// </summary>
+    public string Mapset { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// Wire request for `TimelineContext.selectMapset` with its payload fields.
+/// </summary>
+public sealed class TimelineContextSelectMapsetOptions
+{
+    /// <summary>
+    /// The mapset name to activate.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The timeline to update.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
+/// A timeline context info query at a time.
+/// </summary>
+public sealed class TimelineContextTimeOptions
+{
+    /// <summary>
+    /// The time in milliseconds used for the BPM sample (default `0`).
+    /// </summary>
+    public double? Time { get; set; }
+
+    /// <summary>
+    /// The timeline to inspect.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+}
+
+/// <summary>
 /// Return a timeline tree's latest clip end time.
 /// </summary>
 public sealed class TimelineDurationOptions
@@ -4814,4 +5211,132 @@ public sealed class Triangle3dCreateOptions
     /// The triangle texture path.
     /// </summary>
     public string TexturePath { get; set; }
+}
+
+/// <summary>
+/// Wire request for `World.addCamera` with its payload fields.
+/// </summary>
+public sealed class WorldAddCameraOptions
+{
+    /// <summary>
+    /// The camera to add.
+    /// </summary>
+    public SceneCameraValue Camera { get; set; }
+
+    /// <summary>
+    /// The world to update.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// Wire request for `World.addScene` with its payload fields.
+/// </summary>
+public sealed class WorldAddSceneOptions
+{
+    /// <summary>
+    /// The scene to add.
+    /// </summary>
+    public SceneInput Scene { get; set; }
+
+    /// <summary>
+    /// The world to update.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// Wire request for `World.addTimeline` with its payload fields.
+/// </summary>
+public sealed class WorldAddTimelineOptions
+{
+    /// <summary>
+    /// The timeline to add.
+    /// </summary>
+    public TimelineContextInput Timeline { get; set; }
+
+    /// <summary>
+    /// The world to update.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+/// </summary>
+public sealed class WorldCreateOptions
+{
+    /// <summary>
+    /// Optionally create an initial empty scene of this dimension in the world.
+    /// </summary>
+    public SceneKind? Kind { get; set; }
+
+    /// <summary>
+    /// An optional label for the world.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The world space configuration.
+    /// </summary>
+    public WorldSpaceInput Space { get; set; }
+}
+
+/// <summary>
+/// A world distance query (LOD/DOF).
+/// </summary>
+public sealed class WorldDistanceOptions
+{
+    /// <summary>
+    /// The distance in world units.
+    /// </summary>
+    public double Distance { get; set; }
+
+    /// <summary>
+    /// The world to inspect.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// Wire request for `World.generate` with its payload fields.
+/// </summary>
+public sealed class WorldGenerateOptions
+{
+    /// <summary>
+    /// The bake options.
+    /// </summary>
+    public BakeOptionsInput Options { get; set; }
+
+    /// <summary>
+    /// The world to bake.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// A world inspection request.
+/// </summary>
+public sealed class WorldOptions
+{
+    /// <summary>
+    /// The world to inspect.
+    /// </summary>
+    public WorldInput World { get; set; }
+}
+
+/// <summary>
+/// A world active-selection query at a time.
+/// </summary>
+public sealed class WorldTimeOptions
+{
+    /// <summary>
+    /// The query time in milliseconds (any time when omitted).
+    /// </summary>
+    public double? Time { get; set; }
+
+    /// <summary>
+    /// The world to inspect.
+    /// </summary>
+    public WorldInput World { get; set; }
 }

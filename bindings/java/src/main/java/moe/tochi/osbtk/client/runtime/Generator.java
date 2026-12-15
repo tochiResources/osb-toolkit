@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client.runtime;
 
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.GeneratorAPI;
+import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BeatmapNameRequest;
 import moe.tochi.osbtk.model.BeatmapsResult;
@@ -12,12 +13,19 @@ import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftResult;
+import moe.tochi.osbtk.model.GeneratorAssignDifficultyRequest;
+import moe.tochi.osbtk.model.GeneratorAssignMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorCameraCreateRequest;
 import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.GeneratorContextRequest;
 import moe.tochi.osbtk.model.GeneratorGroupRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
+import moe.tochi.osbtk.model.GeneratorSelectDifficultyRequest;
+import moe.tochi.osbtk.model.GeneratorSelectMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineCreateRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineInfoRequest;
+import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.IntResult;
@@ -25,8 +33,10 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
+import moe.tochi.osbtk.model.MapsetInput;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.PathRequest;
@@ -38,22 +48,35 @@ import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.SceneKind;
+import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.SeedResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimelineContextInfo;
+import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.model.WorldCreateRequest;
+import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.WorldSpaceInput;
 import moe.tochi.osbtk.client.BeatmapNameOptions;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
+import moe.tochi.osbtk.client.GeneratorAssignDifficultyOptions;
+import moe.tochi.osbtk.client.GeneratorAssignMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GeneratorGroupOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
+import moe.tochi.osbtk.client.GeneratorSelectDifficultyOptions;
+import moe.tochi.osbtk.client.GeneratorSelectMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
+import moe.tochi.osbtk.client.GeneratorTimelineCreateOptions;
+import moe.tochi.osbtk.client.GeneratorTimelineInfoOptions;
+import moe.tochi.osbtk.client.GeneratorTimelineSelectOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
@@ -68,6 +91,7 @@ import moe.tochi.osbtk.client.TextOptions;
 import moe.tochi.osbtk.client.TimeOptions;
 import moe.tochi.osbtk.client.TimingTickSpanOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
+import moe.tochi.osbtk.client.WorldCreateOptions;
 import java.util.List;
 
 /**
@@ -96,6 +120,96 @@ public final class Generator {
     }
 
     /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @return The active timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo activeContext() throws ApiException {
+        return activeContext(GeneratorTimelineInfoOptions.builder().build());
+    }
+
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     *
+     * @return The active timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo activeContext(Double time) throws ApiException {
+        return activeContext(GeneratorTimelineInfoOptions.builder().time(time).build());
+    }
+
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return The active timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo activeContext(Double time, Integer timeline) throws ApiException {
+        return activeContext(GeneratorTimelineInfoOptions.builder().time(time).timeline(timeline).build());
+    }
+
+    /**
+     * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @return The active timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo activeContext(GeneratorTimelineInfoOptions options) throws ApiException {
+        return api.activeContext(new GeneratorTimelineInfoRequest()
+            .time(options.time)
+            .timeline(options.timeline));
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @return The active timeline selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline() throws ApiException {
+        return activeTimeline(GeneratorTimelineInfoOptions.builder().build());
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     *
+     * @return The active timeline selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(Double time) throws ApiException {
+        return activeTimeline(GeneratorTimelineInfoOptions.builder().time(time).build());
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param time The time in milliseconds used for the BPM sample (default `0`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return The active timeline selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(Double time, Integer timeline) throws ApiException {
+        return activeTimeline(GeneratorTimelineInfoOptions.builder().time(time).timeline(timeline).build());
+    }
+
+    /**
+     * Select the active timeline at a time: the active-command timeline with the largest index.
+     *
+     * @param options A generator runtime timeline context info query.
+     *
+     * @return The active timeline selection
+     */
+    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(GeneratorTimelineInfoOptions options) throws ApiException {
+        return api.activeTimeline(new GeneratorTimelineInfoRequest()
+            .time(options.time)
+            .timeline(options.timeline));
+    }
+
+    /**
      * Register a project-relative path as a generator dependency for host watching.
      *
      * @param path The input file path.
@@ -115,12 +229,150 @@ public final class Generator {
     }
 
     /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignDifficulty(Beatmap beatmap) throws ApiException {
+        return assignDifficulty(GeneratorAssignDifficultyOptions.builder().beatmap(beatmap).build());
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignDifficulty(Beatmap beatmap, String mapset) throws ApiException {
+        return assignDifficulty(GeneratorAssignDifficultyOptions.builder().beatmap(beatmap).mapset(mapset).build());
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param select Whether to activate the difficulty (default `true`).
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignDifficulty(Beatmap beatmap, String mapset, Boolean select) throws ApiException {
+        return assignDifficulty(GeneratorAssignDifficultyOptions.builder().beatmap(beatmap).mapset(mapset).select(select).build());
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param beatmap The `.osu` beatmap difficulty to assign.
+     * @param mapset The target mapset name (defaults to the active mapset).
+     * @param select Whether to activate the difficulty (default `true`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignDifficulty(Beatmap beatmap, String mapset, Boolean select, Integer timeline) throws ApiException {
+        return assignDifficulty(GeneratorAssignDifficultyOptions.builder().beatmap(beatmap).mapset(mapset).select(select).timeline(timeline).build());
+    }
+
+    /**
+     * Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+     *
+     * @param options A generator runtime difficulty assignment request.
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignDifficulty(GeneratorAssignDifficultyOptions options) throws ApiException {
+        return api.assignDifficulty(new GeneratorAssignDifficultyRequest()
+            .beatmap(options.beatmap)
+            .mapset(options.mapset)
+            .select(options.select)
+            .timeline(options.timeline));
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset) throws ApiException {
+        return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).build());
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     * @param select Whether to activate the mapset (default `true`).
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset, Boolean select) throws ApiException {
+        return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).select(select).build());
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param mapset The mapset to assign.
+     * @param select Whether to activate the mapset (default `true`).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset, Boolean select, Integer timeline) throws ApiException {
+        return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).select(select).timeline(timeline).build());
+    }
+
+    /**
+     * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+     *
+     * @param options A generator runtime mapset assignment request.
+     *
+     * @return The updated timeline context information
+     */
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(GeneratorAssignMapsetOptions options) throws ApiException {
+        return api.assignMapset(new GeneratorAssignMapsetRequest()
+            .mapset(options.mapset)
+            .select(options.select)
+            .timeline(options.timeline));
+    }
+
+    /**
      * Return the duration of the runtime's loaded audio in milliseconds.
      *
      * @return The loaded audio duration in milliseconds
      */
     public double audioDuration() throws ApiException {
         return api.audioDuration().getAudioDuration();
+    }
+
+    /**
+     * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+     *
+     * @param time The time in milliseconds.
+     *
+     * @return The active beatmap beat duration at the queried time
+     */
+    public double beatDurationAt(Double time) throws ApiException {
+        return beatDurationAt(TimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @return The active beatmap beat duration at the queried time
+     */
+    public double beatDurationAt(TimeOptions options) throws ApiException {
+        return api.beatDurationAt(new TimeRequest()
+            .time(options.time)).getValue();
     }
 
     /**
@@ -155,6 +407,29 @@ public final class Generator {
      */
     public void beginTransaction() throws ApiException {
         api.beginTransaction();
+    }
+
+    /**
+     * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+     *
+     * @param time The time in milliseconds.
+     *
+     * @return The active beatmap BPM at the queried time
+     */
+    public double bpmAt(Double time) throws ApiException {
+        return bpmAt(TimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+     *
+     * @param options A time query.
+     *
+     * @return The active beatmap BPM at the queried time
+     */
+    public double bpmAt(TimeOptions options) throws ApiException {
+        return api.bpmAt(new TimeRequest()
+            .time(options.time)).getValue();
     }
 
     /**
@@ -653,6 +928,51 @@ public final class Generator {
     }
 
     /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @return The new timeline context
+     */
+    public moe.tochi.osbtk.model.TimelineContextInput createTimeline() throws ApiException {
+        return createTimeline(GeneratorTimelineCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param index The timeline's selection index.
+     *
+     * @return The new timeline context
+     */
+    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(Long index) throws ApiException {
+        return createTimeline(GeneratorTimelineCreateOptions.builder().index(index).build());
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param index The timeline's selection index.
+     * @param name An optional label for the timeline.
+     *
+     * @return The new timeline context
+     */
+    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(Long index, String name) throws ApiException {
+        return createTimeline(GeneratorTimelineCreateOptions.builder().index(index).name(name).build());
+    }
+
+    /**
+     * Create a timeline context and append it to the runtime's world when one exists.
+     *
+     * @param options Wire request for `Generator.createTimeline` with its payload fields.
+     *
+     * @return The new timeline context
+     */
+    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(GeneratorTimelineCreateOptions options) throws ApiException {
+        return api.createTimeline(new GeneratorTimelineCreateRequest()
+            .index(options.index)
+            .name(options.name));
+    }
+
+    /**
      * Create a 3D triangle node referencing a triangle texture.
      *
      * @param texturePath The triangle texture path.
@@ -703,26 +1023,62 @@ public final class Generator {
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param kind The dimension of the empty scene.
-     *
-     * @return An empty world value
+     * @return The created world value
      */
-    public moe.tochi.osbtk.model.SceneInput createWorld(SceneKind kind) throws ApiException {
-        return createWorld(SceneCreateOptions.builder().kind(kind).build());
+    public moe.tochi.osbtk.model.WorldInput createWorld() throws ApiException {
+        return createWorld(WorldCreateOptions.builder().build());
     }
 
     /**
-     * Create an empty world value for composing scene geometry.
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param options A `Generator.createScene` request: the scene dimension.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
      *
-     * @return An empty world value
+     * @return The created world value
      */
-    public moe.tochi.osbtk.model.SceneInput createWorld(SceneCreateOptions options) throws ApiException {
-        return api.createWorld(new SceneCreateRequest()
-            .kind(options.kind));
+    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind, String name) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().kind(kind).name(name).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param space The world space configuration.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind, String name, WorldSpaceInput space) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param options Wire request for `World.create` / `Generator.createWorld` with its payload fields.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.WorldInput createWorld(WorldCreateOptions options) throws ApiException {
+        return api.createWorld(new WorldCreateRequest()
+            .kind(options.kind)
+            .name(options.name)
+            .space(options.space));
     }
 
     /**
@@ -1421,6 +1777,15 @@ public final class Generator {
     }
 
     /**
+     * Return the scenes created in the runtime and their count.
+     *
+     * @return The runtime's scenes and count
+     */
+    public moe.tochi.osbtk.model.SceneListResult scenes() throws ApiException {
+        return api.scenes();
+    }
+
+    /**
      * Set the generator's deterministic RNG seed and return it.
      *
      * @param seed The new RNG seed.
@@ -1463,6 +1828,137 @@ public final class Generator {
      */
     public boolean selectBeatmap(BeatmapNameOptions options) throws ApiException {
         return api.selectBeatmap(new BeatmapNameRequest()
+            .name(options.name)).getValue();
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     *
+     * @return Whether the difficulty was selected
+     */
+    public boolean selectDifficulty(String difficulty) throws ApiException {
+        return selectDifficulty(GeneratorSelectDifficultyOptions.builder().difficulty(difficulty).build());
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     * @param mapset The mapset name (defaults to the active mapset).
+     *
+     * @return Whether the difficulty was selected
+     */
+    public boolean selectDifficulty(String difficulty, String mapset) throws ApiException {
+        return selectDifficulty(GeneratorSelectDifficultyOptions.builder().difficulty(difficulty).mapset(mapset).build());
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param difficulty The difficulty name (`.osu` `version`) to activate.
+     * @param mapset The mapset name (defaults to the active mapset).
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return Whether the difficulty was selected
+     */
+    public boolean selectDifficulty(String difficulty, String mapset, Integer timeline) throws ApiException {
+        return selectDifficulty(GeneratorSelectDifficultyOptions.builder().difficulty(difficulty).mapset(mapset).timeline(timeline).build());
+    }
+
+    /**
+     * Switch the active .osu difficulty of a runtime timeline context by name.
+     *
+     * @param options A generator runtime difficulty selection request.
+     *
+     * @return Whether the difficulty was selected
+     */
+    public boolean selectDifficulty(GeneratorSelectDifficultyOptions options) throws ApiException {
+        return api.selectDifficulty(new GeneratorSelectDifficultyRequest()
+            .difficulty(options.difficulty)
+            .mapset(options.mapset)
+            .timeline(options.timeline)).getValue();
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param name The mapset name to activate.
+     *
+     * @return Whether the mapset was selected
+     */
+    public boolean selectMapset(String name) throws ApiException {
+        return selectMapset(GeneratorSelectMapsetOptions.builder().name(name).build());
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param name The mapset name to activate.
+     * @param timeline The target timeline index (defaults to the active timeline).
+     *
+     * @return Whether the mapset was selected
+     */
+    public boolean selectMapset(String name, Integer timeline) throws ApiException {
+        return selectMapset(GeneratorSelectMapsetOptions.builder().name(name).timeline(timeline).build());
+    }
+
+    /**
+     * Switch the active mapset of a runtime timeline context by name.
+     *
+     * @param options A generator runtime mapset selection request.
+     *
+     * @return Whether the mapset was selected
+     */
+    public boolean selectMapset(GeneratorSelectMapsetOptions options) throws ApiException {
+        return api.selectMapset(new GeneratorSelectMapsetRequest()
+            .name(options.name)
+            .timeline(options.timeline)).getValue();
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @return Whether a matching timeline was selected
+     */
+    public boolean selectTimeline() throws ApiException {
+        return selectTimeline(GeneratorTimelineSelectOptions.builder().build());
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param index The timeline index to select (by list position when `name` is absent).
+     *
+     * @return Whether a matching timeline was selected
+     */
+    public boolean selectTimeline(Integer index) throws ApiException {
+        return selectTimeline(GeneratorTimelineSelectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param index The timeline index to select (by list position when `name` is absent).
+     * @param name The timeline name to select.
+     *
+     * @return Whether a matching timeline was selected
+     */
+    public boolean selectTimeline(Integer index, String name) throws ApiException {
+        return selectTimeline(GeneratorTimelineSelectOptions.builder().index(index).name(name).build());
+    }
+
+    /**
+     * Select the active timeline context by index or name for generator context queries.
+     *
+     * @param options A generator runtime timeline reference/selection request.
+     *
+     * @return Whether a matching timeline was selected
+     */
+    public boolean selectTimeline(GeneratorTimelineSelectOptions options) throws ApiException {
+        return api.selectTimeline(new GeneratorTimelineSelectRequest()
+            .index(options.index)
             .name(options.name)).getValue();
     }
 
@@ -1560,5 +2056,14 @@ public final class Generator {
             .endTime(options.endTime)
             .snapDivisor(options.snapDivisor)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Return the runtime's single world, or null when no world has been created yet.
+     *
+     * @return The runtime's world, or null
+     */
+    public moe.tochi.osbtk.model.OptionalWorldResult world() throws ApiException {
+        return api.world();
     }
 }

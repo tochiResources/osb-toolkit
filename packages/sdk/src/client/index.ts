@@ -22,7 +22,9 @@ import {
   Scene3dAPI,
   SubdivisionAPI,
   TextAPI,
+  TimelineContextAPI,
   Triangle2dAPI,
+  WorldAPI,
 } from '../lib';
 import {
   Audio,
@@ -43,7 +45,9 @@ import {
   Scene3d,
   Subdivision,
   Text,
+  TimelineContext,
   Triangle2d,
+  World,
 } from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
@@ -65,7 +69,9 @@ export {
   Loop,
   Scene2d,
   Scene3d,
+  TimelineContext,
   Triangle2d,
+  World,
   Layer,
   Sprite,
   Procedural,
@@ -133,6 +139,10 @@ export interface Client {
   mesh2d: Mesh2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: Scene3d;
+  /** The world container library: host scenes, cameras and timelines. */
+  world: World;
+  /** The timeline context library: switchable mapsets and difficulties. */
+  timelineContext: TimelineContext;
   /** The 2D object-value library. */
   object2d: Object2d;
   /** The 3D object-value library (including the parser). */
@@ -170,6 +180,8 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     triangle2d: new Triangle2d(new Triangle2dAPI(configuration)),
     mesh2d: new Mesh2d(new Mesh2dAPI(configuration)),
     scene3d: new Scene3d(new Scene3dAPI(configuration)),
+    world: new World(new WorldAPI(configuration)),
+    timelineContext: new TimelineContext(new TimelineContextAPI(configuration)),
     object2d: new Object2d(new Object2dAPI(configuration)),
     object3d: new Object3d(new Object3dAPI(configuration)),
     subdivision: new Subdivision(new SubdivisionAPI(configuration)),

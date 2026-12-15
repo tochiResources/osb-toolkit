@@ -303,10 +303,16 @@ pub struct TransformTimeline3dInput {
     pub opacity: TimelineInput,
 }
 
-/// A keyframed 3D camera in a plain 3D input.
+/// A keyframed 3D camera node in a plain 3D input.
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct CameraInput {
+    /// A label for debugging.
+    #[serde(default)]
+    pub name: Option<String>,
+    /// The camera's explicit selection index.
+    #[serde(default)]
+    pub index: Option<i64>,
     /// The projection kind (default perspective).
     #[serde(default)]
     pub kind: Option<CameraKind>,
@@ -342,6 +348,24 @@ pub struct CameraInput {
     pub dof_max_blur: Vec<Keyframe1>,
     #[serde(default)]
     pub resolution: Option<[f64; 2]>,
+    /// Node-local scale keyframes.
+    #[serde(default)]
+    pub scale: Vec<Keyframe3>,
+    /// Node-local depth offset keyframes.
+    #[serde(default)]
+    pub z_depth: Vec<Keyframe1>,
+    /// Node-local tint keyframes.
+    #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    /// Node-local opacity keyframes.
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    /// The camera node's per-field transform timeline.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline3dInput>,
+    /// Child nodes attached to the camera node.
+    #[serde(default)]
+    pub children: Vec<NodeInput>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -926,8 +950,73 @@ pub fn build_camera(input: &CameraInput) -> Camera3d {
     }
 }
 
+fn apply_camera_identity(input: &CameraInput, camera: &mut PerspectiveCamera) {
+    camera.name = input.name.clone().unwrap_or_default();
+    camera.index = input.index;
+    apply_camera_nodes(
+        input,
+        &mut camera.scale,
+        &mut camera.z_depth,
+        &mut camera.color,
+        &mut camera.opacity,
+        &mut camera.timeline,
+    );
+    camera.children = input
+        .children
+        .iter()
+        .map(|child| build_node(child))
+        .collect();
+}
+
+fn apply_camera_identity_ortho(input: &CameraInput, camera: &mut OrthographicCamera) {
+    camera.name = input.name.clone().unwrap_or_default();
+    camera.index = input.index;
+    apply_camera_nodes(
+        input,
+        &mut camera.scale,
+        &mut camera.z_depth,
+        &mut camera.color,
+        &mut camera.opacity,
+        &mut camera.timeline,
+    );
+    camera.children = input
+        .children
+        .iter()
+        .map(|child| build_node(child))
+        .collect();
+}
+
+fn apply_camera_nodes(
+    input: &CameraInput,
+    scale: &mut KeyframedValue<Vec3>,
+    z_depth: &mut KeyframedValue<f64>,
+    color: &mut KeyframedValue<Color4>,
+    opacity: &mut KeyframedValue<f64>,
+    timeline: &mut Option<TransformTimeline3d>,
+) {
+    for kf in &input.scale {
+        scale.add(kf.time, Vec3::new(kf.value[0], kf.value[1], kf.value[2]));
+    }
+    for kf in &input.z_depth {
+        z_depth.add(kf.time, kf.value);
+    }
+    for kf in &input.color {
+        color.add(
+            kf.time,
+            Color4::new(kf.value[0], kf.value[1], kf.value[2], kf.value[3]),
+        );
+    }
+    for kf in &input.opacity {
+        opacity.add(kf.time, kf.value);
+    }
+    if let Some(source) = &input.timeline {
+        *timeline = Some(build_transform_timeline3d(source));
+    }
+}
+
 fn build_perspective_camera(input: &CameraInput) -> PerspectiveCamera {
     let mut camera = PerspectiveCamera::default();
+    apply_camera_identity(input, &mut camera);
     apply_camera_common(
         input,
         &mut camera.resolution,
@@ -956,6 +1045,7 @@ fn build_perspective_camera(input: &CameraInput) -> PerspectiveCamera {
 
 fn build_orthographic_camera(input: &CameraInput) -> OrthographicCamera {
     let mut camera = OrthographicCamera::default();
+    apply_camera_identity_ortho(input, &mut camera);
     let mut near_fade = KeyframedValue::new();
     let mut far_fade = KeyframedValue::new();
     apply_camera_common(

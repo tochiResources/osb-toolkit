@@ -72,6 +72,8 @@ const runtime = new Set([
   'Mesh3d',
   'Camera2d',
   'Camera3d',
+  'World',
+  'TimelineContext',
 ]);
 
 export function sectionOf(tag: string): 'runtime' | 'core' | 'libraries' {

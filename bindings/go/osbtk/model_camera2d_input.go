@@ -17,14 +17,26 @@ import (
 // checks if the Camera2dInput type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Camera2dInput{}
 
-// Camera2dInput A 2D camera: pan, zoom, roll and anchor channels.
+// Camera2dInput A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
 type Camera2dInput struct {
 	// Camera anchor.
 	Anchor NullableChannel2d `json:"anchor,omitempty"`
+	// Child nodes attached to the camera node.
+	Children []Node2dInput `json:"children,omitempty"`
+	// Camera tint channel.
+	Color NullableChannel2d `json:"color,omitempty"`
+	// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+	Index NullableInt64 `json:"index,omitempty"`
+	// A label for debugging.
+	Name NullableString `json:"name,omitempty"`
+	// Camera opacity channel (node opacities compose with camera children).
+	Opacity NullableChannel2d `json:"opacity,omitempty"`
 	// Camera translation.
 	Position NullableChannel2d `json:"position,omitempty"`
 	// Camera roll in radians.
 	Rotation NullableChannel2d `json:"rotation,omitempty"`
+	// The camera node's per-field transform timeline.
+	Timeline NullableTransformTimeline2dInput `json:"timeline,omitempty"`
 	// Camera zoom.
 	Zoom NullableChannel2d `json:"zoom,omitempty"`
 }
@@ -87,6 +99,210 @@ func (o *Camera2dInput) SetAnchorNil() {
 // UnsetAnchor ensures that no value is present for Anchor, not even an explicit nil
 func (o *Camera2dInput) UnsetAnchor() {
 	o.Anchor.Unset()
+}
+
+// GetChildren returns the Children field value if set, zero value otherwise.
+func (o *Camera2dInput) GetChildren() []Node2dInput {
+	if o == nil || IsNil(o.Children) {
+		var ret []Node2dInput
+		return ret
+	}
+	return o.Children
+}
+
+// GetChildrenOk returns a tuple with the Children field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Camera2dInput) GetChildrenOk() ([]Node2dInput, bool) {
+	if o == nil || IsNil(o.Children) {
+		return nil, false
+	}
+	return o.Children, true
+}
+
+// HasChildren returns a boolean if a field has been set.
+func (o *Camera2dInput) HasChildren() bool {
+	if o != nil && !IsNil(o.Children) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildren gets a reference to the given []Node2dInput and assigns it to the Children field.
+func (o *Camera2dInput) SetChildren(v []Node2dInput) {
+	o.Children = v
+}
+
+// GetColor returns the Color field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera2dInput) GetColor() Channel2d {
+	if o == nil || IsNil(o.Color.Get()) {
+		var ret Channel2d
+		return ret
+	}
+	return *o.Color.Get()
+}
+
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera2dInput) GetColorOk() (*Channel2d, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Color.Get(), o.Color.IsSet()
+}
+
+// HasColor returns a boolean if a field has been set.
+func (o *Camera2dInput) HasColor() bool {
+	if o != nil && o.Color.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given NullableChannel2d and assigns it to the Color field.
+func (o *Camera2dInput) SetColor(v Channel2d) {
+	o.Color.Set(&v)
+}
+
+// SetColorNil sets the value for Color to be an explicit nil
+func (o *Camera2dInput) SetColorNil() {
+	o.Color.Set(nil)
+}
+
+// UnsetColor ensures that no value is present for Color, not even an explicit nil
+func (o *Camera2dInput) UnsetColor() {
+	o.Color.Unset()
+}
+
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera2dInput) GetIndex() int64 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera2dInput) GetIndexOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *Camera2dInput) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableInt64 and assigns it to the Index field.
+func (o *Camera2dInput) SetIndex(v int64) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *Camera2dInput) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *Camera2dInput) UnsetIndex() {
+	o.Index.Unset()
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera2dInput) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera2dInput) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *Camera2dInput) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *Camera2dInput) SetName(v string) {
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *Camera2dInput) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *Camera2dInput) UnsetName() {
+	o.Name.Unset()
+}
+
+// GetOpacity returns the Opacity field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera2dInput) GetOpacity() Channel2d {
+	if o == nil || IsNil(o.Opacity.Get()) {
+		var ret Channel2d
+		return ret
+	}
+	return *o.Opacity.Get()
+}
+
+// GetOpacityOk returns a tuple with the Opacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera2dInput) GetOpacityOk() (*Channel2d, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Opacity.Get(), o.Opacity.IsSet()
+}
+
+// HasOpacity returns a boolean if a field has been set.
+func (o *Camera2dInput) HasOpacity() bool {
+	if o != nil && o.Opacity.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOpacity gets a reference to the given NullableChannel2d and assigns it to the Opacity field.
+func (o *Camera2dInput) SetOpacity(v Channel2d) {
+	o.Opacity.Set(&v)
+}
+
+// SetOpacityNil sets the value for Opacity to be an explicit nil
+func (o *Camera2dInput) SetOpacityNil() {
+	o.Opacity.Set(nil)
+}
+
+// UnsetOpacity ensures that no value is present for Opacity, not even an explicit nil
+func (o *Camera2dInput) UnsetOpacity() {
+	o.Opacity.Unset()
 }
 
 // GetPosition returns the Position field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -175,6 +391,49 @@ func (o *Camera2dInput) UnsetRotation() {
 	o.Rotation.Unset()
 }
 
+// GetTimeline returns the Timeline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Camera2dInput) GetTimeline() TransformTimeline2dInput {
+	if o == nil || IsNil(o.Timeline.Get()) {
+		var ret TransformTimeline2dInput
+		return ret
+	}
+	return *o.Timeline.Get()
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Camera2dInput) GetTimelineOk() (*TransformTimeline2dInput, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timeline.Get(), o.Timeline.IsSet()
+}
+
+// HasTimeline returns a boolean if a field has been set.
+func (o *Camera2dInput) HasTimeline() bool {
+	if o != nil && o.Timeline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeline gets a reference to the given NullableTransformTimeline2dInput and assigns it to the Timeline field.
+func (o *Camera2dInput) SetTimeline(v TransformTimeline2dInput) {
+	o.Timeline.Set(&v)
+}
+
+// SetTimelineNil sets the value for Timeline to be an explicit nil
+func (o *Camera2dInput) SetTimelineNil() {
+	o.Timeline.Set(nil)
+}
+
+// UnsetTimeline ensures that no value is present for Timeline, not even an explicit nil
+func (o *Camera2dInput) UnsetTimeline() {
+	o.Timeline.Unset()
+}
+
 // GetZoom returns the Zoom field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Camera2dInput) GetZoom() Channel2d {
 	if o == nil || IsNil(o.Zoom.Get()) {
@@ -231,11 +490,29 @@ func (o Camera2dInput) ToMap() (map[string]interface{}, error) {
 	if o.Anchor.IsSet() {
 		toSerialize["anchor"] = o.Anchor.Get()
 	}
+	if !IsNil(o.Children) {
+		toSerialize["children"] = o.Children
+	}
+	if o.Color.IsSet() {
+		toSerialize["color"] = o.Color.Get()
+	}
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
+	if o.Opacity.IsSet() {
+		toSerialize["opacity"] = o.Opacity.Get()
+	}
 	if o.Position.IsSet() {
 		toSerialize["position"] = o.Position.Get()
 	}
 	if o.Rotation.IsSet() {
 		toSerialize["rotation"] = o.Rotation.Get()
+	}
+	if o.Timeline.IsSet() {
+		toSerialize["timeline"] = o.Timeline.Get()
 	}
 	if o.Zoom.IsSet() {
 		toSerialize["zoom"] = o.Zoom.Get()

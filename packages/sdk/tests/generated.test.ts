@@ -50,7 +50,7 @@ describe('generated OpenAPI documentation', () => {
     .filter((operation): operation is OpenApiOperation => Boolean(operation));
 
   it('gives every operation a dedicated contextual description', () => {
-    expect(operations).toHaveLength(339);
+    expect(operations).toHaveLength(378);
     const missing = operations
       .filter(operation => !operation.description?.trim())
       .map(op => op.operationId);

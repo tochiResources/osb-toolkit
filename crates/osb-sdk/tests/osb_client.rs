@@ -96,6 +96,7 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
+        ..Default::default()
     };
     let baked = client
         .scene3d

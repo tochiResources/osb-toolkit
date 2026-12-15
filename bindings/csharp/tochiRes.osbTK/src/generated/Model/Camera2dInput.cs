@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A 2D camera: pan, zoom, roll and anchor channels.
+    /// A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
     /// </summary>
     [DataContract(Name = "Camera2dInput")]
     public partial class Camera2dInput : IValidatableObject
@@ -38,14 +38,26 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Camera2dInput" /> class.
         /// </summary>
         /// <param name="anchor">Camera anchor..</param>
+        /// <param name="children">Child nodes attached to the camera node..</param>
+        /// <param name="color">Camera tint channel..</param>
+        /// <param name="index">The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted)..</param>
+        /// <param name="name">A label for debugging..</param>
+        /// <param name="opacity">Camera opacity channel (node opacities compose with camera children)..</param>
         /// <param name="position">Camera translation..</param>
         /// <param name="rotation">Camera roll in radians..</param>
+        /// <param name="timeline">The camera node&#39;s per-field transform timeline..</param>
         /// <param name="zoom">Camera zoom..</param>
-        public Camera2dInput(Channel2d anchor = default, Channel2d position = default, Channel2d rotation = default, Channel2d zoom = default)
+        public Camera2dInput(Channel2d anchor = default, List<Node2dInput> children = default, Channel2d color = default, long? index = default, string name = default, Channel2d opacity = default, Channel2d position = default, Channel2d rotation = default, TransformTimeline2dInput timeline = default, Channel2d zoom = default)
         {
             this.Anchor = anchor;
+            this.Children = children;
+            this.Color = color;
+            this.Index = index;
+            this.Name = name;
+            this.Opacity = opacity;
             this.Position = position;
             this.Rotation = rotation;
+            this.Timeline = timeline;
             this.Zoom = zoom;
         }
 
@@ -55,6 +67,41 @@ namespace tochiRes.osbTK.Model
         /// <value>Camera anchor.</value>
         [DataMember(Name = "anchor", EmitDefaultValue = true)]
         public Channel2d Anchor { get; set; }
+
+        /// <summary>
+        /// Child nodes attached to the camera node.
+        /// </summary>
+        /// <value>Child nodes attached to the camera node.</value>
+        [DataMember(Name = "children", EmitDefaultValue = false)]
+        public List<Node2dInput> Children { get; set; }
+
+        /// <summary>
+        /// Camera tint channel.
+        /// </summary>
+        /// <value>Camera tint channel.</value>
+        [DataMember(Name = "color", EmitDefaultValue = true)]
+        public Channel2d Color { get; set; }
+
+        /// <summary>
+        /// The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+        /// </summary>
+        /// <value>The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public long? Index { get; set; }
+
+        /// <summary>
+        /// A label for debugging.
+        /// </summary>
+        /// <value>A label for debugging.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Camera opacity channel (node opacities compose with camera children).
+        /// </summary>
+        /// <value>Camera opacity channel (node opacities compose with camera children).</value>
+        [DataMember(Name = "opacity", EmitDefaultValue = true)]
+        public Channel2d Opacity { get; set; }
 
         /// <summary>
         /// Camera translation.
@@ -69,6 +116,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Camera roll in radians.</value>
         [DataMember(Name = "rotation", EmitDefaultValue = true)]
         public Channel2d Rotation { get; set; }
+
+        /// <summary>
+        /// The camera node&#39;s per-field transform timeline.
+        /// </summary>
+        /// <value>The camera node&#39;s per-field transform timeline.</value>
+        [DataMember(Name = "timeline", EmitDefaultValue = true)]
+        public TransformTimeline2dInput Timeline { get; set; }
 
         /// <summary>
         /// Camera zoom.
@@ -86,8 +140,14 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Camera2dInput {\n");
             sb.Append("  Anchor: ").Append(Anchor).Append("\n");
+            sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  Zoom: ").Append(Zoom).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

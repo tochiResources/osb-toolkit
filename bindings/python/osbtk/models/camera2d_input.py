@@ -17,22 +17,30 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.channel2d import Channel2d
+from osbtk.models.node2d_input import Node2dInput
+from osbtk.models.transform_timeline2d_input import TransformTimeline2dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class Camera2dInput(BaseModel):
     """
-    A 2D camera: pan, zoom, roll and anchor channels.
+    A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
     """ # noqa: E501
     anchor: Optional[Channel2d] = Field(default=None, description="Camera anchor.")
+    children: Optional[List[Node2dInput]] = Field(default=None, description="Child nodes attached to the camera node.")
+    color: Optional[Channel2d] = Field(default=None, description="Camera tint channel.")
+    index: Optional[StrictInt] = Field(default=None, description="The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).")
+    name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
+    opacity: Optional[Channel2d] = Field(default=None, description="Camera opacity channel (node opacities compose with camera children).")
     position: Optional[Channel2d] = Field(default=None, description="Camera translation.")
     rotation: Optional[Channel2d] = Field(default=None, description="Camera roll in radians.")
+    timeline: Optional[TransformTimeline2dInput] = Field(default=None, description="The camera node's per-field transform timeline.")
     zoom: Optional[Channel2d] = Field(default=None, description="Camera zoom.")
-    __properties: ClassVar[List[str]] = ["anchor", "position", "rotation", "zoom"]
+    __properties: ClassVar[List[str]] = ["anchor", "children", "color", "index", "name", "opacity", "position", "rotation", "timeline", "zoom"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -76,12 +84,27 @@ class Camera2dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of anchor
         if self.anchor:
             _dict['anchor'] = self.anchor.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in children (list)
+        _items = []
+        if self.children:
+            for _item_children in self.children:
+                _items.append(_item_children.to_dict() if _item_children is not None else None)
+            _dict['children'] = _items
+        # override the default output from pydantic by calling `to_dict()` of color
+        if self.color:
+            _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of opacity
+        if self.opacity:
+            _dict['opacity'] = self.opacity.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
         if self.position:
             _dict['position'] = self.position.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation
         if self.rotation:
             _dict['rotation'] = self.rotation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of timeline
+        if self.timeline:
+            _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of zoom
         if self.zoom:
             _dict['zoom'] = self.zoom.to_dict()
@@ -89,6 +112,26 @@ class Camera2dInput(BaseModel):
         # and model_fields_set contains the field
         if self.anchor is None and "anchor" in self.model_fields_set:
             _dict['anchor'] = None
+
+        # set to None if color (nullable) is None
+        # and model_fields_set contains the field
+        if self.color is None and "color" in self.model_fields_set:
+            _dict['color'] = None
+
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
+        # set to None if opacity (nullable) is None
+        # and model_fields_set contains the field
+        if self.opacity is None and "opacity" in self.model_fields_set:
+            _dict['opacity'] = None
 
         # set to None if position (nullable) is None
         # and model_fields_set contains the field
@@ -99,6 +142,11 @@ class Camera2dInput(BaseModel):
         # and model_fields_set contains the field
         if self.rotation is None and "rotation" in self.model_fields_set:
             _dict['rotation'] = None
+
+        # set to None if timeline (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeline is None and "timeline" in self.model_fields_set:
+            _dict['timeline'] = None
 
         # set to None if zoom (nullable) is None
         # and model_fields_set contains the field
@@ -118,8 +166,14 @@ class Camera2dInput(BaseModel):
 
         _obj = cls.model_validate({
             "anchor": Channel2d.from_dict(obj["anchor"]) if obj.get("anchor") is not None else None,
+            "children": [Node2dInput.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "color": Channel2d.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "index": obj.get("index"),
+            "name": obj.get("name"),
+            "opacity": Channel2d.from_dict(obj["opacity"]) if obj.get("opacity") is not None else None,
             "position": Channel2d.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": Channel2d.from_dict(obj["rotation"]) if obj.get("rotation") is not None else None,
+            "timeline": TransformTimeline2dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
             "zoom": Channel2d.from_dict(obj["zoom"]) if obj.get("zoom") is not None else None
         })
         return _obj

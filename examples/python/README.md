@@ -26,7 +26,7 @@ file staging and host helpers live in
 | [`value_clients_2d.py`](./runtime/value_clients_2d.py)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value_clients_3d.py`](./runtime/value_clients_3d.py)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`cameras.py`](./runtime/cameras.py)                                     | 2D and 3D camera value clients: creation, sampling and projections.             |
-| [`scene_values.py`](./runtime/scene_values.py)                           | Generator scene-value factories and stateless scene baking.                     |
+| [`scene_values.py`](./runtime/scene_values.py)                           | Generator scene-value factories, world space and timeline context.              |
 | [`generator_scene_and_files.py`](./runtime/generator_scene_and_files.py) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

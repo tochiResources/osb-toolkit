@@ -27,6 +27,13 @@ import {
     Node3dInputToJSON,
     Node3dInputToJSONTyped,
 } from './Node3dInput';
+import type { TimelineContextInput } from './TimelineContextInput';
+import {
+    TimelineContextInputFromJSON,
+    TimelineContextInputFromJSONTyped,
+    TimelineContextInputToJSON,
+    TimelineContextInputToJSONTyped,
+} from './TimelineContextInput';
 import type { Camera3dInput } from './Camera3dInput';
 import {
     Camera3dInputFromJSON,
@@ -36,15 +43,29 @@ import {
 } from './Camera3dInput';
 
 /**
- * A plain 3D scene: nodes, a camera and bake options.
+ * A plain 3D scene: nodes, ordered cameras, timelines and bake options.
  * @export
  * @interface Scene3dInput
  */
 export interface Scene3dInput {
     /**
-     * The camera.
+     * The legacy/single camera (used when `cameras` is empty).
      */
     camera?: Camera3dInput;
+    /**
+     * The scene's cameras, ordered by insertion. The active camera is the one
+     * with active commands and the largest index.
+     */
+    cameras?: Array<Camera3dInput>;
+    /**
+     * The scene's selection index. The active scene is the active scene with
+     * the largest index (the list position is used when omitted).
+     */
+    index?: number | null;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
     /**
      * The root nodes.
      */
@@ -53,6 +74,10 @@ export interface Scene3dInput {
      * The bake options.
      */
     options?: BakeOptionsInput;
+    /**
+     * Timelines hosted by this scene.
+     */
+    timelines?: Array<TimelineContextInput>;
 }
 
 /**
@@ -80,8 +105,12 @@ export function Scene3dInputFromJSONTyped(json: any, ignoreDiscriminator: boolea
     return {
         
         'camera': json['camera'] == null ? undefined : Camera3dInputFromJSON(json['camera']),
+        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(Camera3dInputFromJSON)),
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'nodes': ((json['nodes'] as Array<any>).map(Node3dInputFromJSON)),
         'options': json['options'] == null ? undefined : BakeOptionsInputFromJSON(json['options']),
+        'timelines': json['timelines'] == null ? undefined : ((json['timelines'] as Array<any>).map(TimelineContextInputFromJSON)),
     };
 }
 
@@ -103,8 +132,12 @@ export function Scene3dInputToJSONTyped(value?: Scene3dInput | null, ignoreDiscr
     return {
         
         'camera': Camera3dInputToJSON(value['camera']),
+        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(Camera3dInputToJSON)),
+        'index': value['index'],
+        'name': value['name'],
         'nodes': ((value['nodes'] as Array<any>).map(Node3dInputToJSON)),
         'options': BakeOptionsInputToJSON(value['options']),
+        'timelines': value['timelines'] == null ? undefined : ((value['timelines'] as Array<any>).map(TimelineContextInputToJSON)),
     };
 }
 

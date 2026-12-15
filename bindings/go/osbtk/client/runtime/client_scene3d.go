@@ -24,6 +24,31 @@ func IsScene3d(value any) bool {
 	return ok
 }
 
+// ActiveCamera: Select a 3D scene's active camera: the active-command camera with the largest index.
+//
+// ctx: The request context.
+// options: Wire request for `Scene3d.activeCamera` with its payload fields.
+//
+// returns: The active 3D scene camera selection
+func (c *Scene3d) ActiveCamera(ctx context.Context, options osbClient.Scene3dActiveCameraOptions) (*osbtk.ActiveItemResult, *http.Response, error) {
+	body := osbtk.NewScene3dActiveCameraRequest(options.Scene)
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	return c.api.ActiveCamera(ctx).Scene3dActiveCameraRequest(*body).Execute()
+}
+
+// AddCamera: Add a 3D camera node to a scene and return the updated scene.
+//
+// ctx: The request context.
+// options: Wire request for `Scene3d.addCamera` with its payload fields.
+//
+// returns: The scene with the camera added
+func (c *Scene3d) AddCamera(ctx context.Context, options osbClient.Scene3dAddCameraOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+	body := osbtk.NewScene3dAddCameraRequest(options.Camera, options.Scene)
+	return c.api.AddCamera(ctx).Scene3dAddCameraRequest(*body).Execute()
+}
+
 // AddChild: Append a child node to a 3D scene and return the updated scene.
 //
 // ctx: The request context.
@@ -33,6 +58,17 @@ func IsScene3d(value any) bool {
 func (c *Scene3d) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
 	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
 	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
+}
+
+// AddTimeline: Add a timeline context to a 3D scene and return the updated scene.
+//
+// ctx: The request context.
+// options: Wire request for `Scene3d.addTimeline` with its payload fields.
+//
+// returns: The scene with the timeline added
+func (c *Scene3d) AddTimeline(ctx context.Context, options osbClient.Scene3dAddTimelineOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+	body := osbtk.NewScene3dAddTimelineRequest(options.Scene, options.Timeline)
+	return c.api.AddTimeline(ctx).Scene3dAddTimelineRequest(*body).Execute()
 }
 
 // CreateCamera: Create an empty 3D camera value of the requested kind.

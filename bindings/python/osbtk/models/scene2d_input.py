@@ -27,14 +27,17 @@ from pydantic_core import to_jsonable_python
 
 class Scene2dInput(BaseModel):
     """
-    A plain 2D scene: a node tree, a camera and a time range.
+    A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
     """ # noqa: E501
-    camera: Optional[Camera2dInput] = Field(default=None, description="The camera.")
+    camera: Optional[Camera2dInput] = Field(default=None, description="The legacy/single camera (used when `cameras` is empty).")
+    cameras: Optional[List[Camera2dInput]] = Field(default=None, description="The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bake end time in milliseconds.", alias="endTime")
+    index: Optional[StrictInt] = Field(default=None, description="The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     root: Optional[Node2dInput] = Field(default=None, description="The root node.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bake start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["camera", "endTime", "name", "root", "startTime"]
+    timelines: Optional[List[TimelineContextInput]] = Field(default=None, description="Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).")
+    __properties: ClassVar[List[str]] = ["camera", "cameras", "endTime", "index", "name", "root", "startTime", "timelines"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,9 +81,21 @@ class Scene2dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of camera
         if self.camera:
             _dict['camera'] = self.camera.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
+        _items = []
+        if self.cameras:
+            for _item_cameras in self.cameras:
+                _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
+            _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of root
         if self.root:
             _dict['root'] = self.root.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in timelines (list)
+        _items = []
+        if self.timelines:
+            for _item_timelines in self.timelines:
+                _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
+            _dict['timelines'] = _items
         # set to None if camera (nullable) is None
         # and model_fields_set contains the field
         if self.camera is None and "camera" in self.model_fields_set:
@@ -90,6 +105,11 @@ class Scene2dInput(BaseModel):
         # and model_fields_set contains the field
         if self.end_time is None and "end_time" in self.model_fields_set:
             _dict['endTime'] = None
+
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
 
         # set to None if name (nullable) is None
         # and model_fields_set contains the field
@@ -114,11 +134,17 @@ class Scene2dInput(BaseModel):
 
         _obj = cls.model_validate({
             "camera": Camera2dInput.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
+            "cameras": [Camera2dInput.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
             "endTime": obj.get("endTime"),
+            "index": obj.get("index"),
             "name": obj.get("name"),
             "root": Node2dInput.from_dict(obj["root"]) if obj.get("root") is not None else None,
-            "startTime": obj.get("startTime")
+            "startTime": obj.get("startTime"),
+            "timelines": [TimelineContextInput.from_dict(_item) for _item in obj["timelines"]] if obj.get("timelines") is not None else None
         })
         return _obj
 
+from osbtk.models.timeline_context_input import TimelineContextInput
+# TODO: Rewrite to not use raise_errors
+Scene2dInput.model_rebuild(raise_errors=False)
 

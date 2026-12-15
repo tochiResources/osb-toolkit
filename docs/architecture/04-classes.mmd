@@ -36,17 +36,43 @@ classDiagram
     }
     class Scene {
         +name
-        +root : Node
-        +camera : Camera
+        +index
+        +cameras : Camera[]
+        +timelines : TimelineContext[]
         +addChild(child)
-        +createNode()
+        +addCamera(camera)
+        +addTimeline(timeline)
+        +activeCamera(time)
         +generate(target)
     }
     class World {
-        <<alias of Scene>>
+        +space : WorldSpace
+        +scenes : Scene[]
+        +cameras : Camera[]
+        +timelines : TimelineContext[]
+        +addScene(scene)
+        +addCamera(camera)
+        +addTimeline(timeline)
+        +activeScene(time) / activeCamera(time)
+        +lodAt(distance) / dofAt(distance)
+        +generate(target)
+    }
+    class TimelineContext {
+        +mapsets : Mapset[]
+        +activeMapset
+        +activeDifficulty
+        +addScene(scene) / addCamera(camera)
+        +assignMapset(mapset)
+        +assignDifficulty(beatmap)
+        +selectMapset(name) / selectDifficulty(name)
+        +activeBeatmap()
     }
     class Camera {
         <<trait>>
+        +name
+        +index
+        +timeline : Timeline
+        +children : Node[]
         +stateAt(time)
     }
     class ObjectState
@@ -82,11 +108,19 @@ classDiagram
     Node <|-- Triangle
     Node <|-- Mesh
     Scene o-- Node : root
+    World o-- Scene
+    World o-- Camera
+    World o-- TimelineContext
     Scene o-- Camera
+    Scene o-- TimelineContext
+    TimelineContext o-- Scene
+    TimelineContext o-- Camera
     Camera ..> CameraState
     Object ..> ObjectState
     Node ..> Transform
-    Generator --> Scene : createScene / generateScene
+    Generator --> World : createWorld / world
+    Generator --> Scene : createScene / scenes
+    Generator --> TimelineContext : createTimeline / activeContext
     Generator --> Layer : getLayer
     Layer --> Group : createGroup
     Group --> Sprite : createSprite
@@ -94,5 +128,6 @@ classDiagram
     Generator ..> Core : Core subpath
 
     note for Object "3D = Vector3 / Quaternion. 2D = the same type with the extra axis omitted (Vector2 in, z = 0). Names: Object2d/Object3d, Node2d/Node3d, Sprite2d/Sprite3d, Scene2d/Scene3d, World2d/World3d, Camera2d/Camera3d."
-    note for Scene "Scenes generate themselves and compose nodes, cameras and leaves. Sprite creation lives only on Generator.createSprite (scene sprite nodes) and Layer/Group.createSprite/createAnimation (storyboard sprites). Value ops: Scene2d.createNode/addChild/timeRange/generate; Scene3d mirrors them."
+    note for Scene "Scenes generate themselves and compose nodes, cameras, timelines and leaves. Sprite creation lives only on Generator.createSprite (scene sprite nodes) and Layer/Group.createSprite/createAnimation (storyboard sprites). Value ops: Scene2d.createNode/addChild/addCamera/addTimeline/activeCamera/timeRange/generate; Scene3d mirrors them."
+    note for World "One world per generator runtime; scenes are plural. World space defaults to 20x a scene (10x-50x) and drives DOF, LODs and camera defaults. Cameras belong to worlds/scenes/timelines, scenes to worlds/timelines, timelines to worlds/scenes; active cameras/scenes are active-command entries with the largest index."
     note for Core "The non-runtime surface ships in the same SDK under the Core subpath. No separate math SDK."

@@ -24,6 +24,40 @@ func IsGenerator(value any) bool {
 	return ok
 }
 
+// ActiveContext: Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+//
+// ctx: The request context.
+// options: A generator runtime timeline context info query.
+//
+// returns: The active timeline context information
+func (c *Generator) ActiveContext(ctx context.Context, options osbClient.GeneratorTimelineInfoOptions) (*osbtk.TimelineContextInfo, *http.Response, error) {
+	body := osbtk.NewGeneratorTimelineInfoRequest()
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	return c.api.ActiveContext(ctx).GeneratorTimelineInfoRequest(*body).Execute()
+}
+
+// ActiveTimeline: Select the active timeline at a time: the active-command timeline with the largest index.
+//
+// ctx: The request context.
+// options: A generator runtime timeline context info query.
+//
+// returns: The active timeline selection
+func (c *Generator) ActiveTimeline(ctx context.Context, options osbClient.GeneratorTimelineInfoOptions) (*osbtk.ActiveItemResult, *http.Response, error) {
+	body := osbtk.NewGeneratorTimelineInfoRequest()
+	if options.Time != nil {
+		body.SetTime(*options.Time)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	return c.api.ActiveTimeline(ctx).GeneratorTimelineInfoRequest(*body).Execute()
+}
+
 // AddDependency: Register a project-relative path as a generator dependency for host watching.
 //
 // ctx: The request context.
@@ -34,6 +68,43 @@ func (c *Generator) AddDependency(ctx context.Context, options osbClient.PathOpt
 	body := osbtk.NewPathRequest(options.Path)
 	_, resp, err := c.api.AddDependency(ctx).PathRequest(*body).Execute()
 	return resp, err
+}
+
+// AssignDifficulty: Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+//
+// ctx: The request context.
+// options: A generator runtime difficulty assignment request.
+//
+// returns: The updated timeline context information
+func (c *Generator) AssignDifficulty(ctx context.Context, options osbClient.GeneratorAssignDifficultyOptions) (*osbtk.TimelineContextInfo, *http.Response, error) {
+	body := osbtk.NewGeneratorAssignDifficultyRequest(options.Beatmap)
+	if options.Mapset != nil {
+		body.SetMapset(*options.Mapset)
+	}
+	if options.Select != nil {
+		body.SetSelect(*options.Select)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	return c.api.AssignDifficulty(ctx).GeneratorAssignDifficultyRequest(*body).Execute()
+}
+
+// AssignMapset: Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+//
+// ctx: The request context.
+// options: A generator runtime mapset assignment request.
+//
+// returns: The updated timeline context information
+func (c *Generator) AssignMapset(ctx context.Context, options osbClient.GeneratorAssignMapsetOptions) (*osbtk.TimelineContextInfo, *http.Response, error) {
+	body := osbtk.NewGeneratorAssignMapsetRequest(options.Mapset)
+	if options.Select != nil {
+		body.SetSelect(*options.Select)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	return c.api.AssignMapset(ctx).GeneratorAssignMapsetRequest(*body).Execute()
 }
 
 // AudioDuration: Return the duration of the runtime's loaded audio in milliseconds.
@@ -47,6 +118,21 @@ func (c *Generator) AudioDuration(ctx context.Context) (float64, *http.Response,
 		return 0, resp, err
 	}
 	return value.AudioDuration, resp, nil
+}
+
+// BeatDurationAt: Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+//
+// ctx: The request context.
+// options: A time query.
+//
+// returns: The active beatmap beat duration at the queried time
+func (c *Generator) BeatDurationAt(ctx context.Context, options osbClient.TimeOptions) (float64, *http.Response, error) {
+	body := osbtk.NewTimeRequest(options.Time)
+	value, resp, err := c.api.BeatDurationAt(ctx).TimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // Beatmap: Return the currently selected beatmap, or null when none is loaded.
@@ -88,6 +174,21 @@ func (c *Generator) Beatmaps(ctx context.Context) (*osbtk.BeatmapsResult, *http.
 func (c *Generator) BeginTransaction(ctx context.Context) (*http.Response, error) {
 	_, resp, err := c.api.BeginTransaction(ctx).Execute()
 	return resp, err
+}
+
+// BpmAt: Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+//
+// ctx: The request context.
+// options: A time query.
+//
+// returns: The active beatmap BPM at the queried time
+func (c *Generator) BpmAt(ctx context.Context, options osbClient.TimeOptions) (float64, *http.Response, error) {
+	body := osbtk.NewTimeRequest(options.Time)
+	value, resp, err := c.api.BpmAt(ctx).TimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
 }
 
 // CommitTransaction: Accept the most recent transaction snapshot and keep its changes.
@@ -290,6 +391,23 @@ func (c *Generator) CreateSprite(ctx context.Context, options osbClient.Generato
 	return c.api.CreateSprite(ctx).GeneratorSpriteCreateRequest(*body).Execute()
 }
 
+// CreateTimeline: Create a timeline context and append it to the runtime's world when one exists.
+//
+// ctx: The request context.
+// options: Wire request for `Generator.createTimeline` with its payload fields.
+//
+// returns: The new timeline context
+func (c *Generator) CreateTimeline(ctx context.Context, options osbClient.GeneratorTimelineCreateOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+	body := osbtk.NewGeneratorTimelineCreateRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.CreateTimeline(ctx).GeneratorTimelineCreateRequest(*body).Execute()
+}
+
 // CreateTriangle: Create a 3D triangle node referencing a triangle texture.
 //
 // ctx: The request context.
@@ -307,15 +425,24 @@ func (c *Generator) CreateTriangle(ctx context.Context, options osbClient.Triang
 	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
-// CreateWorld: Create an empty world value for composing scene geometry.
+// CreateWorld: Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 //
 // ctx: The request context.
-// options: A `Generator.createScene` request: the scene dimension.
+// options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 //
-// returns: An empty world value
-func (c *Generator) CreateWorld(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.SceneInput, *http.Response, error) {
-	body := osbtk.NewSceneCreateRequest(options.Kind)
-	return c.api.CreateWorld(ctx).SceneCreateRequest(*body).Execute()
+// returns: The created world value
+func (c *Generator) CreateWorld(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.WorldInput, *http.Response, error) {
+	body := osbtk.NewWorldCreateRequest()
+	if options.Kind != nil {
+		body.SetKind(*options.Kind)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Space != nil {
+		body.SetSpace(*options.Space)
+	}
+	return c.api.CreateWorld(ctx).WorldCreateRequest(*body).Execute()
 }
 
 // Generate: Build and return the storyboard model authored through the generator runtime.
@@ -664,6 +791,15 @@ func (c *Generator) RollbackTransaction(ctx context.Context) (bool, *http.Respon
 	return value.Value, resp, nil
 }
 
+// Scenes: Return the scenes created in the runtime and their count.
+//
+// ctx: The request context.
+//
+// returns: The runtime's scenes and count
+func (c *Generator) Scenes(ctx context.Context) (*osbtk.SceneListResult, *http.Response, error) {
+	return c.api.Scenes(ctx).Execute()
+}
+
 // Seed: Set the generator's deterministic RNG seed and return it.
 //
 // ctx: The request context.
@@ -684,6 +820,66 @@ func (c *Generator) Seed(ctx context.Context, options osbClient.RandomSeedOption
 func (c *Generator) SelectBeatmap(ctx context.Context, options osbClient.BeatmapNameOptions) (bool, *http.Response, error) {
 	body := osbtk.NewBeatmapNameRequest(options.Name)
 	value, resp, err := c.api.SelectBeatmap(ctx).BeatmapNameRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// SelectDifficulty: Switch the active .osu difficulty of a runtime timeline context by name.
+//
+// ctx: The request context.
+// options: A generator runtime difficulty selection request.
+//
+// returns: Whether the difficulty was selected
+func (c *Generator) SelectDifficulty(ctx context.Context, options osbClient.GeneratorSelectDifficultyOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGeneratorSelectDifficultyRequest(options.Difficulty)
+	if options.Mapset != nil {
+		body.SetMapset(*options.Mapset)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	value, resp, err := c.api.SelectDifficulty(ctx).GeneratorSelectDifficultyRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// SelectMapset: Switch the active mapset of a runtime timeline context by name.
+//
+// ctx: The request context.
+// options: A generator runtime mapset selection request.
+//
+// returns: Whether the mapset was selected
+func (c *Generator) SelectMapset(ctx context.Context, options osbClient.GeneratorSelectMapsetOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGeneratorSelectMapsetRequest(options.Name)
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	value, resp, err := c.api.SelectMapset(ctx).GeneratorSelectMapsetRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// SelectTimeline: Select the active timeline context by index or name for generator context queries.
+//
+// ctx: The request context.
+// options: A generator runtime timeline reference/selection request.
+//
+// returns: Whether a matching timeline was selected
+func (c *Generator) SelectTimeline(ctx context.Context, options osbClient.GeneratorTimelineSelectOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGeneratorTimelineSelectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	value, resp, err := c.api.SelectTimeline(ctx).GeneratorTimelineSelectRequest(*body).Execute()
 	if err != nil {
 		return false, resp, err
 	}
@@ -753,4 +949,13 @@ func (c *Generator) TimingPoints(ctx context.Context) (*osbtk.TimingPointsResult
 func (c *Generator) TimingTicks(ctx context.Context, options osbClient.TimingTickSpanOptions) (*osbtk.TimingTicksResult, *http.Response, error) {
 	body := osbtk.NewTimingTickSpanRequest(options.EndTime, options.SnapDivisor, options.StartTime)
 	return c.api.TimingTicks(ctx).TimingTickSpanRequest(*body).Execute()
+}
+
+// World: Return the runtime's single world, or null when no world has been created yet.
+//
+// ctx: The request context.
+//
+// returns: The runtime's world, or null
+func (c *Generator) World(ctx context.Context) (*osbtk.OptionalWorldResult, *http.Response, error) {
+	return c.api.World(ctx).Execute()
 }

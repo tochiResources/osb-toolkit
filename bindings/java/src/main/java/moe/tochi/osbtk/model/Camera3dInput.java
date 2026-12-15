@@ -26,6 +26,9 @@ import java.util.List;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.TransformTimeline3dInput;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -53,10 +56,20 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A keyframed 3D camera (perspective or orthographic).
+ * A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Camera3dInput {
+  public static final String SERIALIZED_NAME_CHILDREN = "children";
+  @SerializedName(SERIALIZED_NAME_CHILDREN)
+  @javax.annotation.Nullable
+  private List<Node3dInput> children = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_COLOR = "color";
+  @SerializedName(SERIALIZED_NAME_COLOR)
+  @javax.annotation.Nullable
+  private List<Keyframe4> color = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_DOF_FOCUS = "dofFocus";
   @SerializedName(SERIALIZED_NAME_DOF_FOCUS)
   @javax.annotation.Nullable
@@ -87,10 +100,20 @@ public class Camera3dInput {
   @javax.annotation.Nullable
   private List<Keyframe1> horizontalFov = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Long index;
+
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nullable
   private Camera3dKind kind;
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
 
   public static final String SERIALIZED_NAME_NEAR_CLIP = "nearClip";
   @SerializedName(SERIALIZED_NAME_NEAR_CLIP)
@@ -101,6 +124,11 @@ public class Camera3dInput {
   @SerializedName(SERIALIZED_NAME_NEAR_FADE)
   @javax.annotation.Nullable
   private List<Keyframe1> nearFade = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_OPACITY = "opacity";
+  @SerializedName(SERIALIZED_NAME_OPACITY)
+  @javax.annotation.Nullable
+  private List<Keyframe1> opacity = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
@@ -117,10 +145,20 @@ public class Camera3dInput {
   @javax.annotation.Nullable
   private List<Keyframe1> roll = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_SCALE = "scale";
+  @SerializedName(SERIALIZED_NAME_SCALE)
+  @javax.annotation.Nullable
+  private List<Keyframe3> scale = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_TARGET = "target";
   @SerializedName(SERIALIZED_NAME_TARGET)
   @javax.annotation.Nullable
   private List<Keyframe3> target = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_TIMELINE = "timeline";
+  @SerializedName(SERIALIZED_NAME_TIMELINE)
+  @javax.annotation.Nullable
+  private TransformTimeline3dInput timeline;
 
   public static final String SERIALIZED_NAME_UP = "up";
   @SerializedName(SERIALIZED_NAME_UP)
@@ -137,8 +175,67 @@ public class Camera3dInput {
   @javax.annotation.Nullable
   private List<Keyframe1> viewHeight = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
+  @SerializedName(SERIALIZED_NAME_Z_DEPTH)
+  @javax.annotation.Nullable
+  private List<Keyframe1> zDepth = new ArrayList<>();
+
   public Camera3dInput() {
   }
+
+  public Camera3dInput children(@javax.annotation.Nullable List<Node3dInput> children) {
+    this.children = children;
+    return this;
+  }
+
+  public Camera3dInput addChildrenItem(Node3dInput childrenItem) {
+    if (this.children == null) {
+      this.children = new ArrayList<>();
+    }
+    this.children.add(childrenItem);
+    return this;
+  }
+
+  /**
+   * Child nodes attached to the camera node.
+   * @return children
+   */
+  @javax.annotation.Nullable
+  public List<Node3dInput> getChildren() {
+    return children;
+  }
+
+  public void setChildren(@javax.annotation.Nullable List<Node3dInput> children) {
+    this.children = children;
+  }
+
+
+  public Camera3dInput color(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+    return this;
+  }
+
+  public Camera3dInput addColorItem(Keyframe4 colorItem) {
+    if (this.color == null) {
+      this.color = new ArrayList<>();
+    }
+    this.color.add(colorItem);
+    return this;
+  }
+
+  /**
+   * Node-local colour keyframes.
+   * @return color
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getColor() {
+    return color;
+  }
+
+  public void setColor(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+  }
+
 
   public Camera3dInput dofFocus(@javax.annotation.Nullable List<Keyframe1> dofFocus) {
     this.dofFocus = dofFocus;
@@ -302,6 +399,25 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput index(@javax.annotation.Nullable Long index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * The camera&#39;s selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Long getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Long index) {
+    this.index = index;
+  }
+
+
   public Camera3dInput kind(@javax.annotation.Nullable Camera3dKind kind) {
     this.kind = kind;
     return this;
@@ -318,6 +434,25 @@ public class Camera3dInput {
 
   public void setKind(@javax.annotation.Nullable Camera3dKind kind) {
     this.kind = kind;
+  }
+
+
+  public Camera3dInput name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * A label for debugging.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
   }
 
 
@@ -372,6 +507,33 @@ public class Camera3dInput {
 
   public void setNearFade(@javax.annotation.Nullable List<Keyframe1> nearFade) {
     this.nearFade = nearFade;
+  }
+
+
+  public Camera3dInput opacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
+    return this;
+  }
+
+  public Camera3dInput addOpacityItem(Keyframe1 opacityItem) {
+    if (this.opacity == null) {
+      this.opacity = new ArrayList<>();
+    }
+    this.opacity.add(opacityItem);
+    return this;
+  }
+
+  /**
+   * Node-local opacity keyframes.
+   * @return opacity
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getOpacity() {
+    return opacity;
+  }
+
+  public void setOpacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
   }
 
 
@@ -456,6 +618,33 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput scale(@javax.annotation.Nullable List<Keyframe3> scale) {
+    this.scale = scale;
+    return this;
+  }
+
+  public Camera3dInput addScaleItem(Keyframe3 scaleItem) {
+    if (this.scale == null) {
+      this.scale = new ArrayList<>();
+    }
+    this.scale.add(scaleItem);
+    return this;
+  }
+
+  /**
+   * Node-local scale keyframes (applied to the camera node transform).
+   * @return scale
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getScale() {
+    return scale;
+  }
+
+  public void setScale(@javax.annotation.Nullable List<Keyframe3> scale) {
+    this.scale = scale;
+  }
+
+
   public Camera3dInput target(@javax.annotation.Nullable List<Keyframe3> target) {
     this.target = target;
     return this;
@@ -480,6 +669,25 @@ public class Camera3dInput {
 
   public void setTarget(@javax.annotation.Nullable List<Keyframe3> target) {
     this.target = target;
+  }
+
+
+  public Camera3dInput timeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
+    this.timeline = timeline;
+    return this;
+  }
+
+  /**
+   * The camera node&#39;s per-field transform timeline.
+   * @return timeline
+   */
+  @javax.annotation.Nullable
+  public TransformTimeline3dInput getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(@javax.annotation.Nullable TransformTimeline3dInput timeline) {
+    this.timeline = timeline;
   }
 
 
@@ -564,6 +772,33 @@ public class Camera3dInput {
   }
 
 
+  public Camera3dInput zDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
+    this.zDepth = zDepth;
+    return this;
+  }
+
+  public Camera3dInput addZDepthItem(Keyframe1 zDepthItem) {
+    if (this.zDepth == null) {
+      this.zDepth = new ArrayList<>();
+    }
+    this.zDepth.add(zDepthItem);
+    return this;
+  }
+
+  /**
+   * Node-local depth offset keyframes.
+   * @return zDepth
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getzDepth() {
+    return zDepth;
+  }
+
+  public void setzDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
+    this.zDepth = zDepth;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -574,22 +809,30 @@ public class Camera3dInput {
       return false;
     }
     Camera3dInput camera3dInput = (Camera3dInput) o;
-    return Objects.equals(this.dofFocus, camera3dInput.dofFocus) &&
+    return Objects.equals(this.children, camera3dInput.children) &&
+        Objects.equals(this.color, camera3dInput.color) &&
+        Objects.equals(this.dofFocus, camera3dInput.dofFocus) &&
         Objects.equals(this.dofMaxBlur, camera3dInput.dofMaxBlur) &&
         Objects.equals(this.dofRange, camera3dInput.dofRange) &&
         Objects.equals(this.farClip, camera3dInput.farClip) &&
         Objects.equals(this.farFade, camera3dInput.farFade) &&
         Objects.equals(this.horizontalFov, camera3dInput.horizontalFov) &&
+        Objects.equals(this.index, camera3dInput.index) &&
         Objects.equals(this.kind, camera3dInput.kind) &&
+        Objects.equals(this.name, camera3dInput.name) &&
         Objects.equals(this.nearClip, camera3dInput.nearClip) &&
         Objects.equals(this.nearFade, camera3dInput.nearFade) &&
+        Objects.equals(this.opacity, camera3dInput.opacity) &&
         Objects.equals(this.position, camera3dInput.position) &&
         Objects.equals(this.resolution, camera3dInput.resolution) &&
         Objects.equals(this.roll, camera3dInput.roll) &&
+        Objects.equals(this.scale, camera3dInput.scale) &&
         Objects.equals(this.target, camera3dInput.target) &&
+        Objects.equals(this.timeline, camera3dInput.timeline) &&
         Objects.equals(this.up, camera3dInput.up) &&
         Objects.equals(this.verticalFov, camera3dInput.verticalFov) &&
-        Objects.equals(this.viewHeight, camera3dInput.viewHeight);
+        Objects.equals(this.viewHeight, camera3dInput.viewHeight) &&
+        Objects.equals(this.zDepth, camera3dInput.zDepth);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -598,7 +841,7 @@ public class Camera3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, kind, nearClip, nearFade, position, resolution, roll, target, up, verticalFov, viewHeight);
+    return Objects.hash(children, color, dofFocus, dofMaxBlur, dofRange, farClip, farFade, horizontalFov, index, kind, name, nearClip, nearFade, opacity, position, resolution, roll, scale, target, timeline, up, verticalFov, viewHeight, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -612,22 +855,30 @@ public class Camera3dInput {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Camera3dInput {\n");
+    sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    dofFocus: ").append(toIndentedString(dofFocus)).append("\n");
     sb.append("    dofMaxBlur: ").append(toIndentedString(dofMaxBlur)).append("\n");
     sb.append("    dofRange: ").append(toIndentedString(dofRange)).append("\n");
     sb.append("    farClip: ").append(toIndentedString(farClip)).append("\n");
     sb.append("    farFade: ").append(toIndentedString(farFade)).append("\n");
     sb.append("    horizontalFov: ").append(toIndentedString(horizontalFov)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nearClip: ").append(toIndentedString(nearClip)).append("\n");
     sb.append("    nearFade: ").append(toIndentedString(nearFade)).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    resolution: ").append(toIndentedString(resolution)).append("\n");
     sb.append("    roll: ").append(toIndentedString(roll)).append("\n");
+    sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    target: ").append(toIndentedString(target)).append("\n");
+    sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    up: ").append(toIndentedString(up)).append("\n");
     sb.append("    verticalFov: ").append(toIndentedString(verticalFov)).append("\n");
     sb.append("    viewHeight: ").append(toIndentedString(viewHeight)).append("\n");
+    sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -646,7 +897,7 @@ public class Camera3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "kind", "nearClip", "nearFade", "position", "resolution", "roll", "target", "up", "verticalFov", "viewHeight"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "horizontalFov", "index", "kind", "name", "nearClip", "nearFade", "opacity", "position", "resolution", "roll", "scale", "target", "timeline", "up", "verticalFov", "viewHeight", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -673,6 +924,34 @@ public class Camera3dInput {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
+        JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
+        if (jsonArraychildren != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("children").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `children` to be an array in the JSON string but got `%s`", jsonObj.get("children").toString()));
+          }
+
+          // validate the optional field `children` (array)
+          for (int i = 0; i < jsonArraychildren.size(); i++) {
+            Node3dInput.validateJsonElement(jsonArraychildren.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        JsonArray jsonArraycolor = jsonObj.getAsJsonArray("color");
+        if (jsonArraycolor != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("color").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `color` to be an array in the JSON string but got `%s`", jsonObj.get("color").toString()));
+          }
+
+          // validate the optional field `color` (array)
+          for (int i = 0; i < jsonArraycolor.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArraycolor.get(i));
+          };
+        }
+      }
       if (jsonObj.get("dofFocus") != null && !jsonObj.get("dofFocus").isJsonNull()) {
         JsonArray jsonArraydofFocus = jsonObj.getAsJsonArray("dofFocus");
         if (jsonArraydofFocus != null) {
@@ -761,6 +1040,9 @@ public class Camera3dInput {
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         Camera3dKind.validateJsonElement(jsonObj.get("kind"));
       }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
       if (jsonObj.get("nearClip") != null && !jsonObj.get("nearClip").isJsonNull()) {
         JsonArray jsonArraynearClip = jsonObj.getAsJsonArray("nearClip");
         if (jsonArraynearClip != null) {
@@ -786,6 +1068,20 @@ public class Camera3dInput {
           // validate the optional field `nearFade` (array)
           for (int i = 0; i < jsonArraynearFade.size(); i++) {
             Keyframe1.validateJsonElement(jsonArraynearFade.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("opacity") != null && !jsonObj.get("opacity").isJsonNull()) {
+        JsonArray jsonArrayopacity = jsonObj.getAsJsonArray("opacity");
+        if (jsonArrayopacity != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("opacity").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `opacity` to be an array in the JSON string but got `%s`", jsonObj.get("opacity").toString()));
+          }
+
+          // validate the optional field `opacity` (array)
+          for (int i = 0; i < jsonArrayopacity.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayopacity.get(i));
           };
         }
       }
@@ -821,6 +1117,20 @@ public class Camera3dInput {
           };
         }
       }
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        JsonArray jsonArrayscale = jsonObj.getAsJsonArray("scale");
+        if (jsonArrayscale != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("scale").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scale` to be an array in the JSON string but got `%s`", jsonObj.get("scale").toString()));
+          }
+
+          // validate the optional field `scale` (array)
+          for (int i = 0; i < jsonArrayscale.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArrayscale.get(i));
+          };
+        }
+      }
       if (jsonObj.get("target") != null && !jsonObj.get("target").isJsonNull()) {
         JsonArray jsonArraytarget = jsonObj.getAsJsonArray("target");
         if (jsonArraytarget != null) {
@@ -834,6 +1144,10 @@ public class Camera3dInput {
             Keyframe3.validateJsonElement(jsonArraytarget.get(i));
           };
         }
+      }
+      // validate the optional field `timeline`
+      if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
+        TransformTimeline3dInput.validateJsonElement(jsonObj.get("timeline"));
       }
       if (jsonObj.get("up") != null && !jsonObj.get("up").isJsonNull()) {
         JsonArray jsonArrayup = jsonObj.getAsJsonArray("up");
@@ -874,6 +1188,20 @@ public class Camera3dInput {
           // validate the optional field `viewHeight` (array)
           for (int i = 0; i < jsonArrayviewHeight.size(); i++) {
             Keyframe1.validateJsonElement(jsonArrayviewHeight.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("zDepth") != null && !jsonObj.get("zDepth").isJsonNull()) {
+        JsonArray jsonArrayzDepth = jsonObj.getAsJsonArray("zDepth");
+        if (jsonArrayzDepth != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("zDepth").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `zDepth` to be an array in the JSON string but got `%s`", jsonObj.get("zDepth").toString()));
+          }
+
+          // validate the optional field `zDepth` (array)
+          for (int i = 0; i < jsonArrayzDepth.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayzDepth.get(i));
           };
         }
       }

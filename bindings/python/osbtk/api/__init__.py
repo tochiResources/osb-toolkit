@@ -42,6 +42,8 @@ from osbtk.api.sprite_api import SpriteAPI
 from osbtk.api.subdivision_api import SubdivisionAPI
 from osbtk.api.text_api import TextAPI
 from osbtk.api.timeline_api import TimelineAPI
+from osbtk.api.timeline_context_api import TimelineContextAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
 from osbtk.api.triangle3d_api import Triangle3dAPI
+from osbtk.api.world_api import WorldAPI
 

@@ -37,8 +37,9 @@ int main() {
         osbtk::osb_client::SceneCreateOptions scene_options;
         scene_options.kind = "scene2d";
         const osbtk::sdk::Json scene2d = generator.create_scene(scene_options);
-        scene_options.kind = "scene3d";
-        const osbtk::sdk::Json world = generator.create_world(scene_options);
+        osbtk::osb_client::WorldCreateOptions world_options;
+        world_options.kind = "scene3d";
+        const osbtk::sdk::Json world = generator.create_world(world_options);
 
         osbtk::osb_client::SceneGenerateOptions generated_options;
         osbtk::osb_client::Scene2dInput scene_input;
@@ -61,7 +62,7 @@ int main() {
         examples::print_field("node", node.find("node3d") != nullptr);
         examples::print_field("camera", camera.find("camera3d") != nullptr);
         examples::print_field("scene2d", scene2d.find("scene2d") != nullptr);
-        examples::print_field("world", world.find("scene3d") != nullptr);
+        examples::print_field("world", world.find("space") != nullptr);
         examples::print_field(
             "generatedScene",
             static_cast<int>(generated_scene.at("layers").array().size()));

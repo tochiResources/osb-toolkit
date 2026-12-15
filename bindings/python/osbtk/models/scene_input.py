@@ -19,8 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.scene2d_input import Scene2dInput
-from osbtk.models.scene3d_input import Scene3dInput
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -105,4 +103,8 @@ class SceneInput(BaseModel):
         })
         return _obj
 
+from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.scene3d_input import Scene3dInput
+# TODO: Rewrite to not use raise_errors
+SceneInput.model_rebuild(raise_errors=False)
 

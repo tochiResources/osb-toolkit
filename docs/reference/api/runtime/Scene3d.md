@@ -6,6 +6,43 @@ unwrapped into ordinary values.
 
 ## Methods
 
+### `activeCamera`
+
+Select a 3D scene's active camera: the active-command camera with the largest index.
+
+```ts
+activeCamera(scene: Scene3dInput): ActiveItemResult
+activeCamera(scene: Scene3dInput, time: number | null): ActiveItemResult
+activeCamera(options: Scene3dActiveCameraOptions): ActiveItemResult
+```
+
+**Options — `Scene3dActiveCameraOptions`**
+
+Wire request for `Scene3d.activeCamera` with its payload fields.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `scene` | `Scene3dInput` | yes | The scene to inspect. |
+| `time` | `number | null` | no | The query time in milliseconds (any time when omitted). |
+
+### `addCamera`
+
+Add a 3D camera node to a scene and return the updated scene.
+
+```ts
+addCamera(camera: Camera3dInput, scene: Scene3dInput): Scene3dInput
+addCamera(options: Scene3dAddCameraOptions): Scene3dInput
+```
+
+**Options — `Scene3dAddCameraOptions`**
+
+Wire request for `Scene3d.addCamera` with its payload fields.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `camera` | `Camera3dInput` | yes | The camera to add. |
+| `scene` | `Scene3dInput` | yes | The scene to update. |
+
 ### `addChild`
 
 Append a child node to a 3D scene and return the updated scene.
@@ -23,6 +60,24 @@ A `Scene3d.addChild` request: append a node to a scene's root list.
 | --- | --- | --- | --- |
 | `child` | `Node3dInput` | yes | The node to append. |
 | `scene` | `Scene3dInput` | yes | The scene to update. |
+
+### `addTimeline`
+
+Add a timeline context to a 3D scene and return the updated scene.
+
+```ts
+addTimeline(scene: Scene3dInput, timeline: TimelineContextInput): Scene3dInput
+addTimeline(options: Scene3dAddTimelineOptions): Scene3dInput
+```
+
+**Options — `Scene3dAddTimelineOptions`**
+
+Wire request for `Scene3d.addTimeline` with its payload fields.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `scene` | `Scene3dInput` | yes | The scene to update. |
+| `timeline` | `TimelineContextInput` | yes | The timeline to add. |
 
 ### `createCamera`
 

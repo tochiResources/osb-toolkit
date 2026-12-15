@@ -27,7 +27,6 @@ from osbtk.models.keyframe4 import Keyframe4
 from osbtk.models.mesh_face_input import MeshFaceInput
 from osbtk.models.node3d_kind import Node3dKind
 from osbtk.models.osb_layer import OsbLayer
-from osbtk.models.scene2d_input import Scene2dInput
 from osbtk.models.sorter_type import SorterType
 from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput
 from osbtk.models.vector3 import Vector3
@@ -505,6 +504,7 @@ class Node3dInput(BaseModel):
         })
         return _obj
 
+from osbtk.models.scene2d_input import Scene2dInput
 # TODO: Rewrite to not use raise_errors
 Node3dInput.model_rebuild(raise_errors=False)
 
